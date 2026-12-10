@@ -1,0 +1,221 @@
+import 'package:flutter/material.dart';
+
+import '../../../../core/theme/app_shapes.dart';
+import '../../../../core/theme/app_typography.dart';
+import '../../../../core/utils/date_utils.dart';
+import '../../../../core/utils/unit_converter.dart';
+import '../../../../shared/models/daily_record.dart';
+import '../../../../shared/models/user_preferences.dart';
+import '../../../../shared/widgets/empty_state_view.dart';
+import '../../../../shared/widgets/expressive_section.dart';
+import '../../../../shared/widgets/metric_pill.dart';
+
+/// Displays the full detail of a single day's journal record with edit/delete actions.
+class RecordDetailPanel extends StatelessWidget {
+  const RecordDetailPanel({
+    super.key,
+    required this.date,
+    required this.record,
+    required this.habitsById,
+    required this.prefs,
+    required this.onEdit,
+    required this.onDelete,
+  });
+
+  final DateTime date;
+  final DailyRecord? record;
+  final Map<int, HabitDefinition> habitsById;
+  final UserPreferences prefs;
+  final VoidCallback onEdit;
+  final VoidCallback onDelete;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+
+    if (record == null) {
+      return EmptyStateView(
+        icon: Icons.event_note_outlined,
+        title: DaylogDateUtils.formatFriendlyDate(date),
+        message: 'No journal entry recorded for this day.',
+        actionLabel: 'Log this day',
+        onAction: onEdit,
+        compact: true,
+      );
+    }
+
+    final r = record!;
+    final completedHabits = r.completedHabitIds
+        .map((id) => habitsById[id])
+        .whereType<HabitDefinition>()
+        .toList();
+
+    return ExpressiveSurface(
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      DaylogDateUtils.formatFriendlyDate(r.date),
+                      style: theme.textTheme.titleLarge,
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      '${r.recordedFieldCount} ${r.recordedFieldCount == 1 ? 'section' : 'sections'} logged',
+                      style: theme.textTheme.bodySmall,
+                    ),
+                  ],
+                ),
+              ),
+              IconButton(
+                onPressed: onDelete,
+                tooltip: 'Delete entry',
+                icon: Icon(Icons.delete_outline_rounded, color: scheme.error),
+              ),
+              FilledButton.tonalIcon(
+                onPressed: onEdit,
+                icon: const Icon(Icons.edit_rounded, size: 18),
+                label: const Text('Edit'),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+
+          // Summary metric pills
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              if (r.mood != null)
+                MetricPill(
+                  icon: r.mood!.icon,
+                  label: 'Mood: ${r.mood!.label}',
+                  backgroundColor: r.mood!.accentColor(scheme).withValues(alpha: 0.14),
+                  foregroundColor: r.mood!.accentColor(scheme),
+                ),
+              if (r.sleepMinutes != null)
+                MetricPill(
+                  icon: Icons.bedtime_rounded,
+                  label: r.sleepQuality != null
+                      ? '${UnitConverter.formatSleepDuration(r.sleepMinutes!)} · ${r.sleepQuality!.label}'
+                      : 'Sleep ${UnitConverter.formatSleepDuration(r.sleepMinutes!)}',
+                )
+              else if (r.sleepQuality != null)
+                MetricPill(
+                  icon: r.sleepQuality!.icon,
+                  label: 'Sleep: ${r.sleepQuality!.label}',
+                ),
+              if (r.hydrationMl != null && r.hydrationMl! > 0)
+                MetricPill(
+                  icon: Icons.water_drop_rounded,
+                  label: UnitConverter.formatHydration(
+                    r.hydrationMl!,
+                    prefs.hydrationUnit,
+                  ),
+                ),
+              if (r.weightKg != null)
+                MetricPill(
+                  icon: Icons.monitor_weight_outlined,
+                  label: UnitConverter.formatWeight(
+                    r.weightKg!,
+                    prefs.weightUnit,
+                  ),
+                ),
+              if (r.heightCm != null)
+                MetricPill(
+                  icon: Icons.straighten_rounded,
+                  label: UnitConverter.formatHeight(
+                    r.heightCm!,
+                    prefs.heightUnit,
+                  ),
+                ),
+            ],
+          ),
+
+          // Physical activities
+          if (r.activities.isNotEmpty) ...[
+            const SizedBox(height: 18),
+            Text('Physical activity', style: theme.textTheme.titleSmall),
+            const SizedBox(height: 8),
+            for (final activity in r.activities)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 6),
+                child: Row(
+                  children: [
+                    Icon(
+                      activity.type.icon,
+                      size: 18,
+                      color: scheme.primary,
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        [
+                          activity.type.label,
+                          UnitConverter.formatActivityDuration(
+                            activity.durationMinutes,
+                          ),
+                          if (activity.intensity != null)
+                            activity.intensity!.label,
+                          if (activity.note != null &&
+                              activity.note!.isNotEmpty)
+                            activity.note!,
+                        ].join(' · '),
+                        style: AppTypography.tabular(theme.textTheme.bodyMedium),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+
+          // Completed habits
+          if (completedHabits.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            Text('Habits completed', style: theme.textTheme.titleSmall),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              children: [
+                for (final habit in completedHabits)
+                  MetricPill(
+                    icon: habit.icon,
+                    label: habit.name,
+                    backgroundColor: scheme.secondaryContainer.withValues(alpha: 0.7),
+                    foregroundColor: scheme.onSecondaryContainer,
+                  ),
+              ],
+            ),
+          ],
+
+          // Personal notes
+          if (r.notes != null && r.notes!.trim().isNotEmpty) ...[
+            const SizedBox(height: 18),
+            Text('Notes', style: theme.textTheme.titleSmall),
+            const SizedBox(height: 6),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: scheme.surfaceContainerHigh,
+                borderRadius: BorderRadius.circular(AppShapes.inputRadius),
+              ),
+              child: Text(
+                r.notes!.trim(),
+                style: theme.textTheme.bodyMedium,
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}

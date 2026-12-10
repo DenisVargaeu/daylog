@@ -1,0 +1,99 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../../shared/models/user_preferences.dart';
+
+/// Persists lightweight user preferences via SharedPreferences.
+class PreferencesRepository {
+  PreferencesRepository(this._prefs);
+
+  final SharedPreferences _prefs;
+
+  static const _kThemeMode = 'daylog_theme_mode';
+  static const _kUseDynamicColor = 'daylog_use_dynamic_color';
+  static const _kWeightUnit = 'daylog_weight_unit';
+  static const _kHeightUnit = 'daylog_height_unit';
+  static const _kHydrationUnit = 'daylog_hydration_unit';
+
+  UserPreferences load() {
+    final themeStr = _prefs.getString(_kThemeMode);
+    final themeMode = switch (themeStr) {
+      'light' => ThemeMode.light,
+      'dark' => ThemeMode.dark,
+      _ => ThemeMode.system,
+    };
+
+    return UserPreferences(
+      themeMode: themeMode,
+      useDynamicColor: _prefs.getBool(_kUseDynamicColor) ?? true,
+      weightUnit: WeightUnit.fromName(_prefs.getString(_kWeightUnit)),
+      heightUnit: HeightUnit.fromName(_prefs.getString(_kHeightUnit)),
+      hydrationUnit: HydrationUnit.fromName(_prefs.getString(_kHydrationUnit)),
+    );
+  }
+
+  Future<void> setThemeMode(ThemeMode mode) async {
+    await _prefs.setString(_kThemeMode, mode.name);
+  }
+
+  Future<void> setUseDynamicColor(bool value) async {
+    await _prefs.setBool(_kUseDynamicColor, value);
+  }
+
+  Future<void> setWeightUnit(WeightUnit unit) async {
+    await _prefs.setString(_kWeightUnit, unit.name);
+  }
+
+  Future<void> setHeightUnit(HeightUnit unit) async {
+    await _prefs.setString(_kHeightUnit, unit.name);
+  }
+
+  Future<void> setHydrationUnit(HydrationUnit unit) async {
+    await _prefs.setString(_kHydrationUnit, unit.name);
+  }
+}
+
+/// Overridden in `main.dart` with the initialized [SharedPreferences] instance.
+final sharedPreferencesProvider = Provider<SharedPreferences>((ref) {
+  throw UnimplementedError(
+    'sharedPreferencesProvider must be overridden at app startup',
+  );
+});
+
+class PreferencesNotifier extends StateNotifier<UserPreferences> {
+  PreferencesNotifier(this._repo) : super(_repo.load());
+
+  final PreferencesRepository _repo;
+
+  Future<void> setThemeMode(ThemeMode mode) async {
+    state = state.copyWith(themeMode: mode);
+    await _repo.setThemeMode(mode);
+  }
+
+  Future<void> setUseDynamicColor(bool enabled) async {
+    state = state.copyWith(useDynamicColor: enabled);
+    await _repo.setUseDynamicColor(enabled);
+  }
+
+  Future<void> setWeightUnit(WeightUnit unit) async {
+    state = state.copyWith(weightUnit: unit);
+    await _repo.setWeightUnit(unit);
+  }
+
+  Future<void> setHeightUnit(HeightUnit unit) async {
+    state = state.copyWith(heightUnit: unit);
+    await _repo.setHeightUnit(unit);
+  }
+
+  Future<void> setHydrationUnit(HydrationUnit unit) async {
+    state = state.copyWith(hydrationUnit: unit);
+    await _repo.setHydrationUnit(unit);
+  }
+}
+
+final userPreferencesProvider =
+    StateNotifierProvider<PreferencesNotifier, UserPreferences>((ref) {
+  final prefs = ref.watch(sharedPreferencesProvider);
+  return PreferencesNotifier(PreferencesRepository(prefs));
+});

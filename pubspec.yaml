@@ -1,0 +1,49 @@
+name: daylog
+description: "Daylog — Personal offline-first daily health and lifestyle journal."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.5.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State management
+  flutter_riverpod: ^2.6.1
+
+  # Navigation
+  go_router: ^14.6.2
+
+  # Persistence (Drift / SQLite & Preferences)
+  drift: ^2.32.0
+  sqlite3_flutter_libs: ^0.5.24
+  path_provider: ^2.1.5
+  path: ^1.9.0
+  shared_preferences: ^2.3.3
+
+  # UI & Design (Material 3 Expressive & Monet Dynamic Color)
+  dynamic_color: ^1.7.0
+  fl_chart: ^0.69.2
+
+  # Formatting & Utilities
+  intl: ^0.19.0
+  collection: ^1.18.0
+
+  # Export / Import & Backup
+  file_picker: ^8.1.4
+  share_plus: ^10.1.2
+  url_launcher: ^6.3.1
+  package_info_plus: ^8.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  drift_dev: ^2.32.0
+  build_runner: ^2.10.0
+  sqlite3: ^3.4.0
+
+flutter:
+  uses-material-design: true

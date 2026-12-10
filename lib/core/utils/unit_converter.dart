@@ -1,0 +1,133 @@
+import '../../shared/models/user_preferences.dart';
+
+/// Pure unit conversion and formatting utilities.
+///
+/// The database always stores canonical metric units:
+/// - Weight in kilograms (`kg`)
+/// - Height in centimeters (`cm`)
+/// - Hydration in milliliters (`ml`)
+/// - Durations in minutes (`min`)
+abstract final class UnitConverter {
+  static const double _lbsPerKg = 2.2046226218;
+  static const double _cmPerInch = 2.54;
+  static const double _mlPerFlOz = 29.5735295625;
+
+  // Weight
+  static double kgToLb(double kg) => kg * _lbsPerKg;
+  static double lbToKg(double lb) => lb / _lbsPerKg;
+
+  static double weightFromKg(double kg, WeightUnit unit) {
+    return switch (unit) {
+      WeightUnit.kg => kg,
+      WeightUnit.lb => kgToLb(kg),
+    };
+  }
+
+  static double weightToKg(double value, WeightUnit unit) {
+    return switch (unit) {
+      WeightUnit.kg => value,
+      WeightUnit.lb => lbToKg(value),
+    };
+  }
+
+  static String formatWeight(double kg, WeightUnit unit) {
+    final value = weightFromKg(kg, unit);
+    final formatted = value.toStringAsFixed(1);
+    return '$formatted ${unit.symbol}';
+  }
+
+  // Height
+  static ({int feet, double inches}) cmToFeetInches(double cm) {
+    final totalInches = cm / _cmPerInch;
+    var feet = totalInches ~/ 12;
+    var inches = totalInches - (feet * 12);
+    if (inches >= 11.95) {
+      feet += 1;
+      inches = 0;
+    }
+    return (feet: feet, inches: double.parse(inches.toStringAsFixed(1)));
+  }
+
+  static double feetInchesToCm(int feet, double inches) {
+    return ((feet * 12) + inches) * _cmPerInch;
+  }
+
+  static String formatHeight(double cm, HeightUnit unit) {
+    return switch (unit) {
+      HeightUnit.cm => '${cm.toStringAsFixed(cm % 1 == 0 ? 0 : 1)} cm',
+      HeightUnit.ftIn => () {
+          final fi = cmToFeetInches(cm);
+          final inStr = fi.inches % 1 == 0
+              ? fi.inches.toInt().toString()
+              : fi.inches.toStringAsFixed(1);
+          return "${fi.feet}' $inStr\"";
+        }(),
+    };
+  }
+
+  // Hydration
+  static double mlToFlOz(int ml) => ml / _mlPerFlOz;
+  static int flOzToMl(double oz) => (oz * _mlPerFlOz).round();
+
+  static double hydrationFromMl(int ml, HydrationUnit unit) {
+    return switch (unit) {
+      HydrationUnit.ml => ml.toDouble(),
+      HydrationUnit.flOz => mlToFlOz(ml),
+    };
+  }
+
+  static int hydrationToMl(double value, HydrationUnit unit) {
+    return switch (unit) {
+      HydrationUnit.ml => value.round(),
+      HydrationUnit.flOz => flOzToMl(value),
+    };
+  }
+
+  static String formatHydration(int ml, HydrationUnit unit) {
+    return switch (unit) {
+      HydrationUnit.ml => ml >= 1000
+          ? '${(ml / 1000).toStringAsFixed(ml % 100 == 0 ? 1 : 2)} L'
+          : '$ml ml',
+      HydrationUnit.flOz => '${mlToFlOz(ml).toStringAsFixed(1)} fl oz',
+    };
+  }
+
+  static String formatHydrationExact(int ml, HydrationUnit unit) {
+    return switch (unit) {
+      HydrationUnit.ml => '$ml ml',
+      HydrationUnit.flOz => '${mlToFlOz(ml).toStringAsFixed(1)} fl oz',
+    };
+  }
+
+  /// Suggested quick-add increment in canonical milliliters for the chosen unit.
+  static int quickHydrationStepMl(HydrationUnit unit) {
+    return switch (unit) {
+      HydrationUnit.ml => 250,
+      HydrationUnit.flOz => flOzToMl(8), // 8 fl oz (~237 ml)
+    };
+  }
+
+  static String quickHydrationStepLabel(HydrationUnit unit) {
+    return switch (unit) {
+      HydrationUnit.ml => '+250 ml',
+      HydrationUnit.flOz => '+8 fl oz',
+    };
+  }
+
+  // Durations
+  static String formatSleepDuration(int minutes) {
+    final hours = minutes ~/ 60;
+    final mins = minutes % 60;
+    if (hours == 0) return '${mins}m';
+    if (mins == 0) return '${hours}h';
+    return '${hours}h ${mins}m';
+  }
+
+  static String formatActivityDuration(int minutes) {
+    if (minutes < 60) return '$minutes min';
+    final hours = minutes ~/ 60;
+    final mins = minutes % 60;
+    if (mins == 0) return '${hours}h';
+    return '${hours}h ${mins}m';
+  }
+}

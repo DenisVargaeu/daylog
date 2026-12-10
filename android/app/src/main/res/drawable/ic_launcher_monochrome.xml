@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Monochrome Material You themed icon silhouette -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M34,27 L66,27 C70.418,27 74,30.582 74,35 L74,71 C74,75.418 70.418,79 66,79 L34,79 C29.582,79 26,75.418 26,71 L26,35 C26,30.582 29.582,27 34,27 Z M43,36.5 A6.5,6.5 0 1,0 43,49.5 A6.5,6.5 0 1,0 43,36.5 Z M38.5,56 C37.12,56 36,57.12 36,58.5 C36,59.88 37.12,61 38.5,61 L61.5,61 C62.88,61 64,59.88 64,58.5 C64,57.12 62.88,56 61.5,56 Z M38.5,65.5 C37.12,65.5 36,66.62 36,68 C36,69.38 37.12,70.5 38.5,70.5 L53.5,70.5 C54.88,70.5 56,69.38 56,68 C56,66.62 54.88,65.5 53.5,65.5 Z" />
+</vector>

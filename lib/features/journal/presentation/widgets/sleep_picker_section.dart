@@ -1,0 +1,223 @@
+import 'package:flutter/material.dart';
+
+import '../../../../core/theme/app_shapes.dart';
+import '../../../../core/theme/app_typography.dart';
+import '../../../../core/utils/unit_converter.dart';
+import '../../../../shared/models/sleep_quality.dart';
+import '../../../../shared/widgets/expressive_section.dart';
+
+/// Expressive optional sleep duration and sleep quality editor.
+class SleepSectionEditor extends StatelessWidget {
+  const SleepSectionEditor({
+    super.key,
+    required this.sleepMinutes,
+    required this.sleepQuality,
+    required this.onSleepMinutesChanged,
+    required this.onSleepQualityChanged,
+  });
+
+  final int? sleepMinutes;
+  final SleepQuality? sleepQuality;
+  final ValueChanged<int?> onSleepMinutesChanged;
+  final ValueChanged<SleepQuality?> onSleepQualityChanged;
+
+  void _adjustMinutes(int delta) {
+    final current = sleepMinutes ?? 450; // 7h 30m neutral starting point
+    final next = (current + delta).clamp(15, 24 * 60);
+    onSleepMinutesChanged(next);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final hasDuration = sleepMinutes != null;
+
+    return ExpressiveSurface(
+      padding: const EdgeInsets.all(18),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.bedtime_rounded, size: 20, color: scheme.primary),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text('Sleep', style: theme.textTheme.titleMedium),
+              ),
+              if (hasDuration)
+                TextButton(
+                  onPressed: () => onSleepMinutesChanged(null),
+                  child: const Text('Clear'),
+                ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          if (!hasDuration)
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'Not recorded',
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
+                  ),
+                ),
+                FilledButton.tonalIcon(
+                  onPressed: () => onSleepMinutesChanged(450),
+                  icon: const Icon(Icons.add_rounded, size: 18),
+                  label: const Text('Log duration'),
+                ),
+              ],
+            )
+          else ...[
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                IconButton.filledTonal(
+                  onPressed: () => _adjustMinutes(-15),
+                  tooltip: 'Decrease by 15 minutes',
+                  icon: const Icon(Icons.remove_rounded),
+                ),
+                Column(
+                  children: [
+                    Text(
+                      UnitConverter.formatSleepDuration(sleepMinutes!),
+                      style: AppTypography.tabular(
+                        theme.textTheme.displaySmall?.copyWith(
+                          color: scheme.primary,
+                        ),
+                      ),
+                    ),
+                    Text(
+                      'Sleep duration',
+                      style: theme.textTheme.bodySmall,
+                    ),
+                  ],
+                ),
+                IconButton.filledTonal(
+                  onPressed: () => _adjustMinutes(15),
+                  tooltip: 'Increase by 15 minutes',
+                  icon: const Icon(Icons.add_rounded),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            SliderTheme(
+              data: SliderTheme.of(context).copyWith(
+                trackHeight: 8,
+                thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 11),
+              ),
+              child: Slider(
+                value: sleepMinutes!.clamp(60, 14 * 60).toDouble(),
+                min: 60,
+                max: 14 * 60,
+                divisions: (13 * 60) ~/ 15,
+                label: UnitConverter.formatSleepDuration(sleepMinutes!),
+                onChanged: (v) => onSleepMinutesChanged(v.round()),
+              ),
+            ),
+            Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              children: [
+                for (final preset in const [360, 420, 450, 480, 540])
+                  ChoiceChip(
+                    selected: sleepMinutes == preset,
+                    showCheckmark: false,
+                    label: Text(UnitConverter.formatSleepDuration(preset)),
+                    onSelected: (_) => onSleepMinutesChanged(preset),
+                  ),
+              ],
+            ),
+          ],
+          const SizedBox(height: 18),
+          Text(
+            'Sleep quality (optional)',
+            style: theme.textTheme.titleSmall,
+          ),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              for (var i = 0; i < SleepQuality.values.length; i++) ...[
+                Expanded(
+                  child: _QualityOption(
+                    quality: SleepQuality.values[i],
+                    selected: sleepQuality == SleepQuality.values[i],
+                    onTap: () {
+                      final q = SleepQuality.values[i];
+                      onSleepQualityChanged(sleepQuality == q ? null : q);
+                    },
+                  ),
+                ),
+                if (i < SleepQuality.values.length - 1)
+                  const SizedBox(width: 6),
+              ],
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _QualityOption extends StatelessWidget {
+  const _QualityOption({
+    required this.quality,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final SleepQuality quality;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 180),
+      curve: Curves.easeOutCubic,
+      decoration: BoxDecoration(
+        color: selected
+            ? scheme.secondaryContainer
+            : scheme.surfaceContainerHigh,
+        borderRadius: BorderRadius.circular(AppShapes.chipRadius),
+      ),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(AppShapes.chipRadius),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                quality.icon,
+                size: 20,
+                color: selected
+                    ? scheme.onSecondaryContainer
+                    : scheme.onSurfaceVariant,
+              ),
+              const SizedBox(height: 4),
+              Text(
+                quality.label,
+                style: theme.textTheme.labelSmall?.copyWith(
+                  color: selected
+                      ? scheme.onSecondaryContainer
+                      : scheme.onSurfaceVariant,
+                ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

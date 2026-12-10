@@ -1,0 +1,497 @@
+import 'dart:async';
+
+import 'package:drift/drift.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/database/app_database.dart';
+import '../../../core/database/database_provider.dart';
+import '../../../core/utils/date_utils.dart';
+import '../../../core/utils/validators.dart';
+import '../../../shared/models/activity_type.dart';
+import '../../../shared/models/daily_record.dart';
+import '../../../shared/models/mood_level.dart';
+import '../../../shared/models/sleep_quality.dart';
+
+/// Exception thrown when a journal write fails domain validation.
+class JournalValidationException implements Exception {
+  const JournalValidationException(this.message);
+  final String message;
+
+  @override
+  String toString() => message;
+}
+
+/// Repository encapsulating all SQLite reads, reactive streams, and validated
+/// transactional writes for daily entries, activities, and habits.
+class JournalRepository {
+  JournalRepository(this._db);
+
+  final AppDatabase _db;
+
+  /// Watches all daily entries ordered newest-first, hydrated with activities
+  /// and completed habit IDs. Reacts to changes across any related table.
+  Stream<List<DailyRecord>> watchAllRecords() {
+    // Subscribe to the primary table plus child tables so updates to activities
+    // or habits immediately trigger a refreshed list.
+    final controller = StreamController<List<DailyRecord>>.broadcast();
+    final subscriptions = <StreamSubscription<dynamic>>[];
+
+    Future<void> emitLatest() async {
+      if (controller.isClosed) return;
+      try {
+        final records = await getAllRecords();
+        if (!controller.isClosed) {
+          controller.add(records);
+        }
+      } catch (error, stackTrace) {
+        if (!controller.isClosed) {
+          controller.addError(error, stackTrace);
+        }
+      }
+    }
+
+    controller.onListen = () {
+      subscriptions.add(
+        _db.select(_db.dailyEntries).watch().listen((_) => emitLatest()),
+      );
+      subscriptions.add(
+        _db.select(_db.activityLogs).watch().listen((_) => emitLatest()),
+      );
+      subscriptions.add(
+        _db.select(_db.habitLogs).watch().listen((_) => emitLatest()),
+      );
+    };
+
+    controller.onCancel = () async {
+      for (final sub in subscriptions) {
+        await sub.cancel();
+      }
+      subscriptions.clear();
+    };
+
+    return controller.stream;
+  }
+
+  /// Watches a single day's record by canonical `YYYY-MM-DD` key.
+  Stream<DailyRecord?> watchRecordByDateKey(String dateKey) {
+    return watchAllRecords().map((records) {
+      for (final r in records) {
+        if (r.dateKey == dateKey) return r;
+      }
+      return null;
+    });
+  }
+
+  /// Fetches all records hydrated with activities and completed habits.
+  Future<List<DailyRecord>> getAllRecords() async {
+    final entries = await (_db.select(_db.dailyEntries)
+          ..orderBy([(t) => OrderingTerm.desc(t.dateKey)]))
+        .get();
+
+    if (entries.isEmpty) return const [];
+
+    final allActivities = await _db.select(_db.activityLogs).get();
+    final allHabitLogs = await (_db.select(_db.habitLogs)
+          ..where((t) => t.completed.equals(true)))
+        .get();
+
+    final activitiesByEntry = <int, List<ActivityItem>>{};
+    for (final row in allActivities) {
+      activitiesByEntry.putIfAbsent(row.entryId, () => []).add(
+            ActivityItem(
+              id: row.id,
+              type: ActivityType.fromKey(row.activityType),
+              durationMinutes: row.durationMinutes,
+              intensity: ActivityIntensity.fromLevel(row.intensity),
+              note: row.note,
+            ),
+          );
+    }
+
+    final habitsByEntry = <int, Set<int>>{};
+    for (final row in allHabitLogs) {
+      habitsByEntry.putIfAbsent(row.entryId, () => {}).add(row.habitId);
+    }
+
+    return [
+      for (final entry in entries)
+        DailyRecord(
+          id: entry.id,
+          dateKey: entry.dateKey,
+          weightKg: entry.weightKg,
+          heightCm: entry.heightCm,
+          sleepMinutes: entry.sleepMinutes,
+          sleepQuality: SleepQuality.fromScore(entry.sleepQuality),
+          hydrationMl: entry.hydrationMl,
+          mood: MoodLevel.fromScore(entry.moodScore),
+          notes: entry.notes,
+          activities: List.unmodifiable(activitiesByEntry[entry.id] ?? const []),
+          completedHabitIds:
+              Set.unmodifiable(habitsByEntry[entry.id] ?? const <int>{}),
+          createdAt: entry.createdAt,
+          updatedAt: entry.updatedAt,
+        ),
+    ];
+  }
+
+  /// Fetches a single record by canonical date key (`YYYY-MM-DD`).
+  Future<DailyRecord?> getRecordByDateKey(String dateKey) async {
+    final entry = await (_db.select(_db.dailyEntries)
+          ..where((t) => t.dateKey.equals(dateKey)))
+        .getSingleOrNull();
+    if (entry == null) return null;
+
+    final activities = await (_db.select(_db.activityLogs)
+          ..where((t) => t.entryId.equals(entry.id)))
+        .get();
+
+    final habitLogs = await (_db.select(_db.habitLogs)
+          ..where(
+            (t) => t.entryId.equals(entry.id) & t.completed.equals(true),
+          ))
+        .get();
+
+    return DailyRecord(
+      id: entry.id,
+      dateKey: entry.dateKey,
+      weightKg: entry.weightKg,
+      heightCm: entry.heightCm,
+      sleepMinutes: entry.sleepMinutes,
+      sleepQuality: SleepQuality.fromScore(entry.sleepQuality),
+      hydrationMl: entry.hydrationMl,
+      mood: MoodLevel.fromScore(entry.moodScore),
+      notes: entry.notes,
+      activities: [
+        for (final row in activities)
+          ActivityItem(
+            id: row.id,
+            type: ActivityType.fromKey(row.activityType),
+            durationMinutes: row.durationMinutes,
+            intensity: ActivityIntensity.fromLevel(row.intensity),
+            note: row.note,
+          ),
+      ],
+      completedHabitIds: {for (final h in habitLogs) h.habitId},
+      createdAt: entry.createdAt,
+      updatedAt: entry.updatedAt,
+    );
+  }
+
+  /// Returns the most recently recorded height in centimeters, if any.
+  Future<({double heightCm, String dateKey})?> getLatestRecordedHeight() async {
+    final row = await (_db.select(_db.dailyEntries)
+          ..where((t) => t.heightCm.isNotNull())
+          ..orderBy([(t) => OrderingTerm.desc(t.dateKey)])
+          ..limit(1))
+        .getSingleOrNull();
+    if (row == null || row.heightCm == null) return null;
+    return (heightCm: row.heightCm!, dateKey: row.dateKey);
+  }
+
+  /// Validates and atomically upserts a daily journal record with its activities
+  /// and habit completions. Returns the saved entry ID.
+  Future<int> saveRecord(DailyRecord record) async {
+    _validateRecord(record);
+    final now = DateTime.now();
+
+    return _db.transaction(() async {
+      final existing = await (_db.select(_db.dailyEntries)
+            ..where((t) => t.dateKey.equals(record.dateKey)))
+          .getSingleOrNull();
+
+      final trimmedNotes =
+          record.notes?.trim().isEmpty ?? true ? null : record.notes!.trim();
+
+      int entryId;
+      if (existing == null) {
+        entryId = await _db.into(_db.dailyEntries).insert(
+              DailyEntriesCompanion.insert(
+                dateKey: record.dateKey,
+                weightKg: Value(record.weightKg),
+                heightCm: Value(record.heightCm),
+                sleepMinutes: Value(record.sleepMinutes),
+                sleepQuality: Value(record.sleepQuality?.score),
+                hydrationMl: Value(record.hydrationMl),
+                moodScore: Value(record.mood?.score),
+                notes: Value(trimmedNotes),
+                createdAt: Value(now),
+                updatedAt: Value(now),
+              ),
+            );
+      } else {
+        entryId = existing.id;
+        await (_db.update(_db.dailyEntries)
+              ..where((t) => t.id.equals(entryId)))
+            .write(
+          DailyEntriesCompanion(
+            weightKg: Value(record.weightKg),
+            heightCm: Value(record.heightCm),
+            sleepMinutes: Value(record.sleepMinutes),
+            sleepQuality: Value(record.sleepQuality?.score),
+            hydrationMl: Value(record.hydrationMl),
+            moodScore: Value(record.mood?.score),
+            notes: Value(trimmedNotes),
+            updatedAt: Value(now),
+          ),
+        );
+      }
+
+      // Replace activities for this entry cleanly.
+      await (_db.delete(_db.activityLogs)
+            ..where((t) => t.entryId.equals(entryId)))
+          .go();
+
+      if (record.activities.isNotEmpty) {
+        await _db.batch((b) {
+          b.insertAll(
+            _db.activityLogs,
+            [
+              for (final act in record.activities)
+                ActivityLogsCompanion.insert(
+                  entryId: entryId,
+                  activityType: act.type.key,
+                  durationMinutes: act.durationMinutes,
+                  intensity: Value(act.intensity?.level),
+                  note: Value(
+                    act.note?.trim().isEmpty ?? true ? null : act.note!.trim(),
+                  ),
+                ),
+            ],
+          );
+        });
+      }
+
+      // Replace habit completions for this entry cleanly.
+      await (_db.delete(_db.habitLogs)
+            ..where((t) => t.entryId.equals(entryId)))
+          .go();
+
+      if (record.completedHabitIds.isNotEmpty) {
+        // Filter to existing habit IDs so foreign key constraints never fail.
+        final validHabitIds = (await _db.select(_db.habits).get())
+            .map((h) => h.id)
+            .toSet();
+        final toInsert = record.completedHabitIds.intersection(validHabitIds);
+        if (toInsert.isNotEmpty) {
+          await _db.batch((b) {
+            b.insertAll(
+              _db.habitLogs,
+              [
+                for (final habitId in toInsert)
+                  HabitLogsCompanion.insert(
+                    entryId: entryId,
+                    habitId: habitId,
+                    completed: const Value(true),
+                  ),
+              ],
+            );
+          });
+        }
+      }
+
+      return entryId;
+    });
+  }
+
+  /// Quickly increments today's (or a specific day's) hydration in milliliters.
+  /// Creates the entry if none exists yet for [dateKey].
+  Future<void> addHydration(String dateKey, int deltaMl) async {
+    if (deltaMl <= 0) return;
+    final existing = await getRecordByDateKey(dateKey);
+    final now = DateTime.now();
+    final currentMl = existing?.hydrationMl ?? 0;
+    final nextMl =
+        (currentMl + deltaMl).clamp(0, DaylogValidators.maxHydrationMl);
+
+    if (existing != null) {
+      await saveRecord(
+        existing.copyWith(hydrationMl: nextMl, updatedAt: now),
+      );
+    } else {
+      await saveRecord(
+        DailyRecord(
+          dateKey: dateKey,
+          hydrationMl: nextMl,
+          createdAt: now,
+          updatedAt: now,
+        ),
+      );
+    }
+  }
+
+  /// Deletes an entry (and cascaded activities / habit logs) by canonical date key.
+  Future<void> deleteRecordByDateKey(String dateKey) async {
+    await (_db.delete(_db.dailyEntries)
+          ..where((t) => t.dateKey.equals(dateKey)))
+        .go();
+  }
+
+  // --- Habits CRUD ---
+
+  Stream<List<HabitDefinition>> watchHabits({bool includeArchived = false}) {
+    final query = _db.select(_db.habits)
+      ..orderBy([
+        (t) => OrderingTerm.asc(t.sortOrder),
+        (t) => OrderingTerm.asc(t.id),
+      ]);
+    if (!includeArchived) {
+      query.where((t) => t.isArchived.equals(false));
+    }
+    return query.watch().map(
+          (rows) => [
+            for (final row in rows)
+              HabitDefinition(
+                id: row.id,
+                name: row.name,
+                iconKey: row.iconKey,
+                sortOrder: row.sortOrder,
+                isArchived: row.isArchived,
+                createdAt: row.createdAt,
+              ),
+          ],
+        );
+  }
+
+  Future<List<HabitDefinition>> getAllHabits({bool includeArchived = true}) async {
+    final query = _db.select(_db.habits)
+      ..orderBy([
+        (t) => OrderingTerm.asc(t.sortOrder),
+        (t) => OrderingTerm.asc(t.id),
+      ]);
+    if (!includeArchived) {
+      query.where((t) => t.isArchived.equals(false));
+    }
+    final rows = await query.get();
+    return [
+      for (final row in rows)
+        HabitDefinition(
+          id: row.id,
+          name: row.name,
+          iconKey: row.iconKey,
+          sortOrder: row.sortOrder,
+          isArchived: row.isArchived,
+          createdAt: row.createdAt,
+        ),
+    ];
+  }
+
+  Future<int> createHabit({
+    required String name,
+    String iconKey = 'check',
+  }) async {
+    final error = DaylogValidators.validateHabitName(name);
+    if (error != null) throw JournalValidationException(error);
+
+    final existing = await _db.select(_db.habits).get();
+    final nextOrder = existing.isEmpty
+        ? 0
+        : existing.map((h) => h.sortOrder).reduce((a, b) => a > b ? a : b) + 1;
+
+    return _db.into(_db.habits).insert(
+          HabitsCompanion.insert(
+            name: name.trim(),
+            iconKey: Value(iconKey),
+            sortOrder: Value(nextOrder),
+          ),
+        );
+  }
+
+  Future<void> updateHabit({
+    required int id,
+    required String name,
+    required String iconKey,
+  }) async {
+    final error = DaylogValidators.validateHabitName(name);
+    if (error != null) throw JournalValidationException(error);
+
+    await (_db.update(_db.habits)..where((t) => t.id.equals(id))).write(
+      HabitsCompanion(
+        name: Value(name.trim()),
+        iconKey: Value(iconKey),
+      ),
+    );
+  }
+
+  Future<void> setHabitArchived(int id, bool archived) async {
+    await (_db.update(_db.habits)..where((t) => t.id.equals(id))).write(
+      HabitsCompanion(isArchived: Value(archived)),
+    );
+  }
+
+  Future<void> deleteHabit(int id) async {
+    await (_db.delete(_db.habits)..where((t) => t.id.equals(id))).go();
+  }
+
+  void _validateRecord(DailyRecord record) {
+    if (DaylogDateUtils.tryParseDateKey(record.dateKey) == null) {
+      throw const JournalValidationException('Invalid entry date.');
+    }
+    if (!DaylogValidators.isValidWeightKg(record.weightKg)) {
+      throw const JournalValidationException(
+        'Weight must be between 10 kg and 500 kg.',
+      );
+    }
+    if (!DaylogValidators.isValidHeightCm(record.heightCm)) {
+      throw const JournalValidationException(
+        'Height must be between 50 cm and 280 cm.',
+      );
+    }
+    if (!DaylogValidators.isValidSleepMinutes(record.sleepMinutes)) {
+      throw const JournalValidationException(
+        'Sleep duration must be between 1 minute and 24 hours.',
+      );
+    }
+    if (!DaylogValidators.isValidScore(record.sleepQuality?.score)) {
+      throw const JournalValidationException('Invalid sleep quality rating.');
+    }
+    if (!DaylogValidators.isValidScore(record.mood?.score)) {
+      throw const JournalValidationException('Invalid mood rating.');
+    }
+    if (!DaylogValidators.isValidHydrationMl(record.hydrationMl)) {
+      throw const JournalValidationException(
+        'Hydration must be between 0 ml and 15,000 ml.',
+      );
+    }
+    final notesError = DaylogValidators.validateNotes(record.notes);
+    if (notesError != null) {
+      throw JournalValidationException(notesError);
+    }
+    for (final act in record.activities) {
+      if (act.durationMinutes < DaylogValidators.minActivityMinutes ||
+          act.durationMinutes > DaylogValidators.maxActivityMinutes) {
+        throw const JournalValidationException(
+          'Activity duration must be between 1 minute and 24 hours.',
+        );
+      }
+    }
+  }
+}
+
+final journalRepositoryProvider = Provider<JournalRepository>((ref) {
+  final db = ref.watch(appDatabaseProvider);
+  return JournalRepository(db);
+});
+
+final allRecordsProvider = StreamProvider<List<DailyRecord>>((ref) {
+  return ref.watch(journalRepositoryProvider).watchAllRecords();
+});
+
+final todayRecordProvider = StreamProvider<DailyRecord?>((ref) {
+  final todayKey = DaylogDateUtils.toDateKey(DaylogDateUtils.today());
+  return ref.watch(journalRepositoryProvider).watchRecordByDateKey(todayKey);
+});
+
+final activeHabitsProvider = StreamProvider<List<HabitDefinition>>((ref) {
+  return ref.watch(journalRepositoryProvider).watchHabits(includeArchived: false);
+});
+
+final allHabitsProvider = StreamProvider<List<HabitDefinition>>((ref) {
+  return ref.watch(journalRepositoryProvider).watchHabits(includeArchived: true);
+});
+
+final latestHeightProvider =
+    FutureProvider<({double heightCm, String dateKey})?>((ref) {
+  // Re-evaluate whenever records change.
+  ref.watch(allRecordsProvider);
+  return ref.watch(journalRepositoryProvider).getLatestRecordedHeight();
+});

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="256" height="256" role="img" aria-label="Daylog app icon">
+  <defs>
+    <radialGradient id="daylog-bg" cx="33%" cy="28%" r="85%">
+      <stop offset="0%" stop-color="#357F6A"/>
+      <stop offset="100%" stop-color="#215546"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="108" height="108" rx="26" fill="url(#daylog-bg)"/>
+  <rect x="30" y="33" width="50" height="48" rx="9" fill="#A7E3CE" fill-opacity="0.32"/>
+  <rect x="26" y="27" width="48" height="52" rx="10" fill="#F4FAF7"/>
+  <circle cx="43" cy="43" r="6.5" fill="#2B6A58"/>
+  <circle cx="59" cy="43" r="3.5" fill="#5EB89C"/>
+  <rect x="36" y="56" width="28" height="5" rx="2.5" fill="#2B6A58" fill-opacity="0.85"/>
+  <rect x="36" y="65.5" width="20" height="5" rx="2.5" fill="#5EB89C"/>
+</svg>

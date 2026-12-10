@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Soft back journal card for subtle layered depth -->
+    <path
+        android:fillColor="#A7E3CE"
+        android:fillAlpha="0.32"
+        android:pathData="M37,33 L73,33 C76.866,33 80,36.134 80,40 L80,74 C80,77.866 76.866,81 73,81 L37,81 C33.134,81 30,77.866 30,74 L30,40 C30,36.134 33.134,33 37,33 Z" />
+
+    <!-- Primary expressive rounded journal page -->
+    <path
+        android:fillColor="#F4FAF7"
+        android:pathData="M34,27 L66,27 C70.418,27 74,30.582 74,35 L74,71 C74,75.418 70.418,79 66,79 L34,79 C29.582,79 26,75.418 26,71 L26,35 C26,30.582 29.582,27 34,27 Z" />
+
+    <!-- Rising sun / daily check-in circle -->
+    <path
+        android:fillColor="#2B6A58"
+        android:pathData="M43,43 m-6.5,0 a6.5,6.5 0 1,0 13,0 a6.5,6.5 0 1,0 -13,0" />
+
+    <!-- Accent dot beside sun -->
+    <path
+        android:fillColor="#5EB89C"
+        android:pathData="M59,43 m-3.5,0 a3.5,3.5 0 1,0 7,0 a3.5,3.5 0 1,0 -7,0" />
+
+    <!-- Journal line 1 -->
+    <path
+        android:fillColor="#2B6A58"
+        android:fillAlpha="0.85"
+        android:pathData="M38.5,56 L61.5,56 C62.88,56 64,57.12 64,58.5 C64,59.88 62.88,61 61.5,61 L38.5,61 C37.12,61 36,59.88 36,58.5 C36,57.12 37.12,56 38.5,56 Z" />
+
+    <!-- Journal line 2 (shorter) -->
+    <path
+        android:fillColor="#5EB89C"
+        android:pathData="M38.5,65.5 L53.5,65.5 C54.88,65.5 56,66.62 56,68 C56,69.38 54.88,70.5 53.5,70.5 L38.5,70.5 C37.12,70.5 36,69.38 36,68 C36,66.62 37.12,65.5 38.5,65.5 Z" />
+</vector>
