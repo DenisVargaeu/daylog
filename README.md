@@ -12,21 +12,31 @@ Built with **Flutter**, **Material 3 Expressive**, **Riverpod**, and **SQLite (D
   <img src="https://img.shields.io/badge/Platform-Android%20(API%2024%E2%80%9335)-2B6A58?style=for-the-badge&logo=android&logoColor=white" alt="Android API 24-35" />
   <img src="https://img.shields.io/badge/Flutter-Material%203%20Expressive-357F6A?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter Material 3 Expressive" />
   <img src="https://img.shields.io/badge/Storage-Offline%20SQLite%20(Drift)-215546?style=for-the-badge&logo=sqlite&logoColor=white" alt="Offline SQLite via Drift" />
+  <a href="https://gitlab.com/fdroid/fdroiddata/-/merge_requests/61763"><img src="https://img.shields.io/badge/F--Droid-Pending%20Review%20(MR%20!61763)-1976D2?style=for-the-badge&logo=f-droid&logoColor=white" alt="F-Droid Pending Review" /></a>
+  <a href="https://github.com/DenisVargaeu/daylog/releases"><img src="https://img.shields.io/badge/GitHub-Releases-2B6A58?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Releases" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-5EB89C?style=for-the-badge" alt="MIT License" /></a>
 </p>
 
 <p>
-  <a href="#-why-daylog">Why Daylog</a> •
-  <a href="#-features">Features</a> •
-  <a href="#-design-system">Design System</a> •
-  <a href="#-architecture">Architecture</a> •
-  <a href="#-database--data-model">Database</a> •
-  <a href="#-backup--data-portability">Portability</a> •
-  <a href="#-getting-started">Getting Started</a> •
-  <a href="#-contributing">Contributing</a>
+  <a href="#download">Download</a> •
+  <a href="#why-daylog">Why Daylog</a> •
+  <a href="#features">Features</a> •
+  <a href="#design-system">Design System</a> •
+  <a href="#architecture">Architecture</a> •
+  <a href="#database--data-model">Database</a> •
+  <a href="#backup--data-portability">Portability</a> •
+  <a href="#getting-started">Getting Started</a> •
+  <a href="#contributing">Contributing</a>
 </p>
 
 </div>
+
+---
+
+## Download
+
+- **F-Droid:** Currently **pending maintainer review** in [`fdroid/fdroiddata!61763`](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/61763) (official F-Droid CI pipeline passed). Once merged, Daylog will be published directly in the F-Droid catalog.
+- **GitHub Releases:** Source releases and release notes are available on the [GitHub Releases](https://github.com/DenisVargaeu/daylog/releases) page (latest: [`v1.0.1`](https://github.com/DenisVargaeu/daylog/releases/tag/v1.0.1)).
 
 ---
 
@@ -337,7 +347,7 @@ Daylog is structured for clean from-source F-Droid builds:
 - **SQLite compiled from source** — `third_party/sqlite3/sqlite3.c` (unmodified SQLite 3.52.0 Public Domain amalgamation; checksums in [third_party/sqlite3/README.md](third_party/sqlite3/README.md)) is compiled via Android NDK by `sqlite3`'s Dart build hook (`hooks.user_defines.sqlite3` in `pubspec.yaml`), with zero prebuilt `.so` downloads.
 - **No Play dependency blob** — `android/app/build.gradle` sets `dependenciesInfo { includeInApk = false; includeInBundle = false }`.
 - **Committed Gradle Wrapper** — `android/gradlew`, `android/gradlew.bat`, `android/gradle/wrapper/gradle-wrapper.jar`, and `gradle-wrapper.properties` (Gradle `9.1.0`, AGP `9.0.1`, Kotlin `2.3.20`) are tracked in Git.
-- **F-Droid Metadata** — Ready-to-submit `fdroiddata` recipe in [fdroid/com.daylog.daylog.yml](fdroid/com.daylog.daylog.yml) and Fastlane store metadata under `fastlane/metadata/android/en-US/`.
+- **F-Droid Metadata & Status** — Submitted in [`fdroid/fdroiddata!61763`](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/61763) (**pending F-Droid review**, official F-Droid CI pipeline passed). Metadata recipe: [fdroid/com.daylog.daylog.yml](fdroid/com.daylog.daylog.yml), Fastlane store listing under `fastlane/metadata/android/en-US/`.
 
 ---
 
