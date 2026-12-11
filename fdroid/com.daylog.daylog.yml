@@ -1,14 +1,6 @@
-# F-Droid submission metadata template for fdroiddata (metadata/com.daylog.daylog.yml).
-#
-# Notes for submission:
-# - Update `commit`, `versionName`, `versionCode`, `CurrentVersion`, and
-#   `CurrentVersionCode` to the tagged release that includes these F-Droid fixes
-#   (e.g. v1.0.1, since v1.0.0 predated the Gradle wrapper and from-source SQLite changes).
-# - SQLite (third_party/sqlite3/sqlite3.c, SQLite 3.52.0, Public Domain) is compiled
-#   from C source via Android NDK using `hooks.user_defines.sqlite3` in pubspec.yaml.
-
 Categories:
-  - Sports & Health
+  - Habit Tracker
+  - Health Manager
   - Writing
 License: MIT
 AuthorName: Denis Varga
@@ -16,7 +8,7 @@ AuthorWebSite: https://denisvarga.eu
 WebSite: https://denisvarga.eu
 SourceCode: https://github.com/DenisVargaeu/daylog
 IssueTracker: https://github.com/DenisVargaeu/daylog/issues
-Changelog: https://github.com/DenisVargaeu/daylog/blob/main/CHANGELOG.md
+Changelog: https://github.com/DenisVargaeu/daylog/blob/HEAD/CHANGELOG.md
 
 AutoName: Daylog
 
@@ -36,13 +28,17 @@ Builds:
       - export PUB_CACHE=$(pwd)/.pub-cache
       - $$flutter$$/bin/flutter config --no-analytics
       - $$flutter$$/bin/flutter pub get --enforce-lockfile
+    scandelete:
+      - .pub-cache
     build:
       - export PUB_CACHE=$(pwd)/.pub-cache
+      - export ANDROID_NDK_HOME=$$NDK$$
+      - export ANDROID_NDK_ROOT=$$NDK$$
       - $$flutter$$/bin/flutter build apk --release --no-pub
-    ndk: 28.2.13676358
+    ndk: r28c
 
 AutoUpdateMode: Version
-UpdateCheckMode: Tags
+UpdateCheckMode: Tags ^v[\d.]+$
 UpdateCheckData: pubspec.yaml|version:\s.+\+(\d+)|.|version:\s([0-9.]+)\+
 CurrentVersion: 1.0.1
 CurrentVersionCode: 2
