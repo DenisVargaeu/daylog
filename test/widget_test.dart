@@ -80,7 +80,7 @@ void main() {
     );
     await tester.tap(find.text('About Daylog'));
     await tester.pumpAndSettle();
-    expect(find.text('Version 1.0.0'), findsOneWidget);
+    expect(find.text('Version 1.0.1'), findsOneWidget);
     expect(find.text('Made by Denis Varga'), findsOneWidget);
     expect(find.text('denisvarga.eu'), findsOneWidget);
 

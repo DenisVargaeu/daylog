@@ -1,0 +1,1 @@
+F-Droid from-source build readiness: compiles SQLite 3.52.0 from Public Domain C source via Android NDK, removes debug signing from release builds, disables Play dependency metadata block, commits Gradle 9.1.0 Wrapper, and adds Fastlane & F-Droid metadata.
