@@ -15,10 +15,6 @@ void main() {
     final prefs = await SharedPreferences.getInstance();
     final db = AppDatabase(NativeDatabase.memory());
 
-    addTearDown(() async {
-      await db.close();
-    });
-
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
@@ -88,8 +84,10 @@ void main() {
     expect(find.text('Made by Denis Varga'), findsOneWidget);
     expect(find.text('denisvarga.eu'), findsOneWidget);
 
-    // Dispose widget tree cleanly and drain Drift's zero-duration stream cleanup timer.
+    // Dispose widget tree cleanly and drain Drift's stream cleanup timers before closing DB.
     await tester.pumpWidget(const SizedBox.shrink());
-    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+    await tester.runAsync(() => db.close());
+    await tester.pump(const Duration(milliseconds: 50));
   });
 }

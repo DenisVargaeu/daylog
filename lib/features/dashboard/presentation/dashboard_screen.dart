@@ -36,7 +36,8 @@ class DashboardScreen extends ConsumerWidget {
               child: EmptyStateView(
                 icon: Icons.error_outline_rounded,
                 title: 'Could not load journal',
-                message: 'There was a problem reading your local database: $error',
+                message:
+                    'There was a problem reading your local database: $error',
                 actionLabel: 'Retry',
                 onAction: () => ref.invalidate(allRecordsProvider),
               ),
@@ -60,8 +61,8 @@ class DashboardScreen extends ConsumerWidget {
                         prefs: prefs,
                         onOpenTodayJournal: () => context.go('/journal'),
                         onQuickAddWater: () async {
-                          final step =
-                              UnitConverter.quickHydrationStepMl(prefs.hydrationUnit);
+                          final step = UnitConverter.quickHydrationStepMl(
+                              prefs.hydrationUnit);
                           await ref
                               .read(journalRepositoryProvider)
                               .addHydration(todayKey, step);
@@ -189,9 +190,7 @@ class _TodayHeroPanel extends StatelessWidget {
 
     return ExpressiveSurface(
       radius: AppShapes.heroRadius,
-      color: hasEntry
-          ? scheme.primaryContainer
-          : scheme.surfaceContainerHigh,
+      color: hasEntry ? scheme.primaryContainer : scheme.surfaceContainerHigh,
       padding: const EdgeInsets.all(22),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -215,9 +214,8 @@ class _TodayHeroPanel extends StatelessWidget {
                           ? Icons.check_circle_rounded
                           : Icons.edit_calendar_rounded,
                       size: 16,
-                      color: hasEntry
-                          ? scheme.onPrimaryContainer
-                          : scheme.primary,
+                      color:
+                          hasEntry ? scheme.onPrimaryContainer : scheme.primary,
                     ),
                     const SizedBox(width: 6),
                     Text(
@@ -236,9 +234,7 @@ class _TodayHeroPanel extends StatelessWidget {
                 Icon(
                   todayRecord!.mood!.icon,
                   size: 28,
-                  color: hasEntry
-                      ? scheme.onPrimaryContainer
-                      : scheme.primary,
+                  color: hasEntry ? scheme.onPrimaryContainer : scheme.primary,
                 ),
             ],
           ),
@@ -248,9 +244,7 @@ class _TodayHeroPanel extends StatelessWidget {
                 ? 'Today\'s journal is underway'
                 : 'Check in with your day',
             style: theme.textTheme.headlineSmall?.copyWith(
-              color: hasEntry
-                  ? scheme.onPrimaryContainer
-                  : scheme.onSurface,
+              color: hasEntry ? scheme.onPrimaryContainer : scheme.onSurface,
             ),
           ),
           const SizedBox(height: 6),
@@ -334,7 +328,8 @@ class _TodayHeroPanel extends StatelessWidget {
                 icon: Icon(
                   hasEntry ? Icons.edit_rounded : Icons.add_rounded,
                 ),
-                label: Text(hasEntry ? 'Edit today\'s log' : 'Start today\'s log'),
+                label:
+                    Text(hasEntry ? 'Edit today\'s log' : 'Start today\'s log'),
               ),
               OutlinedButton.icon(
                 onPressed: onQuickAddWater,
@@ -511,8 +506,7 @@ class _HighlightsGroup extends StatelessWidget {
 
     items.add(
       ListTile(
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 18, vertical: 6),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 6),
         leading: const _HighlightIcon(icon: Icons.calendar_month_rounded),
         title: Text(
           '${summary.totalEntriesCount} ${summary.totalEntriesCount == 1 ? 'day' : 'days'} recorded in Daylog',
@@ -632,7 +626,8 @@ class _RecentEntryRow extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                   ],
-                  if (record.notes != null && record.notes!.trim().isNotEmpty) ...[
+                  if (record.notes != null &&
+                      record.notes!.trim().isNotEmpty) ...[
                     const SizedBox(height: 3),
                     Text(
                       record.notes!.trim(),

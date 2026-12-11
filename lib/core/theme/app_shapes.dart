@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/painting.dart';
 
 /// Material 3 Expressive shape and spacing tokens inspired by Android 16.
 abstract final class AppShapes {

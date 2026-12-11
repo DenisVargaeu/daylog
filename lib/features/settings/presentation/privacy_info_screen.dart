@@ -113,7 +113,9 @@ class _PrivacyRow extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: theme.textTheme.titleSmall?.copyWith(color: scheme.onSurface)),
+                Text(title,
+                    style: theme.textTheme.titleSmall
+                        ?.copyWith(color: scheme.onSurface)),
                 const SizedBox(height: 4),
                 Text(body, style: theme.textTheme.bodySmall),
               ],

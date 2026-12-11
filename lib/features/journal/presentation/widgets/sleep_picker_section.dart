@@ -182,9 +182,8 @@ class _QualityOption extends StatelessWidget {
       duration: const Duration(milliseconds: 180),
       curve: Curves.easeOutCubic,
       decoration: BoxDecoration(
-        color: selected
-            ? scheme.secondaryContainer
-            : scheme.surfaceContainerHigh,
+        color:
+            selected ? scheme.secondaryContainer : scheme.surfaceContainerHigh,
         borderRadius: BorderRadius.circular(AppShapes.chipRadius),
       ),
       child: InkWell(

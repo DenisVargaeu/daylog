@@ -263,7 +263,7 @@ Your data always belongs to you. Daylog supports two complementary offline backu
 | **UI & Theme** | Flutter Material 3, `dynamic_color` |
 | **State Management** | `flutter_riverpod` |
 | **Navigation** | `go_router` |
-| **Database & Storage** | `drift`, `sqlite3_flutter_libs`, `shared_preferences`, `path_provider`, `path` |
+| **Database & Storage** | `drift`, `sqlite3` (compiled from C source), `shared_preferences`, `path_provider`, `path` |
 | **Charts** | `fl_chart` |
 | **Backup, Files & Links** | `file_picker`, `share_plus`, `url_launcher`, `intl` |
 | **Codegen & Testing** | `drift_dev`, `build_runner`, `flutter_test`, `sqlite3` |
@@ -274,8 +274,10 @@ Your data always belongs to you. Daylog supports two complementary offline backu
 
 ### Prerequisites
 
-- **Flutter SDK** (stable channel, `3.29+` recommended) & **Dart SDK**
-- **Android SDK** (API `35` / `minSdk 24`) & **JDK 17 or 21** for Android builds
+- **Flutter SDK** `3.47.7` (pinned stable version used in CI & F-Droid)
+- **Dart SDK** `3.13.5` (bundled with Flutter `3.47.7`)
+- **Android SDK** (`compileSdk 36`, `targetSdk 35`, `minSdk 24`), **Android NDK** `28.2.13676358` (to compile SQLite from C source), and **JDK 21** (or 17)
+- **Linux/macOS C toolchain** (`clang` / `build-essential`) for running native SQLite unit tests
 
 ### 1. Install Dependencies
 
@@ -286,7 +288,7 @@ flutter pub get
 ### 2. Run Code Generation (when modifying Drift tables)
 
 ```bash
-dart run build_runner build --delete-conflicting-outputs
+dart run build_runner build --force-jit --build-filter="lib/core/database/**"
 ```
 
 ### 3. Run the App
@@ -295,23 +297,47 @@ dart run build_runner build --delete-conflicting-outputs
 flutter run
 ```
 
-### 4. Analyze, Test & Build Android APK
+### 4. Verify Formatting, Analysis, Tests & Android Release Build
 
 ```bash
-# Static analysis (zero issues target)
+# Check formatting
+dart format --output=none --set-exit-if-changed .
+
+# Static analysis (zero issues)
 flutter analyze
 
-# Unit, repository, analytics, backup & widget tests
+# Unit, database, analytics, backup & widget tests
 flutter test
 
-# Build release Android APK
+# Build unsigned Android release APK (compiles SQLite from third_party/sqlite3/sqlite3.c)
 flutter build apk --release
+
+# Or invoke the committed Gradle Wrapper directly
+cd android && ./gradlew assembleRelease
 ```
 
-> **Tip:** On systems where multiple JDKs are installed (e.g., JDK 25 default), point Gradle to JDK 21 or 17 when building Android APKs:
-> ```bash
-> JAVA_HOME=/usr/lib/jvm/java-21-openjdk flutter build apk --release
-> ```
+### Release Signing (Optional for Maintainers)
+
+Release builds intentionally omit debug signing and do **not** require private credentials so CI and F-Droid can build unsigned release APKs cleanly. To produce a signed release APK locally, create a gitignored `android/key.properties`:
+
+```properties
+storePassword=<store-password>
+keyPassword=<key-password>
+keyAlias=<key-alias>
+storeFile=/absolute/path/to/upload-keystore.jks
+```
+
+---
+
+## F-Droid & Reproducible Source Builds
+
+Daylog is structured for clean from-source F-Droid builds:
+
+- **100% FOSS dependencies** (MIT, BSD, Apache-2.0, Public Domain SQLite) — no proprietary SDKs, no Google Play Services, no Firebase, no telemetry, and no `INTERNET` permission.
+- **SQLite compiled from source** — `third_party/sqlite3/sqlite3.c` (unmodified SQLite 3.52.0 Public Domain amalgamation; checksums in [third_party/sqlite3/README.md](third_party/sqlite3/README.md)) is compiled via Android NDK by `sqlite3`'s Dart build hook (`hooks.user_defines.sqlite3` in `pubspec.yaml`), with zero prebuilt `.so` downloads.
+- **No Play dependency blob** — `android/app/build.gradle` sets `dependenciesInfo { includeInApk = false; includeInBundle = false }`.
+- **Committed Gradle Wrapper** — `android/gradlew`, `android/gradlew.bat`, `android/gradle/wrapper/gradle-wrapper.jar`, and `gradle-wrapper.properties` (Gradle `9.1.0`, AGP `9.0.1`, Kotlin `2.3.20`) are tracked in Git.
+- **F-Droid Metadata** — Ready-to-submit `fdroiddata` recipe in [fdroid/com.daylog.daylog.yml](fdroid/com.daylog.daylog.yml) and Fastlane store metadata under `fastlane/metadata/android/en-US/`.
 
 ---
 

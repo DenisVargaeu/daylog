@@ -234,9 +234,10 @@ abstract final class AnalyticsCalculator {
           activeDaysCount: activeMins > 0 ? 1 : 0,
           avgMoodScore: record?.mood?.score.toDouble(),
           moodSampleCount: record?.mood != null ? 1 : 0,
-          avgHydrationMl: (record?.hydrationMl != null && record!.hydrationMl! > 0)
-              ? record.hydrationMl!.toDouble()
-              : null,
+          avgHydrationMl:
+              (record?.hydrationMl != null && record!.hydrationMl! > 0)
+                  ? record.hydrationMl!.toDouble()
+                  : null,
           hydrationSampleCount:
               (record?.hydrationMl != null && record!.hydrationMl! > 0) ? 1 : 0,
           avgWeightKg: record?.weightKg,
@@ -415,7 +416,8 @@ abstract final class AnalyticsCalculator {
         activeDays++;
       }
       for (final act in r.activities) {
-        minsByType[act.type] = (minsByType[act.type] ?? 0) + act.durationMinutes;
+        minsByType[act.type] =
+            (minsByType[act.type] ?? 0) + act.durationMinutes;
         sessionsByType[act.type] = (sessionsByType[act.type] ?? 0) + 1;
       }
     }

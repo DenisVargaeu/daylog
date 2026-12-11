@@ -232,8 +232,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
             if (r.notes != null && r.notes!.toLowerCase().contains(query)) {
               return true;
             }
-            if (r.mood != null &&
-                r.mood!.label.toLowerCase().contains(query)) {
+            if (r.mood != null && r.mood!.label.toLowerCase().contains(query)) {
               return true;
             }
             if (r.activities.any(

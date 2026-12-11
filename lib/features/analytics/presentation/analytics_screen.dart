@@ -326,7 +326,8 @@ class _HabitConsistencyCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Habit consistency', style: theme.textTheme.titleMedium),
+                    Text('Habit consistency',
+                        style: theme.textTheme.titleMedium),
                     Text(
                       'Completed across ${snapshot.loggedDaysCount} logged ${snapshot.loggedDaysCount == 1 ? 'day' : 'days'}',
                       style: theme.textTheme.bodySmall,

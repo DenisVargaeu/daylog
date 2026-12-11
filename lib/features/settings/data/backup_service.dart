@@ -73,8 +73,22 @@ class BackupService {
 
   static const int currentExportVersion = 1;
   static const List<int> _sqliteMagicHeader = [
-    0x53, 0x51, 0x4C, 0x69, 0x74, 0x65, 0x20, 0x66,
-    0x6F, 0x72, 0x6D, 0x61, 0x74, 0x20, 0x33, 0x00,
+    0x53,
+    0x51,
+    0x4C,
+    0x69,
+    0x74,
+    0x65,
+    0x20,
+    0x66,
+    0x6F,
+    0x72,
+    0x6D,
+    0x61,
+    0x74,
+    0x20,
+    0x33,
+    0x00,
   ];
 
   /// Serializes all habits, daily entries, activities, and habit completions
@@ -192,7 +206,8 @@ class BackupService {
     for (final item in entriesRaw) {
       if (item is! Map<String, dynamic>) continue;
       final dateKey = item['dateKey'];
-      if (dateKey is! String || DaylogDateUtils.tryParseDateKey(dateKey) == null) {
+      if (dateKey is! String ||
+          DaylogDateUtils.tryParseDateKey(dateKey) == null) {
         throw BackupFormatException('Invalid entry date in export: $dateKey');
       }
 
@@ -362,7 +377,8 @@ class BackupService {
       (acc, chunk) => acc..addAll(chunk),
     );
     if (bytes.length < 16) {
-      throw const BackupFormatException('File is too small to be a SQLite backup.');
+      throw const BackupFormatException(
+          'File is too small to be a SQLite backup.');
     }
     for (var i = 0; i < 16; i++) {
       if (bytes[i] != _sqliteMagicHeader[i]) {

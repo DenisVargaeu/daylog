@@ -81,8 +81,8 @@ abstract final class DaylogValidators {
     if (parsed < 0) return 'Value cannot be negative';
     final ml = UnitConverter.hydrationToMl(parsed, unit);
     if (ml > maxHydrationMl) {
-      final maxDisplay =
-          UnitConverter.hydrationFromMl(maxHydrationMl, unit).toStringAsFixed(0);
+      final maxDisplay = UnitConverter.hydrationFromMl(maxHydrationMl, unit)
+          .toStringAsFixed(0);
       return 'Must be $maxDisplay ${unit.symbol} or less';
     }
     return null;

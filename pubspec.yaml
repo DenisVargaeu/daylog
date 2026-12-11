@@ -18,13 +18,12 @@ dependencies:
 
   # Persistence (Drift / SQLite & Preferences)
   drift: ^2.32.0
-  sqlite3_flutter_libs: ^0.5.24
   path_provider: ^2.1.5
   path: ^1.9.0
   shared_preferences: ^2.3.3
 
   # UI & Design (Material 3 Expressive & Monet Dynamic Color)
-  dynamic_color: ^1.7.0
+  dynamic_color: ^1.8.1
   fl_chart: ^0.69.2
 
   # Formatting & Utilities
@@ -47,3 +46,9 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+
+hooks:
+  user_defines:
+    sqlite3:
+      source: source
+      path: third_party/sqlite3/sqlite3.c

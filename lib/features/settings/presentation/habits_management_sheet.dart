@@ -154,7 +154,8 @@ class HabitsManagementSheet extends ConsumerWidget {
                       child: EmptyStateView(
                         icon: Icons.task_alt_rounded,
                         title: 'No habits yet',
-                        message: 'Add daily habits you want to track in your journal.',
+                        message:
+                            'Add daily habits you want to track in your journal.',
                         actionLabel: 'Add habit',
                         onAction: () => _showHabitDialog(context, ref),
                       ),
@@ -177,7 +178,8 @@ class HabitsManagementSheet extends ConsumerWidget {
                           children: [
                             for (final habit in active)
                               ListTile(
-                                leading: Icon(habit.icon, color: scheme.primary),
+                                leading:
+                                    Icon(habit.icon, color: scheme.primary),
                                 title: Text(habit.name),
                                 trailing: Row(
                                   mainAxisSize: MainAxisSize.min,

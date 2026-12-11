@@ -125,7 +125,8 @@ class JournalRepository {
           hydrationMl: entry.hydrationMl,
           mood: MoodLevel.fromScore(entry.moodScore),
           notes: entry.notes,
-          activities: List.unmodifiable(activitiesByEntry[entry.id] ?? const []),
+          activities:
+              List.unmodifiable(activitiesByEntry[entry.id] ?? const []),
           completedHabitIds:
               Set.unmodifiable(habitsByEntry[entry.id] ?? const <int>{}),
           createdAt: entry.createdAt,
@@ -220,8 +221,7 @@ class JournalRepository {
             );
       } else {
         entryId = existing.id;
-        await (_db.update(_db.dailyEntries)
-              ..where((t) => t.id.equals(entryId)))
+        await (_db.update(_db.dailyEntries)..where((t) => t.id.equals(entryId)))
             .write(
           DailyEntriesCompanion(
             weightKg: Value(record.weightKg),
@@ -262,15 +262,13 @@ class JournalRepository {
       }
 
       // Replace habit completions for this entry cleanly.
-      await (_db.delete(_db.habitLogs)
-            ..where((t) => t.entryId.equals(entryId)))
+      await (_db.delete(_db.habitLogs)..where((t) => t.entryId.equals(entryId)))
           .go();
 
       if (record.completedHabitIds.isNotEmpty) {
         // Filter to existing habit IDs so foreign key constraints never fail.
-        final validHabitIds = (await _db.select(_db.habits).get())
-            .map((h) => h.id)
-            .toSet();
+        final validHabitIds =
+            (await _db.select(_db.habits).get()).map((h) => h.id).toSet();
         final toInsert = record.completedHabitIds.intersection(validHabitIds);
         if (toInsert.isNotEmpty) {
           await _db.batch((b) {
@@ -352,7 +350,8 @@ class JournalRepository {
         );
   }
 
-  Future<List<HabitDefinition>> getAllHabits({bool includeArchived = true}) async {
+  Future<List<HabitDefinition>> getAllHabits(
+      {bool includeArchived = true}) async {
     final query = _db.select(_db.habits)
       ..orderBy([
         (t) => OrderingTerm.asc(t.sortOrder),
@@ -482,11 +481,15 @@ final todayRecordProvider = StreamProvider<DailyRecord?>((ref) {
 });
 
 final activeHabitsProvider = StreamProvider<List<HabitDefinition>>((ref) {
-  return ref.watch(journalRepositoryProvider).watchHabits(includeArchived: false);
+  return ref
+      .watch(journalRepositoryProvider)
+      .watchHabits(includeArchived: false);
 });
 
 final allHabitsProvider = StreamProvider<List<HabitDefinition>>((ref) {
-  return ref.watch(journalRepositoryProvider).watchHabits(includeArchived: true);
+  return ref
+      .watch(journalRepositoryProvider)
+      .watchHabits(includeArchived: true);
 });
 
 final latestHeightProvider =

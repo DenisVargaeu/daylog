@@ -60,8 +60,9 @@ class AppVersionInfo {
 final appVersionProvider = FutureProvider<AppVersionInfo>((ref) async {
   try {
     final info = await PackageInfo.fromPlatform();
-    final version =
-        info.version.trim().isEmpty ? AppVersionInfo.fallbackVersion : info.version.trim();
+    final version = info.version.trim().isEmpty
+        ? AppVersionInfo.fallbackVersion
+        : info.version.trim();
     final buildNumber = info.buildNumber.trim().isEmpty
         ? AppVersionInfo.fallbackBuildNumber
         : info.buildNumber.trim();
@@ -69,8 +70,9 @@ final appVersionProvider = FutureProvider<AppVersionInfo>((ref) async {
       appName: info.appName.trim().isEmpty ? 'Daylog' : info.appName.trim(),
       version: version,
       buildNumber: buildNumber,
-      packageName:
-          info.packageName.trim().isEmpty ? 'com.daylog.daylog' : info.packageName.trim(),
+      packageName: info.packageName.trim().isEmpty
+          ? 'com.daylog.daylog'
+          : info.packageName.trim(),
       databaseSchemaVersion: AppVersionInfo.currentDatabaseSchemaVersion,
       exportFormatVersion: BackupService.currentExportVersion,
     );

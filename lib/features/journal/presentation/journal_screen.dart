@@ -149,8 +149,9 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
       );
       final fi = UnitConverter.cmToFeetInches(record.heightCm!);
       _heightFeetController.text = fi.feet.toString();
-      _heightInchesController.text =
-          fi.inches % 1 == 0 ? fi.inches.toInt().toString() : fi.inches.toStringAsFixed(1);
+      _heightInchesController.text = fi.inches % 1 == 0
+          ? fi.inches.toInt().toString()
+          : fi.inches.toStringAsFixed(1);
     } else {
       _heightCmController.clear();
       _heightFeetController.clear();
@@ -327,12 +328,11 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                   onPressed: () async {
                     if (!formKey.currentState!.validate()) return;
                     try {
-                      final id = await ref
-                          .read(journalRepositoryProvider)
-                          .createHabit(
-                            name: nameController.text.trim(),
-                            iconKey: selectedIcon,
-                          );
+                      final id =
+                          await ref.read(journalRepositoryProvider).createHabit(
+                                name: nameController.text.trim(),
+                                iconKey: selectedIcon,
+                              );
                       if (context.mounted) Navigator.of(context).pop(id);
                     } catch (error) {
                       if (context.mounted) {
@@ -403,7 +403,8 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
       }
     } else {
       final feetRaw = _heightFeetController.text.trim();
-      final inchesRaw = _heightInchesController.text.trim().replaceAll(',', '.');
+      final inchesRaw =
+          _heightInchesController.text.trim().replaceAll(',', '.');
       if (feetRaw.isNotEmpty || inchesRaw.isNotEmpty) {
         final feet = int.parse(feetRaw);
         final inches = inchesRaw.isEmpty ? 0.0 : double.parse(inchesRaw);
@@ -663,7 +664,9 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                         const SizedBox(height: 12),
                         Row(
                           children: [
-                            for (var i = 0; i < MoodLevel.values.length; i++) ...[
+                            for (var i = 0;
+                                i < MoodLevel.values.length;
+                                i++) ...[
                               Expanded(
                                 child: _MoodButton(
                                   level: MoodLevel.values[i],
@@ -744,7 +747,8 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                 ? 'e.g. 2000'
                                 : 'e.g. 64',
                           ),
-                          validator: (v) => DaylogValidators.validateHydrationInput(
+                          validator: (v) =>
+                              DaylogValidators.validateHydrationInput(
                             v,
                             prefs.hydrationUnit,
                           ),
@@ -757,27 +761,31 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                           children: prefs.hydrationUnit == HydrationUnit.ml
                               ? [
                                   ActionChip(
-                                    avatar: const Icon(Icons.add_rounded, size: 16),
+                                    avatar:
+                                        const Icon(Icons.add_rounded, size: 16),
                                     label: const Text('250 ml'),
-                                    onPressed: () =>
-                                        _incrementHydration(250, prefs.hydrationUnit),
+                                    onPressed: () => _incrementHydration(
+                                        250, prefs.hydrationUnit),
                                   ),
                                   ActionChip(
-                                    avatar: const Icon(Icons.add_rounded, size: 16),
+                                    avatar:
+                                        const Icon(Icons.add_rounded, size: 16),
                                     label: const Text('500 ml'),
-                                    onPressed: () =>
-                                        _incrementHydration(500, prefs.hydrationUnit),
+                                    onPressed: () => _incrementHydration(
+                                        500, prefs.hydrationUnit),
                                   ),
                                   ActionChip(
-                                    avatar: const Icon(Icons.add_rounded, size: 16),
+                                    avatar:
+                                        const Icon(Icons.add_rounded, size: 16),
                                     label: const Text('750 ml'),
-                                    onPressed: () =>
-                                        _incrementHydration(750, prefs.hydrationUnit),
+                                    onPressed: () => _incrementHydration(
+                                        750, prefs.hydrationUnit),
                                   ),
                                 ]
                               : [
                                   ActionChip(
-                                    avatar: const Icon(Icons.add_rounded, size: 16),
+                                    avatar:
+                                        const Icon(Icons.add_rounded, size: 16),
                                     label: const Text('8 fl oz'),
                                     onPressed: () => _incrementHydration(
                                       UnitConverter.flOzToMl(8),
@@ -785,7 +793,8 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                     ),
                                   ),
                                   ActionChip(
-                                    avatar: const Icon(Icons.add_rounded, size: 16),
+                                    avatar:
+                                        const Icon(Icons.add_rounded, size: 16),
                                     label: const Text('16 fl oz'),
                                     onPressed: () => _incrementHydration(
                                       UnitConverter.flOzToMl(16),
@@ -1197,7 +1206,9 @@ class _MoodButton extends StatelessWidget {
       duration: const Duration(milliseconds: 180),
       curve: Curves.easeOutCubic,
       decoration: BoxDecoration(
-        color: selected ? accent.withValues(alpha: 0.18) : scheme.surfaceContainerHigh,
+        color: selected
+            ? accent.withValues(alpha: 0.18)
+            : scheme.surfaceContainerHigh,
         borderRadius: BorderRadius.circular(AppShapes.chipRadius),
         border: selected ? Border.all(color: accent, width: 1.5) : null,
       ),
@@ -1281,7 +1292,9 @@ class _ActivityTile extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(item.type.label, style: theme.textTheme.titleSmall?.copyWith(color: scheme.onSurface)),
+                    Text(item.type.label,
+                        style: theme.textTheme.titleSmall
+                            ?.copyWith(color: scheme.onSurface)),
                     const SizedBox(height: 2),
                     Text(
                       subtitleParts.join(' · '),

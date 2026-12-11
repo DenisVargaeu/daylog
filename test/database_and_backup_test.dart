@@ -31,7 +31,8 @@ void main() {
     expect(habits.every((h) => !h.isArchived), isTrue);
   });
 
-  test('saves, reads, updates, and deletes daily records with activities & habits',
+  test(
+      'saves, reads, updates, and deletes daily records with activities & habits',
       () async {
     final habits = await repo.getAllHabits();
     final habitId = habits.first.id;

@@ -220,7 +220,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         dialogTitle: 'Select Daylog SQLite backup',
         type: FileType.any,
       );
-      if (picked == null || picked.files.isEmpty || picked.files.single.path == null) {
+      if (picked == null ||
+          picked.files.isEmpty ||
+          picked.files.single.path == null) {
         return;
       }
 
@@ -298,7 +300,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Theme', style: theme.textTheme.titleSmall?.copyWith(color: scheme.onSurface)),
+                        Text('Theme',
+                            style: theme.textTheme.titleSmall
+                                ?.copyWith(color: scheme.onSurface)),
                         const SizedBox(height: 10),
                         SizedBox(
                           width: double.infinity,
@@ -307,7 +311,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                             segments: const [
                               ButtonSegment(
                                 value: ThemeMode.system,
-                                icon: Icon(Icons.brightness_auto_rounded, size: 18),
+                                icon: Icon(Icons.brightness_auto_rounded,
+                                    size: 18),
                                 label: Text('System'),
                               ),
                               ButtonSegment(
@@ -340,7 +345,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   ),
                 ],
               ),
-
               const SectionHeader(title: 'Units'),
               ExpressiveGroup(
                 children: [
@@ -376,7 +380,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   ),
                 ],
               ),
-
               const SectionHeader(title: 'Journal'),
               ExpressiveGroup(
                 children: [
@@ -389,7 +392,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   ),
                 ],
               ),
-
               const SectionHeader(
                 title: 'Data & backup',
                 subtitle: 'Offline export, import, and SQLite snapshots',
@@ -410,7 +412,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   ListTile(
                     leading: const Icon(Icons.file_download_outlined),
                     title: const Text('Import journal (JSON)'),
-                    subtitle: const Text('Merge or replace from a Daylog JSON file'),
+                    subtitle:
+                        const Text('Merge or replace from a Daylog JSON file'),
                     trailing: const Icon(Icons.chevron_right_rounded),
                     onTap: _busy ? null : _importJson,
                   ),
@@ -424,20 +427,21 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   ListTile(
                     leading: const Icon(Icons.restore_rounded),
                     title: const Text('Restore SQLite backup'),
-                    subtitle: const Text('Replace local database from a backup file'),
+                    subtitle:
+                        const Text('Replace local database from a backup file'),
                     trailing: const Icon(Icons.chevron_right_rounded),
                     onTap: _busy ? null : _restoreSqlite,
                   ),
                 ],
               ),
-
               const SectionHeader(title: 'Privacy & app info'),
               ExpressiveGroup(
                 children: [
                   ListTile(
                     leading: const Icon(Icons.shield_outlined),
                     title: const Text('Privacy information'),
-                    subtitle: const Text('Offline-first, zero tracking, local storage'),
+                    subtitle: const Text(
+                        'Offline-first, zero tracking, local storage'),
                     trailing: const Icon(Icons.chevron_right_rounded),
                     onTap: () => context.push('/settings/privacy'),
                   ),

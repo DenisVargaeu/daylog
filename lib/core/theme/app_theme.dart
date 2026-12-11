@@ -74,9 +74,8 @@ abstract final class AppTheme {
           final selected = states.contains(WidgetState.selected);
           return textTheme.labelMedium?.copyWith(
             fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-            color: selected
-                ? colorScheme.onSurface
-                : colorScheme.onSurfaceVariant,
+            color:
+                selected ? colorScheme.onSurface : colorScheme.onSurfaceVariant,
           );
         }),
       ),
@@ -166,8 +165,8 @@ abstract final class AppTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: colorScheme.surfaceContainerHighest.withValues(alpha: 
-          isDark ? 0.45 : 0.55,
+        fillColor: colorScheme.surfaceContainerHighest.withValues(
+          alpha: isDark ? 0.45 : 0.55,
         ),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 16,

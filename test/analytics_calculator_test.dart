@@ -69,7 +69,8 @@ void main() {
       }
     });
 
-    test('computes yearly 12-month buckets without fabricating empty months', () {
+    test('computes yearly 12-month buckets without fabricating empty months',
+        () {
       final now = DateTime(2026, 12, 10);
       final records = [
         DailyRecord(

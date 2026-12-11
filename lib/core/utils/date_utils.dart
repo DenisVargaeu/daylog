@@ -120,7 +120,8 @@ abstract final class DaylogDateUtils {
 
     final cells = <DateTime?>[
       for (var i = 0; i < leadingBlanks; i++) null,
-      for (var d = 1; d <= daysInMonth; d++) DateTime(month.year, month.month, d),
+      for (var d = 1; d <= daysInMonth; d++)
+        DateTime(month.year, month.month, d),
     ];
 
     while (cells.length % 7 != 0) {

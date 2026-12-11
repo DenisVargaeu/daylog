@@ -1,0 +1,13 @@
+Daylog is a calm, privacy-first daily health and lifestyle journal built offline-first for Android with Material 3 Expressive design.
+
+Features:
+- Home overview with today's journal status, one-tap hydration logging, 7-day summary, highlights, and recent entries.
+- Daily Journal with optional fields for mood, sleep duration and quality, hydration, multi-session physical activity, customizable daily habits, optional weight and height measurements, and personal notes.
+- History with an interactive monthly calendar highlighting recorded days, full day details, edit and delete support, and a searchable list view.
+- Analytics with interactive weekly, monthly, 90-day, and yearly charts that never invent missing data or treat unrecorded days as zero.
+- Settings with System/Light/Dark themes, Android Monet dynamic color toggle, configurable metric and imperial units, habit management, versioned JSON export/import, and SQLite database backup/restore.
+
+Privacy & philosophy:
+- 100% offline-first with local SQLite storage.
+- No account, no internet permission, no telemetry, and no tracking.
+- Neutral personal journaling without ideal-weight targets, BMI judgments, or calorie-restriction prompts.

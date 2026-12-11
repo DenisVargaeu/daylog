@@ -324,7 +324,8 @@ class ActivityTrendChart extends StatelessWidget {
                       reservedSize: 28,
                       getTitlesWidget: (value, _) {
                         final idx = value.round();
-                        final step = _xAxisInterval(snapshot.buckets.length).toInt();
+                        final step =
+                            _xAxisInterval(snapshot.buckets.length).toInt();
                         if (idx < 0 ||
                             idx >= snapshot.buckets.length ||
                             idx % step != 0) {
@@ -472,7 +473,9 @@ class MoodAnalyticsCard extends StatelessWidget {
                       interval: 1,
                       getTitlesWidget: (v, _) {
                         final score = v.round();
-                        if (score < 1 || score > 5 || (v - score).abs() > 0.01) {
+                        if (score < 1 ||
+                            score > 5 ||
+                            (v - score).abs() > 0.01) {
                           return const SizedBox.shrink();
                         }
                         return Text(
@@ -516,8 +519,7 @@ class MoodAnalyticsCard extends StatelessWidget {
                     getTooltipItems: (touchedSpots) {
                       return touchedSpots.map((spot) {
                         final bucket = snapshot.buckets[spot.x.round()];
-                        final nearestMood =
-                            MoodLevel.fromScore(spot.y.round());
+                        final nearestMood = MoodLevel.fromScore(spot.y.round());
                         return LineTooltipItem(
                           '${bucket.tooltipLabel}\n${nearestMood?.label ?? spot.y.toStringAsFixed(1)} (${spot.y.toStringAsFixed(1)}/5)',
                           theme.textTheme.labelMedium!.copyWith(
@@ -1011,7 +1013,9 @@ class _NoMetricDataCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: theme.textTheme.titleSmall?.copyWith(color: scheme.onSurface)),
+                Text(title,
+                    style: theme.textTheme.titleSmall
+                        ?.copyWith(color: scheme.onSurface)),
                 const SizedBox(height: 2),
                 Text(message, style: theme.textTheme.bodySmall),
               ],

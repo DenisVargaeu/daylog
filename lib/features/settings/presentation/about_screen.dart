@@ -26,11 +26,13 @@ class AboutScreen extends ConsumerWidget {
         mode: LaunchMode.externalApplication,
       );
       if (!launched && context.mounted) {
-        _copyText(context, _websiteUri.toString(), 'Copied https://denisvarga.eu');
+        _copyText(
+            context, _websiteUri.toString(), 'Copied https://denisvarga.eu');
       }
     } catch (_) {
       if (context.mounted) {
-        _copyText(context, _websiteUri.toString(), 'Copied https://denisvarga.eu');
+        _copyText(
+            context, _websiteUri.toString(), 'Copied https://denisvarga.eu');
       }
     }
   }
@@ -100,7 +102,6 @@ class AboutScreen extends ConsumerWidget {
               ],
             ),
           ),
-
           const SectionHeader(title: 'Creator'),
           ExpressiveGroup(
             children: [
@@ -148,7 +149,6 @@ class AboutScreen extends ConsumerWidget {
               ),
             ],
           ),
-
           const SectionHeader(title: 'Version & diagnostics'),
           ExpressiveGroup(
             children: [
@@ -194,14 +194,14 @@ class AboutScreen extends ConsumerWidget {
               ),
             ],
           ),
-
           const SectionHeader(title: 'Legal & privacy'),
           ExpressiveGroup(
             children: [
               ListTile(
                 leading: const Icon(Icons.shield_outlined),
                 title: const Text('Privacy information'),
-                subtitle: const Text('No accounts, no cloud sync, zero tracking'),
+                subtitle:
+                    const Text('No accounts, no cloud sync, zero tracking'),
                 trailing: const Icon(Icons.chevron_right_rounded),
                 onTap: () => context.push('/settings/privacy'),
               ),

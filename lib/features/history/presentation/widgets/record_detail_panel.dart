@@ -97,7 +97,8 @@ class RecordDetailPanel extends StatelessWidget {
                 MetricPill(
                   icon: r.mood!.icon,
                   label: 'Mood: ${r.mood!.label}',
-                  backgroundColor: r.mood!.accentColor(scheme).withValues(alpha: 0.14),
+                  backgroundColor:
+                      r.mood!.accentColor(scheme).withValues(alpha: 0.14),
                   foregroundColor: r.mood!.accentColor(scheme),
                 ),
               if (r.sleepMinutes != null)
@@ -168,7 +169,8 @@ class RecordDetailPanel extends StatelessWidget {
                               activity.note!.isNotEmpty)
                             activity.note!,
                         ].join(' · '),
-                        style: AppTypography.tabular(theme.textTheme.bodyMedium),
+                        style:
+                            AppTypography.tabular(theme.textTheme.bodyMedium),
                       ),
                     ),
                   ],
@@ -189,7 +191,8 @@ class RecordDetailPanel extends StatelessWidget {
                   MetricPill(
                     icon: habit.icon,
                     label: habit.name,
-                    backgroundColor: scheme.secondaryContainer.withValues(alpha: 0.7),
+                    backgroundColor:
+                        scheme.secondaryContainer.withValues(alpha: 0.7),
                     foregroundColor: scheme.onSecondaryContainer,
                   ),
               ],

@@ -20,9 +20,8 @@ class DaylogLogo extends StatelessWidget {
         : const Color(0xFF215546);
     final pageColor =
         useThemeColors ? scheme.onPrimary : const Color(0xFFF4FAF7);
-    final accentColor = useThemeColors
-        ? scheme.tertiaryContainer
-        : const Color(0xFF5EB89C);
+    final accentColor =
+        useThemeColors ? scheme.tertiaryContainer : const Color(0xFF5EB89C);
     final primaryMark =
         useThemeColors ? scheme.primary : const Color(0xFF2B6A58);
 
