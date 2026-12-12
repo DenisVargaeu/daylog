@@ -115,21 +115,6 @@
     </nav>
   </header>
 
-  <!-- F-Droid Pending Notice Banner -->
-  <div class="fdroid-banner" role="status">
-    <div class="container fdroid-banner-inner">
-      <div class="fdroid-banner-main">
-        <span class="fdroid-pill">F-Droid · Pending Review</span>
-        <span>
-          Official merge request
-          <a href="https://gitlab.com/fdroid/fdroiddata/-/merge_requests/61763" target="_blank" rel="noopener noreferrer"><code>fdroid/fdroiddata!61763</code></a>
-          passed GitLab CI and is currently <strong>pending maintainer review</strong>.
-        </span>
-      </div>
-      <a href="releases.html#fdroid">Read F-Droid status &rarr;</a>
-    </div>
-  </div>
-
   <main id="main-content">
     <!-- Hero -->
     <section class="hero">
@@ -140,8 +125,8 @@
               <span class="status-dot" aria-hidden="true"></span>
               v1.7.0 · Android 7.0+
             </span>
-            <span class="pill pill-pending">F-Droid MR !61763 Pending</span>
             <span class="pill pill-surface">100% Offline</span>
+            <span class="pill pill-surface">MIT Open Source</span>
           </div>
 
           <h1 class="hero-title">
@@ -183,10 +168,7 @@
           </div>
 
           <p class="hero-subnote">
-            While F-Droid MR
-            <a href="https://gitlab.com/fdroid/fdroiddata/-/merge_requests/61763" target="_blank" rel="noopener noreferrer">!61763</a>
-            is pending review, signed release APKs with SHA-256 verification are published directly on
-            <a href="releases.html">Releases</a>.
+            Distributed directly via signed <a href="releases.html">GitHub Releases</a> (compatible with <strong>Obtainium</strong> for automatic updates). Not listed on F-Droid.
           </p>
 
           <dl class="hero-stats" aria-label="Core technical guarantees">
@@ -309,8 +291,8 @@
                 <path d="M5 20h14"></path>
               </svg>
             </div>
-            <h3>Releases &amp; F-Droid Status</h3>
-            <p>Download signed <code>v1.7.0</code> APK, verify SHA-256 &amp; signing certificate, track F-Droid MR <code>!61763</code> (pending review), and view full release notes.</p>
+            <h3>Releases &amp; Downloads</h3>
+            <p>Download the signed <code>v1.7.0</code> APK, verify SHA-256 &amp; signing certificate, set up automatic updates with Obtainium, and browse release notes.</p>
             <span class="hub-link">View Releases &amp; Checksums &rarr;</span>
           </a>
         </div>
@@ -542,17 +524,17 @@
           </div>
 
           <div class="fdroid-status-card">
-            <span class="pill pill-pending">F-Droid Submission · Pending</span>
-            <h3>Official F-Droid MR !61763</h3>
+            <span class="pill pill-primary">Direct Distribution · Obtainium Ready</span>
+            <h3>Signed GitHub Releases</h3>
             <p>
-              Daylog is packaged for F-Droid with 100% from-source SQLite 3.52.0 compilation and reproducible build flags.
+              Daylog is distributed directly through signed GitHub Releases — <strong>not on F-Droid or Google Play</strong>.
             </p>
             <ul class="status-steps">
-              <li><span class="step-badge step-done">Passed</span><span>GitLab CI pipeline <code>#3187017969</code> &amp; <code>fdroid rewritemeta</code></span></li>
-              <li><span class="step-badge step-pending">Pending</span><span>Awaiting F-Droid volunteer maintainer review</span></li>
+              <li><span class="step-badge step-done">Verified</span><span>Every APK ships with SHA-256 digest &amp; consistent signing certificate</span></li>
+              <li><span class="step-badge step-done">Auto-update</span><span>Add <code>github.com/DenisVargaeu/daylog</code> in <strong>Obtainium</strong> for automatic updates</span></li>
             </ul>
-            <a class="text-link" href="https://gitlab.com/fdroid/fdroiddata/-/merge_requests/61763" target="_blank" rel="noopener noreferrer">
-              Track MR !61763 on GitLab &rarr;
+            <a class="text-link" href="releases.html#distribution">
+              Distribution &amp; Obtainium guide &rarr;
             </a>
           </div>
         </div>
@@ -583,7 +565,7 @@
             <li><a href="index.html">Home</a></li>
             <li><a href="gallery.html">Screenshot Gallery</a></li>
             <li><a href="docs.html">Documentation</a></li>
-            <li><a href="releases.html">Releases &amp; F-Droid</a></li>
+            <li><a href="releases.html">Releases &amp; Downloads</a></li>
           </ul>
         </div>
         <div>
@@ -592,7 +574,7 @@
             <li><a href="https://github.com/DenisVargaeu/daylog" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
             <li><a href="https://github.com/DenisVargaeu/daylog/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a></li>
             <li><a href="https://github.com/DenisVargaeu/daylog/issues" target="_blank" rel="noopener noreferrer">Report an Issue</a></li>
-            <li><a href="https://gitlab.com/fdroid/fdroiddata/-/merge_requests/61763" target="_blank" rel="noopener noreferrer">F-Droid MR !61763 (Pending)</a></li>
+            <li><a href="https://github.com/DenisVargaeu/daylog/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a></li>
           </ul>
         </div>
       </div>

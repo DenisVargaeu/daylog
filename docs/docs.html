@@ -6,7 +6,7 @@
   <title>Documentation — Daylog User &amp; Developer Guide</title>
   <meta
     name="description"
-    content="Complete documentation for Daylog: installation, F-Droid submission status, journal fields, Activity Ideas, honest analytics, JSON/SQLite backup, architecture, and building from source."
+    content="Complete documentation for Daylog: installation, distribution &amp; Obtainium updates, journal fields, Activity Ideas, honest analytics, JSON/SQLite backup, architecture, and building from source."
   />
   <meta name="theme-color" content="#2B6A58" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0F1512" media="(prefers-color-scheme: dark)" />
@@ -88,20 +88,6 @@
     </nav>
   </header>
 
-  <div class="fdroid-banner" role="status">
-    <div class="container fdroid-banner-inner">
-      <div class="fdroid-banner-main">
-        <span class="fdroid-pill">F-Droid · Pending Review</span>
-        <span>
-          Official submission
-          <a href="https://gitlab.com/fdroid/fdroiddata/-/merge_requests/61763" target="_blank" rel="noopener noreferrer"><code>fdroid/fdroiddata!61763</code></a>
-          passed GitLab CI and is pending volunteer maintainer review.
-        </span>
-      </div>
-      <a href="#fdroid-status">Read details &rarr;</a>
-    </div>
-  </div>
-
   <main id="main-content">
     <section class="page-hero">
       <div class="container page-hero-inner">
@@ -125,7 +111,7 @@
         <h2 class="docs-sidebar-title">On this page</h2>
         <ul class="docs-toc">
           <li><a href="#installation" class="is-active">Installation &amp; Upgrades</a></li>
-          <li><a href="#fdroid-status">F-Droid Status (Pending)</a></li>
+          <li><a href="#distribution">Distribution &amp; Updates</a></li>
           <li><a href="#daily-journal">Daily Journal &amp; Fields</a></li>
           <li><a href="#food-and-ideas">Food Catalog &amp; Activity Ideas</a></li>
           <li><a href="#history-analytics">History &amp; Honest Analytics</a></li>
@@ -164,21 +150,21 @@
           </div>
         </article>
 
-        <!-- 2. F-Droid Status -->
-        <article class="doc-section" id="fdroid-status">
+        <!-- 2. Distribution -->
+        <article class="doc-section" id="distribution">
           <span class="eyebrow">02 · Distribution</span>
-          <h2>F-Droid Submission Status</h2>
-          <div class="callout callout-fdroid">
-            <strong>Official Merge Request Pending Review: <code>fdroid/fdroiddata!61763</code></strong>
+          <h2>Distribution &amp; Automatic Updates</h2>
+          <div class="callout callout-tip">
+            <strong>Direct GitHub Releases Only (Not on F-Droid or Play Store)</strong>
             <p>
-              Daylog's official F-Droid packaging merge request (<a href="https://gitlab.com/fdroid/fdroiddata/-/merge_requests/61763" target="_blank" rel="noopener noreferrer">fdroid/fdroiddata!61763</a>) has passed all automated GitLab CI checks (pipeline <code>#3187017969</code>, including <code>fdroid rewritemeta</code> and from-source build verification) and is currently <strong>waiting in the F-Droid volunteer maintainer review queue</strong>.
+              Daylog is distributed exclusively as verified signed APKs on <a href="https://github.com/DenisVargaeu/daylog/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a> (or built directly from open source). It is <strong>not</strong> listed on F-Droid or Google Play.
             </p>
           </div>
-          <h3>Release cadence between GitHub &amp; F-Droid</h3>
+          <h3>Getting automatic updates on Android with Obtainium</h3>
           <ul>
-            <li><strong>GitHub Releases:</strong> Every feature update and bug fix (<code>v1.x.y</code>) is published immediately on GitHub Releases as a signed APK.</li>
-            <li><strong>F-Droid:</strong> Major releases are submitted to F-Droid and built directly from source by F-Droid's build servers.</li>
-            <li><strong>Important note on signing keys:</strong> Once Daylog is live on F-Droid, F-Droid builds are signed by F-Droid's own key (different from the GitHub Releases key). Switching between GitHub and F-Droid builds later is easy using Daylog's built-in <strong>JSON Export / Import</strong> or <strong>SQLite Backup</strong> in Settings.</li>
+            <li><strong>GitHub Releases:</strong> Every feature release and bug fix (<code>v1.x.y</code>) publishes immediately to GitHub Releases with a verifiable SHA-256 digest and the exact same signing key.</li>
+            <li><strong>Obtainium:</strong> Install <strong>Obtainium</strong> on Android and add <code>https://github.com/DenisVargaeu/daylog</code> — it will automatically detect, download, and update Daylog directly from official GitHub Releases without any store intermediary.</li>
+            <li><strong>From source:</strong> You can always clone the repository and build your own APK locally using standard Flutter &amp; Android NDK tools.</li>
           </ul>
         </article>
 
@@ -443,7 +429,7 @@ third_party/
             </table>
           </div>
 
-          <h3>100% From-Source SQLite (F-Droid Compliant)</h3>
+          <h3>100% From-Source SQLite (Zero Prebuilt Blobs)</h3>
           <p>
             <code>sqlite3_flutter_libs</code> is intentionally excluded. Instead, Daylog vendors the unmodified Public Domain <strong>SQLite 3.52.0</strong> C amalgamation in <code>third_party/sqlite3/</code> and compiles <code>libsqlite3.so</code> directly from C source via Dart build hooks (<code>hooks.user_defines.sqlite3</code>) and Android NDK <code>28.2.13676358</code>.
           </p>
@@ -492,7 +478,7 @@ flutter build apk --release</code></pre>
           </div>
 
           <p>
-            When <code>android/key.properties</code> is absent (such as on CI or F-Droid), <code>android/app/build.gradle</code> builds a clean unsigned release APK with zero private credential dependencies.
+            When <code>android/key.properties</code> is absent (such as on CI), <code>android/app/build.gradle</code> builds a clean unsigned release APK with zero private credential dependencies.
           </p>
         </article>
       </div>
@@ -520,7 +506,7 @@ flutter build apk --release</code></pre>
             <li><a href="index.html">Home</a></li>
             <li><a href="gallery.html">Screenshot Gallery</a></li>
             <li><a href="docs.html">Documentation</a></li>
-            <li><a href="releases.html">Releases &amp; F-Droid</a></li>
+            <li><a href="releases.html">Releases &amp; Downloads</a></li>
           </ul>
         </div>
         <div>
@@ -529,7 +515,7 @@ flutter build apk --release</code></pre>
             <li><a href="https://github.com/DenisVargaeu/daylog" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
             <li><a href="https://github.com/DenisVargaeu/daylog/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a></li>
             <li><a href="https://github.com/DenisVargaeu/daylog/issues" target="_blank" rel="noopener noreferrer">Report an Issue</a></li>
-            <li><a href="https://gitlab.com/fdroid/fdroiddata/-/merge_requests/61763" target="_blank" rel="noopener noreferrer">F-Droid MR !61763 (Pending)</a></li>
+            <li><a href="https://github.com/DenisVargaeu/daylog/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a></li>
           </ul>
         </div>
       </div>

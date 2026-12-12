@@ -14,7 +14,6 @@ Built with **Flutter**, **Material 3 Expressive**, **Riverpod**, and **SQLite (D
   <img src="https://img.shields.io/badge/Platform-Android%20(API%2024%E2%80%9335)-2B6A58?style=for-the-badge&logo=android&logoColor=white" alt="Android API 24-35" />
   <img src="https://img.shields.io/badge/Flutter-Material%203%20Expressive-357F6A?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter Material 3 Expressive" />
   <img src="https://img.shields.io/badge/Storage-Offline%20SQLite%20(Drift)-215546?style=for-the-badge&logo=sqlite&logoColor=white" alt="Offline SQLite via Drift" />
-  <a href="https://gitlab.com/fdroid/fdroiddata/-/merge_requests/61763"><img src="https://img.shields.io/badge/F--Droid-Pending%20Review%20(MR%20!61763)-1976D2?style=for-the-badge&logo=f-droid&logoColor=white" alt="F-Droid Pending Review" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-5EB89C?style=for-the-badge" alt="MIT License" /></a>
 </p>
 
@@ -116,7 +115,8 @@ Built with **Flutter**, **Material 3 Expressive**, **Riverpod**, and **SQLite (D
   - Direct APK: [`daylog-v1.7.0-android.apk`](https://github.com/DenisVargaeu/daylog/releases/download/v1.7.0/daylog-v1.7.0-android.apk)
   - APK SHA-256: `99639351b4f62446f06e545ea67302360ceb8cf0f5a6721c856f9452a1712b19`
   - Signing Certificate SHA-256: `0a6257a0a0381b150e848353bdc3fd534c636304036d190bad98fe3737d9f1db`
-- **F-Droid:** Currently **pending maintainer review** in [`fdroid/fdroiddata!61763`](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/61763) (official F-Droid CI pipeline passed). Major releases are submitted to F-Droid, while all updates are published directly on GitHub Releases.
+- **Automatic Updates (Obtainium):** Add `https://github.com/DenisVargaeu/daylog` to **Obtainium** on Android to automatically track and install new signed GitHub Releases.
+- **Store Availability:** Daylog is distributed directly via signed **GitHub Releases** (and open-source self-builds) — it is **not** listed on F-Droid or Google Play.
 
 ---
 
@@ -431,7 +431,7 @@ Your data always belongs to you. Daylog supports two complementary offline backu
 
 ### Prerequisites
 
-- **Flutter SDK** `3.47.7` (pinned stable version used in CI & F-Droid)
+- **Flutter SDK** `3.47.7` (pinned stable version used in CI)
 - **Dart SDK** `3.13.5` (bundled with Flutter `3.47.7`)
 - **Android SDK** (`compileSdk 36`, `targetSdk 35`, `minSdk 24`), **Android NDK** `28.2.13676358` (to compile SQLite from C source), and **JDK 21** (or 17)
 - **Linux/macOS C toolchain** (`clang` / `build-essential`) for running native SQLite unit tests
@@ -475,7 +475,7 @@ cd android && ./gradlew assembleRelease
 
 ### Release Signing (Optional for Maintainers)
 
-Release builds intentionally omit debug signing and do **not** require private credentials so CI and F-Droid can build unsigned release APKs cleanly. To produce a signed release APK locally, create a gitignored `android/key.properties`:
+Release builds intentionally omit debug signing and do **not** require private credentials so CI can build unsigned release APKs cleanly. To produce a signed release APK locally, create a gitignored `android/key.properties`:
 
 ```properties
 storePassword=<store-password>
@@ -486,15 +486,15 @@ storeFile=/absolute/path/to/upload-keystore.jks
 
 ---
 
-## F-Droid & Reproducible Source Builds
+## Reproducible From-Source Builds
 
-Daylog is structured for clean from-source F-Droid builds:
+Daylog is structured for clean, reproducible builds entirely from open source:
 
 - **100% FOSS dependencies** (MIT, BSD, Apache-2.0, Public Domain SQLite) — no proprietary SDKs, no Google Play Services, no Firebase, no telemetry, and no `INTERNET` permission.
 - **SQLite compiled from source** — `third_party/sqlite3/sqlite3.c` (unmodified SQLite 3.52.0 Public Domain amalgamation; checksums in [third_party/sqlite3/README.md](third_party/sqlite3/README.md)) is compiled via Android NDK by `sqlite3`'s Dart build hook (`hooks.user_defines.sqlite3` in `pubspec.yaml`), with zero prebuilt `.so` downloads.
 - **No Play dependency blob** — `android/app/build.gradle` sets `dependenciesInfo { includeInApk = false; includeInBundle = false }`.
 - **Committed Gradle Wrapper** — `android/gradlew`, `android/gradlew.bat`, `android/gradle/wrapper/gradle-wrapper.jar`, and `gradle-wrapper.properties` (Gradle `9.1.0`, AGP `9.0.1`, Kotlin `2.3.20`) are tracked in Git.
-- **F-Droid Metadata & Status** — Submitted in [`fdroid/fdroiddata!61763`](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/61763) (**pending F-Droid review**, official F-Droid CI pipeline passed). Metadata recipe: [fdroid/com.daylog.daylog.yml](fdroid/com.daylog.daylog.yml), Fastlane store listing under `fastlane/metadata/android/en-US/`.
+- **Direct Distribution** — Signed release APKs are published exclusively on [GitHub Releases](https://github.com/DenisVargaeu/daylog/releases) (not on F-Droid or Google Play) and support automatic updates via **Obtainium**.
 
 ---
 
