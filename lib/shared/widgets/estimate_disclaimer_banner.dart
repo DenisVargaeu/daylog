@@ -81,65 +81,82 @@ class DailyEnergyEstimateCard extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(14),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: scheme.surfaceContainerHigh,
-        borderRadius: BorderRadius.circular(AppShapes.inputRadius),
+        color: scheme.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(AppShapes.containerRadius),
+        border: Border.all(
+          color: scheme.outlineVariant.withValues(alpha: 0.32),
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Icon(
-                Icons.balance_rounded,
-                size: 16,
-                color: scheme.primary,
+              Container(
+                width: 34,
+                height: 34,
+                decoration: BoxDecoration(
+                  color: scheme.secondaryContainer,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Icon(
+                  Icons.balance_rounded,
+                  size: 18,
+                  color: scheme.onSecondaryContainer,
+                ),
               ),
-              const SizedBox(width: 6),
-              Text(
-                'Daily energy estimate (approx.)',
-                style: theme.textTheme.labelLarge?.copyWith(
-                  color: scheme.onSurface,
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Daily energy estimate',
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        color: scheme.onSurface,
+                      ),
+                    ),
+                    Text(
+                      'Approximate intake vs. activity burn',
+                      style: theme.textTheme.bodySmall,
+                    ),
+                  ],
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 12),
-          IntrinsicHeight(
-            child: Row(
-              children: [
-                Expanded(
-                  child: _EnergyStatColumn(
-                    label: 'Intake',
-                    value: '~$intakeKcal',
-                    unit: 'kcal',
-                  ),
+          const SizedBox(height: 14),
+          Row(
+            children: [
+              Expanded(
+                child: _EnergyStatTile(
+                  icon: Icons.restaurant_rounded,
+                  label: 'Intake',
+                  value: '~$intakeKcal',
+                  unit: 'kcal',
                 ),
-                VerticalDivider(
-                  width: 16,
-                  color: scheme.outlineVariant.withValues(alpha: 0.5),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: _EnergyStatTile(
+                  icon: Icons.local_fire_department_outlined,
+                  label: 'Burned',
+                  value: '~$burnedKcal',
+                  unit: 'kcal',
                 ),
-                Expanded(
-                  child: _EnergyStatColumn(
-                    label: 'Activity burn',
-                    value: '~$burnedKcal',
-                    unit: 'kcal',
-                  ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: _EnergyStatTile(
+                  icon: Icons.swap_vert_rounded,
+                  label: 'Est. net',
+                  value: '$netPrefix$netKcal',
+                  unit: 'kcal',
                 ),
-                VerticalDivider(
-                  width: 16,
-                  color: scheme.outlineVariant.withValues(alpha: 0.5),
-                ),
-                Expanded(
-                  child: _EnergyStatColumn(
-                    label: 'Est. net',
-                    value: '$netPrefix$netKcal',
-                    unit: 'kcal',
-                  ),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
           if (showDisclaimer) ...[
             const SizedBox(height: 12),
@@ -151,13 +168,15 @@ class DailyEnergyEstimateCard extends StatelessWidget {
   }
 }
 
-class _EnergyStatColumn extends StatelessWidget {
-  const _EnergyStatColumn({
+class _EnergyStatTile extends StatelessWidget {
+  const _EnergyStatTile({
+    required this.icon,
     required this.label,
     required this.value,
     required this.unit,
   });
 
+  final IconData icon;
   final String label;
   final String value;
   final String unit;
@@ -166,33 +185,48 @@ class _EnergyStatColumn extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          style: theme.textTheme.labelSmall?.copyWith(
-            color: scheme.onSurfaceVariant,
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+      decoration: BoxDecoration(
+        color: scheme.surfaceContainerHigh,
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(icon, size: 14, color: scheme.primary),
+              const SizedBox(width: 4),
+              Expanded(
+                child: Text(
+                  label,
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
           ),
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        ),
-        const SizedBox(height: 2),
-        Text(
-          value,
-          style: AppTypography.tabular(
-            theme.textTheme.titleMedium?.copyWith(color: scheme.onSurface),
+          const SizedBox(height: 4),
+          Text(
+            value,
+            style: AppTypography.tabular(
+              theme.textTheme.titleMedium?.copyWith(color: scheme.onSurface),
+            ),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
           ),
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        ),
-        Text(
-          unit,
-          style: theme.textTheme.bodySmall?.copyWith(
-            color: scheme.onSurfaceVariant,
+          Text(
+            unit,
+            style: theme.textTheme.labelSmall?.copyWith(
+              color: scheme.onSurfaceVariant,
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

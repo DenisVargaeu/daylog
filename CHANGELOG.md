@@ -4,6 +4,17 @@ All notable changes to **Daylog** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-12-12
+
+### Changed
+- **UI Clarity & Visual Hierarchy Overhaul**:
+  - Added consistent tinted icon badges (`ExpressiveIconBadge`), clearer section headers, and subtle hairline borders on surface containers for crisp separation in both light and dark themes
+  - Organized **Daily Journal** into clear chapters (`Daily check-in`, `Food & movement`, `Habits, body & notes`) with a live horizontal summary strip at the top and live status subtitles on every section
+  - Decluttered **Home** with structured 7-day metric tiles and clean icon-metric badges in recent entries instead of truncated dot-separated text
+  - Enhanced **History** with structured food and activity report tiles and added food name/note matching to history search
+  - Added **Analytics** category filter chips (`All`, `Sleep`, `Activity & Energy`, `Mood`, `Habits & Body`) and a spacious 2×2 overview tile grid
+  - Unified **Settings** rows with consistent icon badges for effortless scanning
+
 ## [1.1.1] - 2026-12-12
 
 ### Fixed

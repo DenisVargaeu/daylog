@@ -13,6 +13,18 @@ import '../../settings/data/preferences_repository.dart';
 import '../domain/analytics_calculator.dart';
 import 'widgets/analytics_charts.dart';
 
+enum _AnalyticsCategory {
+  all('All', Icons.dashboard_outlined),
+  sleep('Sleep', Icons.bedtime_outlined),
+  energy('Activity & Energy', Icons.directions_walk_rounded),
+  mood('Mood', Icons.mood_outlined),
+  habits('Habits & Body', Icons.task_alt_rounded);
+
+  const _AnalyticsCategory(this.label, this.icon);
+  final String label;
+  final IconData icon;
+}
+
 class AnalyticsScreen extends ConsumerStatefulWidget {
   const AnalyticsScreen({super.key});
 
@@ -22,6 +34,7 @@ class AnalyticsScreen extends ConsumerStatefulWidget {
 
 class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
   AnalyticsRange _range = AnalyticsRange.month;
+  _AnalyticsCategory _category = _AnalyticsCategory.all;
   int _periodOffset = 0;
 
   void _changeRange(AnalyticsRange next) {
@@ -148,48 +161,77 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
                   compact: true,
                 )
               else ...[
-                // Summary strip
+                // Summary grid
                 _AnalyticsSummaryStrip(snapshot: snapshot),
                 const SizedBox(height: 14),
 
+                // Category focus filter chips for effortless scanning
+                SizedBox(
+                  height: 40,
+                  child: ListView(
+                    scrollDirection: Axis.horizontal,
+                    children: [
+                      for (final cat in _AnalyticsCategory.values)
+                        Padding(
+                          padding: const EdgeInsets.only(right: 8),
+                          child: ChoiceChip(
+                            selected: _category == cat,
+                            showCheckmark: false,
+                            avatar: Icon(cat.icon, size: 16),
+                            label: Text(cat.label),
+                            onSelected: (_) => setState(() => _category = cat),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 14),
+
                 // Sleep chart
-                SleepTrendChart(snapshot: snapshot),
-                const SizedBox(height: 14),
-
-                // Activity chart
-                ActivityTrendChart(snapshot: snapshot),
-                const SizedBox(height: 14),
-
-                // Approximate energy estimates (food intake vs. activity burn)
-                if (snapshot.foodDaysCount > 0 ||
-                    snapshot.burnedDaysCount > 0) ...[
-                  EnergyEstimateChart(snapshot: snapshot),
+                if (_category == _AnalyticsCategory.all ||
+                    _category == _AnalyticsCategory.sleep) ...[
+                  SleepTrendChart(snapshot: snapshot),
                   const SizedBox(height: 14),
+                ],
+
+                // Activity & Energy charts
+                if (_category == _AnalyticsCategory.all ||
+                    _category == _AnalyticsCategory.energy) ...[
+                  ActivityTrendChart(snapshot: snapshot),
+                  const SizedBox(height: 14),
+                  if (snapshot.foodDaysCount > 0 ||
+                      snapshot.burnedDaysCount > 0 ||
+                      _category == _AnalyticsCategory.energy) ...[
+                    EnergyEstimateChart(snapshot: snapshot),
+                    const SizedBox(height: 14),
+                  ],
                 ],
 
                 // Mood chart & distribution
-                MoodAnalyticsCard(snapshot: snapshot),
-                const SizedBox(height: 14),
-
-                // Hydration chart
-                HydrationTrendChart(
-                  snapshot: snapshot,
-                  unit: prefs.hydrationUnit,
-                ),
-
-                // Weight log (neutral, only when weight entries exist)
-                if (snapshot.weightDaysCount > 0) ...[
+                if (_category == _AnalyticsCategory.all ||
+                    _category == _AnalyticsCategory.mood) ...[
+                  MoodAnalyticsCard(snapshot: snapshot),
                   const SizedBox(height: 14),
-                  WeightLogChart(
-                    snapshot: snapshot,
-                    unit: prefs.weightUnit,
-                  ),
                 ],
 
-                // Habit consistency
-                if (snapshot.habitStats.isNotEmpty) ...[
-                  const SizedBox(height: 14),
-                  _HabitConsistencyCard(snapshot: snapshot),
+                // Hydration, Weight & Habits
+                if (_category == _AnalyticsCategory.all ||
+                    _category == _AnalyticsCategory.habits) ...[
+                  HydrationTrendChart(
+                    snapshot: snapshot,
+                    unit: prefs.hydrationUnit,
+                  ),
+                  if (snapshot.weightDaysCount > 0) ...[
+                    const SizedBox(height: 14),
+                    WeightLogChart(
+                      snapshot: snapshot,
+                      unit: prefs.weightUnit,
+                    ),
+                  ],
+                  if (snapshot.habitStats.isNotEmpty) ...[
+                    const SizedBox(height: 14),
+                    _HabitConsistencyCard(snapshot: snapshot),
+                  ],
                 ],
               ],
             ],
@@ -207,73 +249,90 @@ class _AnalyticsSummaryStrip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
-
     return ExpressiveSurface(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
-      child: IntrinsicHeight(
-        child: Row(
-          children: [
-            Expanded(
-              child: _SummaryColumn(
-                value: snapshot.avgSleepMinutes != null
-                    ? UnitConverter.formatSleepDuration(
-                        snapshot.avgSleepMinutes!,
-                      )
-                    : '—',
-                label: 'Avg sleep',
-                caption: snapshot.sleepDaysCount > 0
-                    ? '${snapshot.sleepDaysCount}d'
-                    : 'No data',
+      padding: const EdgeInsets.all(14),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: _SummaryTile(
+                  icon: Icons.bedtime_rounded,
+                  value: snapshot.avgSleepMinutes != null
+                      ? UnitConverter.formatSleepDuration(
+                          snapshot.avgSleepMinutes!,
+                        )
+                      : '—',
+                  label: 'Avg sleep',
+                  caption: snapshot.sleepDaysCount > 0
+                      ? '${snapshot.sleepDaysCount}d logged'
+                      : 'No data',
+                ),
               ),
-            ),
-            VerticalDivider(
-              color: scheme.outlineVariant.withValues(alpha: 0.5),
-              width: 18,
-            ),
-            Expanded(
-              child: _SummaryColumn(
-                value: snapshot.totalActivityMinutes > 0
-                    ? UnitConverter.formatActivityDuration(
-                        snapshot.totalActivityMinutes,
-                      )
-                    : '—',
-                label: 'Active time',
-                caption: snapshot.activeDaysCount > 0
-                    ? '${snapshot.activeDaysCount} active d'
-                    : 'No data',
+              const SizedBox(width: 10),
+              Expanded(
+                child: _SummaryTile(
+                  icon: Icons.directions_walk_rounded,
+                  value: snapshot.totalActivityMinutes > 0
+                      ? UnitConverter.formatActivityDuration(
+                          snapshot.totalActivityMinutes,
+                        )
+                      : '—',
+                  label: 'Active time',
+                  caption: snapshot.activeDaysCount > 0
+                      ? '${snapshot.activeDaysCount} active d'
+                      : 'No data',
+                ),
               ),
-            ),
-            VerticalDivider(
-              color: scheme.outlineVariant.withValues(alpha: 0.5),
-              width: 18,
-            ),
-            Expanded(
-              child: _SummaryColumn(
-                value: snapshot.avgMoodScore != null
-                    ? '${snapshot.avgMoodScore!.toStringAsFixed(1)}/5'
-                    : '—',
-                label: 'Avg mood',
-                caption: snapshot.moodDaysCount > 0
-                    ? '${snapshot.moodDaysCount}d'
-                    : 'No data',
+            ],
+          ),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              Expanded(
+                child: _SummaryTile(
+                  icon: Icons.mood_rounded,
+                  value: snapshot.avgMoodScore != null
+                      ? '${snapshot.avgMoodScore!.toStringAsFixed(1)}/5'
+                      : '—',
+                  label: 'Avg mood',
+                  caption: snapshot.moodDaysCount > 0
+                      ? '${snapshot.moodDaysCount}d logged'
+                      : 'No data',
+                ),
               ),
-            ),
-          ],
-        ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: _SummaryTile(
+                  icon: Icons.restaurant_rounded,
+                  value: snapshot.avgFoodCalories != null
+                      ? '~${snapshot.avgFoodCalories} kcal'
+                      : '${snapshot.loggedDaysCount}/${snapshot.totalCalendarDays}',
+                  label: snapshot.avgFoodCalories != null
+                      ? 'Avg intake'
+                      : 'Days logged',
+                  caption: snapshot.avgFoodCalories != null
+                      ? '${snapshot.foodDaysCount}d approx.'
+                      : 'In period',
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }
 }
 
-class _SummaryColumn extends StatelessWidget {
-  const _SummaryColumn({
+class _SummaryTile extends StatelessWidget {
+  const _SummaryTile({
+    required this.icon,
     required this.value,
     required this.label,
     required this.caption,
   });
 
+  final IconData icon;
   final String value;
   final String label;
   final String caption;
@@ -281,19 +340,52 @@ class _SummaryColumn extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          value,
-          style: AppTypography.tabular(theme.textTheme.titleLarge),
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        ),
-        const SizedBox(height: 2),
-        Text(label, style: theme.textTheme.labelMedium),
-        Text(caption, style: theme.textTheme.bodySmall),
-      ],
+    final scheme = theme.colorScheme;
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: scheme.surfaceContainerHigh,
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(icon, size: 15, color: scheme.primary),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  label,
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(
+            value,
+            style: AppTypography.tabular(
+              theme.textTheme.titleLarge?.copyWith(color: scheme.onSurface),
+            ),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+          const SizedBox(height: 2),
+          Text(
+            caption,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: scheme.onSurfaceVariant,
+            ),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ],
+      ),
     );
   }
 }

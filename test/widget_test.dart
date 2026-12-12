@@ -55,10 +55,13 @@ void main() {
     // Navigate to Analytics tab and scroll to Mood overview
     await tester.tap(find.text('Analytics'));
     await tester.pumpAndSettle();
+    final verticalScrollable = find.byWidgetPredicate(
+      (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+    );
     await tester.scrollUntilVisible(
       find.text('Mood overview'),
       300,
-      scrollable: find.byType(Scrollable).last,
+      scrollable: verticalScrollable.last,
     );
     expect(find.text('Mood overview'), findsOneWidget);
 

@@ -242,6 +242,13 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
             )) {
               return true;
             }
+            if (r.foodLogs.any(
+              (f) =>
+                  f.foodName.toLowerCase().contains(query) ||
+                  (f.note?.toLowerCase().contains(query) ?? false),
+            )) {
+              return true;
+            }
             if (DaylogDateUtils.formatFriendlyDate(r.date)
                 .toLowerCase()
                 .contains(query)) {
@@ -264,7 +271,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
         TextField(
           controller: _searchController,
           decoration: InputDecoration(
-            hintText: 'Search notes, moods, or activities',
+            hintText: 'Search notes, moods, foods, or activities',
             prefixIcon: const Icon(Icons.search_rounded),
             suffixIcon: _searchQuery.isNotEmpty
                 ? IconButton(
@@ -337,16 +344,32 @@ class _HistoryListRow extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
 
-    final summaryParts = <String>[
-      if (record.mood != null) record.mood!.label,
+    final chips = <(IconData, String)>[
       if (record.sleepMinutes != null)
-        'Sleep ${UnitConverter.formatSleepDuration(record.sleepMinutes!)}',
+        (
+          Icons.bedtime_rounded,
+          UnitConverter.formatSleepDuration(record.sleepMinutes!),
+        ),
       if (record.totalActivityMinutes > 0)
-        'Active ${UnitConverter.formatActivityDuration(record.totalActivityMinutes)}',
+        (
+          Icons.directions_walk_rounded,
+          UnitConverter.formatActivityDuration(record.totalActivityMinutes),
+        ),
+      if (record.foodLogs.isNotEmpty)
+        (Icons.restaurant_rounded, '~${record.totalFoodCalories} kcal'),
       if (record.hydrationMl != null && record.hydrationMl! > 0)
-        UnitConverter.formatHydration(record.hydrationMl!, prefs.hydrationUnit),
+        (
+          Icons.water_drop_rounded,
+          UnitConverter.formatHydration(
+            record.hydrationMl!,
+            prefs.hydrationUnit,
+          ),
+        ),
       if (record.weightKg != null)
-        UnitConverter.formatWeight(record.weightKg!, prefs.weightUnit),
+        (
+          Icons.monitor_weight_outlined,
+          UnitConverter.formatWeight(record.weightKg!, prefs.weightUnit),
+        ),
     ];
 
     return InkWell(
@@ -376,24 +399,70 @@ class _HistoryListRow extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    DaylogDateUtils.formatFriendlyDate(record.date),
-                    style: theme.textTheme.titleSmall?.copyWith(
-                      color: scheme.onSurface,
-                    ),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          DaylogDateUtils.formatFriendlyDate(record.date),
+                          style: theme.textTheme.titleSmall?.copyWith(
+                            color: scheme.onSurface,
+                          ),
+                        ),
+                      ),
+                      if (record.mood != null)
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 3,
+                          ),
+                          decoration: BoxDecoration(
+                            color: record.mood!
+                                .accentColor(scheme)
+                                .withValues(alpha: 0.14),
+                            borderRadius: BorderRadius.circular(999),
+                          ),
+                          child: Text(
+                            record.mood!.label,
+                            style: theme.textTheme.labelSmall?.copyWith(
+                              color: record.mood!.accentColor(scheme),
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                    ],
                   ),
-                  if (summaryParts.isNotEmpty) ...[
-                    const SizedBox(height: 3),
-                    Text(
-                      summaryParts.join(' · '),
-                      style: AppTypography.tabular(theme.textTheme.bodySmall),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                  if (chips.isNotEmpty) ...[
+                    const SizedBox(height: 6),
+                    Wrap(
+                      spacing: 10,
+                      runSpacing: 4,
+                      children: [
+                        for (final chip in chips.take(4))
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                chip.$1,
+                                size: 13,
+                                color: scheme.onSurfaceVariant,
+                              ),
+                              const SizedBox(width: 4),
+                              Text(
+                                chip.$2,
+                                style: AppTypography.tabular(
+                                  theme.textTheme.bodySmall?.copyWith(
+                                    color: scheme.onSurfaceVariant,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                      ],
                     ),
                   ],
                   if (record.notes != null &&
                       record.notes!.trim().isNotEmpty) ...[
-                    const SizedBox(height: 3),
+                    const SizedBox(height: 4),
                     Text(
                       record.notes!.trim(),
                       style: theme.textTheme.bodySmall,

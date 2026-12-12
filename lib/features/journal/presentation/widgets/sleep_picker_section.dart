@@ -33,6 +33,14 @@ class SleepSectionEditor extends StatelessWidget {
     final scheme = theme.colorScheme;
     final hasDuration = sleepMinutes != null;
 
+    final sleepSummary = hasDuration
+        ? (sleepQuality != null
+            ? '${UnitConverter.formatSleepDuration(sleepMinutes!)} · ${sleepQuality!.label}'
+            : UnitConverter.formatSleepDuration(sleepMinutes!))
+        : (sleepQuality != null
+            ? 'Quality: ${sleepQuality!.label}'
+            : 'Optional · Duration & quality');
+
     return ExpressiveSurface(
       padding: const EdgeInsets.all(18),
       child: Column(
@@ -40,10 +48,25 @@ class SleepSectionEditor extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(Icons.bedtime_rounded, size: 20, color: scheme.primary),
-              const SizedBox(width: 8),
+              const ExpressiveIconBadge(icon: Icons.bedtime_rounded),
+              const SizedBox(width: 12),
               Expanded(
-                child: Text('Sleep', style: theme.textTheme.titleMedium),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Sleep', style: theme.textTheme.titleMedium),
+                    Text(
+                      sleepSummary,
+                      style: AppTypography.tabular(
+                        theme.textTheme.bodySmall?.copyWith(
+                          color: hasDuration || sleepQuality != null
+                              ? scheme.primary
+                              : scheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
               if (hasDuration)
                 TextButton(
@@ -52,7 +75,7 @@ class SleepSectionEditor extends StatelessWidget {
                 ),
             ],
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 14),
           if (!hasDuration)
             Row(
               children: [

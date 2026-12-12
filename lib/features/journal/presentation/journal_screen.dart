@@ -14,6 +14,7 @@ import '../../../shared/models/sleep_quality.dart';
 import '../../../shared/models/user_preferences.dart';
 import '../../../shared/widgets/estimate_disclaimer_banner.dart';
 import '../../../shared/widgets/expressive_section.dart';
+import '../../../shared/widgets/metric_pill.dart';
 import '../data/journal_repository.dart';
 import '../../settings/data/preferences_repository.dart';
 import 'widgets/activity_editor_sheet.dart';
@@ -493,6 +494,19 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final isToday = DaylogDateUtils.isToday(_selectedDate);
+    final totalFoodKcal =
+        _foodLogs.fold(0, (sum, item) => sum + item.totalCalories);
+    final totalActivityMins =
+        _activities.fold(0, (sum, item) => sum + item.durationMinutes);
+    final totalBurnKcal =
+        _activities.fold(0, (sum, item) => sum + item.effectiveCaloriesBurned);
+    final hydrationText = _hydrationController.text.trim();
+    final hasAnyDraftMetric = _mood != null ||
+        _sleepMinutes != null ||
+        hydrationText.isNotEmpty ||
+        _foodLogs.isNotEmpty ||
+        _activities.isNotEmpty ||
+        _completedHabitIds.isNotEmpty;
 
     return Scaffold(
       appBar: AppBar(
@@ -571,7 +585,70 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                       ],
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  if (hasAnyDraftMetric) ...[
+                    const SizedBox(height: 12),
+                    SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Row(
+                        children: [
+                          if (_mood != null) ...[
+                            MetricPill(
+                              icon: _mood!.icon,
+                              label: _mood!.label,
+                              backgroundColor: _mood!
+                                  .accentColor(scheme)
+                                  .withValues(alpha: 0.14),
+                              foregroundColor: _mood!.accentColor(scheme),
+                            ),
+                            const SizedBox(width: 8),
+                          ],
+                          if (_sleepMinutes != null) ...[
+                            MetricPill(
+                              icon: Icons.bedtime_rounded,
+                              label: UnitConverter.formatSleepDuration(
+                                _sleepMinutes!,
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                          ],
+                          if (hydrationText.isNotEmpty) ...[
+                            MetricPill(
+                              icon: Icons.water_drop_rounded,
+                              label:
+                                  '$hydrationText ${prefs.hydrationUnit.symbol}',
+                            ),
+                            const SizedBox(width: 8),
+                          ],
+                          if (_foodLogs.isNotEmpty) ...[
+                            MetricPill(
+                              icon: Icons.restaurant_rounded,
+                              label: '~$totalFoodKcal kcal in',
+                            ),
+                            const SizedBox(width: 8),
+                          ],
+                          if (_activities.isNotEmpty) ...[
+                            MetricPill(
+                              icon: Icons.directions_walk_rounded,
+                              label:
+                                  '${UnitConverter.formatActivityDuration(totalActivityMins)} · ~$totalBurnKcal kcal',
+                            ),
+                            const SizedBox(width: 8),
+                          ],
+                          if (_completedHabitIds.isNotEmpty)
+                            MetricPill(
+                              icon: Icons.task_alt_rounded,
+                              label:
+                                  '${_completedHabitIds.length} ${_completedHabitIds.length == 1 ? 'habit' : 'habits'}',
+                            ),
+                        ],
+                      ),
+                    ),
+                  ],
+
+                  const SectionHeader(
+                    title: 'Daily check-in',
+                    padding: EdgeInsets.fromLTRB(4, 18, 4, 10),
+                  ),
 
                   // Mood section
                   ExpressiveSurface(
@@ -581,26 +658,40 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                       children: [
                         Row(
                           children: [
-                            Icon(
-                              Icons.mood_rounded,
-                              size: 20,
-                              color: scheme.primary,
-                            ),
-                            const SizedBox(width: 8),
+                            const ExpressiveIconBadge(icon: Icons.mood_rounded),
+                            const SizedBox(width: 12),
                             Expanded(
-                              child: Text(
-                                'Mood',
-                                style: theme.textTheme.titleMedium,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'Mood',
+                                    style: theme.textTheme.titleMedium,
+                                  ),
+                                  Text(
+                                    _mood != null
+                                        ? _mood!.label
+                                        : 'Optional · How did today feel?',
+                                    style: theme.textTheme.bodySmall?.copyWith(
+                                      color: _mood != null
+                                          ? _mood!.accentColor(scheme)
+                                          : scheme.onSurfaceVariant,
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
                             if (_mood != null)
                               TextButton(
-                                onPressed: () => setState(() => _mood = null),
+                                onPressed: () => setState(() {
+                                  _hasUnsavedChanges = true;
+                                  _mood = null;
+                                }),
                                 child: const Text('Clear'),
                               ),
                           ],
                         ),
-                        const SizedBox(height: 12),
+                        const SizedBox(height: 14),
                         Row(
                           children: [
                             for (var i = 0;
@@ -652,28 +743,44 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                       children: [
                         Row(
                           children: [
-                            Icon(
-                              Icons.water_drop_rounded,
-                              size: 20,
-                              color: scheme.primary,
+                            const ExpressiveIconBadge(
+                              icon: Icons.water_drop_rounded,
                             ),
-                            const SizedBox(width: 8),
+                            const SizedBox(width: 12),
                             Expanded(
-                              child: Text(
-                                'Hydration',
-                                style: theme.textTheme.titleMedium,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'Hydration',
+                                    style: theme.textTheme.titleMedium,
+                                  ),
+                                  Text(
+                                    hydrationText.isNotEmpty
+                                        ? '$hydrationText ${prefs.hydrationUnit.symbol}'
+                                        : 'Optional · Tap chips to add water quickly',
+                                    style: AppTypography.tabular(
+                                      theme.textTheme.bodySmall?.copyWith(
+                                        color: hydrationText.isNotEmpty
+                                            ? scheme.primary
+                                            : scheme.onSurfaceVariant,
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
                             if (_hydrationController.text.isNotEmpty)
                               TextButton(
-                                onPressed: () => setState(
-                                  () => _hydrationController.clear(),
-                                ),
+                                onPressed: () => setState(() {
+                                  _hasUnsavedChanges = true;
+                                  _hydrationController.clear();
+                                }),
                                 child: const Text('Clear'),
                               ),
                           ],
                         ),
-                        const SizedBox(height: 12),
+                        const SizedBox(height: 14),
                         TextFormField(
                           controller: _hydrationController,
                           keyboardType: const TextInputType.numberWithOptions(
@@ -747,6 +854,12 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                   ),
                   const SizedBox(height: 14),
 
+                  const SectionHeader(
+                    title: 'Food & movement',
+                    subtitle:
+                        'Approximate personal estimates · Not medical advice',
+                  ),
+
                   // Food & Snacks section
                   ExpressiveSurface(
                     padding: const EdgeInsets.all(18),
@@ -755,16 +868,31 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                       children: [
                         Row(
                           children: [
-                            Icon(
-                              Icons.restaurant_rounded,
-                              size: 20,
-                              color: scheme.primary,
+                            const ExpressiveIconBadge(
+                              icon: Icons.restaurant_rounded,
                             ),
-                            const SizedBox(width: 8),
+                            const SizedBox(width: 12),
                             Expanded(
-                              child: Text(
-                                'Food & snacks',
-                                style: theme.textTheme.titleMedium,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'Food & snacks',
+                                    style: theme.textTheme.titleMedium,
+                                  ),
+                                  Text(
+                                    _foodLogs.isEmpty
+                                        ? 'Optional · Pick from your offline food DB'
+                                        : '${_foodLogs.length} ${_foodLogs.length == 1 ? 'item' : 'items'} · ~$totalFoodKcal kcal',
+                                    style: AppTypography.tabular(
+                                      theme.textTheme.bodySmall?.copyWith(
+                                        color: _foodLogs.isNotEmpty
+                                            ? scheme.primary
+                                            : scheme.onSurfaceVariant,
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
                             FilledButton.tonalIcon(
@@ -774,13 +902,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                             ),
                           ],
                         ),
-                        if (_foodLogs.isEmpty) ...[
-                          const SizedBox(height: 8),
-                          Text(
-                            'Optional · Pick meals or snacks from your offline food list, or add your own.',
-                            style: theme.textTheme.bodySmall,
-                          ),
-                        ] else ...[
+                        if (_foodLogs.isNotEmpty) ...[
                           const SizedBox(height: 12),
                           for (var i = 0; i < _foodLogs.length; i++) ...[
                             _FoodLogTile(
@@ -801,7 +923,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                       ],
                     ),
                   ),
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 12),
 
                   // Physical Activity section
                   ExpressiveSurface(
@@ -811,16 +933,31 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                       children: [
                         Row(
                           children: [
-                            Icon(
-                              Icons.directions_walk_rounded,
-                              size: 20,
-                              color: scheme.primary,
+                            const ExpressiveIconBadge(
+                              icon: Icons.directions_walk_rounded,
                             ),
-                            const SizedBox(width: 8),
+                            const SizedBox(width: 12),
                             Expanded(
-                              child: Text(
-                                'Physical activity',
-                                style: theme.textTheme.titleMedium,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'Physical activity',
+                                    style: theme.textTheme.titleMedium,
+                                  ),
+                                  Text(
+                                    _activities.isEmpty
+                                        ? 'Optional · Walks, workouts, or movement'
+                                        : '${UnitConverter.formatActivityDuration(totalActivityMins)} · ~$totalBurnKcal kcal burn',
+                                    style: AppTypography.tabular(
+                                      theme.textTheme.bodySmall?.copyWith(
+                                        color: _activities.isNotEmpty
+                                            ? scheme.primary
+                                            : scheme.onSurfaceVariant,
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
                             FilledButton.tonalIcon(
@@ -830,13 +967,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                             ),
                           ],
                         ),
-                        if (_activities.isEmpty) ...[
-                          const SizedBox(height: 8),
-                          Text(
-                            'Optional · Add walks, workouts, stretching, or any movement.',
-                            style: theme.textTheme.bodySmall,
-                          ),
-                        ] else ...[
+                        if (_activities.isNotEmpty) ...[
                           const SizedBox(height: 12),
                           for (var i = 0; i < _activities.length; i++) ...[
                             _ActivityTile(
@@ -858,19 +989,16 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                     ),
                   ),
                   if (_foodLogs.isNotEmpty || _activities.isNotEmpty) ...[
-                    const SizedBox(height: 14),
+                    const SizedBox(height: 12),
                     DailyEnergyEstimateCard(
-                      intakeKcal: _foodLogs.fold(
-                        0,
-                        (sum, item) => sum + item.totalCalories,
-                      ),
-                      burnedKcal: _activities.fold(
-                        0,
-                        (sum, item) => sum + item.effectiveCaloriesBurned,
-                      ),
+                      intakeKcal: totalFoodKcal,
+                      burnedKcal: totalBurnKcal,
                     ),
                   ],
-                  const SizedBox(height: 14),
+
+                  const SectionHeader(
+                    title: 'Habits, body & notes',
+                  ),
 
                   // Daily Habits section
                   ExpressiveSurface(
@@ -880,16 +1008,29 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                       children: [
                         Row(
                           children: [
-                            Icon(
-                              Icons.task_alt_rounded,
-                              size: 20,
-                              color: scheme.primary,
+                            const ExpressiveIconBadge(
+                              icon: Icons.task_alt_rounded,
                             ),
-                            const SizedBox(width: 8),
+                            const SizedBox(width: 12),
                             Expanded(
-                              child: Text(
-                                'Daily habits',
-                                style: theme.textTheme.titleMedium,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'Daily habits',
+                                    style: theme.textTheme.titleMedium,
+                                  ),
+                                  Text(
+                                    _completedHabitIds.isEmpty
+                                        ? 'Tap any habit you completed today'
+                                        : '${_completedHabitIds.length} completed today',
+                                    style: theme.textTheme.bodySmall?.copyWith(
+                                      color: _completedHabitIds.isNotEmpty
+                                          ? scheme.primary
+                                          : scheme.onSurfaceVariant,
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
                             TextButton.icon(
@@ -899,7 +1040,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                             ),
                           ],
                         ),
-                        const SizedBox(height: 10),
+                        const SizedBox(height: 12),
                         habitsAsync.when(
                           loading: () => const LinearProgressIndicator(),
                           error: (e, _) => Text('Unable to load habits: $e'),
@@ -962,12 +1103,10 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                             padding: const EdgeInsets.symmetric(vertical: 2),
                             child: Row(
                               children: [
-                                Icon(
-                                  Icons.straighten_rounded,
-                                  size: 20,
-                                  color: scheme.primary,
+                                const ExpressiveIconBadge(
+                                  icon: Icons.straighten_rounded,
                                 ),
-                                const SizedBox(width: 8),
+                                const SizedBox(width: 12),
                                 Expanded(
                                   child: Column(
                                     crossAxisAlignment:
@@ -1117,19 +1256,28 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                       children: [
                         Row(
                           children: [
-                            Icon(
-                              Icons.notes_rounded,
-                              size: 20,
-                              color: scheme.primary,
+                            const ExpressiveIconBadge(
+                              icon: Icons.notes_rounded,
                             ),
-                            const SizedBox(width: 8),
-                            Text(
-                              'Personal notes',
-                              style: theme.textTheme.titleMedium,
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'Personal notes',
+                                    style: theme.textTheme.titleMedium,
+                                  ),
+                                  Text(
+                                    'Optional · Free-form thoughts or context',
+                                    style: theme.textTheme.bodySmall,
+                                  ),
+                                ],
+                              ),
                             ),
                           ],
                         ),
-                        const SizedBox(height: 12),
+                        const SizedBox(height: 14),
                         TextFormField(
                           controller: _notesController,
                           maxLines: 5,

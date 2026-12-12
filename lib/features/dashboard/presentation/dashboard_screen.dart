@@ -191,6 +191,7 @@ class _TodayHeroPanel extends StatelessWidget {
     return ExpressiveSurface(
       radius: AppShapes.heroRadius,
       color: hasEntry ? scheme.primaryContainer : scheme.surfaceContainerHigh,
+      showBorder: false,
       padding: const EdgeInsets.all(22),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -370,60 +371,65 @@ class _SevenDayOverviewStrip extends StatelessWidget {
     final scheme = theme.colorScheme;
 
     return ExpressiveSurface(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
+      padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'Last 7 days',
-            style: theme.textTheme.labelLarge?.copyWith(
-              color: scheme.onSurfaceVariant,
-            ),
+          Row(
+            children: [
+              Icon(
+                Icons.date_range_rounded,
+                size: 16,
+                color: scheme.primary,
+              ),
+              const SizedBox(width: 6),
+              Text(
+                'Last 7 days',
+                style: theme.textTheme.labelLarge?.copyWith(
+                  color: scheme.onSurface,
+                ),
+              ),
+            ],
           ),
-          const SizedBox(height: 14),
-          IntrinsicHeight(
-            child: Row(
-              children: [
-                Expanded(
-                  child: _OverviewMetric(
-                    value: '${summary.last7DaysLoggedCount}/7',
-                    label: 'Days logged',
-                  ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(
+                child: _OverviewMetric(
+                  icon: Icons.event_available_rounded,
+                  value: '${summary.last7DaysLoggedCount}/7',
+                  label: 'Logged',
                 ),
-                VerticalDivider(
-                  color: scheme.outlineVariant.withValues(alpha: 0.5),
-                  width: 20,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: _OverviewMetric(
+                  icon: Icons.bedtime_rounded,
+                  value: summary.last7DaysAvgSleepMinutes != null
+                      ? UnitConverter.formatSleepDuration(
+                          summary.last7DaysAvgSleepMinutes!,
+                        )
+                      : '—',
+                  label: summary.last7DaysSleepSampleCount > 0
+                      ? 'Avg sleep (${summary.last7DaysSleepSampleCount}d)'
+                      : 'Avg sleep',
                 ),
-                Expanded(
-                  child: _OverviewMetric(
-                    value: summary.last7DaysAvgSleepMinutes != null
-                        ? UnitConverter.formatSleepDuration(
-                            summary.last7DaysAvgSleepMinutes!,
-                          )
-                        : '—',
-                    label: summary.last7DaysSleepSampleCount > 0
-                        ? 'Avg sleep (${summary.last7DaysSleepSampleCount}d)'
-                        : 'Avg sleep',
-                  ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: _OverviewMetric(
+                  icon: Icons.directions_walk_rounded,
+                  value: summary.last7DaysTotalActivityMinutes > 0
+                      ? UnitConverter.formatActivityDuration(
+                          summary.last7DaysTotalActivityMinutes,
+                        )
+                      : '—',
+                  label: summary.last7DaysActiveDaysCount > 0
+                      ? 'Active (${summary.last7DaysActiveDaysCount}d)'
+                      : 'Activity',
                 ),
-                VerticalDivider(
-                  color: scheme.outlineVariant.withValues(alpha: 0.5),
-                  width: 20,
-                ),
-                Expanded(
-                  child: _OverviewMetric(
-                    value: summary.last7DaysTotalActivityMinutes > 0
-                        ? UnitConverter.formatActivityDuration(
-                            summary.last7DaysTotalActivityMinutes,
-                          )
-                        : '—',
-                    label: summary.last7DaysActiveDaysCount > 0
-                        ? 'Active (${summary.last7DaysActiveDaysCount}d)'
-                        : 'Activity',
-                  ),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
         ],
       ),
@@ -432,31 +438,50 @@ class _SevenDayOverviewStrip extends StatelessWidget {
 }
 
 class _OverviewMetric extends StatelessWidget {
-  const _OverviewMetric({required this.value, required this.label});
+  const _OverviewMetric({
+    required this.icon,
+    required this.value,
+    required this.label,
+  });
 
+  final IconData icon;
   final String value;
   final String label;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          value,
-          style: AppTypography.tabular(theme.textTheme.titleLarge),
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        ),
-        const SizedBox(height: 2),
-        Text(
-          label,
-          style: theme.textTheme.bodySmall,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        ),
-      ],
+    final scheme = theme.colorScheme;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+      decoration: BoxDecoration(
+        color: scheme.surfaceContainerHigh,
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, size: 16, color: scheme.primary),
+          const SizedBox(height: 6),
+          Text(
+            value,
+            style: AppTypography.tabular(
+              theme.textTheme.titleMedium?.copyWith(color: scheme.onSurface),
+            ),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+          const SizedBox(height: 2),
+          Text(
+            label,
+            style: theme.textTheme.labelSmall?.copyWith(
+              color: scheme.onSurfaceVariant,
+            ),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ],
+      ),
     );
   }
 }
@@ -565,22 +590,38 @@ class _RecentEntryRow extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
 
-    final details = <String>[
+    final chips = <(IconData, String)>[
       if (record.sleepMinutes != null)
-        'Sleep ${UnitConverter.formatSleepDuration(record.sleepMinutes!)}',
+        (
+          Icons.bedtime_rounded,
+          UnitConverter.formatSleepDuration(record.sleepMinutes!),
+        ),
       if (record.totalActivityMinutes > 0)
-        'Active ${UnitConverter.formatActivityDuration(record.totalActivityMinutes)}',
-      if (record.foodLogs.isNotEmpty) '~${record.totalFoodCalories} kcal in',
+        (
+          Icons.directions_walk_rounded,
+          UnitConverter.formatActivityDuration(record.totalActivityMinutes),
+        ),
+      if (record.foodLogs.isNotEmpty)
+        (Icons.restaurant_rounded, '~${record.totalFoodCalories} kcal'),
       if (record.hydrationMl != null && record.hydrationMl! > 0)
-        UnitConverter.formatHydration(record.hydrationMl!, prefs.hydrationUnit),
+        (
+          Icons.water_drop_rounded,
+          UnitConverter.formatHydration(
+            record.hydrationMl!,
+            prefs.hydrationUnit,
+          ),
+        ),
       if (record.completedHabitIds.isNotEmpty)
-        '${record.completedHabitIds.length} ${record.completedHabitIds.length == 1 ? 'habit' : 'habits'}',
+        (
+          Icons.task_alt_rounded,
+          '${record.completedHabitIds.length} ${record.completedHabitIds.length == 1 ? 'habit' : 'habits'}',
+        ),
     ];
 
     return InkWell(
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
@@ -616,26 +657,59 @@ class _RecentEntryRow extends StatelessWidget {
                         ),
                       ),
                       if (record.mood != null)
-                        Text(
-                          record.mood!.label,
-                          style: theme.textTheme.labelMedium?.copyWith(
-                            color: scheme.primary,
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 3,
+                          ),
+                          decoration: BoxDecoration(
+                            color: record.mood!
+                                .accentColor(scheme)
+                                .withValues(alpha: 0.14),
+                            borderRadius: BorderRadius.circular(999),
+                          ),
+                          child: Text(
+                            record.mood!.label,
+                            style: theme.textTheme.labelSmall?.copyWith(
+                              color: record.mood!.accentColor(scheme),
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
                         ),
                     ],
                   ),
-                  if (details.isNotEmpty) ...[
-                    const SizedBox(height: 3),
-                    Text(
-                      details.join(' · '),
-                      style: AppTypography.tabular(theme.textTheme.bodySmall),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                  if (chips.isNotEmpty) ...[
+                    const SizedBox(height: 6),
+                    Wrap(
+                      spacing: 10,
+                      runSpacing: 4,
+                      children: [
+                        for (final chip in chips.take(4))
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                chip.$1,
+                                size: 13,
+                                color: scheme.onSurfaceVariant,
+                              ),
+                              const SizedBox(width: 4),
+                              Text(
+                                chip.$2,
+                                style: AppTypography.tabular(
+                                  theme.textTheme.bodySmall?.copyWith(
+                                    color: scheme.onSurfaceVariant,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                      ],
                     ),
                   ],
                   if (record.notes != null &&
                       record.notes!.trim().isNotEmpty) ...[
-                    const SizedBox(height: 3),
+                    const SizedBox(height: 4),
                     Text(
                       record.notes!.trim(),
                       style: theme.textTheme.bodySmall?.copyWith(
@@ -648,7 +722,7 @@ class _RecentEntryRow extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(width: 8),
+            const SizedBox(width: 6),
             Icon(
               Icons.chevron_right_rounded,
               color: scheme.onSurfaceVariant,

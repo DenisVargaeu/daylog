@@ -336,7 +336,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     ),
                   ),
                   SwitchListTile(
-                    secondary: const Icon(Icons.palette_outlined),
+                    secondary: const ExpressiveIconBadge(
+                      icon: Icons.palette_outlined,
+                    ),
                     title: const Text('Dynamic color'),
                     subtitle: const Text(
                       'Match wallpaper colors on Android 12 and newer',
@@ -385,14 +387,18 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               ExpressiveGroup(
                 children: [
                   ListTile(
-                    leading: const Icon(Icons.task_alt_rounded),
+                    leading: const ExpressiveIconBadge(
+                      icon: Icons.task_alt_rounded,
+                    ),
                     title: const Text('Manage daily habits'),
                     subtitle: const Text('Create, rename, or archive habits'),
                     trailing: const Icon(Icons.chevron_right_rounded),
                     onTap: () => HabitsManagementSheet.show(context),
                   ),
                   ListTile(
-                    leading: const Icon(Icons.restaurant_rounded),
+                    leading: const ExpressiveIconBadge(
+                      icon: Icons.restaurant_rounded,
+                    ),
                     title: const Text('Food & snack database'),
                     subtitle: const Text(
                       'Add custom foods or edit approx. kcal estimates',
@@ -409,7 +415,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               ExpressiveGroup(
                 children: [
                   ListTile(
-                    leading: const Icon(Icons.file_upload_outlined),
+                    leading: const ExpressiveIconBadge(
+                      icon: Icons.file_upload_outlined,
+                    ),
                     title: const Text('Export journal (JSON)'),
                     subtitle: const Text('Save a human-readable JSON archive'),
                     trailing: IconButton(
@@ -420,7 +428,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     onTap: _busy ? null : _exportJson,
                   ),
                   ListTile(
-                    leading: const Icon(Icons.file_download_outlined),
+                    leading: const ExpressiveIconBadge(
+                      icon: Icons.file_download_outlined,
+                    ),
                     title: const Text('Import journal (JSON)'),
                     subtitle:
                         const Text('Merge or replace from a Daylog JSON file'),
@@ -428,14 +438,18 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     onTap: _busy ? null : _importJson,
                   ),
                   ListTile(
-                    leading: const Icon(Icons.storage_rounded),
+                    leading: const ExpressiveIconBadge(
+                      icon: Icons.storage_rounded,
+                    ),
                     title: const Text('Back up SQLite database'),
                     subtitle: const Text('Create a complete .sqlite snapshot'),
                     trailing: const Icon(Icons.chevron_right_rounded),
                     onTap: _busy ? null : _backupSqlite,
                   ),
                   ListTile(
-                    leading: const Icon(Icons.restore_rounded),
+                    leading: const ExpressiveIconBadge(
+                      icon: Icons.restore_rounded,
+                    ),
                     title: const Text('Restore SQLite backup'),
                     subtitle:
                         const Text('Replace local database from a backup file'),
@@ -448,7 +462,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               ExpressiveGroup(
                 children: [
                   ListTile(
-                    leading: const Icon(Icons.shield_outlined),
+                    leading: const ExpressiveIconBadge(
+                      icon: Icons.shield_outlined,
+                    ),
                     title: const Text('Privacy information'),
                     subtitle: const Text(
                         'Offline-first, zero tracking, local storage'),
@@ -511,8 +527,8 @@ class _UnitPreferenceTile<T> extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       child: Row(
         children: [
-          Icon(icon, color: theme.colorScheme.onSurfaceVariant),
-          const SizedBox(width: 16),
+          ExpressiveIconBadge(icon: icon),
+          const SizedBox(width: 14),
           Expanded(
             child: Text(title, style: theme.textTheme.bodyLarge),
           ),

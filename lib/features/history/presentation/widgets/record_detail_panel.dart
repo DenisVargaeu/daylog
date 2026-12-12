@@ -156,27 +156,53 @@ class RecordDetailPanel extends StatelessWidget {
             Text('Food & snacks', style: theme.textTheme.titleSmall),
             const SizedBox(height: 8),
             for (final food in r.foodLogs)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 6),
+              Container(
+                margin: const EdgeInsets.only(bottom: 8),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                decoration: BoxDecoration(
+                  color: scheme.surfaceContainerHigh,
+                  borderRadius: BorderRadius.circular(14),
+                ),
                 child: Row(
                   children: [
-                    Icon(
-                      Icons.restaurant_menu_rounded,
-                      size: 18,
-                      color: scheme.primary,
+                    ExpressiveIconBadge(
+                      icon: Icons.restaurant_menu_rounded,
+                      size: 34,
+                      iconSize: 17,
+                      radius: 10,
+                      backgroundColor: scheme.secondaryContainer,
+                      foregroundColor: scheme.onSecondaryContainer,
                     ),
                     const SizedBox(width: 10),
                     Expanded(
-                      child: Text(
-                        [
-                          food.foodName,
-                          '${food.formattedServings} ${food.servingLabel}',
-                          '~${food.totalCalories} kcal',
-                          if (food.note != null && food.note!.isNotEmpty)
-                            food.note!,
-                        ].join(' · '),
-                        style:
-                            AppTypography.tabular(theme.textTheme.bodyMedium),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            food.foodName,
+                            style: theme.textTheme.titleSmall?.copyWith(
+                              color: scheme.onSurface,
+                            ),
+                          ),
+                          Text(
+                            [
+                              '${food.formattedServings} ${food.servingLabel}',
+                              if (food.note != null && food.note!.isNotEmpty)
+                                food.note!,
+                            ].join(' · '),
+                            style: theme.textTheme.bodySmall,
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      '~${food.totalCalories} kcal',
+                      style: AppTypography.tabular(
+                        theme.textTheme.labelLarge?.copyWith(
+                          color: scheme.primary,
+                        ),
                       ),
                     ),
                   ],
@@ -190,32 +216,58 @@ class RecordDetailPanel extends StatelessWidget {
             Text('Physical activity', style: theme.textTheme.titleSmall),
             const SizedBox(height: 8),
             for (final activity in r.activities)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 6),
+              Container(
+                margin: const EdgeInsets.only(bottom: 8),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                decoration: BoxDecoration(
+                  color: scheme.surfaceContainerHigh,
+                  borderRadius: BorderRadius.circular(14),
+                ),
                 child: Row(
                   children: [
-                    Icon(
-                      activity.type.icon,
-                      size: 18,
-                      color: scheme.primary,
+                    ExpressiveIconBadge(
+                      icon: activity.type.icon,
+                      size: 34,
+                      iconSize: 17,
+                      radius: 10,
+                      backgroundColor: scheme.secondaryContainer,
+                      foregroundColor: scheme.onSecondaryContainer,
                     ),
                     const SizedBox(width: 10),
                     Expanded(
-                      child: Text(
-                        [
-                          activity.type.label,
-                          UnitConverter.formatActivityDuration(
-                            activity.durationMinutes,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            activity.type.label,
+                            style: theme.textTheme.titleSmall?.copyWith(
+                              color: scheme.onSurface,
+                            ),
                           ),
-                          '~${activity.effectiveCaloriesBurned} kcal',
-                          if (activity.intensity != null)
-                            activity.intensity!.label,
-                          if (activity.note != null &&
-                              activity.note!.isNotEmpty)
-                            activity.note!,
-                        ].join(' · '),
-                        style:
-                            AppTypography.tabular(theme.textTheme.bodyMedium),
+                          Text(
+                            [
+                              UnitConverter.formatActivityDuration(
+                                activity.durationMinutes,
+                              ),
+                              if (activity.intensity != null)
+                                activity.intensity!.label,
+                              if (activity.note != null &&
+                                  activity.note!.isNotEmpty)
+                                activity.note!,
+                            ].join(' · '),
+                            style: theme.textTheme.bodySmall,
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      '~${activity.effectiveCaloriesBurned} kcal',
+                      style: AppTypography.tabular(
+                        theme.textTheme.labelLarge?.copyWith(
+                          color: scheme.primary,
+                        ),
                       ),
                     ),
                   ],
