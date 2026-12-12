@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_shapes.dart';
 import '../../core/theme/app_typography.dart';
+import '../../core/theme/section_colors.dart';
 
 /// Neutral, clearly visible non-medical notice displayed alongside all calorie
 /// intake and activity burn estimates.
@@ -76,6 +77,10 @@ class DailyEnergyEstimateCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final brightness = theme.brightness;
+    final foodTone = SectionColors.food(brightness);
+    final activityTone = SectionColors.activity(brightness);
+    final energyTone = SectionColors.energy(brightness);
     final netKcal = intakeKcal - burnedKcal;
     final netPrefix = netKcal > 0 ? '+' : '';
 
@@ -98,13 +103,13 @@ class DailyEnergyEstimateCard extends StatelessWidget {
                 width: 34,
                 height: 34,
                 decoration: BoxDecoration(
-                  color: scheme.secondaryContainer,
+                  color: energyTone.container,
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Icon(
                   Icons.balance_rounded,
                   size: 18,
-                  color: scheme.onSecondaryContainer,
+                  color: energyTone.onContainer,
                 ),
               ),
               const SizedBox(width: 10),
@@ -136,6 +141,8 @@ class DailyEnergyEstimateCard extends StatelessWidget {
                   label: 'Intake',
                   value: '~$intakeKcal',
                   unit: 'kcal',
+                  backgroundColor: foodTone.container.withValues(alpha: 0.65),
+                  accentColor: foodTone.onContainer,
                 ),
               ),
               const SizedBox(width: 8),
@@ -145,6 +152,9 @@ class DailyEnergyEstimateCard extends StatelessWidget {
                   label: 'Burned',
                   value: '~$burnedKcal',
                   unit: 'kcal',
+                  backgroundColor:
+                      activityTone.container.withValues(alpha: 0.65),
+                  accentColor: activityTone.onContainer,
                 ),
               ),
               const SizedBox(width: 8),
@@ -154,6 +164,8 @@ class DailyEnergyEstimateCard extends StatelessWidget {
                   label: 'Est. net',
                   value: '$netPrefix$netKcal',
                   unit: 'kcal',
+                  backgroundColor: scheme.surfaceContainerHigh,
+                  accentColor: scheme.onSurface,
                 ),
               ),
             ],
@@ -174,21 +186,24 @@ class _EnergyStatTile extends StatelessWidget {
     required this.label,
     required this.value,
     required this.unit,
+    required this.backgroundColor,
+    required this.accentColor,
   });
 
   final IconData icon;
   final String label;
   final String value;
   final String unit;
+  final Color backgroundColor;
+  final Color accentColor;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
       decoration: BoxDecoration(
-        color: scheme.surfaceContainerHigh,
+        color: backgroundColor,
         borderRadius: BorderRadius.circular(14),
       ),
       child: Column(
@@ -196,13 +211,13 @@ class _EnergyStatTile extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(icon, size: 14, color: scheme.primary),
+              Icon(icon, size: 14, color: accentColor),
               const SizedBox(width: 4),
               Expanded(
                 child: Text(
                   label,
                   style: theme.textTheme.labelSmall?.copyWith(
-                    color: scheme.onSurfaceVariant,
+                    color: accentColor.withValues(alpha: 0.85),
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -214,7 +229,7 @@ class _EnergyStatTile extends StatelessWidget {
           Text(
             value,
             style: AppTypography.tabular(
-              theme.textTheme.titleMedium?.copyWith(color: scheme.onSurface),
+              theme.textTheme.titleMedium?.copyWith(color: accentColor),
             ),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
@@ -222,7 +237,7 @@ class _EnergyStatTile extends StatelessWidget {
           Text(
             unit,
             style: theme.textTheme.labelSmall?.copyWith(
-              color: scheme.onSurfaceVariant,
+              color: accentColor.withValues(alpha: 0.78),
             ),
           ),
         ],

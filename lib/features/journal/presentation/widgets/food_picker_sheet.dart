@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/app_shapes.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/theme/section_colors.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../shared/models/food_item.dart';
 import '../../../../shared/widgets/empty_state_view.dart';
@@ -336,7 +337,7 @@ class _FoodPickerSheetState extends ConsumerState<FoodPickerSheet> {
 
   Widget _buildQuantityStep(BuildContext context) {
     final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
+    final foodTone = SectionColors.food(theme.brightness);
     final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
 
     final foodName = _pickedItem?.name ?? widget.initial!.foodName;
@@ -422,7 +423,7 @@ class _FoodPickerSheetState extends ConsumerState<FoodPickerSheet> {
                 width: double.infinity,
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: scheme.secondaryContainer.withValues(alpha: 0.65),
+                  color: foodTone.container.withValues(alpha: 0.72),
                   borderRadius: BorderRadius.circular(AppShapes.inputRadius),
                 ),
                 child: Row(
@@ -430,7 +431,7 @@ class _FoodPickerSheetState extends ConsumerState<FoodPickerSheet> {
                     Icon(
                       Icons.restaurant_menu_rounded,
                       size: 20,
-                      color: scheme.onSecondaryContainer,
+                      color: foodTone.onContainer,
                     ),
                     const SizedBox(width: 10),
                     Expanded(
@@ -438,7 +439,7 @@ class _FoodPickerSheetState extends ConsumerState<FoodPickerSheet> {
                         'Estimated intake: ~$_computedTotalCalories kcal',
                         style: AppTypography.tabular(
                           theme.textTheme.titleSmall?.copyWith(
-                            color: scheme.onSecondaryContainer,
+                            color: foodTone.onContainer,
                           ),
                         ),
                       ),
@@ -626,6 +627,7 @@ class _FoodPickerSheetState extends ConsumerState<FoodPickerSheet> {
                         );
                       }
                       final item = filtered[index];
+                      final foodTone = SectionColors.food(theme.brightness);
                       return Material(
                         color: scheme.surfaceContainerHigh,
                         borderRadius: BorderRadius.circular(16),
@@ -643,13 +645,13 @@ class _FoodPickerSheetState extends ConsumerState<FoodPickerSheet> {
                                   width: 38,
                                   height: 38,
                                   decoration: BoxDecoration(
-                                    color: scheme.secondaryContainer,
+                                    color: foodTone.container,
                                     borderRadius: BorderRadius.circular(12),
                                   ),
                                   child: Icon(
                                     item.category.icon,
                                     size: 19,
-                                    color: scheme.onSecondaryContainer,
+                                    color: foodTone.onContainer,
                                   ),
                                 ),
                                 const SizedBox(width: 12),
@@ -675,7 +677,7 @@ class _FoodPickerSheetState extends ConsumerState<FoodPickerSheet> {
                                   '~${item.caloriesPerServing} kcal',
                                   style: AppTypography.tabular(
                                     theme.textTheme.labelLarge?.copyWith(
-                                      color: scheme.primary,
+                                      color: foodTone.accent,
                                     ),
                                   ),
                                 ),

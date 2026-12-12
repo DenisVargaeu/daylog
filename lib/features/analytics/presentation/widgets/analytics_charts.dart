@@ -4,6 +4,7 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/theme/section_colors.dart';
 import '../../../../core/utils/unit_converter.dart';
 import '../../../../shared/models/mood_level.dart';
 import '../../../../shared/models/user_preferences.dart';
@@ -30,6 +31,7 @@ class SleepTrendChart extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final sleepTone = SectionColors.sleep(theme.brightness);
 
     if (snapshot.sleepDaysCount == 0) {
       return const _NoMetricDataCard(
@@ -62,6 +64,7 @@ class SleepTrendChart extends StatelessWidget {
             title: 'Sleep duration',
             subtitle:
                 'Based on ${snapshot.sleepDaysCount} recorded ${snapshot.sleepDaysCount == 1 ? 'day' : 'days'} · Unrecorded days left blank',
+            tone: sleepTone,
           ),
           const SizedBox(height: 12),
           Wrap(
@@ -72,8 +75,8 @@ class SleepTrendChart extends StatelessWidget {
                 icon: Icons.analytics_outlined,
                 label:
                     'Avg ${UnitConverter.formatSleepDuration(snapshot.avgSleepMinutes!)}',
-                backgroundColor: scheme.primaryContainer,
-                foregroundColor: scheme.onPrimaryContainer,
+                backgroundColor: sleepTone.container,
+                foregroundColor: sleepTone.onContainer,
               ),
               if (snapshot.minSleepMinutes != null &&
                   snapshot.maxSleepMinutes != null &&
@@ -187,21 +190,21 @@ class SleepTrendChart extends StatelessWidget {
                     spots: spots,
                     isCurved: true,
                     preventCurveOverShooting: true,
-                    color: scheme.primary,
+                    color: sleepTone.accent,
                     barWidth: 3,
                     isStrokeCapRound: true,
                     dotData: FlDotData(
                       show: true,
                       getDotPainter: (spot, _, __, ___) => FlDotCirclePainter(
                         radius: snapshot.buckets.length > 40 ? 2.5 : 4,
-                        color: scheme.primary,
+                        color: sleepTone.accent,
                         strokeWidth: 2,
                         strokeColor: scheme.surfaceContainerLow,
                       ),
                     ),
                     belowBarData: BarAreaData(
                       show: true,
-                      color: scheme.primary.withValues(alpha: 0.10),
+                      color: sleepTone.accent.withValues(alpha: 0.12),
                     ),
                   ),
                 ],
@@ -256,6 +259,7 @@ class ActivityTrendChart extends StatelessWidget {
             title: 'Physical activity',
             subtitle:
                 '${snapshot.activeDaysCount} active ${snapshot.activeDaysCount == 1 ? 'day' : 'days'} logged',
+            tone: SectionColors.activity(theme.brightness),
           ),
           const SizedBox(height: 12),
           Wrap(
@@ -266,8 +270,10 @@ class ActivityTrendChart extends StatelessWidget {
                 icon: Icons.timer_outlined,
                 label:
                     'Total ${UnitConverter.formatActivityDuration(snapshot.totalActivityMinutes)}',
-                backgroundColor: scheme.secondaryContainer,
-                foregroundColor: scheme.onSecondaryContainer,
+                backgroundColor:
+                    SectionColors.activity(theme.brightness).container,
+                foregroundColor:
+                    SectionColors.activity(theme.brightness).onContainer,
               ),
               if (snapshot.avgActiveDayMinutes != null)
                 MetricPill(
@@ -370,7 +376,8 @@ class ActivityTrendChart extends StatelessWidget {
                               BarChartRodData(
                                 toY: b.totalActivityMinutes!.toDouble(),
                                 width: barWidth,
-                                color: scheme.secondary,
+                                color: SectionColors.activity(theme.brightness)
+                                    .accent,
                                 borderRadius: const BorderRadius.vertical(
                                   top: Radius.circular(6),
                                 ),
@@ -666,6 +673,7 @@ class HydrationTrendChart extends StatelessWidget {
             title: 'Hydration',
             subtitle:
                 'Avg ${UnitConverter.formatHydration(snapshot.avgHydrationMl!, unit)} across ${snapshot.hydrationDaysCount} recorded ${snapshot.hydrationDaysCount == 1 ? 'day' : 'days'}',
+            tone: SectionColors.hydration(theme.brightness),
           ),
           const SizedBox(height: 18),
           SizedBox(
@@ -760,16 +768,22 @@ class HydrationTrendChart extends StatelessWidget {
                     spots: spots,
                     isCurved: true,
                     preventCurveOverShooting: true,
-                    color: scheme.primary,
+                    color: SectionColors.hydration(theme.brightness).accent,
                     barWidth: 2.8,
                     dotData: FlDotData(
                       show: true,
                       getDotPainter: (_, __, ___, ____) => FlDotCirclePainter(
                         radius: snapshot.buckets.length > 40 ? 2.5 : 3.5,
-                        color: scheme.primary,
+                        color: SectionColors.hydration(theme.brightness).accent,
                         strokeWidth: 1.5,
                         strokeColor: scheme.surfaceContainerLow,
                       ),
+                    ),
+                    belowBarData: BarAreaData(
+                      show: true,
+                      color: SectionColors.hydration(theme.brightness)
+                          .accent
+                          .withValues(alpha: 0.12),
                     ),
                   ),
                 ],
@@ -982,6 +996,7 @@ class EnergyEstimateChart extends StatelessWidget {
             subtitle: snapshot.range == AnalyticsRange.year
                 ? 'Monthly daily averages · Unrecorded months left blank'
                 : 'Intake vs. activity burn · Unrecorded days left blank',
+            tone: SectionColors.energy(theme.brightness),
           ),
           const SizedBox(height: 12),
           Wrap(
@@ -993,16 +1008,20 @@ class EnergyEstimateChart extends StatelessWidget {
                   icon: Icons.restaurant_rounded,
                   label:
                       'Avg intake ~${snapshot.avgFoodCalories} kcal (${snapshot.foodDaysCount}d)',
-                  backgroundColor: scheme.primaryContainer,
-                  foregroundColor: scheme.onPrimaryContainer,
+                  backgroundColor:
+                      SectionColors.food(theme.brightness).container,
+                  foregroundColor:
+                      SectionColors.food(theme.brightness).onContainer,
                 ),
               if (snapshot.avgBurnedCalories != null)
                 MetricPill(
                   icon: Icons.local_fire_department_outlined,
                   label:
                       'Avg burn ~${snapshot.avgBurnedCalories} kcal (${snapshot.burnedDaysCount}d)',
-                  backgroundColor: scheme.tertiaryContainer,
-                  foregroundColor: scheme.onTertiaryContainer,
+                  backgroundColor:
+                      SectionColors.activity(theme.brightness).container,
+                  foregroundColor:
+                      SectionColors.activity(theme.brightness).onContainer,
                 ),
               if (snapshot.foodDaysCount > 0 || snapshot.burnedDaysCount > 0)
                 MetricPill(
@@ -1015,9 +1034,15 @@ class EnergyEstimateChart extends StatelessWidget {
           const SizedBox(height: 12),
           Row(
             children: [
-              _LegendDot(color: scheme.primary, label: 'Intake (est.)'),
+              _LegendDot(
+                color: SectionColors.food(theme.brightness).accent,
+                label: 'Intake (est.)',
+              ),
               const SizedBox(width: 14),
-              _LegendDot(color: scheme.tertiary, label: 'Activity burn (est.)'),
+              _LegendDot(
+                color: SectionColors.activity(theme.brightness).accent,
+                label: 'Activity burn (est.)',
+              ),
             ],
           ),
           const SizedBox(height: 18),
@@ -1132,7 +1157,7 @@ class EnergyEstimateChart extends StatelessWidget {
                           toY: b.avgFoodCalories ?? 0,
                           width: rodWidth,
                           color: b.avgFoodCalories != null
-                              ? scheme.primary
+                              ? SectionColors.food(theme.brightness).accent
                               : Colors.transparent,
                           borderRadius: const BorderRadius.vertical(
                             top: Radius.circular(4),
@@ -1142,7 +1167,7 @@ class EnergyEstimateChart extends StatelessWidget {
                           toY: b.avgBurnedCalories ?? 0,
                           width: rodWidth,
                           color: b.avgBurnedCalories != null
-                              ? scheme.tertiary
+                              ? SectionColors.activity(theme.brightness).accent
                               : Colors.transparent,
                           borderRadius: const BorderRadius.vertical(
                             top: Radius.circular(4),
@@ -1192,11 +1217,13 @@ class _ChartHeader extends StatelessWidget {
     required this.icon,
     required this.title,
     required this.subtitle,
+    this.tone,
   });
 
   final IconData icon;
   final String title;
   final String subtitle;
+  final CategoryTone? tone;
 
   @override
   Widget build(BuildContext context) {
@@ -1209,10 +1236,14 @@ class _ChartHeader extends StatelessWidget {
           width: 36,
           height: 36,
           decoration: BoxDecoration(
-            color: scheme.surfaceContainerHigh,
+            color: tone?.container ?? scheme.surfaceContainerHigh,
             borderRadius: BorderRadius.circular(12),
           ),
-          child: Icon(icon, size: 19, color: scheme.primary),
+          child: Icon(
+            icon,
+            size: 19,
+            color: tone?.onContainer ?? scheme.primary,
+          ),
         ),
         const SizedBox(width: 12),
         Expanded(

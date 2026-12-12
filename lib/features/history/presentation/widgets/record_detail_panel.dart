@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_shapes.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/theme/section_colors.dart';
 import '../../../../core/utils/date_utils.dart';
 import '../../../../core/utils/unit_converter.dart';
 import '../../../../shared/models/daily_record.dart';
@@ -47,6 +48,13 @@ class RecordDetailPanel extends StatelessWidget {
     }
 
     final r = record!;
+    final brightness = theme.brightness;
+    final sleepTone = SectionColors.sleep(brightness);
+    final waterTone = SectionColors.hydration(brightness);
+    final foodTone = SectionColors.food(brightness);
+    final activityTone = SectionColors.activity(brightness);
+    final habitsTone = SectionColors.habits(brightness);
+    final bodyTone = SectionColors.body(brightness);
     final completedHabits = r.completedHabitIds
         .map((id) => habitsById[id])
         .whereType<HabitDefinition>()
@@ -108,11 +116,15 @@ class RecordDetailPanel extends StatelessWidget {
                   label: r.sleepQuality != null
                       ? '${UnitConverter.formatSleepDuration(r.sleepMinutes!)} · ${r.sleepQuality!.label}'
                       : 'Sleep ${UnitConverter.formatSleepDuration(r.sleepMinutes!)}',
+                  backgroundColor: sleepTone.container,
+                  foregroundColor: sleepTone.onContainer,
                 )
               else if (r.sleepQuality != null)
                 MetricPill(
                   icon: r.sleepQuality!.icon,
                   label: 'Sleep: ${r.sleepQuality!.label}',
+                  backgroundColor: sleepTone.container,
+                  foregroundColor: sleepTone.onContainer,
                 ),
               if (r.hydrationMl != null && r.hydrationMl! > 0)
                 MetricPill(
@@ -121,6 +133,8 @@ class RecordDetailPanel extends StatelessWidget {
                     r.hydrationMl!,
                     prefs.hydrationUnit,
                   ),
+                  backgroundColor: waterTone.container,
+                  foregroundColor: waterTone.onContainer,
                 ),
               if (r.weightKg != null)
                 MetricPill(
@@ -129,6 +143,8 @@ class RecordDetailPanel extends StatelessWidget {
                     r.weightKg!,
                     prefs.weightUnit,
                   ),
+                  backgroundColor: bodyTone.container,
+                  foregroundColor: bodyTone.onContainer,
                 ),
               if (r.heightCm != null)
                 MetricPill(
@@ -137,6 +153,8 @@ class RecordDetailPanel extends StatelessWidget {
                     r.heightCm!,
                     prefs.heightUnit,
                   ),
+                  backgroundColor: bodyTone.container,
+                  foregroundColor: bodyTone.onContainer,
                 ),
             ],
           ),
@@ -171,8 +189,8 @@ class RecordDetailPanel extends StatelessWidget {
                       size: 34,
                       iconSize: 17,
                       radius: 10,
-                      backgroundColor: scheme.secondaryContainer,
-                      foregroundColor: scheme.onSecondaryContainer,
+                      backgroundColor: foodTone.container,
+                      foregroundColor: foodTone.onContainer,
                     ),
                     const SizedBox(width: 10),
                     Expanded(
@@ -201,7 +219,7 @@ class RecordDetailPanel extends StatelessWidget {
                       '~${food.totalCalories} kcal',
                       style: AppTypography.tabular(
                         theme.textTheme.labelLarge?.copyWith(
-                          color: scheme.primary,
+                          color: foodTone.accent,
                         ),
                       ),
                     ),
@@ -231,8 +249,8 @@ class RecordDetailPanel extends StatelessWidget {
                       size: 34,
                       iconSize: 17,
                       radius: 10,
-                      backgroundColor: scheme.secondaryContainer,
-                      foregroundColor: scheme.onSecondaryContainer,
+                      backgroundColor: activityTone.container,
+                      foregroundColor: activityTone.onContainer,
                     ),
                     const SizedBox(width: 10),
                     Expanded(
@@ -266,7 +284,7 @@ class RecordDetailPanel extends StatelessWidget {
                       '~${activity.effectiveCaloriesBurned} kcal',
                       style: AppTypography.tabular(
                         theme.textTheme.labelLarge?.copyWith(
-                          color: scheme.primary,
+                          color: activityTone.accent,
                         ),
                       ),
                     ),
@@ -288,9 +306,8 @@ class RecordDetailPanel extends StatelessWidget {
                   MetricPill(
                     icon: habit.icon,
                     label: habit.name,
-                    backgroundColor:
-                        scheme.secondaryContainer.withValues(alpha: 0.7),
-                    foregroundColor: scheme.onSecondaryContainer,
+                    backgroundColor: habitsTone.container,
+                    foregroundColor: habitsTone.onContainer,
                   ),
               ],
             ),

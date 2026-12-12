@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_shapes.dart';
 import '../../../core/theme/app_typography.dart';
+import '../../../core/theme/section_colors.dart';
 import '../../../core/utils/unit_converter.dart';
 import '../../../shared/models/daily_record.dart';
 import '../../../shared/widgets/empty_state_view.dart';
@@ -174,15 +175,49 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
                     scrollDirection: Axis.horizontal,
                     children: [
                       for (final cat in _AnalyticsCategory.values)
-                        Padding(
-                          padding: const EdgeInsets.only(right: 8),
-                          child: ChoiceChip(
-                            selected: _category == cat,
-                            showCheckmark: false,
-                            avatar: Icon(cat.icon, size: 16),
-                            label: Text(cat.label),
-                            onSelected: (_) => setState(() => _category = cat),
-                          ),
+                        Builder(
+                          builder: (context) {
+                            final brightness = theme.brightness;
+                            final catTone = switch (cat) {
+                              _AnalyticsCategory.all => null,
+                              _AnalyticsCategory.sleep =>
+                                SectionColors.sleep(brightness),
+                              _AnalyticsCategory.energy =>
+                                SectionColors.activity(brightness),
+                              _AnalyticsCategory.mood =>
+                                SectionColors.mood(brightness),
+                              _AnalyticsCategory.habits =>
+                                SectionColors.habits(brightness),
+                            };
+                            final selected = _category == cat;
+                            return Padding(
+                              padding: const EdgeInsets.only(right: 8),
+                              child: ChoiceChip(
+                                selected: selected,
+                                showCheckmark: false,
+                                selectedColor: catTone?.container,
+                                avatar: Icon(
+                                  cat.icon,
+                                  size: 16,
+                                  color: selected
+                                      ? (catTone?.onContainer ??
+                                          scheme.onSecondaryContainer)
+                                      : (catTone?.accent ??
+                                          scheme.onSurfaceVariant),
+                                ),
+                                labelStyle:
+                                    theme.textTheme.labelLarge?.copyWith(
+                                  color: selected
+                                      ? (catTone?.onContainer ??
+                                          scheme.onSecondaryContainer)
+                                      : scheme.onSurface,
+                                ),
+                                label: Text(cat.label),
+                                onSelected: (_) =>
+                                    setState(() => _category = cat),
+                              ),
+                            );
+                          },
                         ),
                     ],
                   ),
@@ -251,7 +286,11 @@ class _AnalyticsSummaryStrip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final brightness = Theme.of(context).brightness;
+    final sleepTone = SectionColors.sleep(brightness);
+    final activityTone = SectionColors.activity(brightness);
+    final moodTone = SectionColors.mood(brightness);
+    final foodTone = SectionColors.food(brightness);
     return Column(
       children: [
         Row(
@@ -268,8 +307,8 @@ class _AnalyticsSummaryStrip extends StatelessWidget {
                 caption: snapshot.sleepDaysCount > 0
                     ? '${snapshot.sleepDaysCount}d logged'
                     : 'No data',
-                surfaceColor: scheme.primaryContainer.withValues(alpha: 0.72),
-                foregroundColor: scheme.onPrimaryContainer,
+                surfaceColor: sleepTone.container,
+                foregroundColor: sleepTone.onContainer,
               ),
             ),
             const SizedBox(width: 10),
@@ -285,8 +324,8 @@ class _AnalyticsSummaryStrip extends StatelessWidget {
                 caption: snapshot.activeDaysCount > 0
                     ? '${snapshot.activeDaysCount} active d'
                     : 'No data',
-                surfaceColor: scheme.secondaryContainer.withValues(alpha: 0.75),
-                foregroundColor: scheme.onSecondaryContainer,
+                surfaceColor: activityTone.container,
+                foregroundColor: activityTone.onContainer,
               ),
             ),
           ],
@@ -304,8 +343,8 @@ class _AnalyticsSummaryStrip extends StatelessWidget {
                 caption: snapshot.moodDaysCount > 0
                     ? '${snapshot.moodDaysCount}d logged'
                     : 'No data',
-                surfaceColor: scheme.tertiaryContainer.withValues(alpha: 0.75),
-                foregroundColor: scheme.onTertiaryContainer,
+                surfaceColor: moodTone.container,
+                foregroundColor: moodTone.onContainer,
               ),
             ),
             const SizedBox(width: 10),
@@ -321,8 +360,8 @@ class _AnalyticsSummaryStrip extends StatelessWidget {
                 caption: snapshot.avgFoodCalories != null
                     ? '${snapshot.foodDaysCount}d approx.'
                     : 'In period',
-                surfaceColor: scheme.surfaceContainerHigh,
-                foregroundColor: scheme.onSurface,
+                surfaceColor: foodTone.container,
+                foregroundColor: foodTone.onContainer,
               ),
             ),
           ],
@@ -413,6 +452,7 @@ class _HabitConsistencyCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final habitsTone = SectionColors.habits(theme.brightness);
 
     return ExpressiveSurface(
       padding: const EdgeInsets.all(20),
@@ -421,18 +461,10 @@ class _HabitConsistencyCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Container(
-                width: 36,
-                height: 36,
-                decoration: BoxDecoration(
-                  color: scheme.surfaceContainerHigh,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Icon(
-                  Icons.task_alt_rounded,
-                  size: 19,
-                  color: scheme.primary,
-                ),
+              ExpressiveIconBadge(
+                icon: Icons.task_alt_rounded,
+                backgroundColor: habitsTone.container,
+                foregroundColor: habitsTone.onContainer,
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -454,7 +486,7 @@ class _HabitConsistencyCard extends StatelessWidget {
           for (final stat in snapshot.habitStats) ...[
             Row(
               children: [
-                Icon(stat.habit.icon, size: 18, color: scheme.primary),
+                Icon(stat.habit.icon, size: 18, color: habitsTone.accent),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
@@ -478,6 +510,7 @@ class _HabitConsistencyCard extends StatelessWidget {
             ExpressiveWavyProgress(
               value: stat.rateOfRecordedDays.clamp(0.0, 1.0),
               height: 10,
+              activeColor: habitsTone.accent,
             ),
             const SizedBox(height: 14),
           ],

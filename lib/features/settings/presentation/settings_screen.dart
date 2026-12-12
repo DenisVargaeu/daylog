@@ -11,6 +11,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../core/database/database_provider.dart';
+import '../../../core/theme/section_colors.dart';
 import '../../../core/utils/date_utils.dart';
 import '../../../core/version/app_version.dart';
 import '../../../shared/models/user_preferences.dart';
@@ -465,8 +466,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               ExpressiveGroup(
                 children: [
                   ListTile(
-                    leading: const ExpressiveIconBadge(
+                    leading: ExpressiveIconBadge(
                       icon: Icons.task_alt_rounded,
+                      backgroundColor:
+                          SectionColors.habits(theme.brightness).container,
+                      foregroundColor:
+                          SectionColors.habits(theme.brightness).onContainer,
                     ),
                     title: const Text('Manage daily habits'),
                     subtitle: const Text('Create, rename, or archive habits'),
@@ -474,8 +479,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     onTap: () => HabitsManagementSheet.show(context),
                   ),
                   ListTile(
-                    leading: const ExpressiveIconBadge(
+                    leading: ExpressiveIconBadge(
                       icon: Icons.restaurant_rounded,
+                      backgroundColor:
+                          SectionColors.food(theme.brightness).container,
+                      foregroundColor:
+                          SectionColors.food(theme.brightness).onContainer,
                     ),
                     title: const Text('Food & snack database'),
                     subtitle: const Text(

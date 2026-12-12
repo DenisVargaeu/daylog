@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/app_typography.dart';
+import '../../../core/theme/section_colors.dart';
 import '../../../core/utils/date_utils.dart';
 import '../../../core/utils/unit_converter.dart';
 import '../../../core/utils/validators.dart';
@@ -506,6 +507,15 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
     final latestHeightAsync = ref.watch(latestHeightProvider);
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final brightness = theme.brightness;
+    final moodTone = SectionColors.mood(brightness);
+    final sleepTone = SectionColors.sleep(brightness);
+    final waterTone = SectionColors.hydration(brightness);
+    final foodTone = SectionColors.food(brightness);
+    final activityTone = SectionColors.activity(brightness);
+    final habitsTone = SectionColors.habits(brightness);
+    final bodyTone = SectionColors.body(brightness);
+    final notesTone = SectionColors.notes(brightness);
     final isToday = DaylogDateUtils.isToday(_selectedDate);
     final totalFoodKcal =
         _foodLogs.fold(0, (sum, item) => sum + item.totalCalories);
@@ -638,18 +648,46 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                       scrollDirection: Axis.horizontal,
                       children: [
                         for (final tab in _JournalFocusTab.values)
-                          Padding(
-                            padding: const EdgeInsets.only(right: 8),
-                            child: ChoiceChip(
-                              selected: _focusTab == tab,
-                              showCheckmark: false,
-                              avatar: Icon(tab.icon, size: 16),
-                              label: Text(tab.label),
-                              onSelected: (_) {
-                                HapticFeedback.selectionClick();
-                                setState(() => _focusTab = tab);
-                              },
-                            ),
+                          Builder(
+                            builder: (context) {
+                              final tabTone = switch (tab) {
+                                _JournalFocusTab.all => null,
+                                _JournalFocusTab.checkin => waterTone,
+                                _JournalFocusTab.food => foodTone,
+                                _JournalFocusTab.activity => activityTone,
+                                _JournalFocusTab.more => habitsTone,
+                              };
+                              final selected = _focusTab == tab;
+                              return Padding(
+                                padding: const EdgeInsets.only(right: 8),
+                                child: ChoiceChip(
+                                  selected: selected,
+                                  showCheckmark: false,
+                                  selectedColor: tabTone?.container,
+                                  avatar: Icon(
+                                    tab.icon,
+                                    size: 16,
+                                    color: selected
+                                        ? (tabTone?.onContainer ??
+                                            scheme.onSecondaryContainer)
+                                        : (tabTone?.accent ??
+                                            scheme.onSurfaceVariant),
+                                  ),
+                                  labelStyle:
+                                      theme.textTheme.labelLarge?.copyWith(
+                                    color: selected
+                                        ? (tabTone?.onContainer ??
+                                            scheme.onSecondaryContainer)
+                                        : scheme.onSurface,
+                                  ),
+                                  label: Text(tab.label),
+                                  onSelected: (_) {
+                                    HapticFeedback.selectionClick();
+                                    setState(() => _focusTab = tab);
+                                  },
+                                ),
+                              );
+                            },
                           ),
                       ],
                     ),
@@ -666,7 +704,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                               label: _mood!.label,
                               backgroundColor: _mood!
                                   .accentColor(scheme)
-                                  .withValues(alpha: 0.14),
+                                  .withValues(alpha: 0.16),
                               foregroundColor: _mood!.accentColor(scheme),
                             ),
                             const SizedBox(width: 8),
@@ -677,6 +715,8 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                               label: UnitConverter.formatSleepDuration(
                                 _sleepMinutes!,
                               ),
+                              backgroundColor: sleepTone.container,
+                              foregroundColor: sleepTone.onContainer,
                             ),
                             const SizedBox(width: 8),
                           ],
@@ -685,6 +725,8 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                               icon: Icons.water_drop_rounded,
                               label:
                                   '$hydrationText ${prefs.hydrationUnit.symbol}',
+                              backgroundColor: waterTone.container,
+                              foregroundColor: waterTone.onContainer,
                             ),
                             const SizedBox(width: 8),
                           ],
@@ -692,6 +734,8 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                             MetricPill(
                               icon: Icons.restaurant_rounded,
                               label: '~$totalFoodKcal kcal in',
+                              backgroundColor: foodTone.container,
+                              foregroundColor: foodTone.onContainer,
                             ),
                             const SizedBox(width: 8),
                           ],
@@ -700,6 +744,8 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                               icon: Icons.directions_walk_rounded,
                               label:
                                   '${UnitConverter.formatActivityDuration(totalActivityMins)} · ~$totalBurnKcal kcal',
+                              backgroundColor: activityTone.container,
+                              foregroundColor: activityTone.onContainer,
                             ),
                             const SizedBox(width: 8),
                           ],
@@ -708,6 +754,8 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                               icon: Icons.task_alt_rounded,
                               label:
                                   '${_completedHabitIds.length} ${_completedHabitIds.length == 1 ? 'habit' : 'habits'}',
+                              backgroundColor: habitsTone.container,
+                              foregroundColor: habitsTone.onContainer,
                             ),
                         ],
                       ),
@@ -728,8 +776,10 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                         children: [
                           Row(
                             children: [
-                              const ExpressiveIconBadge(
+                              ExpressiveIconBadge(
                                 icon: Icons.mood_rounded,
+                                backgroundColor: moodTone.container,
+                                foregroundColor: moodTone.onContainer,
                               ),
                               const SizedBox(width: 12),
                               Expanded(
@@ -816,8 +866,10 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                         children: [
                           Row(
                             children: [
-                              const ExpressiveIconBadge(
+                              ExpressiveIconBadge(
                                 icon: Icons.water_drop_rounded,
+                                backgroundColor: waterTone.container,
+                                foregroundColor: waterTone.onContainer,
                               ),
                               const SizedBox(width: 12),
                               Expanded(
@@ -835,7 +887,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                       style: AppTypography.tabular(
                                         theme.textTheme.bodySmall?.copyWith(
                                           color: hydrationText.isNotEmpty
-                                              ? scheme.primary
+                                              ? waterTone.accent
                                               : scheme.onSurfaceVariant,
                                         ),
                                       ),
@@ -880,22 +932,49 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                             children: prefs.hydrationUnit == HydrationUnit.ml
                                 ? [
                                     ActionChip(
-                                      avatar: const Icon(Icons.add_rounded,
-                                          size: 16),
+                                      backgroundColor: waterTone.container,
+                                      side: BorderSide.none,
+                                      avatar: Icon(
+                                        Icons.add_rounded,
+                                        size: 16,
+                                        color: waterTone.onContainer,
+                                      ),
+                                      labelStyle:
+                                          theme.textTheme.labelLarge?.copyWith(
+                                        color: waterTone.onContainer,
+                                      ),
                                       label: const Text('250 ml'),
                                       onPressed: () => _incrementHydration(
                                           250, prefs.hydrationUnit),
                                     ),
                                     ActionChip(
-                                      avatar: const Icon(Icons.add_rounded,
-                                          size: 16),
+                                      backgroundColor: waterTone.container,
+                                      side: BorderSide.none,
+                                      avatar: Icon(
+                                        Icons.add_rounded,
+                                        size: 16,
+                                        color: waterTone.onContainer,
+                                      ),
+                                      labelStyle:
+                                          theme.textTheme.labelLarge?.copyWith(
+                                        color: waterTone.onContainer,
+                                      ),
                                       label: const Text('500 ml'),
                                       onPressed: () => _incrementHydration(
                                           500, prefs.hydrationUnit),
                                     ),
                                     ActionChip(
-                                      avatar: const Icon(Icons.add_rounded,
-                                          size: 16),
+                                      backgroundColor: waterTone.container,
+                                      side: BorderSide.none,
+                                      avatar: Icon(
+                                        Icons.add_rounded,
+                                        size: 16,
+                                        color: waterTone.onContainer,
+                                      ),
+                                      labelStyle:
+                                          theme.textTheme.labelLarge?.copyWith(
+                                        color: waterTone.onContainer,
+                                      ),
                                       label: const Text('750 ml'),
                                       onPressed: () => _incrementHydration(
                                           750, prefs.hydrationUnit),
@@ -903,8 +982,17 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                   ]
                                 : [
                                     ActionChip(
-                                      avatar: const Icon(Icons.add_rounded,
-                                          size: 16),
+                                      backgroundColor: waterTone.container,
+                                      side: BorderSide.none,
+                                      avatar: Icon(
+                                        Icons.add_rounded,
+                                        size: 16,
+                                        color: waterTone.onContainer,
+                                      ),
+                                      labelStyle:
+                                          theme.textTheme.labelLarge?.copyWith(
+                                        color: waterTone.onContainer,
+                                      ),
                                       label: const Text('8 fl oz'),
                                       onPressed: () => _incrementHydration(
                                         UnitConverter.flOzToMl(8),
@@ -912,8 +1000,17 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                       ),
                                     ),
                                     ActionChip(
-                                      avatar: const Icon(Icons.add_rounded,
-                                          size: 16),
+                                      backgroundColor: waterTone.container,
+                                      side: BorderSide.none,
+                                      avatar: Icon(
+                                        Icons.add_rounded,
+                                        size: 16,
+                                        color: waterTone.onContainer,
+                                      ),
+                                      labelStyle:
+                                          theme.textTheme.labelLarge?.copyWith(
+                                        color: waterTone.onContainer,
+                                      ),
                                       label: const Text('16 fl oz'),
                                       onPressed: () => _incrementHydration(
                                         UnitConverter.flOzToMl(16),
@@ -943,8 +1040,10 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                         children: [
                           Row(
                             children: [
-                              const ExpressiveIconBadge(
+                              ExpressiveIconBadge(
                                 icon: Icons.restaurant_rounded,
+                                backgroundColor: foodTone.container,
+                                foregroundColor: foodTone.onContainer,
                               ),
                               const SizedBox(width: 12),
                               Expanded(
@@ -962,7 +1061,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                       style: AppTypography.tabular(
                                         theme.textTheme.bodySmall?.copyWith(
                                           color: _foodLogs.isNotEmpty
-                                              ? scheme.primary
+                                              ? foodTone.accent
                                               : scheme.onSurfaceVariant,
                                         ),
                                       ),
@@ -971,6 +1070,10 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                 ),
                               ),
                               FilledButton.tonalIcon(
+                                style: FilledButton.styleFrom(
+                                  backgroundColor: foodTone.container,
+                                  foregroundColor: foodTone.onContainer,
+                                ),
                                 onPressed: () => _addOrEditFoodLog(),
                                 icon: const Icon(Icons.add_rounded, size: 18),
                                 label: const Text('Add'),
@@ -1010,8 +1113,10 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                         children: [
                           Row(
                             children: [
-                              const ExpressiveIconBadge(
+                              ExpressiveIconBadge(
                                 icon: Icons.directions_walk_rounded,
+                                backgroundColor: activityTone.container,
+                                foregroundColor: activityTone.onContainer,
                               ),
                               const SizedBox(width: 12),
                               Expanded(
@@ -1029,7 +1134,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                       style: AppTypography.tabular(
                                         theme.textTheme.bodySmall?.copyWith(
                                           color: _activities.isNotEmpty
-                                              ? scheme.primary
+                                              ? activityTone.accent
                                               : scheme.onSurfaceVariant,
                                         ),
                                       ),
@@ -1038,6 +1143,10 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                 ),
                               ),
                               FilledButton.tonalIcon(
+                                style: FilledButton.styleFrom(
+                                  backgroundColor: activityTone.container,
+                                  foregroundColor: activityTone.onContainer,
+                                ),
                                 onPressed: () => _addOrEditActivity(),
                                 icon: const Icon(Icons.add_rounded, size: 18),
                                 label: const Text('Add'),
@@ -1089,8 +1198,10 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                         children: [
                           Row(
                             children: [
-                              const ExpressiveIconBadge(
+                              ExpressiveIconBadge(
                                 icon: Icons.task_alt_rounded,
+                                backgroundColor: habitsTone.container,
+                                foregroundColor: habitsTone.onContainer,
                               ),
                               const SizedBox(width: 12),
                               Expanded(
@@ -1108,7 +1219,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                       style:
                                           theme.textTheme.bodySmall?.copyWith(
                                         color: _completedHabitIds.isNotEmpty
-                                            ? scheme.primary
+                                            ? habitsTone.accent
                                             : scheme.onSurfaceVariant,
                                       ),
                                     ),
@@ -1141,13 +1252,22 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                     FilterChip(
                                       selected:
                                           _completedHabitIds.contains(habit.id),
+                                      selectedColor: habitsTone.container,
+                                      checkmarkColor: habitsTone.onContainer,
                                       avatar: Icon(
                                         habit.icon,
                                         size: 18,
                                         color: _completedHabitIds
                                                 .contains(habit.id)
-                                            ? scheme.onSecondaryContainer
-                                            : scheme.onSurfaceVariant,
+                                            ? habitsTone.onContainer
+                                            : habitsTone.accent,
+                                      ),
+                                      labelStyle:
+                                          theme.textTheme.labelLarge?.copyWith(
+                                        color: _completedHabitIds
+                                                .contains(habit.id)
+                                            ? habitsTone.onContainer
+                                            : scheme.onSurface,
                                       ),
                                       label: Text(habit.name),
                                       onSelected: (selected) {
@@ -1186,8 +1306,10 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                               padding: const EdgeInsets.symmetric(vertical: 2),
                               child: Row(
                                 children: [
-                                  const ExpressiveIconBadge(
+                                  ExpressiveIconBadge(
                                     icon: Icons.straighten_rounded,
+                                    backgroundColor: bodyTone.container,
+                                    foregroundColor: bodyTone.onContainer,
                                   ),
                                   const SizedBox(width: 12),
                                   Expanded(
@@ -1340,8 +1462,10 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                         children: [
                           Row(
                             children: [
-                              const ExpressiveIconBadge(
+                              ExpressiveIconBadge(
                                 icon: Icons.notes_rounded,
+                                backgroundColor: notesTone.container,
+                                foregroundColor: notesTone.onContainer,
                               ),
                               const SizedBox(width: 12),
                               Expanded(
@@ -1522,13 +1646,13 @@ class _ActivityTile extends StatelessWidget {
                 width: 38,
                 height: 38,
                 decoration: BoxDecoration(
-                  color: scheme.secondaryContainer,
+                  color: SectionColors.activity(theme.brightness).container,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Icon(
                   item.type.icon,
                   size: 20,
-                  color: scheme.onSecondaryContainer,
+                  color: SectionColors.activity(theme.brightness).onContainer,
                 ),
               ),
               const SizedBox(width: 12),
@@ -1598,13 +1722,13 @@ class _FoodLogTile extends StatelessWidget {
                 width: 38,
                 height: 38,
                 decoration: BoxDecoration(
-                  color: scheme.secondaryContainer,
+                  color: SectionColors.food(theme.brightness).container,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Icon(
                   Icons.restaurant_menu_rounded,
                   size: 19,
-                  color: scheme.onSecondaryContainer,
+                  color: SectionColors.food(theme.brightness).onContainer,
                 ),
               ),
               const SizedBox(width: 12),

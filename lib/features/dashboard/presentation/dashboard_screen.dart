@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 
 import '../../../core/theme/app_shapes.dart';
 import '../../../core/theme/app_typography.dart';
+import '../../../core/theme/section_colors.dart';
 import '../../../core/utils/date_utils.dart';
 import '../../../core/utils/unit_converter.dart';
 import '../../../shared/models/daily_record.dart';
@@ -432,25 +433,28 @@ class _QuickActionsRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final brightness = Theme.of(context).brightness;
+    final waterTone = SectionColors.hydration(brightness);
+    final foodTone = SectionColors.food(brightness);
+    final activityTone = SectionColors.activity(brightness);
     return Row(
       children: [
         Expanded(
           child: _QuickActionChipTile(
-            icon: Icons.water_drop_outlined,
+            icon: Icons.water_drop_rounded,
             label: waterLabel,
-            tint: scheme.secondaryContainer,
-            foreground: scheme.onSecondaryContainer,
+            tint: waterTone.container,
+            foreground: waterTone.onContainer,
             onTap: onQuickWater,
           ),
         ),
         const SizedBox(width: 8),
         Expanded(
           child: _QuickActionChipTile(
-            icon: Icons.restaurant_outlined,
+            icon: Icons.restaurant_rounded,
             label: '+ Food',
-            tint: scheme.tertiaryContainer,
-            foreground: scheme.onTertiaryContainer,
+            tint: foodTone.container,
+            foreground: foodTone.onContainer,
             onTap: onQuickFood,
           ),
         ),
@@ -459,8 +463,8 @@ class _QuickActionsRow extends StatelessWidget {
           child: _QuickActionChipTile(
             icon: Icons.directions_walk_rounded,
             label: '+ Activity',
-            tint: scheme.surfaceContainerHigh,
-            foreground: scheme.onSurface,
+            tint: activityTone.container,
+            foreground: activityTone.onContainer,
             onTap: onQuickActivity,
           ),
         ),
@@ -532,7 +536,14 @@ class _TodayBentoGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final brightness = theme.brightness;
+    final moodTone = SectionColors.mood(brightness);
+    final sleepTone = SectionColors.sleep(brightness);
+    final waterTone = SectionColors.hydration(brightness);
+    final foodTone = SectionColors.food(brightness);
+    final activityTone = SectionColors.activity(brightness);
     final energyText = record.foodLogs.isNotEmpty
         ? '~${record.totalFoodCalories} kcal in'
         : (record.totalActivityMinutes > 0
@@ -554,7 +565,11 @@ class _TodayBentoGrid extends StatelessWidget {
                 label: 'Mood',
                 value: record.mood?.label ?? 'Not set',
                 subtitle: record.mood != null ? 'Recorded today' : 'Tap to log',
-                accent: record.mood?.accentColor(scheme),
+                badgeBg: record.mood != null
+                    ? record.mood!.accentColor(scheme).withValues(alpha: 0.16)
+                    : moodTone.container,
+                badgeFg:
+                    record.mood?.accentColor(scheme) ?? moodTone.onContainer,
                 onTap: onOpenJournal,
               ),
             ),
@@ -567,6 +582,8 @@ class _TodayBentoGrid extends StatelessWidget {
                     ? UnitConverter.formatSleepDuration(record.sleepMinutes!)
                     : 'Not set',
                 subtitle: record.sleepQuality?.label ?? 'Duration & quality',
+                badgeBg: sleepTone.container,
+                badgeFg: sleepTone.onContainer,
                 onTap: onOpenJournal,
               ),
             ),
@@ -586,16 +603,26 @@ class _TodayBentoGrid extends StatelessWidget {
                       )
                     : 'Not set',
                 subtitle: 'Water logged',
+                badgeBg: waterTone.container,
+                badgeFg: waterTone.onContainer,
                 onTap: onOpenJournal,
               ),
             ),
             const SizedBox(width: 10),
             Expanded(
               child: _BentoTile(
-                icon: Icons.balance_rounded,
+                icon: record.foodLogs.isNotEmpty
+                    ? Icons.restaurant_rounded
+                    : Icons.directions_walk_rounded,
                 label: 'Energy (est.)',
                 value: energyText,
                 subtitle: energySub,
+                badgeBg: record.foodLogs.isNotEmpty
+                    ? foodTone.container
+                    : activityTone.container,
+                badgeFg: record.foodLogs.isNotEmpty
+                    ? foodTone.onContainer
+                    : activityTone.onContainer,
                 onTap: onOpenJournal,
               ),
             ),
@@ -613,7 +640,8 @@ class _BentoTile extends StatelessWidget {
     required this.value,
     required this.subtitle,
     required this.onTap,
-    this.accent,
+    required this.badgeBg,
+    required this.badgeFg,
   });
 
   final IconData icon;
@@ -621,13 +649,13 @@ class _BentoTile extends StatelessWidget {
   final String value;
   final String subtitle;
   final VoidCallback onTap;
-  final Color? accent;
+  final Color badgeBg;
+  final Color badgeFg;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final tint = accent ?? scheme.primary;
 
     return ExpressiveSurface(
       padding: const EdgeInsets.all(14),
@@ -643,8 +671,8 @@ class _BentoTile extends StatelessWidget {
                 size: 32,
                 iconSize: 17,
                 radius: 10,
-                backgroundColor: tint.withValues(alpha: 0.14),
-                foregroundColor: tint,
+                backgroundColor: badgeBg,
+                foregroundColor: badgeFg,
               ),
               const SizedBox(width: 8),
               Expanded(
@@ -760,6 +788,7 @@ class _WeeklyRhythmCard extends StatelessWidget {
               Expanded(
                 child: _OverviewMetric(
                   icon: Icons.bedtime_rounded,
+                  iconColor: SectionColors.sleep(theme.brightness).accent,
                   value: summary.last7DaysAvgSleepMinutes != null
                       ? UnitConverter.formatSleepDuration(
                           summary.last7DaysAvgSleepMinutes!,
@@ -774,6 +803,7 @@ class _WeeklyRhythmCard extends StatelessWidget {
               Expanded(
                 child: _OverviewMetric(
                   icon: Icons.directions_walk_rounded,
+                  iconColor: SectionColors.activity(theme.brightness).accent,
                   value: summary.last7DaysTotalActivityMinutes > 0
                       ? UnitConverter.formatActivityDuration(
                           summary.last7DaysTotalActivityMinutes,
@@ -872,11 +902,13 @@ class _DayPill extends StatelessWidget {
 class _OverviewMetric extends StatelessWidget {
   const _OverviewMetric({
     required this.icon,
+    required this.iconColor,
     required this.value,
     required this.label,
   });
 
   final IconData icon;
+  final Color iconColor;
   final String value;
   final String label;
 
@@ -892,7 +924,7 @@ class _OverviewMetric extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Icon(icon, size: 18, color: scheme.primary),
+          Icon(icon, size: 18, color: iconColor),
           const SizedBox(width: 10),
           Expanded(
             child: Column(
@@ -1008,20 +1040,27 @@ class _RecentEntryRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final brightness = theme.brightness;
 
-    final chips = <(IconData, String)>[
+    final chips = <(IconData, String, Color)>[
       if (record.sleepMinutes != null)
         (
           Icons.bedtime_rounded,
           UnitConverter.formatSleepDuration(record.sleepMinutes!),
+          SectionColors.sleep(brightness).accent,
         ),
       if (record.totalActivityMinutes > 0)
         (
           Icons.directions_walk_rounded,
           UnitConverter.formatActivityDuration(record.totalActivityMinutes),
+          SectionColors.activity(brightness).accent,
         ),
       if (record.foodLogs.isNotEmpty)
-        (Icons.restaurant_rounded, '~${record.totalFoodCalories} kcal'),
+        (
+          Icons.restaurant_rounded,
+          '~${record.totalFoodCalories} kcal',
+          SectionColors.food(brightness).accent,
+        ),
       if (record.hydrationMl != null && record.hydrationMl! > 0)
         (
           Icons.water_drop_rounded,
@@ -1029,11 +1068,13 @@ class _RecentEntryRow extends StatelessWidget {
             record.hydrationMl!,
             prefs.hydrationUnit,
           ),
+          SectionColors.hydration(brightness).accent,
         ),
       if (record.completedHabitIds.isNotEmpty)
         (
           Icons.task_alt_rounded,
           '${record.completedHabitIds.length} ${record.completedHabitIds.length == 1 ? 'habit' : 'habits'}',
+          SectionColors.habits(brightness).accent,
         ),
     ];
 
@@ -1110,7 +1151,7 @@ class _RecentEntryRow extends StatelessWidget {
                               Icon(
                                 chip.$1,
                                 size: 13,
-                                color: scheme.onSurfaceVariant,
+                                color: chip.$3,
                               ),
                               const SizedBox(width: 4),
                               Text(

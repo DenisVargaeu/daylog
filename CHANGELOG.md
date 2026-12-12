@@ -4,6 +4,19 @@ All notable changes to **Daylog** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0] - 2026-12-12
+
+### Added
+- **Distinct Semantic Category Colors (`SectionColors`)**: Every journal category now has its own harmonious light/dark Material 3 Expressive color identity across Daily Journal, Home, History, Analytics, and Settings:
+  - **Hydration / Water** — Ocean Blue
+  - **Physical Activity / Sport** — Emerald Green
+  - **Food & Snacks** — Warm Terracotta Orange
+  - **Sleep** — Calm Indigo
+  - **Mood** — Warm Amber (plus per-mood accents)
+  - **Daily Habits** — Crisp Teal
+  - **Body Measurements** — Neutral Slate
+  - **Personal Notes** — Soft Rose
+
 ## [1.3.0] - 2026-12-12
 
 ### Added

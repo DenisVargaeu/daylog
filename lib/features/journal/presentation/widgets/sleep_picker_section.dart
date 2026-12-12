@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_shapes.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/theme/section_colors.dart';
 import '../../../../core/utils/unit_converter.dart';
 import '../../../../shared/models/sleep_quality.dart';
 import '../../../../shared/widgets/expressive_section.dart';
@@ -31,6 +32,7 @@ class SleepSectionEditor extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final sleepTone = SectionColors.sleep(theme.brightness);
     final hasDuration = sleepMinutes != null;
 
     final sleepSummary = hasDuration
@@ -48,7 +50,11 @@ class SleepSectionEditor extends StatelessWidget {
         children: [
           Row(
             children: [
-              const ExpressiveIconBadge(icon: Icons.bedtime_rounded),
+              ExpressiveIconBadge(
+                icon: Icons.bedtime_rounded,
+                backgroundColor: sleepTone.container,
+                foregroundColor: sleepTone.onContainer,
+              ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -60,7 +66,7 @@ class SleepSectionEditor extends StatelessWidget {
                       style: AppTypography.tabular(
                         theme.textTheme.bodySmall?.copyWith(
                           color: hasDuration || sleepQuality != null
-                              ? scheme.primary
+                              ? sleepTone.accent
                               : scheme.onSurfaceVariant,
                         ),
                       ),
@@ -88,6 +94,10 @@ class SleepSectionEditor extends StatelessWidget {
                   ),
                 ),
                 FilledButton.tonalIcon(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: sleepTone.container,
+                    foregroundColor: sleepTone.onContainer,
+                  ),
                   onPressed: () => onSleepMinutesChanged(450),
                   icon: const Icon(Icons.add_rounded, size: 18),
                   label: const Text('Log duration'),
@@ -99,6 +109,10 @@ class SleepSectionEditor extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 IconButton.filledTonal(
+                  style: IconButton.styleFrom(
+                    backgroundColor: sleepTone.container,
+                    foregroundColor: sleepTone.onContainer,
+                  ),
                   onPressed: () => _adjustMinutes(-15),
                   tooltip: 'Decrease by 15 minutes',
                   icon: const Icon(Icons.remove_rounded),
@@ -109,7 +123,7 @@ class SleepSectionEditor extends StatelessWidget {
                       UnitConverter.formatSleepDuration(sleepMinutes!),
                       style: AppTypography.tabular(
                         theme.textTheme.displaySmall?.copyWith(
-                          color: scheme.primary,
+                          color: sleepTone.accent,
                         ),
                       ),
                     ),
@@ -120,6 +134,10 @@ class SleepSectionEditor extends StatelessWidget {
                   ],
                 ),
                 IconButton.filledTonal(
+                  style: IconButton.styleFrom(
+                    backgroundColor: sleepTone.container,
+                    foregroundColor: sleepTone.onContainer,
+                  ),
                   onPressed: () => _adjustMinutes(15),
                   tooltip: 'Increase by 15 minutes',
                   icon: const Icon(Icons.add_rounded),
@@ -130,6 +148,10 @@ class SleepSectionEditor extends StatelessWidget {
             SliderTheme(
               data: SliderTheme.of(context).copyWith(
                 trackHeight: 8,
+                activeTrackColor: sleepTone.accent,
+                thumbColor: sleepTone.accent,
+                overlayColor: sleepTone.accent.withValues(alpha: 0.14),
+                valueIndicatorColor: sleepTone.accent,
                 thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 11),
               ),
               child: Slider(
@@ -149,6 +171,12 @@ class SleepSectionEditor extends StatelessWidget {
                   ChoiceChip(
                     selected: sleepMinutes == preset,
                     showCheckmark: false,
+                    selectedColor: sleepTone.container,
+                    labelStyle: theme.textTheme.labelLarge?.copyWith(
+                      color: sleepMinutes == preset
+                          ? sleepTone.onContainer
+                          : scheme.onSurface,
+                    ),
                     label: Text(UnitConverter.formatSleepDuration(preset)),
                     onSelected: (_) => onSleepMinutesChanged(preset),
                   ),
@@ -200,14 +228,16 @@ class _QualityOption extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final sleepTone = SectionColors.sleep(theme.brightness);
 
     return AnimatedContainer(
       duration: const Duration(milliseconds: 180),
       curve: Curves.easeOutCubic,
       decoration: BoxDecoration(
-        color:
-            selected ? scheme.secondaryContainer : scheme.surfaceContainerHigh,
+        color: selected ? sleepTone.container : scheme.surfaceContainerHigh,
         borderRadius: BorderRadius.circular(AppShapes.chipRadius),
+        border:
+            selected ? Border.all(color: sleepTone.accent, width: 1.5) : null,
       ),
       child: InkWell(
         onTap: onTap,
@@ -220,16 +250,15 @@ class _QualityOption extends StatelessWidget {
               Icon(
                 quality.icon,
                 size: 20,
-                color: selected
-                    ? scheme.onSecondaryContainer
-                    : scheme.onSurfaceVariant,
+                color:
+                    selected ? sleepTone.onContainer : scheme.onSurfaceVariant,
               ),
               const SizedBox(height: 4),
               Text(
                 quality.label,
                 style: theme.textTheme.labelSmall?.copyWith(
                   color: selected
-                      ? scheme.onSecondaryContainer
+                      ? sleepTone.onContainer
                       : scheme.onSurfaceVariant,
                 ),
                 maxLines: 1,

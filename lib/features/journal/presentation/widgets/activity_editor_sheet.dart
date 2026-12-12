@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../../../core/theme/app_shapes.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/theme/section_colors.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../shared/models/activity_type.dart';
 import '../../../../shared/models/daily_record.dart';
@@ -90,6 +91,7 @@ class _ActivityEditorSheetState extends State<ActivityEditorSheet> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final activityTone = SectionColors.activity(theme.brightness);
     final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
     final autoEstimate = _autoEstimatedCalories;
 
@@ -182,7 +184,7 @@ class _ActivityEditorSheetState extends State<ActivityEditorSheet> {
                 width: double.infinity,
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: scheme.surfaceContainerHigh,
+                  color: activityTone.container.withValues(alpha: 0.65),
                   borderRadius: BorderRadius.circular(AppShapes.inputRadius),
                 ),
                 child: Column(
@@ -193,7 +195,7 @@ class _ActivityEditorSheetState extends State<ActivityEditorSheet> {
                         Icon(
                           Icons.local_fire_department_outlined,
                           size: 18,
-                          color: scheme.primary,
+                          color: activityTone.onContainer,
                         ),
                         const SizedBox(width: 8),
                         Expanded(
@@ -201,7 +203,7 @@ class _ActivityEditorSheetState extends State<ActivityEditorSheet> {
                             'Estimated burn: ~$autoEstimate kcal',
                             style: AppTypography.tabular(
                               theme.textTheme.titleSmall?.copyWith(
-                                color: scheme.onSurface,
+                                color: activityTone.onContainer,
                               ),
                             ),
                           ),

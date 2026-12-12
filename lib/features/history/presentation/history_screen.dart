@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_shapes.dart';
 import '../../../core/theme/app_typography.dart';
+import '../../../core/theme/section_colors.dart';
 import '../../../core/utils/date_utils.dart';
 import '../../../core/utils/unit_converter.dart';
 import '../../../shared/models/daily_record.dart';
@@ -344,20 +345,27 @@ class _HistoryListRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final brightness = theme.brightness;
 
-    final chips = <(IconData, String)>[
+    final chips = <(IconData, String, Color)>[
       if (record.sleepMinutes != null)
         (
           Icons.bedtime_rounded,
           UnitConverter.formatSleepDuration(record.sleepMinutes!),
+          SectionColors.sleep(brightness).accent,
         ),
       if (record.totalActivityMinutes > 0)
         (
           Icons.directions_walk_rounded,
           UnitConverter.formatActivityDuration(record.totalActivityMinutes),
+          SectionColors.activity(brightness).accent,
         ),
       if (record.foodLogs.isNotEmpty)
-        (Icons.restaurant_rounded, '~${record.totalFoodCalories} kcal'),
+        (
+          Icons.restaurant_rounded,
+          '~${record.totalFoodCalories} kcal',
+          SectionColors.food(brightness).accent,
+        ),
       if (record.hydrationMl != null && record.hydrationMl! > 0)
         (
           Icons.water_drop_rounded,
@@ -365,11 +373,13 @@ class _HistoryListRow extends StatelessWidget {
             record.hydrationMl!,
             prefs.hydrationUnit,
           ),
+          SectionColors.hydration(brightness).accent,
         ),
       if (record.weightKg != null)
         (
           Icons.monitor_weight_outlined,
           UnitConverter.formatWeight(record.weightKg!, prefs.weightUnit),
+          SectionColors.body(brightness).accent,
         ),
     ];
 
@@ -445,7 +455,7 @@ class _HistoryListRow extends StatelessWidget {
                               Icon(
                                 chip.$1,
                                 size: 13,
-                                color: scheme.onSurfaceVariant,
+                                color: chip.$3,
                               ),
                               const SizedBox(width: 4),
                               Text(
