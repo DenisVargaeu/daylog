@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/app_shapes.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/utils/date_utils.dart';
@@ -28,12 +29,19 @@ class ExpressiveCalendarGrid extends StatelessWidget {
   final VoidCallback onNextMonth;
   final VoidCallback onJumpToday;
 
-  static const _weekdays = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+  static const Map<String, List<String>> _weekdaysByLocale = {
+    'en': ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
+    'sk': ['P', 'U', 'S', 'Š', 'P', 'S', 'N'],
+    'de': ['M', 'D', 'M', 'D', 'F', 'S', 'S'],
+  };
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final l10n = context.l10n;
+    final weekdays =
+        _weekdaysByLocale[l10n.languageCode] ?? _weekdaysByLocale['en']!;
     final today = DaylogDateUtils.today();
     final isCurrentMonth =
         focusedMonth.year == today.year && focusedMonth.month == today.month;
@@ -54,20 +62,23 @@ class ExpressiveCalendarGrid extends StatelessWidget {
             children: [
               IconButton.filledTonal(
                 onPressed: onPreviousMonth,
-                tooltip: 'Previous month',
+                tooltip: l10n.t('history_prev_month'),
                 icon: const Icon(Icons.chevron_left_rounded),
               ),
               Expanded(
                 child: Column(
                   children: [
                     Text(
-                      DaylogDateUtils.formatMonthYear(focusedMonth),
+                      DaylogDateUtils.formatMonthYear(
+                        focusedMonth,
+                        locale: l10n.languageCode,
+                      ),
                       style: theme.textTheme.titleMedium,
                     ),
                     Text(
                       monthRecordCount == 0
-                          ? 'No entries this month'
-                          : '$monthRecordCount ${monthRecordCount == 1 ? 'day' : 'days'} recorded',
+                          ? l10n.t('history_no_entries_title')
+                          : l10n.daysCount(monthRecordCount),
                       style: theme.textTheme.bodySmall,
                     ),
                   ],
@@ -76,11 +87,11 @@ class ExpressiveCalendarGrid extends StatelessWidget {
               if (!isCurrentMonth)
                 TextButton(
                   onPressed: onJumpToday,
-                  child: const Text('Today'),
+                  child: Text(l10n.t('history_jump_today')),
                 ),
               IconButton.filledTonal(
                 onPressed: isCurrentMonth ? null : onNextMonth,
-                tooltip: 'Next month',
+                tooltip: l10n.t('history_next_month'),
                 icon: const Icon(Icons.chevron_right_rounded),
               ),
             ],
@@ -88,7 +99,7 @@ class ExpressiveCalendarGrid extends StatelessWidget {
           const SizedBox(height: 10),
           Row(
             children: [
-              for (final label in _weekdays)
+              for (final label in weekdays)
                 Expanded(
                   child: Center(
                     child: Text(

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/app_shapes.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/theme/section_colors.dart';
@@ -91,6 +92,7 @@ class _ActivityEditorSheetState extends State<ActivityEditorSheet> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final l10n = context.l10n;
     final activityTone = SectionColors.activity(theme.brightness);
     final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
     final autoEstimate = _autoEstimatedCalories;
@@ -105,11 +107,14 @@ class _ActivityEditorSheetState extends State<ActivityEditorSheet> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                widget.initial == null ? 'Add activity' : 'Edit activity',
+                widget.initial == null
+                    ? l10n.t('activity_editor_add_title')
+                    : l10n.t('activity_editor_edit_title'),
                 style: theme.textTheme.headlineSmall,
               ),
               const SizedBox(height: 16),
-              Text('Activity type', style: theme.textTheme.titleSmall),
+              Text(l10n.t('activity_editor_type'),
+                  style: theme.textTheme.titleSmall),
               const SizedBox(height: 10),
               Wrap(
                 spacing: 8,
@@ -126,13 +131,14 @@ class _ActivityEditorSheetState extends State<ActivityEditorSheet> {
                             ? scheme.onSecondaryContainer
                             : scheme.onSurfaceVariant,
                       ),
-                      label: Text(type.label),
+                      label: Text(l10n.activityTypeLabel(type)),
                       onSelected: (_) => setState(() => _type = type),
                     ),
                 ],
               ),
               const SizedBox(height: 20),
-              Text('Duration (minutes)', style: theme.textTheme.titleSmall),
+              Text(l10n.t('activity_editor_duration'),
+                  style: theme.textTheme.titleSmall),
               const SizedBox(height: 10),
               Wrap(
                 spacing: 8,
@@ -154,15 +160,16 @@ class _ActivityEditorSheetState extends State<ActivityEditorSheet> {
                 controller: _durationController,
                 keyboardType: TextInputType.number,
                 inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                decoration: const InputDecoration(
-                  labelText: 'Duration',
+                decoration: InputDecoration(
+                  labelText: l10n.t('activity_editor_duration'),
                   suffixText: 'min',
                 ),
                 validator: DaylogValidators.validateActivityDuration,
                 onChanged: (_) => setState(() {}),
               ),
               const SizedBox(height: 20),
-              Text('Effort (optional)', style: theme.textTheme.titleSmall),
+              Text(l10n.t('activity_editor_effort'),
+                  style: theme.textTheme.titleSmall),
               const SizedBox(height: 10),
               Wrap(
                 spacing: 8,
@@ -170,7 +177,7 @@ class _ActivityEditorSheetState extends State<ActivityEditorSheet> {
                   for (final level in ActivityIntensity.values)
                     ChoiceChip(
                       selected: _intensity == level,
-                      label: Text(level.label),
+                      label: Text(l10n.activityIntensityLabel(level)),
                       onSelected: (selected) {
                         setState(() {
                           _intensity = selected ? level : null;
@@ -200,7 +207,7 @@ class _ActivityEditorSheetState extends State<ActivityEditorSheet> {
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
-                            'Estimated burn: ~$autoEstimate kcal',
+                            '${l10n.t('energy_burned')}: ~$autoEstimate kcal',
                             style: AppTypography.tabular(
                               theme.textTheme.titleSmall?.copyWith(
                                 color: activityTone.onContainer,
@@ -216,11 +223,9 @@ class _ActivityEditorSheetState extends State<ActivityEditorSheet> {
                       keyboardType: TextInputType.number,
                       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                       decoration: InputDecoration(
-                        labelText: 'Custom burn estimate (optional)',
-                        hintText: 'Auto: ~$autoEstimate',
+                        labelText: l10n.t('activity_editor_est_burn'),
+                        hintText: '~$autoEstimate',
                         suffixText: 'kcal',
-                        helperText:
-                            'Leave blank to use automatic rough estimate',
                       ),
                       validator:
                           DaylogValidators.validateOptionalActivityCalories,
@@ -229,19 +234,14 @@ class _ActivityEditorSheetState extends State<ActivityEditorSheet> {
                 ),
               ),
               const SizedBox(height: 10),
-              const EstimateDisclaimerBanner(
-                compact: true,
-                text:
-                    'Not medical advice. Activity calorie burn is a rough estimate only and is never exact.',
-              ),
+              const EstimateDisclaimerBanner(compact: true),
               const SizedBox(height: 16),
               TextFormField(
                 controller: _noteController,
                 textCapitalization: TextCapitalization.sentences,
                 maxLength: 140,
-                decoration: const InputDecoration(
-                  labelText: 'Note (optional)',
-                  hintText: 'e.g. Park loop, morning stretch session',
+                decoration: InputDecoration(
+                  labelText: l10n.t('activity_editor_note'),
                 ),
               ),
               const SizedBox(height: 16),
@@ -250,14 +250,18 @@ class _ActivityEditorSheetState extends State<ActivityEditorSheet> {
                   Expanded(
                     child: OutlinedButton(
                       onPressed: () => Navigator.of(context).pop(),
-                      child: const Text('Cancel'),
+                      child: Text(l10n.t('common_cancel')),
                     ),
                   ),
                   const SizedBox(width: AppSpacing.sm),
                   Expanded(
                     child: FilledButton(
                       onPressed: _submit,
-                      child: Text(widget.initial == null ? 'Add' : 'Update'),
+                      child: Text(
+                        widget.initial == null
+                            ? l10n.t('common_add')
+                            : l10n.t('common_save'),
+                      ),
                     ),
                   ),
                 ],

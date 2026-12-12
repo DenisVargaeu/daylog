@@ -11,6 +11,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../core/database/database_provider.dart';
+import '../../../core/l10n/app_localizations.dart';
 import '../../../core/theme/section_colors.dart';
 import '../../../core/utils/date_utils.dart';
 import '../../../core/version/app_version.dart';
@@ -282,10 +283,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         ref.watch(appVersionProvider).valueOrNull ?? AppVersionInfo.fallback;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final l10n = context.l10n;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Settings'),
+        title: Text(l10n.t('settings_title')),
       ),
       body: Stack(
         children: [
@@ -338,21 +340,24 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                           const SizedBox(height: 4),
                           statsAsync.when(
                             loading: () => Text(
-                              'Offline journal · stored locally on device',
+                              l10n.t('settings_offline_banner'),
                               style: theme.textTheme.bodySmall?.copyWith(
                                 color: scheme.onPrimaryContainer
                                     .withValues(alpha: 0.85),
                               ),
                             ),
                             error: (_, __) => Text(
-                              'Offline journal · stored locally on device',
+                              l10n.t('settings_offline_banner'),
                               style: theme.textTheme.bodySmall?.copyWith(
                                 color: scheme.onPrimaryContainer
                                     .withValues(alpha: 0.85),
                               ),
                             ),
                             data: (stats) => Text(
-                              '${stats.entryCount} ${stats.entryCount == 1 ? 'entry' : 'entries'} · ${stats.formattedSize} · 100% offline',
+                              l10n.tf('settings_stats_banner', {
+                                'entries': l10n.entriesCount(stats.entryCount),
+                                'size': stats.formattedSize,
+                              }),
                               style: theme.textTheme.bodySmall?.copyWith(
                                 color: scheme.onPrimaryContainer
                                     .withValues(alpha: 0.85),
@@ -369,9 +374,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   ],
                 ),
               ),
-              const SectionHeader(
-                title: 'Appearance',
-                padding: EdgeInsets.fromLTRB(4, 18, 4, 10),
+              SectionHeader(
+                title: l10n.t('settings_section_appearance'),
+                padding: const EdgeInsets.fromLTRB(4, 18, 4, 10),
               ),
               ExpressiveGroup(
                 children: [
@@ -380,7 +385,56 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Theme',
+                        Row(
+                          children: [
+                            const ExpressiveIconBadge(
+                              icon: Icons.translate_rounded,
+                            ),
+                            const SizedBox(width: 14),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    l10n.t('settings_language'),
+                                    style: theme.textTheme.titleSmall
+                                        ?.copyWith(color: scheme.onSurface),
+                                  ),
+                                  Text(
+                                    l10n.t('settings_language_sub'),
+                                    style: theme.textTheme.bodySmall,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 12),
+                        SizedBox(
+                          width: double.infinity,
+                          child: SegmentedButton<AppLanguage>(
+                            showSelectedIcon: false,
+                            segments: [
+                              for (final lang in AppLanguage.values)
+                                ButtonSegment(
+                                  value: lang,
+                                  label: Text(lang.nativeName),
+                                ),
+                            ],
+                            selected: {prefs.language},
+                            onSelectionChanged: (s) =>
+                                prefsNotifier.setLanguage(s.first),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(l10n.t('settings_theme'),
                             style: theme.textTheme.titleSmall
                                 ?.copyWith(color: scheme.onSurface)),
                         const SizedBox(height: 10),
@@ -388,22 +442,24 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                           width: double.infinity,
                           child: SegmentedButton<ThemeMode>(
                             showSelectedIcon: false,
-                            segments: const [
+                            segments: [
                               ButtonSegment(
                                 value: ThemeMode.system,
-                                icon: Icon(Icons.brightness_auto_rounded,
+                                icon: const Icon(Icons.brightness_auto_rounded,
                                     size: 18),
-                                label: Text('System'),
+                                label: Text(l10n.t('theme_system')),
                               ),
                               ButtonSegment(
                                 value: ThemeMode.light,
-                                icon: Icon(Icons.light_mode_outlined, size: 18),
-                                label: Text('Light'),
+                                icon: const Icon(Icons.light_mode_outlined,
+                                    size: 18),
+                                label: Text(l10n.t('theme_light')),
                               ),
                               ButtonSegment(
                                 value: ThemeMode.dark,
-                                icon: Icon(Icons.dark_mode_outlined, size: 18),
-                                label: Text('Dark'),
+                                icon: const Icon(Icons.dark_mode_outlined,
+                                    size: 18),
+                                label: Text(l10n.t('theme_dark')),
                               ),
                             ],
                             selected: {prefs.themeMode},
@@ -418,21 +474,19 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     secondary: const ExpressiveIconBadge(
                       icon: Icons.palette_outlined,
                     ),
-                    title: const Text('Dynamic color'),
-                    subtitle: const Text(
-                      'Match wallpaper colors on Android 12 and newer',
-                    ),
+                    title: Text(l10n.t('settings_dynamic_color')),
+                    subtitle: Text(l10n.t('settings_dynamic_color_sub')),
                     value: prefs.useDynamicColor,
                     onChanged: prefsNotifier.setUseDynamicColor,
                   ),
                 ],
               ),
-              const SectionHeader(title: 'Units'),
+              SectionHeader(title: l10n.t('settings_section_units')),
               ExpressiveGroup(
                 children: [
                   _UnitPreferenceTile<WeightUnit>(
                     icon: Icons.monitor_weight_outlined,
-                    title: 'Weight',
+                    title: l10n.t('unit_weight'),
                     value: prefs.weightUnit,
                     options: const [
                       (WeightUnit.kg, 'kg'),
@@ -442,7 +496,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   ),
                   _UnitPreferenceTile<HeightUnit>(
                     icon: Icons.straighten_rounded,
-                    title: 'Height',
+                    title: l10n.t('unit_height'),
                     value: prefs.heightUnit,
                     options: const [
                       (HeightUnit.cm, 'cm'),
@@ -452,7 +506,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   ),
                   _UnitPreferenceTile<HydrationUnit>(
                     icon: Icons.water_drop_outlined,
-                    title: 'Hydration',
+                    title: l10n.t('unit_hydration'),
                     value: prefs.hydrationUnit,
                     options: const [
                       (HydrationUnit.ml, 'ml / L'),
@@ -462,7 +516,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   ),
                 ],
               ),
-              const SectionHeader(title: 'Journal'),
+              SectionHeader(title: l10n.t('settings_section_journal')),
               ExpressiveGroup(
                 children: [
                   ListTile(
@@ -473,8 +527,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       foregroundColor:
                           SectionColors.habits(theme.brightness).onContainer,
                     ),
-                    title: const Text('Manage daily habits'),
-                    subtitle: const Text('Create, rename, or archive habits'),
+                    title: Text(l10n.t('settings_manage_habits')),
+                    subtitle: Text(l10n.t('settings_manage_habits_sub')),
                     trailing: const Icon(Icons.chevron_right_rounded),
                     onTap: () => HabitsManagementSheet.show(context),
                   ),
@@ -486,10 +540,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       foregroundColor:
                           SectionColors.food(theme.brightness).onContainer,
                     ),
-                    title: const Text('Food & snack database'),
-                    subtitle: const Text(
-                      'Add custom foods or edit approx. kcal estimates',
-                    ),
+                    title: Text(l10n.t('settings_food_db')),
+                    subtitle: Text(l10n.t('settings_food_db_sub')),
                     trailing: const Icon(Icons.chevron_right_rounded),
                     onTap: () => FoodCatalogSheet.show(context),
                   ),
@@ -515,11 +567,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'Activity ideas',
+                                    l10n.t('ideas_title'),
                                     style: theme.textTheme.bodyLarge,
                                   ),
                                   Text(
-                                    prefs.suggestionMode.description,
+                                    l10n.suggestionModeDescription(
+                                      prefs.suggestionMode,
+                                    ),
                                     style: theme.textTheme.bodySmall,
                                   ),
                                 ],
@@ -532,18 +586,21 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                           width: double.infinity,
                           child: SegmentedButton<ActivitySuggestionMode>(
                             showSelectedIcon: false,
-                            segments: const [
+                            segments: [
                               ButtonSegment(
                                 value: ActivitySuggestionMode.balance,
-                                label: Text('Balance'),
+                                label: Text(l10n.suggestionModeLabel(
+                                    ActivitySuggestionMode.balance)),
                               ),
                               ButtonSegment(
                                 value: ActivitySuggestionMode.extra,
-                                label: Text('Extra active'),
+                                label: Text(l10n.suggestionModeLabel(
+                                    ActivitySuggestionMode.extra)),
                               ),
                               ButtonSegment(
                                 value: ActivitySuggestionMode.off,
-                                label: Text('Off'),
+                                label: Text(l10n.suggestionModeLabel(
+                                    ActivitySuggestionMode.off)),
                               ),
                             ],
                             selected: {prefs.suggestionMode},
@@ -555,7 +612,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                             ActivitySuggestionMode.extra) ...[
                           const SizedBox(height: 12),
                           Text(
-                            'Extra activity margin beyond logged food',
+                            l10n.t('mode_extra_margin_label'),
                             style: theme.textTheme.labelMedium?.copyWith(
                               color: scheme.onSurfaceVariant,
                             ),
@@ -593,9 +650,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   ),
                 ],
               ),
-              const SectionHeader(
-                title: 'Data & backup',
-                subtitle: 'Offline export, import, and SQLite snapshots',
+              SectionHeader(
+                title: l10n.t('settings_section_backup'),
+                subtitle: l10n.t('settings_section_backup_sub'),
               ),
               ExpressiveGroup(
                 children: [
@@ -603,10 +660,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     leading: const ExpressiveIconBadge(
                       icon: Icons.file_upload_outlined,
                     ),
-                    title: const Text('Export journal (JSON)'),
-                    subtitle: const Text('Save a human-readable JSON archive'),
+                    title: Text(l10n.t('settings_export_json')),
+                    subtitle: Text(l10n.t('settings_export_json_sub')),
                     trailing: IconButton(
-                      tooltip: 'Share JSON',
+                      tooltip: l10n.t('settings_share_json'),
                       onPressed: _busy ? null : _shareJsonExport,
                       icon: const Icon(Icons.share_outlined),
                     ),
@@ -616,9 +673,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     leading: const ExpressiveIconBadge(
                       icon: Icons.file_download_outlined,
                     ),
-                    title: const Text('Import journal (JSON)'),
-                    subtitle:
-                        const Text('Merge or replace from a Daylog JSON file'),
+                    title: Text(l10n.t('settings_import_json')),
+                    subtitle: Text(l10n.t('settings_import_json_sub')),
                     trailing: const Icon(Icons.chevron_right_rounded),
                     onTap: _busy ? null : _importJson,
                   ),
@@ -626,8 +682,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     leading: const ExpressiveIconBadge(
                       icon: Icons.storage_rounded,
                     ),
-                    title: const Text('Back up SQLite database'),
-                    subtitle: const Text('Create a complete .sqlite snapshot'),
+                    title: Text(l10n.t('settings_backup_sqlite')),
+                    subtitle: Text(l10n.t('settings_backup_sqlite_sub')),
                     trailing: const Icon(Icons.chevron_right_rounded),
                     onTap: _busy ? null : _backupSqlite,
                   ),
@@ -635,25 +691,22 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     leading: const ExpressiveIconBadge(
                       icon: Icons.restore_rounded,
                     ),
-                    title: const Text('Restore SQLite backup'),
-                    subtitle:
-                        const Text('Replace local database from a backup file'),
+                    title: Text(l10n.t('settings_restore_sqlite')),
+                    subtitle: Text(l10n.t('settings_restore_sqlite_sub')),
                     trailing: const Icon(Icons.chevron_right_rounded),
                     onTap: _busy ? null : _restoreSqlite,
                   ),
                 ],
               ),
-              const SectionHeader(title: 'Privacy & app info'),
+              SectionHeader(title: l10n.t('settings_section_privacy_info')),
               ExpressiveGroup(
                 children: [
                   ListTile(
                     leading: const ExpressiveIconBadge(
                       icon: Icons.auto_awesome_outlined,
                     ),
-                    title: const Text('First-time setup guide'),
-                    subtitle: const Text(
-                      'Review theme, units, Activity Ideas, and habits',
-                    ),
+                    title: Text(l10n.t('settings_setup_guide')),
+                    subtitle: Text(l10n.t('settings_setup_guide_sub')),
                     trailing: const Icon(Icons.chevron_right_rounded),
                     onTap: () => context.push('/setup?replay=true'),
                   ),
@@ -661,24 +714,31 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     leading: const ExpressiveIconBadge(
                       icon: Icons.shield_outlined,
                     ),
-                    title: const Text('Privacy information'),
-                    subtitle: const Text(
-                        'Offline-first, zero tracking, local storage'),
+                    title: Text(l10n.t('settings_privacy_info')),
+                    subtitle: Text(l10n.t('settings_privacy_info_sub')),
                     trailing: const Icon(Icons.chevron_right_rounded),
                     onTap: () => context.push('/settings/privacy'),
                   ),
                   ListTile(
                     leading: const DaylogLogo(size: 36, useThemeColors: false),
-                    title: const Text('About Daylog'),
+                    title: Text(l10n.t('settings_about')),
                     subtitle: statsAsync.when(
                       loading: () => Text(
-                        'Version ${versionInfo.displayVersion} · Made by Denis Varga',
+                        l10n.tf('settings_about_sub_fallback', {
+                          'version': versionInfo.displayVersion,
+                        }),
                       ),
                       error: (_, __) => Text(
-                        'Version ${versionInfo.displayVersion} · Made by Denis Varga',
+                        l10n.tf('settings_about_sub_fallback', {
+                          'version': versionInfo.displayVersion,
+                        }),
                       ),
                       data: (stats) => Text(
-                        'Version ${versionInfo.displayVersion} · ${stats.entryCount} ${stats.entryCount == 1 ? 'entry' : 'entries'} · ${stats.formattedSize}',
+                        l10n.tf('settings_about_sub_stats', {
+                          'version': versionInfo.displayVersion,
+                          'entries': l10n.entriesCount(stats.entryCount),
+                          'size': stats.formattedSize,
+                        }),
                       ),
                     ),
                     trailing: const Icon(Icons.chevron_right_rounded),

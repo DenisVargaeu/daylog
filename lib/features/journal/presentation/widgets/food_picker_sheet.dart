@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/app_shapes.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/theme/section_colors.dart';
@@ -513,11 +514,11 @@ class _FoodPickerSheetState extends ConsumerState<FoodPickerSheet> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Add food or snack',
+                          context.l10n.t('food_picker_title'),
                           style: theme.textTheme.headlineSmall,
                         ),
                         Text(
-                          'Pick from your local database or create your own item.',
+                          context.l10n.t('settings_food_db_sub'),
                           style: theme.textTheme.bodySmall,
                         ),
                       ],
@@ -526,7 +527,7 @@ class _FoodPickerSheetState extends ConsumerState<FoodPickerSheet> {
                   FilledButton.tonalIcon(
                     onPressed: _createAndPickNewFood,
                     icon: const Icon(Icons.add_rounded, size: 18),
-                    label: const Text('New'),
+                    label: Text(context.l10n.t('common_add')),
                   ),
                 ],
               ),
@@ -537,7 +538,7 @@ class _FoodPickerSheetState extends ConsumerState<FoodPickerSheet> {
                 controller: _searchController,
                 decoration: InputDecoration(
                   prefixIcon: const Icon(Icons.search_rounded),
-                  hintText: 'Search chocolate, apple, sandwich...',
+                  hintText: context.l10n.t('food_picker_search'),
                   suffixIcon: query.isNotEmpty
                       ? IconButton(
                           onPressed: () =>
@@ -560,7 +561,7 @@ class _FoodPickerSheetState extends ConsumerState<FoodPickerSheet> {
                     padding: const EdgeInsets.only(right: 8),
                     child: ChoiceChip(
                       selected: _selectedCategory == null,
-                      label: const Text('All'),
+                      label: Text(context.l10n.t('common_all')),
                       onSelected: (_) =>
                           setState(() => _selectedCategory = null),
                     ),
@@ -572,7 +573,7 @@ class _FoodPickerSheetState extends ConsumerState<FoodPickerSheet> {
                         selected: _selectedCategory == cat,
                         showCheckmark: false,
                         avatar: Icon(cat.icon, size: 16),
-                        label: Text(cat.label),
+                        label: Text(context.l10n.foodCategoryLabel(cat)),
                         onSelected: (selected) => setState(
                           () => _selectedCategory = selected ? cat : null,
                         ),

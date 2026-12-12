@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/l10n/app_localizations.dart';
 import '../../core/theme/app_shapes.dart';
 import '../../core/theme/app_typography.dart';
 import '../../core/theme/section_colors.dart';
@@ -10,17 +11,17 @@ class EstimateDisclaimerBanner extends StatelessWidget {
   const EstimateDisclaimerBanner({
     super.key,
     this.compact = false,
-    this.text =
-        'Not medical or nutritional advice. Calorie intake and exercise burn numbers are rough estimates only and are never exact.',
+    this.text,
   });
 
   final bool compact;
-  final String text;
+  final String? text;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final bodyText = text ?? context.l10n.t('disclaimer_default');
 
     return Container(
       width: double.infinity,
@@ -46,7 +47,7 @@ class EstimateDisclaimerBanner extends StatelessWidget {
           const SizedBox(width: 10),
           Expanded(
             child: Text(
-              text,
+              bodyText,
               style: theme.textTheme.bodySmall?.copyWith(
                 color: scheme.onSurfaceVariant,
               ),
@@ -118,13 +119,13 @@ class DailyEnergyEstimateCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Daily energy estimate',
+                      context.l10n.t('energy_card_title'),
                       style: theme.textTheme.titleSmall?.copyWith(
                         color: scheme.onSurface,
                       ),
                     ),
                     Text(
-                      'Approximate intake vs. activity burn',
+                      '${context.l10n.t('energy_intake')} / ${context.l10n.t('energy_burned')}',
                       style: theme.textTheme.bodySmall,
                     ),
                   ],
@@ -138,7 +139,7 @@ class DailyEnergyEstimateCard extends StatelessWidget {
               Expanded(
                 child: _EnergyStatTile(
                   icon: Icons.restaurant_rounded,
-                  label: 'Intake',
+                  label: context.l10n.t('energy_intake'),
                   value: '~$intakeKcal',
                   unit: 'kcal',
                   backgroundColor: foodTone.container.withValues(alpha: 0.65),
@@ -149,7 +150,7 @@ class DailyEnergyEstimateCard extends StatelessWidget {
               Expanded(
                 child: _EnergyStatTile(
                   icon: Icons.local_fire_department_outlined,
-                  label: 'Burned',
+                  label: context.l10n.t('energy_burned'),
                   value: '~$burnedKcal',
                   unit: 'kcal',
                   backgroundColor:
@@ -161,7 +162,7 @@ class DailyEnergyEstimateCard extends StatelessWidget {
               Expanded(
                 child: _EnergyStatTile(
                   icon: Icons.swap_vert_rounded,
-                  label: 'Est. net',
+                  label: context.l10n.t('energy_est_net'),
                   value: '$netPrefix$netKcal',
                   unit: 'kcal',
                   backgroundColor: scheme.surfaceContainerHigh,

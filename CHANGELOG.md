@@ -4,6 +4,13 @@ All notable changes to **Daylog** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.7.0] - 2026-12-12
+
+### Added
+- **Multi-Language Translation System (`EN` / `SK` / `DE`)**: Built-in offline localization engine (`AppLocalizations`) with full support for **English** (default), **Slovenčina** (Slovak), and **Deutsch** (German), including locale-aware Material widgets and date formatting via `flutter_localizations` & `intl`
+- **Language Picker in First-Time Setup Guide**: Step 1 of the onboarding wizard now asks for your preferred language (defaulting to **English**) and translates the entire setup guide live on selection
+- **Live Language Switcher in Settings**: Switch between **English**, **Slovenčina**, and **Deutsch** anytime under *Settings → Appearance & language*
+
 ## [1.6.0] - 2026-12-12
 
 ### Added

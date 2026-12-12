@@ -1,14 +1,17 @@
 import 'package:dynamic_color/dynamic_color.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 
+import '../core/l10n/app_localizations.dart';
 import '../core/router/app_router.dart';
 import '../core/theme/app_theme.dart';
 import '../features/settings/data/preferences_repository.dart';
 import '../shared/widgets/expressive_loading_screen.dart';
 
 /// Root widget wiring Material 3 Expressive themes, Android Monet dynamic color,
-/// GoRouter navigation, and the expressive startup loading screen.
+/// localization (EN / SK / DE), GoRouter navigation, and the launch screen.
 class DaylogApp extends ConsumerWidget {
   const DaylogApp({super.key});
 
@@ -16,6 +19,8 @@ class DaylogApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final prefs = ref.watch(userPreferencesProvider);
     final router = ref.watch(appRouterProvider);
+
+    Intl.defaultLocale = prefs.language.code;
 
     return DynamicColorBuilder(
       builder: (ColorScheme? lightDynamic, ColorScheme? darkDynamic) {
@@ -31,6 +36,14 @@ class DaylogApp extends ConsumerWidget {
         return MaterialApp.router(
           title: 'Daylog',
           debugShowCheckedModeBanner: false,
+          locale: prefs.language.locale,
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
           theme: lightTheme,
           darkTheme: darkTheme,
           themeMode: prefs.themeMode,

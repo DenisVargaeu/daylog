@@ -1,5 +1,24 @@
 import 'package:flutter/material.dart';
 
+/// Supported application display languages (English is the default).
+enum AppLanguage {
+  en('en', 'English', 'English'),
+  sk('sk', 'Slovenčina', 'Slovak'),
+  de('de', 'Deutsch', 'German');
+
+  const AppLanguage(this.code, this.nativeName, this.englishName);
+
+  final String code;
+  final String nativeName;
+  final String englishName;
+
+  Locale get locale => Locale(code);
+
+  static AppLanguage fromCode(String? code) {
+    return values.firstWhere((e) => e.code == code, orElse: () => en);
+  }
+}
+
 enum WeightUnit {
   kg('kg', 'Kilograms (kg)'),
   lb('lb', 'Pounds (lb)');
@@ -58,6 +77,7 @@ enum ActivitySuggestionMode {
 @immutable
 class UserPreferences {
   const UserPreferences({
+    this.language = AppLanguage.en,
     this.themeMode = ThemeMode.system,
     this.useDynamicColor = true,
     this.weightUnit = WeightUnit.kg,
@@ -68,6 +88,7 @@ class UserPreferences {
     this.hasCompletedSetup = false,
   });
 
+  final AppLanguage language;
   final ThemeMode themeMode;
   final bool useDynamicColor;
   final WeightUnit weightUnit;
@@ -78,6 +99,7 @@ class UserPreferences {
   final bool hasCompletedSetup;
 
   UserPreferences copyWith({
+    AppLanguage? language,
     ThemeMode? themeMode,
     bool? useDynamicColor,
     WeightUnit? weightUnit,
@@ -88,6 +110,7 @@ class UserPreferences {
     bool? hasCompletedSetup,
   }) {
     return UserPreferences(
+      language: language ?? this.language,
       themeMode: themeMode ?? this.themeMode,
       useDynamicColor: useDynamicColor ?? this.useDynamicColor,
       weightUnit: weightUnit ?? this.weightUnit,
@@ -104,6 +127,7 @@ class UserPreferences {
   bool operator ==(Object other) {
     return identical(this, other) ||
         other is UserPreferences &&
+            language == other.language &&
             themeMode == other.themeMode &&
             useDynamicColor == other.useDynamicColor &&
             weightUnit == other.weightUnit &&
@@ -116,6 +140,7 @@ class UserPreferences {
 
   @override
   int get hashCode => Object.hash(
+        language,
         themeMode,
         useDynamicColor,
         weightUnit,

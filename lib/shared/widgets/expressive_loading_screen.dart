@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../core/l10n/app_localizations.dart';
 import '../../core/theme/app_shapes.dart';
 import 'daylog_logo.dart';
 
@@ -444,7 +445,7 @@ class _DaylogLaunchOverlayState extends State<DaylogLaunchOverlay>
                               ),
                               const SizedBox(height: 6),
                               Text(
-                                'Private daily health & lifestyle journal',
+                                context.l10n.t('launch_subtitle'),
                                 style: theme.textTheme.bodyMedium?.copyWith(
                                   color: scheme.onSurfaceVariant,
                                 ),
@@ -464,7 +465,7 @@ class _DaylogLaunchOverlayState extends State<DaylogLaunchOverlay>
                               ),
                               const SizedBox(height: 12),
                               Text(
-                                '100% offline · stored on your device',
+                                context.l10n.t('settings_offline_banner'),
                                 style: theme.textTheme.labelSmall?.copyWith(
                                   color: scheme.onSurfaceVariant,
                                 ),

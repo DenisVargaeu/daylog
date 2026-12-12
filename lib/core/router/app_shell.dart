@@ -6,10 +6,11 @@ import 'package:go_router/go_router.dart';
 import '../../features/settings/data/preferences_repository.dart';
 import '../../shared/models/user_preferences.dart';
 import '../../shared/widgets/daylog_logo.dart';
+import '../l10n/app_localizations.dart';
 
 typedef _NavDestination = ({
   int branchIndex,
-  String label,
+  String labelKey,
   IconData icon,
   IconData selectedIcon,
 });
@@ -33,37 +34,37 @@ class AppShell extends ConsumerWidget {
   static const List<_NavDestination> _allDestinations = [
     (
       branchIndex: 0,
-      label: 'Home',
+      labelKey: 'nav_home',
       icon: Icons.home_outlined,
       selectedIcon: Icons.home_rounded,
     ),
     (
       branchIndex: 1,
-      label: 'Journal',
+      labelKey: 'nav_journal',
       icon: Icons.edit_note_outlined,
       selectedIcon: Icons.edit_note_rounded,
     ),
     (
       branchIndex: _ideasBranchIndex,
-      label: 'Ideas',
+      labelKey: 'nav_ideas',
       icon: Icons.bolt_outlined,
       selectedIcon: Icons.bolt_rounded,
     ),
     (
       branchIndex: 3,
-      label: 'History',
+      labelKey: 'nav_history',
       icon: Icons.calendar_month_outlined,
       selectedIcon: Icons.calendar_month_rounded,
     ),
     (
       branchIndex: 4,
-      label: 'Analytics',
+      labelKey: 'nav_analytics',
       icon: Icons.insights_outlined,
       selectedIcon: Icons.insights_rounded,
     ),
     (
       branchIndex: 5,
-      label: 'Settings',
+      labelKey: 'nav_settings',
       icon: Icons.settings_outlined,
       selectedIcon: Icons.settings_rounded,
     ),
@@ -122,7 +123,7 @@ class AppShell extends ConsumerWidget {
                     NavigationRailDestination(
                       icon: Icon(d.icon),
                       selectedIcon: Icon(d.selectedIcon),
-                      label: Text(d.label),
+                      label: Text(context.l10n.t(d.labelKey)),
                     ),
                 ],
               ),
@@ -189,7 +190,7 @@ class _ExpressiveFloatingNavBar extends StatelessWidget {
                 for (var i = 0; i < destinations.length; i++)
                   Expanded(
                     child: _NavDockItem(
-                      label: destinations[i].label,
+                      label: context.l10n.t(destinations[i].labelKey),
                       icon: destinations[i].icon,
                       selectedIcon: destinations[i].selectedIcon,
                       selected: i == selectedIndex,

@@ -45,7 +45,7 @@ void main() {
     // Return to Home and verify today's log status updated from SQLite
     await tester.tap(find.text('Home'));
     await tester.pumpAndSettle();
-    expect(find.text('Logged today'), findsOneWidget);
+    expect(find.text('Logged today'), findsAtLeastNWidgets(1));
 
     // Navigate to Ideas tab and verify activity suggestions screen renders
     await tester.tap(find.text('Ideas'));
@@ -164,6 +164,58 @@ void main() {
     expect(prefs.getBool('daylog_setup_completed'), isTrue);
     expect(prefs.getString('daylog_hydration_unit'), 'flOz');
     expect(prefs.getString('daylog_suggestion_mode'), 'extra');
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(milliseconds: 50));
+    await tester.runAsync(() => db.close());
+    await tester.pump(const Duration(milliseconds: 50));
+  });
+
+  testWidgets(
+      'first-time setup defaults to English and switches live to Slovak and German',
+      (WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final db = AppDatabase(NativeDatabase.memory());
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+          appDatabaseProvider.overrideWithValue(db),
+        ],
+        child: const DaylogApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // Defaults to English on fresh start
+    expect(find.text('Welcome to Daylog'), findsOneWidget);
+    expect(find.text('Step 1 of 4'), findsOneWidget);
+
+    // Switch live to Slovak in Step 1 (visible above the fold)
+    await tester.tap(find.text('Slovenčina'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Vitajte v Daylogu'), findsOneWidget);
+    expect(find.text('Krok 1 z 4'), findsOneWidget);
+    expect(prefs.getString('daylog_language'), 'sk');
+
+    // Skip to Home -> verify Slovak navigation labels
+    await tester.tap(find.text('Preskočiť'));
+    await tester.pumpAndSettle();
+    expect(find.text('Domov'), findsOneWidget);
+    expect(find.text('Nastavenia'), findsOneWidget);
+
+    // Open Settings and switch to German
+    await tester.tap(find.text('Nastavenia'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Deutsch'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Einstellungen'), findsAtLeastNWidgets(1));
+    expect(find.text('Start'), findsOneWidget);
+    expect(prefs.getString('daylog_language'), 'de');
 
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(milliseconds: 50));

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/l10n/app_localizations.dart';
 import '../../../core/theme/app_shapes.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/theme/section_colors.dart';
@@ -39,7 +40,11 @@ class DashboardScreen extends ConsumerWidget {
         ..showSnackBar(
           SnackBar(
             content: Text(
-              'Added ${UnitConverter.quickHydrationStepLabel(prefs.hydrationUnit).replaceFirst('+', '')} to today\'s log',
+              context.l10n.tf('home_water_added', {
+                'amount': UnitConverter.quickHydrationStepLabel(
+                  prefs.hydrationUnit,
+                ).replaceFirst('+', ''),
+              }),
             ),
           ),
         );
@@ -60,7 +65,10 @@ class DashboardScreen extends ConsumerWidget {
         ..showSnackBar(
           SnackBar(
             content: Text(
-              'Logged ${food.foodName} (~${food.totalCalories} kcal)',
+              context.l10n.tf('home_food_logged', {
+                'name': food.foodName,
+                'kcal': food.totalCalories,
+              }),
             ),
           ),
         );
@@ -81,7 +89,12 @@ class DashboardScreen extends ConsumerWidget {
         ..showSnackBar(
           SnackBar(
             content: Text(
-              'Logged ${activity.type.label} (${UnitConverter.formatActivityDuration(activity.durationMinutes)})',
+              context.l10n.tf('home_activity_logged', {
+                'type': context.l10n.activityTypeLabel(activity.type),
+                'duration': UnitConverter.formatActivityDuration(
+                  activity.durationMinutes,
+                ),
+              }),
             ),
           ),
         );
@@ -93,23 +106,22 @@ class DashboardScreen extends ConsumerWidget {
     final recordsAsync = ref.watch(allRecordsProvider);
     final habitsAsync = ref.watch(activeHabitsProvider);
     final prefs = ref.watch(userPreferencesProvider);
+    final l10n = context.l10n;
     final now = DateTime.now();
     final todayKey = DaylogDateUtils.toDateKey(now);
 
     return Scaffold(
       body: SafeArea(
         child: recordsAsync.when(
-          loading: () =>
-              const ExpressiveLoadingView(label: 'Opening your journal...'),
+          loading: () => ExpressiveLoadingView(label: l10n.t('home_loading')),
           error: (error, _) => Center(
             child: Padding(
               padding: AppSpacing.pagePadding,
               child: EmptyStateView(
                 icon: Icons.error_outline_rounded,
-                title: 'Could not load journal',
-                message:
-                    'There was a problem reading your local database: $error',
-                actionLabel: 'Retry',
+                title: l10n.t('home_error_title'),
+                message: l10n.tf('home_error_body', {'error': error}),
+                actionLabel: l10n.t('common_retry'),
                 onAction: () => ref.invalidate(allRecordsProvider),
               ),
             ),
@@ -173,9 +185,9 @@ class DashboardScreen extends ConsumerWidget {
                           onOpenDate: (dateKey) =>
                               context.push('/entry/$dateKey'),
                         ),
-                        const SectionHeader(
-                          title: 'Highlights',
-                          subtitle: 'From your recorded entries',
+                        SectionHeader(
+                          title: l10n.t('home_highlights'),
+                          subtitle: l10n.t('home_highlights_sub'),
                         ),
                         _HighlightsGroup(
                           summary: summary,
@@ -185,21 +197,20 @@ class DashboardScreen extends ConsumerWidget {
                       ],
 
                       SectionHeader(
-                        title: 'Recent entries',
+                        title: l10n.t('home_recent_entries'),
                         trailing: summary.recentRecords.isNotEmpty
                             ? TextButton(
                                 onPressed: () => context.go('/history'),
-                                child: const Text('See all'),
+                                child: Text(l10n.t('common_see_all')),
                               )
                             : null,
                       ),
                       if (summary.recentRecords.isEmpty)
                         EmptyStateView(
                           icon: Icons.auto_stories_outlined,
-                          title: 'Your journal starts here',
-                          message:
-                              'Record sleep, mood, hydration, food, movement, or a short note at your own pace. Everything stays private on this device.',
-                          actionLabel: 'Create first entry',
+                          title: l10n.t('home_empty_title'),
+                          message: l10n.t('home_empty_body'),
+                          actionLabel: l10n.t('home_create_first_entry'),
                           onAction: () => context.go('/journal'),
                           compact: true,
                         )
@@ -258,7 +269,10 @@ class _ExpressiveHomeHeader extends StatelessWidget {
                     borderRadius: BorderRadius.circular(999),
                   ),
                   child: Text(
-                    DaylogDateUtils.formatHeaderDate(now),
+                    DaylogDateUtils.formatHeaderDate(
+                      now,
+                      locale: context.l10n.languageCode,
+                    ),
                     style: theme.textTheme.labelMedium?.copyWith(
                       color: scheme.onSecondaryContainer,
                     ),
@@ -266,7 +280,7 @@ class _ExpressiveHomeHeader extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  DaylogDateUtils.greetingForHour(now.hour),
+                  context.l10n.greetingForHour(now.hour),
                   style: theme.textTheme.headlineMedium?.copyWith(
                     fontWeight: FontWeight.w800,
                     letterSpacing: -0.5,
@@ -336,7 +350,9 @@ class _TodayHeroCard extends StatelessWidget {
                     ),
                     const SizedBox(width: 6),
                     Text(
-                      hasEntry ? 'Logged today' : 'No entry yet today',
+                      hasEntry
+                          ? context.l10n.t('home_logged_today')
+                          : context.l10n.t('home_no_entry_today'),
                       style: theme.textTheme.labelMedium?.copyWith(
                         color: hasEntry
                             ? scheme.onPrimaryContainer
@@ -366,8 +382,8 @@ class _TodayHeroCard extends StatelessWidget {
           const SizedBox(height: 14),
           Text(
             hasEntry
-                ? 'Today\'s journal is underway'
-                : 'Check in with your day',
+                ? context.l10n.t('home_hero_underway')
+                : context.l10n.t('home_hero_check_in'),
             style: theme.textTheme.headlineSmall?.copyWith(
               fontWeight: FontWeight.w700,
               color: hasEntry ? scheme.onPrimaryContainer : scheme.onSurface,
@@ -376,8 +392,14 @@ class _TodayHeroCard extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             hasEntry
-                ? '$filledCount ${filledCount == 1 ? 'section' : 'sections'} logged so far${activeHabitCount > 0 && todayRecord!.completedHabitIds.isNotEmpty ? ' · ${todayRecord!.completedHabitIds.length}/$activeHabitCount habits' : ''}.'
-                : 'Log only what matters today — mood, sleep, water, food, movement, or a quick note.',
+                ? '${context.l10n.tf('home_hero_sections_logged', {
+                        'count': filledCount,
+                        'label': context.l10n.sectionsWord(filledCount),
+                      })}${activeHabitCount > 0 && todayRecord!.completedHabitIds.isNotEmpty ? context.l10n.tf('home_hero_habits_progress', {
+                        'done': todayRecord!.completedHabitIds.length,
+                        'total': activeHabitCount,
+                      }) : ''}.'
+                : context.l10n.t('home_hero_empty_body'),
             style: theme.textTheme.bodyMedium?.copyWith(
               color: hasEntry
                   ? scheme.onPrimaryContainer.withValues(alpha: 0.86)
@@ -408,7 +430,9 @@ class _TodayHeroCard extends StatelessWidget {
                 hasEntry ? Icons.edit_rounded : Icons.add_rounded,
               ),
               label: Text(
-                hasEntry ? 'Open today\'s journal' : 'Start today\'s log',
+                hasEntry
+                    ? context.l10n.t('home_open_today_journal')
+                    : context.l10n.t('home_start_today_log'),
               ),
             ),
           ),
@@ -452,7 +476,7 @@ class _QuickActionsRow extends StatelessWidget {
         Expanded(
           child: _QuickActionChipTile(
             icon: Icons.restaurant_rounded,
-            label: '+ Food',
+            label: context.l10n.t('home_quick_food'),
             tint: foodTone.container,
             foreground: foodTone.onContainer,
             onTap: onQuickFood,
@@ -462,7 +486,7 @@ class _QuickActionsRow extends StatelessWidget {
         Expanded(
           child: _QuickActionChipTile(
             icon: Icons.directions_walk_rounded,
-            label: '+ Activity',
+            label: context.l10n.t('home_quick_activity'),
             tint: activityTone.container,
             foreground: activityTone.onContainer,
             onTap: onQuickActivity,
@@ -538,6 +562,7 @@ class _TodayBentoGrid extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final l10n = context.l10n;
     final brightness = theme.brightness;
     final moodTone = SectionColors.mood(brightness);
     final sleepTone = SectionColors.sleep(brightness);
@@ -545,15 +570,15 @@ class _TodayBentoGrid extends StatelessWidget {
     final foodTone = SectionColors.food(brightness);
     final activityTone = SectionColors.activity(brightness);
     final energyText = record.foodLogs.isNotEmpty
-        ? '~${record.totalFoodCalories} kcal in'
+        ? '~${record.totalFoodCalories} kcal'
         : (record.totalActivityMinutes > 0
-            ? '~${record.totalActivityCalories} kcal burn'
-            : 'Tap to add');
+            ? '~${record.totalActivityCalories} kcal'
+            : l10n.t('common_not_logged'));
     final energySub = record.foodLogs.isNotEmpty && record.activities.isNotEmpty
-        ? '~${record.totalActivityCalories} kcal burned'
+        ? '~${record.totalActivityCalories} kcal ${l10n.t('energy_burned').toLowerCase()}'
         : (record.totalActivityMinutes > 0
             ? UnitConverter.formatActivityDuration(record.totalActivityMinutes)
-            : 'Food & movement');
+            : l10n.t('journal_chapter_food_move'));
 
     return Column(
       children: [
@@ -562,9 +587,13 @@ class _TodayBentoGrid extends StatelessWidget {
             Expanded(
               child: _BentoTile(
                 icon: record.mood?.icon ?? Icons.mood_outlined,
-                label: 'Mood',
-                value: record.mood?.label ?? 'Not set',
-                subtitle: record.mood != null ? 'Recorded today' : 'Tap to log',
+                label: l10n.t('home_bento_mood'),
+                value: record.mood != null
+                    ? l10n.moodLabel(record.mood!)
+                    : l10n.t('common_not_logged'),
+                subtitle: record.mood != null
+                    ? l10n.t('home_logged_today')
+                    : l10n.t('common_optional'),
                 badgeBg: record.mood != null
                     ? record.mood!.accentColor(scheme).withValues(alpha: 0.16)
                     : moodTone.container,
@@ -577,11 +606,13 @@ class _TodayBentoGrid extends StatelessWidget {
             Expanded(
               child: _BentoTile(
                 icon: Icons.bedtime_rounded,
-                label: 'Sleep',
+                label: l10n.t('home_bento_sleep'),
                 value: record.sleepMinutes != null
                     ? UnitConverter.formatSleepDuration(record.sleepMinutes!)
-                    : 'Not set',
-                subtitle: record.sleepQuality?.label ?? 'Duration & quality',
+                    : l10n.t('common_not_logged'),
+                subtitle: record.sleepQuality != null
+                    ? l10n.sleepQualityLabel(record.sleepQuality!)
+                    : l10n.t('journal_sleep_duration'),
                 badgeBg: sleepTone.container,
                 badgeFg: sleepTone.onContainer,
                 onTap: onOpenJournal,
@@ -595,14 +626,14 @@ class _TodayBentoGrid extends StatelessWidget {
             Expanded(
               child: _BentoTile(
                 icon: Icons.water_drop_rounded,
-                label: 'Hydration',
+                label: l10n.t('home_bento_water'),
                 value: (record.hydrationMl != null && record.hydrationMl! > 0)
                     ? UnitConverter.formatHydration(
                         record.hydrationMl!,
                         prefs.hydrationUnit,
                       )
-                    : 'Not set',
-                subtitle: 'Water logged',
+                    : l10n.t('common_not_logged'),
+                subtitle: l10n.t('journal_section_hydration'),
                 badgeBg: waterTone.container,
                 badgeFg: waterTone.onContainer,
                 onTap: onOpenJournal,
@@ -614,7 +645,7 @@ class _TodayBentoGrid extends StatelessWidget {
                 icon: record.foodLogs.isNotEmpty
                     ? Icons.restaurant_rounded
                     : Icons.directions_walk_rounded,
-                label: 'Energy (est.)',
+                label: l10n.t('home_bento_energy'),
                 value: energyText,
                 subtitle: energySub,
                 badgeBg: record.foodLogs.isNotEmpty
@@ -722,12 +753,12 @@ class _WeeklyRhythmCard extends StatelessWidget {
   final DashboardSummary summary;
   final ValueChanged<String> onOpenDate;
 
-  static final DateFormat _dayLetter = DateFormat('E');
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final l10n = context.l10n;
+    final dayLetter = DateFormat('E', l10n.languageCode);
     final days = [
       for (var i = 6; i >= 0; i--) today.subtract(Duration(days: i)),
     ];
@@ -751,13 +782,15 @@ class _WeeklyRhythmCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Last 7 days',
+                      l10n.t('home_7day_rhythm'),
                       style: theme.textTheme.titleSmall?.copyWith(
                         color: scheme.onSurface,
                       ),
                     ),
                     Text(
-                      '${summary.last7DaysLoggedCount} of 7 days logged · Tap any day',
+                      l10n.tf('home_7day_logged', {
+                        'logged': summary.last7DaysLoggedCount,
+                      }),
                       style: theme.textTheme.bodySmall,
                     ),
                   ],
@@ -772,7 +805,8 @@ class _WeeklyRhythmCard extends StatelessWidget {
                 Expanded(
                   child: _DayPill(
                     date: days[i],
-                    label: _dayLetter.format(days[i]).substring(0, 1),
+                    label:
+                        dayLetter.format(days[i]).substring(0, 1).toUpperCase(),
                     record: recordsByKey[DaylogDateUtils.toDateKey(days[i])],
                     isToday: i == days.length - 1,
                     onTap: () => onOpenDate(DaylogDateUtils.toDateKey(days[i])),
@@ -795,8 +829,8 @@ class _WeeklyRhythmCard extends StatelessWidget {
                         )
                       : '—',
                   label: summary.last7DaysSleepSampleCount > 0
-                      ? 'Avg sleep (${summary.last7DaysSleepSampleCount}d)'
-                      : 'Avg sleep',
+                      ? '${l10n.t('home_avg_sleep')} (${summary.last7DaysSleepSampleCount}d)'
+                      : l10n.t('home_avg_sleep'),
                 ),
               ),
               const SizedBox(width: 8),
@@ -810,8 +844,8 @@ class _WeeklyRhythmCard extends StatelessWidget {
                         )
                       : '—',
                   label: summary.last7DaysActiveDaysCount > 0
-                      ? 'Active (${summary.last7DaysActiveDaysCount}d)'
-                      : 'Activity',
+                      ? '${l10n.t('home_active_time')} (${summary.last7DaysActiveDaysCount}d)'
+                      : l10n.t('home_active_time'),
                 ),
               ),
             ],
@@ -968,6 +1002,7 @@ class _HighlightsGroup extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final items = <Widget>[];
 
     if (summary.longestSleepRecord != null) {
@@ -978,11 +1013,14 @@ class _HighlightsGroup extends StatelessWidget {
               const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
           leading: const ExpressiveIconBadge(icon: Icons.bedtime_rounded),
           title: Text(
-            'Longest recorded sleep: ${UnitConverter.formatSleepDuration(longest.minutes)}',
+            '${l10n.t('home_longest_sleep')}: ${UnitConverter.formatSleepDuration(longest.minutes)}',
           ),
           subtitle: Text(
             DaylogDateUtils.formatFriendlyDate(
               DaylogDateUtils.parseDateKey(longest.dateKey),
+              todayLabel: l10n.t('common_today'),
+              yesterdayLabel: l10n.t('common_yesterday'),
+              locale: l10n.languageCode,
             ),
           ),
           trailing: const Icon(Icons.chevron_right_rounded),
@@ -998,10 +1036,9 @@ class _HighlightsGroup extends StatelessWidget {
           contentPadding:
               const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
           leading: ExpressiveIconBadge(icon: mood.icon),
-          title: Text('Most frequent mood (30d): ${mood.label}'),
-          subtitle: Text(
-            'Based on ${summary.mood30dSampleCount} recorded ${summary.mood30dSampleCount == 1 ? 'day' : 'days'}',
-          ),
+          title: Text(
+              '${l10n.t('home_recent_mood')} (30d): ${l10n.moodLabel(mood)}'),
+          subtitle: Text(l10n.daysCount(summary.mood30dSampleCount)),
         ),
       );
     }
@@ -1011,12 +1048,12 @@ class _HighlightsGroup extends StatelessWidget {
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
         leading: const ExpressiveIconBadge(icon: Icons.calendar_month_rounded),
         title: Text(
-          '${summary.totalEntriesCount} ${summary.totalEntriesCount == 1 ? 'day' : 'days'} recorded in Daylog',
+          '${l10n.t('home_total_entries')}: ${l10n.entriesCount(summary.totalEntriesCount)}',
         ),
         subtitle: Text(
           summary.activeDays30d > 0
-              ? '${summary.activeDays30d} active ${summary.activeDays30d == 1 ? 'day' : 'days'} in the last 30 days'
-              : 'All stored locally on your device',
+              ? '${l10n.t('home_active_time')} (30d): ${l10n.daysCount(summary.activeDays30d)}'
+              : l10n.t('settings_offline_banner'),
         ),
       ),
     );
@@ -1073,7 +1110,7 @@ class _RecentEntryRow extends StatelessWidget {
       if (record.completedHabitIds.isNotEmpty)
         (
           Icons.task_alt_rounded,
-          '${record.completedHabitIds.length} ${record.completedHabitIds.length == 1 ? 'habit' : 'habits'}',
+          context.l10n.habitsCount(record.completedHabitIds.length),
           SectionColors.habits(brightness).accent,
         ),
     ];
@@ -1110,7 +1147,12 @@ class _RecentEntryRow extends StatelessWidget {
                     children: [
                       Expanded(
                         child: Text(
-                          DaylogDateUtils.formatFriendlyDate(record.date),
+                          DaylogDateUtils.formatFriendlyDate(
+                            record.date,
+                            todayLabel: context.l10n.t('common_today'),
+                            yesterdayLabel: context.l10n.t('common_yesterday'),
+                            locale: context.l10n.languageCode,
+                          ),
                           style: theme.textTheme.titleSmall?.copyWith(
                             color: scheme.onSurface,
                           ),
@@ -1129,7 +1171,7 @@ class _RecentEntryRow extends StatelessWidget {
                             borderRadius: BorderRadius.circular(999),
                           ),
                           child: Text(
-                            record.mood!.label,
+                            context.l10n.moodLabel(record.mood!),
                             style: theme.textTheme.labelSmall?.copyWith(
                               color: record.mood!.accentColor(scheme),
                               fontWeight: FontWeight.w600,

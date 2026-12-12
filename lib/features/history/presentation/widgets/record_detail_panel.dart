@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/app_shapes.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/theme/section_colors.dart';
@@ -35,13 +36,19 @@ class RecordDetailPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final l10n = context.l10n;
 
     if (record == null) {
       return EmptyStateView(
         icon: Icons.event_note_outlined,
-        title: DaylogDateUtils.formatFriendlyDate(date),
-        message: 'No journal entry recorded for this day.',
-        actionLabel: 'Log this day',
+        title: DaylogDateUtils.formatFriendlyDate(
+          date,
+          todayLabel: l10n.t('common_today'),
+          yesterdayLabel: l10n.t('common_yesterday'),
+          locale: l10n.languageCode,
+        ),
+        message: l10n.t('history_no_entry_day'),
+        actionLabel: l10n.t('history_add_entry_day'),
         onAction: onEdit,
         compact: true,
       );
@@ -72,12 +79,20 @@ class RecordDetailPanel extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      DaylogDateUtils.formatFriendlyDate(r.date),
+                      DaylogDateUtils.formatFriendlyDate(
+                        r.date,
+                        todayLabel: l10n.t('common_today'),
+                        yesterdayLabel: l10n.t('common_yesterday'),
+                        locale: l10n.languageCode,
+                      ),
                       style: theme.textTheme.titleLarge,
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      '${r.recordedFieldCount} ${r.recordedFieldCount == 1 ? 'section' : 'sections'} logged',
+                      l10n.tf('home_hero_sections_logged', {
+                        'count': r.recordedFieldCount,
+                        'label': l10n.sectionsWord(r.recordedFieldCount),
+                      }),
                       style: theme.textTheme.bodySmall,
                     ),
                   ],
@@ -85,13 +100,13 @@ class RecordDetailPanel extends StatelessWidget {
               ),
               IconButton(
                 onPressed: onDelete,
-                tooltip: 'Delete entry',
+                tooltip: l10n.t('journal_delete_entry'),
                 icon: Icon(Icons.delete_outline_rounded, color: scheme.error),
               ),
               FilledButton.tonalIcon(
                 onPressed: onEdit,
                 icon: const Icon(Icons.edit_rounded, size: 18),
-                label: const Text('Edit'),
+                label: Text(l10n.t('common_edit')),
               ),
             ],
           ),
@@ -105,7 +120,8 @@ class RecordDetailPanel extends StatelessWidget {
               if (r.mood != null)
                 MetricPill(
                   icon: r.mood!.icon,
-                  label: 'Mood: ${r.mood!.label}',
+                  label:
+                      '${l10n.t('home_bento_mood')}: ${l10n.moodLabel(r.mood!)}',
                   backgroundColor:
                       r.mood!.accentColor(scheme).withValues(alpha: 0.14),
                   foregroundColor: r.mood!.accentColor(scheme),
@@ -114,15 +130,16 @@ class RecordDetailPanel extends StatelessWidget {
                 MetricPill(
                   icon: Icons.bedtime_rounded,
                   label: r.sleepQuality != null
-                      ? '${UnitConverter.formatSleepDuration(r.sleepMinutes!)} · ${r.sleepQuality!.label}'
-                      : 'Sleep ${UnitConverter.formatSleepDuration(r.sleepMinutes!)}',
+                      ? '${UnitConverter.formatSleepDuration(r.sleepMinutes!)} · ${l10n.sleepQualityLabel(r.sleepQuality!)}'
+                      : '${l10n.t('home_bento_sleep')} ${UnitConverter.formatSleepDuration(r.sleepMinutes!)}',
                   backgroundColor: sleepTone.container,
                   foregroundColor: sleepTone.onContainer,
                 )
               else if (r.sleepQuality != null)
                 MetricPill(
                   icon: r.sleepQuality!.icon,
-                  label: 'Sleep: ${r.sleepQuality!.label}',
+                  label:
+                      '${l10n.t('home_bento_sleep')}: ${l10n.sleepQualityLabel(r.sleepQuality!)}',
                   backgroundColor: sleepTone.container,
                   foregroundColor: sleepTone.onContainer,
                 ),
@@ -171,7 +188,8 @@ class RecordDetailPanel extends StatelessWidget {
           // Food & snacks
           if (r.foodLogs.isNotEmpty) ...[
             const SizedBox(height: 18),
-            Text('Food & snacks', style: theme.textTheme.titleSmall),
+            Text(l10n.t('journal_section_food'),
+                style: theme.textTheme.titleSmall),
             const SizedBox(height: 8),
             for (final food in r.foodLogs)
               Container(
@@ -231,7 +249,8 @@ class RecordDetailPanel extends StatelessWidget {
           // Physical activities
           if (r.activities.isNotEmpty) ...[
             const SizedBox(height: 18),
-            Text('Physical activity', style: theme.textTheme.titleSmall),
+            Text(l10n.t('journal_section_activity'),
+                style: theme.textTheme.titleSmall),
             const SizedBox(height: 8),
             for (final activity in r.activities)
               Container(
@@ -258,7 +277,7 @@ class RecordDetailPanel extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            activity.type.label,
+                            l10n.activityTypeLabel(activity.type),
                             style: theme.textTheme.titleSmall?.copyWith(
                               color: scheme.onSurface,
                             ),
@@ -269,7 +288,9 @@ class RecordDetailPanel extends StatelessWidget {
                                 activity.durationMinutes,
                               ),
                               if (activity.intensity != null)
-                                activity.intensity!.label,
+                                l10n.activityIntensityLabel(
+                                  activity.intensity!,
+                                ),
                               if (activity.note != null &&
                                   activity.note!.isNotEmpty)
                                 activity.note!,
@@ -296,7 +317,8 @@ class RecordDetailPanel extends StatelessWidget {
           // Completed habits
           if (completedHabits.isNotEmpty) ...[
             const SizedBox(height: 16),
-            Text('Habits completed', style: theme.textTheme.titleSmall),
+            Text(l10n.t('journal_section_habits'),
+                style: theme.textTheme.titleSmall),
             const SizedBox(height: 8),
             Wrap(
               spacing: 8,
@@ -316,7 +338,8 @@ class RecordDetailPanel extends StatelessWidget {
           // Personal notes
           if (r.notes != null && r.notes!.trim().isNotEmpty) ...[
             const SizedBox(height: 18),
-            Text('Notes', style: theme.textTheme.titleSmall),
+            Text(l10n.t('journal_section_notes'),
+                style: theme.textTheme.titleSmall),
             const SizedBox(height: 6),
             Container(
               width: double.infinity,

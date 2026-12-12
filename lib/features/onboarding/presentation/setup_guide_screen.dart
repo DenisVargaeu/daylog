@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/l10n/app_localizations.dart';
 import '../../../core/theme/app_shapes.dart';
 import '../../../core/theme/section_colors.dart';
 import '../../../shared/models/daily_record.dart';
@@ -15,7 +16,8 @@ import '../../journal/data/journal_repository.dart';
 import '../../settings/data/preferences_repository.dart';
 
 /// Material 3 Expressive first-time setup guide allowing new users to
-/// configure appearance, units, Activity Ideas mode, and starter habits.
+/// choose language (default English, plus Slovak & German), appearance,
+/// units, Activity Ideas mode, and starter habits.
 ///
 /// Can also be replayed anytime from Settings (`isReplay: true`).
 class SetupGuideScreen extends ConsumerStatefulWidget {
@@ -88,6 +90,7 @@ class _SetupGuideScreenState extends ConsumerState<SetupGuideScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final l10n = context.l10n;
     final prefs = ref.watch(userPreferencesProvider);
     final isLastStep = _currentStep == _totalSteps - 1;
 
@@ -116,7 +119,10 @@ class _SetupGuideScreenState extends ConsumerState<SetupGuideScreen> {
                               borderRadius: BorderRadius.circular(999),
                             ),
                             child: Text(
-                              'Step ${_currentStep + 1} of $_totalSteps',
+                              l10n.tf('setup_step_of', {
+                                'current': _currentStep + 1,
+                                'total': _totalSteps,
+                              }),
                               style: theme.textTheme.labelMedium?.copyWith(
                                 color: scheme.onSecondaryContainer,
                                 fontWeight: FontWeight.w700,
@@ -126,7 +132,11 @@ class _SetupGuideScreenState extends ConsumerState<SetupGuideScreen> {
                           const Spacer(),
                           TextButton(
                             onPressed: _finishing ? null : _completeSetup,
-                            child: Text(widget.isReplay ? 'Close' : 'Skip'),
+                            child: Text(
+                              widget.isReplay
+                                  ? l10n.t('common_close')
+                                  : l10n.t('common_skip'),
+                            ),
                           ),
                         ],
                       ),
@@ -147,7 +157,7 @@ class _SetupGuideScreenState extends ConsumerState<SetupGuideScreen> {
                       setState(() => _currentStep = index);
                     },
                     children: [
-                      const _WelcomeStep(),
+                      _WelcomeAndLanguageStep(prefs: prefs),
                       _LookAndUnitsStep(prefs: prefs),
                       _ActivityIdeasStep(prefs: prefs),
                       _StarterHabitsStep(onAddHabit: _promptAddHabit),
@@ -174,7 +184,7 @@ class _SetupGuideScreenState extends ConsumerState<SetupGuideScreen> {
                               ? null
                               : () => _goToStep(_currentStep - 1),
                           icon: const Icon(Icons.arrow_back_rounded, size: 18),
-                          label: const Text('Back'),
+                          label: Text(l10n.t('common_back')),
                         ),
                         const SizedBox(width: 12),
                       ],
@@ -194,9 +204,9 @@ class _SetupGuideScreenState extends ConsumerState<SetupGuideScreen> {
                           label: Text(
                             isLastStep
                                 ? (widget.isReplay
-                                    ? 'Done'
-                                    : 'Start journaling')
-                                : 'Continue',
+                                    ? l10n.t('common_done')
+                                    : l10n.t('setup_start_journaling'))
+                                : l10n.t('common_continue'),
                           ),
                         ),
                       ),
@@ -212,23 +222,27 @@ class _SetupGuideScreenState extends ConsumerState<SetupGuideScreen> {
   }
 }
 
-class _WelcomeStep extends StatelessWidget {
-  const _WelcomeStep();
+class _WelcomeAndLanguageStep extends ConsumerWidget {
+  const _WelcomeAndLanguageStep({required this.prefs});
+
+  final UserPreferences prefs;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final l10n = context.l10n;
     final brightness = theme.brightness;
     final hydrationTone = SectionColors.hydration(brightness);
     final activityTone = SectionColors.activity(brightness);
     final sleepTone = SectionColors.sleep(brightness);
+    final notifier = ref.read(userPreferencesProvider.notifier);
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+      padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
       children: [
         Container(
-          padding: const EdgeInsets.all(24),
+          padding: const EdgeInsets.all(22),
           decoration: BoxDecoration(
             color: scheme.primaryContainer.withValues(alpha: 0.48),
             borderRadius: BorderRadius.circular(AppShapes.heroRadius),
@@ -239,71 +253,91 @@ class _WelcomeStep extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const DaylogLogo(size: 64, useThemeColors: false),
-              const SizedBox(height: 18),
+              const DaylogLogo(size: 56, useThemeColors: false),
+              const SizedBox(height: 14),
               Text(
-                'Welcome to Daylog',
+                l10n.t('setup_welcome_title'),
                 style: theme.textTheme.headlineMedium?.copyWith(
                   fontWeight: FontWeight.w800,
                 ),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 6),
               Text(
-                'A calm, offline-first daily health and lifestyle journal. Take 30 seconds to set your preferences — or skip and jump straight in.',
-                style: theme.textTheme.bodyLarge?.copyWith(
+                l10n.t('setup_welcome_body'),
+                style: theme.textTheme.bodyMedium?.copyWith(
                   color: scheme.onSurfaceVariant,
                 ),
               ),
             ],
           ),
         ),
-        const SizedBox(height: 20),
+        SectionHeader(
+          title: l10n.t('setup_choose_language'),
+          subtitle: l10n.t('setup_language_default_hint'),
+          padding: const EdgeInsets.fromLTRB(4, 16, 4, 8),
+        ),
+        ExpressiveSurface(
+          padding: const EdgeInsets.all(14),
+          child: SizedBox(
+            width: double.infinity,
+            child: SegmentedButton<AppLanguage>(
+              showSelectedIcon: false,
+              segments: [
+                for (final lang in AppLanguage.values)
+                  ButtonSegment(
+                    value: lang,
+                    label: Text(lang.nativeName),
+                  ),
+              ],
+              selected: {prefs.language},
+              onSelectionChanged: (s) {
+                HapticFeedback.selectionClick();
+                notifier.setLanguage(s.first);
+              },
+            ),
+          ),
+        ),
+        const SizedBox(height: 14),
         ExpressiveGroup(
           children: [
             ListTile(
               contentPadding: const EdgeInsets.symmetric(
                 horizontal: 16,
-                vertical: 6,
+                vertical: 4,
               ),
               leading: ExpressiveIconBadge(
                 icon: Icons.shield_outlined,
                 backgroundColor: hydrationTone.container,
                 foregroundColor: hydrationTone.onContainer,
               ),
-              title: const Text('100% offline & private'),
-              subtitle: const Text(
-                'Zero internet permission, zero accounts, and zero trackers. Everything lives locally in SQLite.',
-              ),
+              title: Text(l10n.t('setup_highlight_offline_title')),
+              subtitle: Text(l10n.t('setup_highlight_offline_body')),
             ),
             ListTile(
               contentPadding: const EdgeInsets.symmetric(
                 horizontal: 16,
-                vertical: 6,
+                vertical: 4,
               ),
               leading: ExpressiveIconBadge(
                 icon: Icons.palette_outlined,
                 backgroundColor: activityTone.container,
                 foregroundColor: activityTone.onContainer,
               ),
-              title: const Text('Every field is optional'),
-              subtitle: const Text(
-                'Log a quick glass of water, a snack, a workout, sleep, mood, habits, or notes — at your own pace.',
-              ),
+              title: Text(l10n.t('setup_highlight_optional_title')),
+              subtitle: Text(l10n.t('setup_highlight_optional_body')),
             ),
             ListTile(
               contentPadding: const EdgeInsets.symmetric(
                 horizontal: 16,
-                vertical: 6,
+                vertical: 4,
               ),
               leading: ExpressiveIconBadge(
                 icon: Icons.insights_rounded,
                 backgroundColor: sleepTone.container,
                 foregroundColor: sleepTone.onContainer,
               ),
-              title: const Text('Neutral & honest charts'),
-              subtitle: const Text(
-                'No body-shaming, no streak pressure, and missed days stay blank instead of dropping to zero.',
-              ),
+              title: Text(l10n.t('setup_highlight_neutral_title')),
+              subtitle: Text(l10n.t('setup_highlight_neutral_body')),
             ),
           ],
         ),
@@ -321,25 +355,26 @@ class _LookAndUnitsStep extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final l10n = context.l10n;
     final notifier = ref.read(userPreferencesProvider.notifier);
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
       children: [
         Text(
-          'Make it yours',
+          l10n.t('setup_look_title'),
           style: theme.textTheme.headlineSmall?.copyWith(
             fontWeight: FontWeight.w800,
           ),
         ),
         const SizedBox(height: 6),
         Text(
-          'Choose your preferred theme and measurement units. Everything updates live and can be changed anytime in Settings.',
+          l10n.t('setup_look_body'),
           style: theme.textTheme.bodyMedium?.copyWith(
             color: scheme.onSurfaceVariant,
           ),
         ),
-        const SectionHeader(title: 'Appearance'),
+        SectionHeader(title: l10n.t('settings_section_appearance')),
         ExpressiveGroup(
           children: [
             Padding(
@@ -347,27 +382,29 @@ class _LookAndUnitsStep extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Theme', style: theme.textTheme.titleSmall),
+                  Text(l10n.t('settings_theme'),
+                      style: theme.textTheme.titleSmall),
                   const SizedBox(height: 10),
                   SizedBox(
                     width: double.infinity,
                     child: SegmentedButton<ThemeMode>(
                       showSelectedIcon: false,
-                      segments: const [
+                      segments: [
                         ButtonSegment(
                           value: ThemeMode.system,
-                          icon: Icon(Icons.brightness_auto_rounded, size: 18),
-                          label: Text('System'),
+                          icon: const Icon(Icons.brightness_auto_rounded,
+                              size: 18),
+                          label: Text(l10n.t('theme_system')),
                         ),
                         ButtonSegment(
                           value: ThemeMode.light,
-                          icon: Icon(Icons.light_mode_rounded, size: 18),
-                          label: Text('Light'),
+                          icon: const Icon(Icons.light_mode_rounded, size: 18),
+                          label: Text(l10n.t('theme_light')),
                         ),
                         ButtonSegment(
                           value: ThemeMode.dark,
-                          icon: Icon(Icons.dark_mode_rounded, size: 18),
-                          label: Text('Dark'),
+                          icon: const Icon(Icons.dark_mode_rounded, size: 18),
+                          label: Text(l10n.t('theme_dark')),
                         ),
                       ],
                       selected: {prefs.themeMode},
@@ -384,10 +421,8 @@ class _LookAndUnitsStep extends ConsumerWidget {
               secondary: const ExpressiveIconBadge(
                 icon: Icons.color_lens_outlined,
               ),
-              title: const Text('Dynamic color'),
-              subtitle: const Text(
-                'Adapt palette to your Android Monet wallpaper',
-              ),
+              title: Text(l10n.t('settings_dynamic_color')),
+              subtitle: Text(l10n.t('settings_dynamic_color_sub')),
               value: prefs.useDynamicColor,
               onChanged: (value) {
                 HapticFeedback.selectionClick();
@@ -396,12 +431,12 @@ class _LookAndUnitsStep extends ConsumerWidget {
             ),
           ],
         ),
-        const SectionHeader(title: 'Units'),
+        SectionHeader(title: l10n.t('settings_section_units')),
         ExpressiveGroup(
           children: [
             _SetupUnitRow<WeightUnit>(
               icon: Icons.monitor_weight_outlined,
-              title: 'Weight',
+              title: l10n.t('unit_weight'),
               value: prefs.weightUnit,
               options: const [
                 (WeightUnit.kg, 'kg'),
@@ -414,7 +449,7 @@ class _LookAndUnitsStep extends ConsumerWidget {
             ),
             _SetupUnitRow<HeightUnit>(
               icon: Icons.height_rounded,
-              title: 'Height',
+              title: l10n.t('unit_height'),
               value: prefs.heightUnit,
               options: const [
                 (HeightUnit.cm, 'cm'),
@@ -427,7 +462,7 @@ class _LookAndUnitsStep extends ConsumerWidget {
             ),
             _SetupUnitRow<HydrationUnit>(
               icon: Icons.water_drop_outlined,
-              title: 'Hydration',
+              title: l10n.t('unit_hydration'),
               value: prefs.hydrationUnit,
               options: const [
                 (HydrationUnit.ml, 'ml / L'),
@@ -454,6 +489,7 @@ class _ActivityIdeasStep extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final l10n = context.l10n;
     final brightness = theme.brightness;
     final activityTone = SectionColors.activity(brightness);
     final foodTone = SectionColors.food(brightness);
@@ -463,14 +499,14 @@ class _ActivityIdeasStep extends ConsumerWidget {
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
       children: [
         Text(
-          'Activity ideas',
+          l10n.t('setup_ideas_title'),
           style: theme.textTheme.headlineSmall?.copyWith(
             fontWeight: FontWeight.w800,
           ),
         ),
         const SizedBox(height: 6),
         Text(
-          'When you log foods or snacks, Daylog can show optional movement suggestions (sport, effort, and duration) in the Ideas tab — subtracting any sports you already logged.',
+          l10n.t('setup_ideas_body'),
           style: theme.textTheme.bodyMedium?.copyWith(
             color: scheme.onSurfaceVariant,
           ),
@@ -478,8 +514,9 @@ class _ActivityIdeasStep extends ConsumerWidget {
         const SizedBox(height: 18),
         _ModeOptionCard(
           icon: Icons.balance_rounded,
-          title: ActivitySuggestionMode.balance.label,
-          subtitle: ActivitySuggestionMode.balance.description,
+          title: l10n.suggestionModeLabel(ActivitySuggestionMode.balance),
+          subtitle:
+              l10n.suggestionModeDescription(ActivitySuggestionMode.balance),
           selected: prefs.suggestionMode == ActivitySuggestionMode.balance,
           accentColor: activityTone.accent,
           containerColor: activityTone.container,
@@ -492,8 +529,9 @@ class _ActivityIdeasStep extends ConsumerWidget {
         const SizedBox(height: 10),
         _ModeOptionCard(
           icon: Icons.bolt_rounded,
-          title: ActivitySuggestionMode.extra.label,
-          subtitle: ActivitySuggestionMode.extra.description,
+          title: l10n.suggestionModeLabel(ActivitySuggestionMode.extra),
+          subtitle:
+              l10n.suggestionModeDescription(ActivitySuggestionMode.extra),
           selected: prefs.suggestionMode == ActivitySuggestionMode.extra,
           accentColor: foodTone.accent,
           containerColor: foodTone.container,
@@ -526,8 +564,8 @@ class _ActivityIdeasStep extends ConsumerWidget {
         const SizedBox(height: 10),
         _ModeOptionCard(
           icon: Icons.visibility_off_outlined,
-          title: ActivitySuggestionMode.off.label,
-          subtitle: ActivitySuggestionMode.off.description,
+          title: l10n.suggestionModeLabel(ActivitySuggestionMode.off),
+          subtitle: l10n.suggestionModeDescription(ActivitySuggestionMode.off),
           selected: prefs.suggestionMode == ActivitySuggestionMode.off,
           accentColor: scheme.outline,
           containerColor: scheme.surfaceContainerHighest,
@@ -553,6 +591,7 @@ class _StarterHabitsStep extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final l10n = context.l10n;
     final habitsTone = SectionColors.habits(theme.brightness);
     final habitsAsync = ref.watch(allHabitsProvider);
 
@@ -560,14 +599,14 @@ class _StarterHabitsStep extends ConsumerWidget {
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
       children: [
         Text(
-          'Pick your daily habits',
+          l10n.t('setup_habits_title'),
           style: theme.textTheme.headlineSmall?.copyWith(
             fontWeight: FontWeight.w800,
           ),
         ),
         const SizedBox(height: 6),
         Text(
-          'Toggle which starter habits appear in your Daily Journal, or add your own right now. You can edit or archive them anytime.',
+          l10n.t('setup_habits_body'),
           style: theme.textTheme.bodyMedium?.copyWith(
             color: scheme.onSurfaceVariant,
           ),
@@ -579,7 +618,7 @@ class _StarterHabitsStep extends ConsumerWidget {
             child: Center(child: ExpressiveLoadingIndicator(size: 44)),
           ),
           error: (error, _) => Text(
-            'Could not load habits right now.',
+            l10n.t('setup_habits_error'),
             style: theme.textTheme.bodyMedium?.copyWith(color: scheme.error),
           ),
           data: (habits) {
@@ -603,8 +642,8 @@ class _StarterHabitsStep extends ConsumerWidget {
                           title: Text(habit.name),
                           subtitle: Text(
                             habit.isArchived
-                                ? 'Hidden from daily checklist'
-                                : 'Active in daily checklist',
+                                ? l10n.t('setup_habit_hidden')
+                                : l10n.t('setup_habit_active'),
                           ),
                           value: !habit.isArchived,
                           onChanged: (checked) {
@@ -620,7 +659,7 @@ class _StarterHabitsStep extends ConsumerWidget {
                 OutlinedButton.icon(
                   onPressed: onAddHabit,
                   icon: const Icon(Icons.add_rounded),
-                  label: const Text('Add custom habit'),
+                  label: Text(l10n.t('setup_add_custom_habit')),
                 ),
               ],
             );
@@ -646,7 +685,7 @@ class _StarterHabitsStep extends ConsumerWidget {
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
-                  'All set! You can replay this setup guide anytime from Settings.',
+                  l10n.t('setup_all_set_note'),
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: scheme.onSurfaceVariant,
                   ),
@@ -822,27 +861,28 @@ class _QuickAddHabitDialogState extends State<_QuickAddHabitDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return AlertDialog(
-      title: const Text('New daily habit'),
+      title: Text(l10n.t('setup_new_habit_dialog_title')),
       content: TextField(
         controller: _controller,
         autofocus: true,
         textCapitalization: TextCapitalization.sentences,
         maxLength: 64,
-        decoration: const InputDecoration(
-          labelText: 'Habit name',
-          hintText: 'e.g. Evening stretch',
+        decoration: InputDecoration(
+          labelText: l10n.t('setup_new_habit_label'),
+          hintText: l10n.t('setup_new_habit_hint'),
         ),
         onSubmitted: (_) => _submit(),
       ),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Cancel'),
+          child: Text(l10n.t('common_cancel')),
         ),
         FilledButton(
           onPressed: _submit,
-          child: const Text('Add'),
+          child: Text(l10n.t('common_add')),
         ),
       ],
     );

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/l10n/app_localizations.dart';
 import '../../../core/theme/app_shapes.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/theme/section_colors.dart';
@@ -16,14 +17,14 @@ import '../domain/analytics_calculator.dart';
 import 'widgets/analytics_charts.dart';
 
 enum _AnalyticsCategory {
-  all('All', Icons.dashboard_outlined),
-  sleep('Sleep', Icons.bedtime_outlined),
-  energy('Activity & Energy', Icons.directions_walk_rounded),
-  mood('Mood', Icons.mood_outlined),
-  habits('Habits & Body', Icons.task_alt_rounded);
+  all('analytics_cat_all', Icons.dashboard_outlined),
+  sleep('analytics_cat_sleep', Icons.bedtime_outlined),
+  energy('analytics_cat_energy', Icons.directions_walk_rounded),
+  mood('analytics_cat_mood', Icons.mood_outlined),
+  habits('analytics_cat_habits', Icons.task_alt_rounded);
 
-  const _AnalyticsCategory(this.label, this.icon);
-  final String label;
+  const _AnalyticsCategory(this.labelKey, this.icon);
+  final String labelKey;
   final IconData icon;
 }
 
@@ -51,24 +52,25 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
     final recordsAsync = ref.watch(allRecordsProvider);
     final habitsAsync = ref.watch(activeHabitsProvider);
     final prefs = ref.watch(userPreferencesProvider);
+    final l10n = context.l10n;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Analytics'),
+        title: Text(l10n.t('analytics_title')),
       ),
       body: recordsAsync.when(
         loading: () =>
-            const ExpressiveLoadingView(label: 'Computing trends...'),
+            ExpressiveLoadingView(label: l10n.t('analytics_loading')),
         error: (e, _) => Center(
           child: Padding(
             padding: AppSpacing.pagePadding,
             child: EmptyStateView(
               icon: Icons.error_outline_rounded,
-              title: 'Unable to load analytics',
+              title: l10n.t('analytics_error_title'),
               message: e.toString(),
-              actionLabel: 'Retry',
+              actionLabel: l10n.t('common_retry'),
               onAction: () => ref.invalidate(allRecordsProvider),
             ),
           ),
@@ -92,7 +94,10 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
                   showSelectedIcon: false,
                   segments: [
                     for (final r in AnalyticsRange.values)
-                      ButtonSegment(value: r, label: Text(r.label)),
+                      ButtonSegment(
+                        value: r,
+                        label: Text(l10n.analyticsRangeLabel(r)),
+                      ),
                   ],
                   selected: {_range},
                   onSelectionChanged: (s) => _changeRange(s.first),
@@ -108,7 +113,7 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
                   children: [
                     IconButton.filledTonal(
                       onPressed: () => setState(() => _periodOffset -= 1),
-                      tooltip: 'Previous period',
+                      tooltip: l10n.t('analytics_prev_period'),
                       icon: const Icon(Icons.chevron_left_rounded),
                     ),
                     Expanded(
@@ -124,7 +129,10 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
                             textAlign: TextAlign.center,
                           ),
                           Text(
-                            '${snapshot.loggedDaysCount} of ${snapshot.totalCalendarDays} days logged',
+                            l10n.tf('analytics_days_logged', {
+                              'logged': snapshot.loggedDaysCount,
+                              'total': snapshot.totalCalendarDays,
+                            }),
                             style: theme.textTheme.bodySmall,
                           ),
                         ],
@@ -134,7 +142,7 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
                       onPressed: _periodOffset >= 0
                           ? null
                           : () => setState(() => _periodOffset += 1),
-                      tooltip: 'Next period',
+                      tooltip: l10n.t('analytics_next_period'),
                       icon: const Icon(Icons.chevron_right_rounded),
                     ),
                   ],
@@ -145,19 +153,19 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
               if (records.isEmpty)
                 EmptyStateView(
                   icon: Icons.insights_rounded,
-                  title: 'No trends yet',
-                  message:
-                      'Your charts will appear automatically as you record daily entries. Unrecorded days are never counted as zero.',
-                  actionLabel: 'Create first entry',
+                  title: l10n.t('analytics_no_trends_title'),
+                  message: l10n.t('analytics_no_trends_body'),
+                  actionLabel: l10n.t('home_create_first_entry'),
                   onAction: () => context.go('/journal'),
                 )
               else if (snapshot.loggedDaysCount == 0)
                 EmptyStateView(
                   icon: Icons.calendar_today_outlined,
-                  title: 'No entries in this period',
-                  message:
-                      'Switch time ranges or step to another period to inspect your recorded history.',
-                  actionLabel: _periodOffset != 0 ? 'Jump to current' : null,
+                  title: l10n.t('analytics_no_period_title'),
+                  message: l10n.t('analytics_no_period_body'),
+                  actionLabel: _periodOffset != 0
+                      ? l10n.t('analytics_jump_current')
+                      : null,
                   onAction: _periodOffset != 0
                       ? () => setState(() => _periodOffset = 0)
                       : null,
@@ -212,7 +220,7 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
                                           scheme.onSecondaryContainer)
                                       : scheme.onSurface,
                                 ),
-                                label: Text(cat.label),
+                                label: Text(l10n.t(cat.labelKey)),
                                 onSelected: (_) =>
                                     setState(() => _category = cat),
                               ),
@@ -286,6 +294,7 @@ class _AnalyticsSummaryStrip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final brightness = Theme.of(context).brightness;
     final sleepTone = SectionColors.sleep(brightness);
     final activityTone = SectionColors.activity(brightness);
@@ -303,10 +312,10 @@ class _AnalyticsSummaryStrip extends StatelessWidget {
                         snapshot.avgSleepMinutes!,
                       )
                     : '—',
-                label: 'Avg sleep',
+                label: l10n.t('home_avg_sleep'),
                 caption: snapshot.sleepDaysCount > 0
-                    ? '${snapshot.sleepDaysCount}d logged'
-                    : 'No data',
+                    ? l10n.daysCount(snapshot.sleepDaysCount)
+                    : l10n.t('common_not_logged'),
                 surfaceColor: sleepTone.container,
                 foregroundColor: sleepTone.onContainer,
               ),
@@ -320,10 +329,10 @@ class _AnalyticsSummaryStrip extends StatelessWidget {
                         snapshot.totalActivityMinutes,
                       )
                     : '—',
-                label: 'Active time',
+                label: l10n.t('home_active_time'),
                 caption: snapshot.activeDaysCount > 0
-                    ? '${snapshot.activeDaysCount} active d'
-                    : 'No data',
+                    ? l10n.daysCount(snapshot.activeDaysCount)
+                    : l10n.t('common_not_logged'),
                 surfaceColor: activityTone.container,
                 foregroundColor: activityTone.onContainer,
               ),
@@ -339,10 +348,10 @@ class _AnalyticsSummaryStrip extends StatelessWidget {
                 value: snapshot.avgMoodScore != null
                     ? '${snapshot.avgMoodScore!.toStringAsFixed(1)}/5'
                     : '—',
-                label: 'Avg mood',
+                label: l10n.t('home_bento_mood'),
                 caption: snapshot.moodDaysCount > 0
-                    ? '${snapshot.moodDaysCount}d logged'
-                    : 'No data',
+                    ? l10n.daysCount(snapshot.moodDaysCount)
+                    : l10n.t('common_not_logged'),
                 surfaceColor: moodTone.container,
                 foregroundColor: moodTone.onContainer,
               ),
@@ -355,11 +364,11 @@ class _AnalyticsSummaryStrip extends StatelessWidget {
                     ? '~${snapshot.avgFoodCalories} kcal'
                     : '${snapshot.loggedDaysCount}/${snapshot.totalCalendarDays}',
                 label: snapshot.avgFoodCalories != null
-                    ? 'Avg intake'
-                    : 'Days logged',
+                    ? l10n.t('energy_intake')
+                    : l10n.t('home_total_entries'),
                 caption: snapshot.avgFoodCalories != null
-                    ? '${snapshot.foodDaysCount}d approx.'
-                    : 'In period',
+                    ? l10n.daysCount(snapshot.foodDaysCount)
+                    : l10n.t('analytics_recorded_only_note'),
                 surfaceColor: foodTone.container,
                 foregroundColor: foodTone.onContainer,
               ),
@@ -471,10 +480,10 @@ class _HabitConsistencyCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Habit consistency',
+                    Text(context.l10n.t('analytics_habit_consistency'),
                         style: theme.textTheme.titleMedium),
                     Text(
-                      'Completed across ${snapshot.loggedDaysCount} logged ${snapshot.loggedDaysCount == 1 ? 'day' : 'days'}',
+                      context.l10n.daysCount(snapshot.loggedDaysCount),
                       style: theme.textTheme.bodySmall,
                     ),
                   ],

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/l10n/app_localizations.dart';
 import '../../../core/theme/app_shapes.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/theme/section_colors.dart';
@@ -66,17 +67,25 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
   }
 
   Future<void> _confirmAndDelete(DailyRecord record) async {
+    final l10n = context.l10n;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete entry?'),
+        title: Text(l10n.t('journal_delete_confirm_title')),
         content: Text(
-          'Remove the entry for ${DaylogDateUtils.formatFriendlyDate(record.date)}? This cannot be undone unless you have a backup.',
+          l10n.tf('journal_delete_confirm_body', {
+            'date': DaylogDateUtils.formatFriendlyDate(
+              record.date,
+              todayLabel: l10n.t('common_today'),
+              yesterdayLabel: l10n.t('common_yesterday'),
+              locale: l10n.languageCode,
+            ),
+          }),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Cancel'),
+            child: Text(l10n.t('common_cancel')),
           ),
           FilledButton(
             style: FilledButton.styleFrom(
@@ -84,7 +93,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
               foregroundColor: Theme.of(context).colorScheme.onError,
             ),
             onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('Delete'),
+            child: Text(l10n.t('common_delete')),
           ),
         ],
       ),
@@ -96,7 +105,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
     if (mounted) {
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
-        ..showSnackBar(const SnackBar(content: Text('Entry deleted')));
+        ..showSnackBar(SnackBar(content: Text(l10n.t('journal_deleted'))));
     }
   }
 
@@ -105,6 +114,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
     final recordsAsync = ref.watch(allRecordsProvider);
     final habitsAsync = ref.watch(allHabitsProvider);
     final prefs = ref.watch(userPreferencesProvider);
+    final l10n = context.l10n;
 
     final habitsById = {
       for (final h in habitsAsync.valueOrNull ?? const <HabitDefinition>[])
@@ -113,18 +123,18 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('History'),
+        title: Text(l10n.t('history_title')),
       ),
       body: recordsAsync.when(
-        loading: () => const ExpressiveLoadingView(label: 'Loading history...'),
+        loading: () => ExpressiveLoadingView(label: l10n.t('history_loading')),
         error: (e, _) => Center(
           child: Padding(
             padding: AppSpacing.pagePadding,
             child: EmptyStateView(
               icon: Icons.error_outline_rounded,
-              title: 'Unable to load history',
+              title: l10n.t('history_error_title'),
               message: e.toString(),
-              actionLabel: 'Retry',
+              actionLabel: l10n.t('common_retry'),
               onAction: () => ref.invalidate(allRecordsProvider),
             ),
           ),
@@ -139,16 +149,16 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                 child: SizedBox(
                   width: double.infinity,
                   child: SegmentedButton<_HistoryViewMode>(
-                    segments: const [
+                    segments: [
                       ButtonSegment(
                         value: _HistoryViewMode.calendar,
-                        icon: Icon(Icons.calendar_month_rounded),
-                        label: Text('Calendar'),
+                        icon: const Icon(Icons.calendar_month_rounded),
+                        label: Text(l10n.t('history_calendar')),
                       ),
                       ButtonSegment(
                         value: _HistoryViewMode.list,
-                        icon: Icon(Icons.view_agenda_outlined),
-                        label: Text('All entries'),
+                        icon: const Icon(Icons.view_agenda_outlined),
+                        label: Text(l10n.t('history_all_entries')),
                       ),
                     ],
                     selected: {_viewMode},
@@ -227,6 +237,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
     required List<DailyRecord> records,
     required UserPreferences prefs,
   }) {
+    final l10n = context.l10n;
     final query = _searchQuery.trim().toLowerCase();
     final filtered = query.isEmpty
         ? records
@@ -234,12 +245,18 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
             if (r.notes != null && r.notes!.toLowerCase().contains(query)) {
               return true;
             }
-            if (r.mood != null && r.mood!.label.toLowerCase().contains(query)) {
+            if (r.mood != null &&
+                (r.mood!.label.toLowerCase().contains(query) ||
+                    l10n.moodLabel(r.mood!).toLowerCase().contains(query))) {
               return true;
             }
             if (r.activities.any(
               (a) =>
                   a.type.label.toLowerCase().contains(query) ||
+                  l10n
+                      .activityTypeLabel(a.type)
+                      .toLowerCase()
+                      .contains(query) ||
                   (a.note?.toLowerCase().contains(query) ?? false),
             )) {
               return true;
@@ -251,9 +268,12 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
             )) {
               return true;
             }
-            if (DaylogDateUtils.formatFriendlyDate(r.date)
-                .toLowerCase()
-                .contains(query)) {
+            if (DaylogDateUtils.formatFriendlyDate(
+              r.date,
+              todayLabel: l10n.t('common_today'),
+              yesterdayLabel: l10n.t('common_yesterday'),
+              locale: l10n.languageCode,
+            ).toLowerCase().contains(query)) {
               return true;
             }
             return false;
@@ -262,7 +282,8 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
     // Group filtered records by month label.
     final grouped = <String, List<DailyRecord>>{};
     for (final r in filtered) {
-      final monthLabel = DaylogDateUtils.formatMonthYear(r.date);
+      final monthLabel =
+          DaylogDateUtils.formatMonthYear(r.date, locale: l10n.languageCode);
       grouped.putIfAbsent(monthLabel, () => []).add(r);
     }
 
@@ -273,7 +294,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
         TextField(
           controller: _searchController,
           decoration: InputDecoration(
-            hintText: 'Search notes, moods, foods, or activities',
+            hintText: l10n.t('history_search_hint'),
             prefixIcon: const Icon(Icons.search_rounded),
             suffixIcon: _searchQuery.isNotEmpty
                 ? IconButton(
@@ -291,25 +312,23 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
         if (records.isEmpty)
           EmptyStateView(
             icon: Icons.history_rounded,
-            title: 'No entries yet',
-            message:
-                'As you record days in Daylog, they will appear here chronologically.',
-            actionLabel: 'Log today',
+            title: l10n.t('history_no_entries_title'),
+            message: l10n.t('history_no_entries_body'),
+            actionLabel: l10n.t('home_start_today_log'),
             onAction: () => context.go('/journal'),
           )
         else if (filtered.isEmpty)
-          const EmptyStateView(
+          EmptyStateView(
             icon: Icons.search_off_rounded,
-            title: 'No matching entries',
-            message: 'Try a different keyword or clear the search filter.',
+            title: l10n.t('history_no_matches_title'),
+            message: l10n.t('history_no_matches_body'),
             compact: true,
           )
         else
           for (final entry in grouped.entries) ...[
             SectionHeader(
               title: entry.key,
-              subtitle:
-                  '${entry.value.length} ${entry.value.length == 1 ? 'entry' : 'entries'}',
+              subtitle: l10n.entriesCount(entry.value.length),
             ),
             ExpressiveGroup(
               children: [
@@ -414,7 +433,12 @@ class _HistoryListRow extends StatelessWidget {
                     children: [
                       Expanded(
                         child: Text(
-                          DaylogDateUtils.formatFriendlyDate(record.date),
+                          DaylogDateUtils.formatFriendlyDate(
+                            record.date,
+                            todayLabel: context.l10n.t('common_today'),
+                            yesterdayLabel: context.l10n.t('common_yesterday'),
+                            locale: context.l10n.languageCode,
+                          ),
                           style: theme.textTheme.titleSmall?.copyWith(
                             color: scheme.onSurface,
                           ),
@@ -433,7 +457,7 @@ class _HistoryListRow extends StatelessWidget {
                             borderRadius: BorderRadius.circular(999),
                           ),
                           child: Text(
-                            record.mood!.label,
+                            context.l10n.moodLabel(record.mood!),
                             style: theme.textTheme.labelSmall?.copyWith(
                               color: record.mood!.accentColor(scheme),
                               fontWeight: FontWeight.w600,
@@ -486,7 +510,7 @@ class _HistoryListRow extends StatelessWidget {
             ),
             IconButton(
               onPressed: onDelete,
-              tooltip: 'Delete entry',
+              tooltip: context.l10n.t('journal_delete_entry'),
               icon: Icon(
                 Icons.delete_outline_rounded,
                 size: 20,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/l10n/app_localizations.dart';
 import '../../../shared/widgets/expressive_section.dart';
 
 /// Transparent local-first privacy overview screen.
@@ -10,9 +11,10 @@ class PrivacyInfoScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final l10n = context.l10n;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Privacy & data')),
+      appBar: AppBar(title: Text(l10n.t('privacy_title'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         children: [
@@ -29,14 +31,14 @@ class PrivacyInfoScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  'Your journal stays on your device',
+                  l10n.t('privacy_hero_title'),
                   style: theme.textTheme.headlineSmall?.copyWith(
                     color: scheme.onPrimaryContainer,
                   ),
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Daylog is built offline-first. Every entry, note, habit, and measurement is stored in a local SQLite database inside this app\'s private storage.',
+                  l10n.t('privacy_hero_body'),
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: scheme.onPrimaryContainer.withValues(alpha: 0.88),
                   ),
@@ -45,31 +47,27 @@ class PrivacyInfoScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 16),
-          const ExpressiveGroup(
+          ExpressiveGroup(
             children: [
               _PrivacyRow(
                 icon: Icons.cloud_off_rounded,
-                title: 'No cloud sync or accounts',
-                body:
-                    'You never need to sign up, log in, or connect to the internet to use any part of Daylog.',
+                title: l10n.t('privacy_no_cloud_title'),
+                body: l10n.t('privacy_no_cloud_body'),
               ),
               _PrivacyRow(
                 icon: Icons.visibility_off_outlined,
-                title: 'Zero telemetry or tracking',
-                body:
-                    'Daylog does not include third-party analytics SDKs, crash reporters, ad networks, or behavioral profiling.',
+                title: l10n.t('privacy_no_tracking_title'),
+                body: l10n.t('privacy_no_tracking_body'),
               ),
               _PrivacyRow(
                 icon: Icons.file_download_outlined,
-                title: 'Full data portability',
-                body:
-                    'Export your journal at any time as standard human-readable JSON or a complete SQLite database backup, and restore it whenever you choose.',
+                title: l10n.t('privacy_portability_title'),
+                body: l10n.t('privacy_portability_body'),
               ),
               _PrivacyRow(
                 icon: Icons.favorite_outline_rounded,
-                title: 'Neutral personal record',
-                body:
-                    'Daylog avoids ideal-weight targets, calorie restriction prompts, or body comparisons. Every field is optional.',
+                title: l10n.t('privacy_neutral_title'),
+                body: l10n.t('privacy_neutral_body'),
               ),
             ],
           ),

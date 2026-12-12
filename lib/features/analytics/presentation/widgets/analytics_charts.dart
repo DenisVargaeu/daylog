@@ -3,6 +3,8 @@ import 'dart:math' as math;
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../core/l10n/app_localizations.dart';
+
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/theme/section_colors.dart';
 import '../../../../core/utils/unit_converter.dart';
@@ -34,9 +36,9 @@ class SleepTrendChart extends StatelessWidget {
     final sleepTone = SectionColors.sleep(theme.brightness);
 
     if (snapshot.sleepDaysCount == 0) {
-      return const _NoMetricDataCard(
+      return _NoMetricDataCard(
         icon: Icons.bedtime_outlined,
-        title: 'Sleep duration',
+        title: context.l10n.t('journal_sleep_duration'),
         message: 'No sleep entries recorded in this period.',
       );
     }
@@ -61,7 +63,7 @@ class SleepTrendChart extends StatelessWidget {
         children: [
           _ChartHeader(
             icon: Icons.bedtime_rounded,
-            title: 'Sleep duration',
+            title: context.l10n.t('journal_sleep_duration'),
             subtitle:
                 'Based on ${snapshot.sleepDaysCount} recorded ${snapshot.sleepDaysCount == 1 ? 'day' : 'days'} · Unrecorded days left blank',
             tone: sleepTone,
@@ -230,9 +232,9 @@ class ActivityTrendChart extends StatelessWidget {
     final scheme = theme.colorScheme;
 
     if (snapshot.activeDaysCount == 0) {
-      return const _NoMetricDataCard(
+      return _NoMetricDataCard(
         icon: Icons.directions_walk_rounded,
-        title: 'Physical activity',
+        title: context.l10n.t('analytics_activity_trend'),
         message: 'No physical activity recorded in this period.',
       );
     }
@@ -256,7 +258,7 @@ class ActivityTrendChart extends StatelessWidget {
         children: [
           _ChartHeader(
             icon: Icons.directions_walk_rounded,
-            title: 'Physical activity',
+            title: context.l10n.t('analytics_activity_trend'),
             subtitle:
                 '${snapshot.activeDaysCount} active ${snapshot.activeDaysCount == 1 ? 'day' : 'days'} logged',
             tone: SectionColors.activity(theme.brightness),
@@ -423,9 +425,9 @@ class MoodAnalyticsCard extends StatelessWidget {
     final scheme = theme.colorScheme;
 
     if (snapshot.moodDaysCount == 0) {
-      return const _NoMetricDataCard(
+      return _NoMetricDataCard(
         icon: Icons.mood_rounded,
-        title: 'Mood',
+        title: context.l10n.t('analytics_cat_mood'),
         message: 'No mood ratings recorded in this period.',
       );
     }
@@ -444,7 +446,7 @@ class MoodAnalyticsCard extends StatelessWidget {
         children: [
           _ChartHeader(
             icon: Icons.mood_rounded,
-            title: 'Mood overview',
+            title: context.l10n.t('analytics_mood_overview'),
             subtitle:
                 'Based on ${snapshot.moodDaysCount} recorded ${snapshot.moodDaysCount == 1 ? 'day' : 'days'}',
           ),
@@ -641,9 +643,9 @@ class HydrationTrendChart extends StatelessWidget {
     final scheme = theme.colorScheme;
 
     if (snapshot.hydrationDaysCount == 0) {
-      return const _NoMetricDataCard(
+      return _NoMetricDataCard(
         icon: Icons.water_drop_outlined,
-        title: 'Hydration',
+        title: context.l10n.t('unit_hydration'),
         message: 'No hydration entries recorded in this period.',
       );
     }
@@ -670,7 +672,7 @@ class HydrationTrendChart extends StatelessWidget {
         children: [
           _ChartHeader(
             icon: Icons.water_drop_rounded,
-            title: 'Hydration',
+            title: context.l10n.t('unit_hydration'),
             subtitle:
                 'Avg ${UnitConverter.formatHydration(snapshot.avgHydrationMl!, unit)} across ${snapshot.hydrationDaysCount} recorded ${snapshot.hydrationDaysCount == 1 ? 'day' : 'days'}',
             tone: SectionColors.hydration(theme.brightness),
@@ -842,7 +844,7 @@ class WeightLogChart extends StatelessWidget {
         children: [
           _ChartHeader(
             icon: Icons.monitor_weight_outlined,
-            title: 'Weight log',
+            title: context.l10n.t('analytics_weight_log'),
             subtitle:
                 'Latest ${UnitConverter.formatWeight(snapshot.latestWeightKg!, unit)} · ${snapshot.weightDaysCount} recorded ${snapshot.weightDaysCount == 1 ? 'entry' : 'entries'}',
           ),
@@ -965,9 +967,9 @@ class EnergyEstimateChart extends StatelessWidget {
     final scheme = theme.colorScheme;
 
     if (snapshot.foodDaysCount == 0 && snapshot.burnedDaysCount == 0) {
-      return const _NoMetricDataCard(
+      return _NoMetricDataCard(
         icon: Icons.restaurant_outlined,
-        title: 'Energy estimates',
+        title: context.l10n.t('analytics_energy_estimates'),
         message: 'No food or activity entries recorded in this period.',
       );
     }
@@ -992,7 +994,7 @@ class EnergyEstimateChart extends StatelessWidget {
         children: [
           _ChartHeader(
             icon: Icons.balance_rounded,
-            title: 'Energy estimates (approx.)',
+            title: context.l10n.t('analytics_energy_estimates'),
             subtitle: snapshot.range == AnalyticsRange.year
                 ? 'Monthly daily averages · Unrecorded months left blank'
                 : 'Intake vs. activity burn · Unrecorded days left blank',

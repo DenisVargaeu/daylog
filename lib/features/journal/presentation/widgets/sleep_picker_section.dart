@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/app_shapes.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/theme/section_colors.dart';
@@ -32,16 +33,17 @@ class SleepSectionEditor extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final l10n = context.l10n;
     final sleepTone = SectionColors.sleep(theme.brightness);
     final hasDuration = sleepMinutes != null;
 
     final sleepSummary = hasDuration
         ? (sleepQuality != null
-            ? '${UnitConverter.formatSleepDuration(sleepMinutes!)} · ${sleepQuality!.label}'
+            ? '${UnitConverter.formatSleepDuration(sleepMinutes!)} · ${l10n.sleepQualityLabel(sleepQuality!)}'
             : UnitConverter.formatSleepDuration(sleepMinutes!))
         : (sleepQuality != null
-            ? 'Quality: ${sleepQuality!.label}'
-            : 'Optional · Duration & quality');
+            ? l10n.sleepQualityLabel(sleepQuality!)
+            : l10n.t('common_optional'));
 
     return ExpressiveSurface(
       padding: const EdgeInsets.all(18),
@@ -60,7 +62,8 @@ class SleepSectionEditor extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Sleep', style: theme.textTheme.titleMedium),
+                    Text(l10n.t('journal_section_sleep'),
+                        style: theme.textTheme.titleMedium),
                     Text(
                       sleepSummary,
                       style: AppTypography.tabular(
@@ -77,7 +80,7 @@ class SleepSectionEditor extends StatelessWidget {
               if (hasDuration)
                 TextButton(
                   onPressed: () => onSleepMinutesChanged(null),
-                  child: const Text('Clear'),
+                  child: Text(l10n.t('common_clear')),
                 ),
             ],
           ),
@@ -87,7 +90,7 @@ class SleepSectionEditor extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    'Not recorded',
+                    l10n.t('journal_sleep_not_logged'),
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: scheme.onSurfaceVariant,
                     ),
@@ -100,7 +103,7 @@ class SleepSectionEditor extends StatelessWidget {
                   ),
                   onPressed: () => onSleepMinutesChanged(450),
                   icon: const Icon(Icons.add_rounded, size: 18),
-                  label: const Text('Log duration'),
+                  label: Text(l10n.t('journal_log_sleep')),
                 ),
               ],
             )
@@ -128,7 +131,7 @@ class SleepSectionEditor extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      'Sleep duration',
+                      l10n.t('journal_sleep_duration'),
                       style: theme.textTheme.bodySmall,
                     ),
                   ],
@@ -185,7 +188,7 @@ class SleepSectionEditor extends StatelessWidget {
           ],
           const SizedBox(height: 18),
           Text(
-            'Sleep quality (optional)',
+            '${l10n.t('journal_sleep_quality')} (${l10n.t('common_optional').toLowerCase()})',
             style: theme.textTheme.titleSmall,
           ),
           const SizedBox(height: 10),
@@ -255,7 +258,7 @@ class _QualityOption extends StatelessWidget {
               ),
               const SizedBox(height: 4),
               Text(
-                quality.label,
+                context.l10n.sleepQualityLabel(quality),
                 style: theme.textTheme.labelSmall?.copyWith(
                   color: selected
                       ? sleepTone.onContainer

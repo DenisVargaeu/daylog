@@ -6,12 +6,19 @@ import 'package:intl/intl.dart';
 /// daily record always matches their local day regardless of timezone shifts.
 abstract final class DaylogDateUtils {
   static final DateFormat _keyFormat = DateFormat('yyyy-MM-dd');
-  static final DateFormat _fullDayFormat = DateFormat('EEEE, MMM d');
-  static final DateFormat _fullDayYearFormat = DateFormat('EEEE, MMM d, y');
-  static final DateFormat _shortDateFormat = DateFormat('MMM d');
-  static final DateFormat _shortDateYearFormat = DateFormat('MMM d, y');
-  static final DateFormat _monthYearFormat = DateFormat('MMMM y');
-  static final DateFormat _weekdayShortFormat = DateFormat('EEE');
+
+  static DateFormat _fullDayFormat([String? locale]) =>
+      DateFormat('EEEE, MMM d', locale);
+  static DateFormat _fullDayYearFormat([String? locale]) =>
+      DateFormat('EEEE, MMM d, y', locale);
+  static DateFormat _shortDateFormat([String? locale]) =>
+      DateFormat('MMM d', locale);
+  static DateFormat _shortDateYearFormat([String? locale]) =>
+      DateFormat('MMM d, y', locale);
+  static DateFormat _monthYearFormat([String? locale]) =>
+      DateFormat('MMMM y', locale);
+  static DateFormat _weekdayShortFormat([String? locale]) =>
+      DateFormat('EEE', locale);
 
   /// Normalizes a [DateTime] to local midnight.
   static DateTime dateOnly(DateTime date) =>
@@ -60,42 +67,47 @@ abstract final class DaylogDateUtils {
   static bool isFutureDay(DateTime date) => dateOnly(date).isAfter(today());
 
   /// Friendly relative + formatted date label, e.g. "Today · Thu, Dec 10".
-  static String formatFriendlyDate(DateTime date) {
+  static String formatFriendlyDate(
+    DateTime date, {
+    String todayLabel = 'Today',
+    String yesterdayLabel = 'Yesterday',
+    String? locale,
+  }) {
     final normalized = dateOnly(date);
     final now = today();
     if (isSameDay(normalized, now)) {
-      return 'Today · ${_shortDateFormat.format(normalized)}';
+      return '$todayLabel · ${_shortDateFormat(locale).format(normalized)}';
     }
     if (isSameDay(normalized, now.subtract(const Duration(days: 1)))) {
-      return 'Yesterday · ${_shortDateFormat.format(normalized)}';
+      return '$yesterdayLabel · ${_shortDateFormat(locale).format(normalized)}';
     }
     if (normalized.year == now.year) {
-      return _fullDayFormat.format(normalized);
+      return _fullDayFormat(locale).format(normalized);
     }
-    return _fullDayYearFormat.format(normalized);
+    return _fullDayYearFormat(locale).format(normalized);
   }
 
-  static String formatHeaderDate(DateTime date) {
+  static String formatHeaderDate(DateTime date, {String? locale}) {
     final normalized = dateOnly(date);
     if (normalized.year == today().year) {
-      return _fullDayFormat.format(normalized);
+      return _fullDayFormat(locale).format(normalized);
     }
-    return _fullDayYearFormat.format(normalized);
+    return _fullDayYearFormat(locale).format(normalized);
   }
 
-  static String formatShortDate(DateTime date) {
+  static String formatShortDate(DateTime date, {String? locale}) {
     final normalized = dateOnly(date);
     if (normalized.year == today().year) {
-      return _shortDateFormat.format(normalized);
+      return _shortDateFormat(locale).format(normalized);
     }
-    return _shortDateYearFormat.format(normalized);
+    return _shortDateYearFormat(locale).format(normalized);
   }
 
-  static String formatMonthYear(DateTime date) =>
-      _monthYearFormat.format(DateTime(date.year, date.month, 1));
+  static String formatMonthYear(DateTime date, {String? locale}) =>
+      _monthYearFormat(locale).format(DateTime(date.year, date.month, 1));
 
-  static String formatWeekdayShort(DateTime date) =>
-      _weekdayShortFormat.format(date);
+  static String formatWeekdayShort(DateTime date, {String? locale}) =>
+      _weekdayShortFormat(locale).format(date);
 
   /// Returns an inclusive list of calendar dates from [start] to [end].
   static List<DateTime> daysInRange(DateTime start, DateTime end) {

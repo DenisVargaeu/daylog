@@ -1,0 +1,169 @@
+import 'package:flutter/material.dart';
+
+import '../../features/analytics/domain/analytics_calculator.dart';
+import '../../shared/models/activity_type.dart';
+import '../../shared/models/food_item.dart';
+import '../../shared/models/mood_level.dart';
+import '../../shared/models/sleep_quality.dart';
+import '../../shared/models/user_preferences.dart';
+import 'translations_de.dart';
+import 'translations_en.dart';
+import 'translations_sk.dart';
+
+/// Lightweight, offline, zero-codegen localization engine supporting
+/// English (`en`, default), Slovak (`sk`), and German (`de`).
+class AppLocalizations {
+  const AppLocalizations(this.locale);
+
+  final Locale locale;
+
+  static const List<Locale> supportedLocales = [
+    Locale('en'),
+    Locale('sk'),
+    Locale('de'),
+  ];
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  static const Map<String, Map<String, String>> _dictionaries = {
+    'en': translationsEn,
+    'sk': translationsSk,
+    'de': translationsDe,
+  };
+
+  /// Exposes raw translation maps for automated parity tests.
+  static Map<String, Map<String, String>> get dictionaries => _dictionaries;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations) ??
+        const AppLocalizations(Locale('en'));
+  }
+
+  String get languageCode => _dictionaries.containsKey(locale.languageCode)
+      ? locale.languageCode
+      : 'en';
+
+  /// Looks up [key] in the active language, falling back cleanly to English.
+  String t(String key) {
+    return _dictionaries[languageCode]?[key] ?? translationsEn[key] ?? key;
+  }
+
+  /// Looks up [key] and replaces `{placeholder}` tokens with [params].
+  String tf(String key, Map<String, Object> params) {
+    var result = t(key);
+    params.forEach((name, value) {
+      result = result.replaceAll('{$name}', value.toString());
+    });
+    return result;
+  }
+
+  String greetingForHour(int hour) {
+    if (hour < 5) return t('greeting_late_night');
+    if (hour < 12) return t('greeting_morning');
+    if (hour < 17) return t('greeting_afternoon');
+    return t('greeting_evening');
+  }
+
+  String entriesCount(int n) =>
+      tf(n == 1 ? 'entry_one' : 'entry_many', {'n': n});
+
+  String habitsCount(int n) =>
+      tf(n == 1 ? 'habit_one' : 'habit_many', {'n': n});
+
+  String sectionsWord(int n) => t(n == 1 ? 'section_one' : 'section_many');
+
+  String daysCount(int n) => tf(n == 1 ? 'day_one' : 'day_many', {'n': n});
+
+  String themeModeLabel(ThemeMode mode) => switch (mode) {
+        ThemeMode.system => t('theme_system'),
+        ThemeMode.light => t('theme_light'),
+        ThemeMode.dark => t('theme_dark'),
+      };
+
+  String suggestionModeLabel(ActivitySuggestionMode mode) => switch (mode) {
+        ActivitySuggestionMode.balance => t('mode_balance'),
+        ActivitySuggestionMode.extra => t('mode_extra'),
+        ActivitySuggestionMode.off => t('mode_off'),
+      };
+
+  String suggestionModeDescription(ActivitySuggestionMode mode) =>
+      switch (mode) {
+        ActivitySuggestionMode.balance => t('mode_balance_desc'),
+        ActivitySuggestionMode.extra => t('mode_extra_desc'),
+        ActivitySuggestionMode.off => t('mode_off_desc'),
+      };
+
+  String moodLabel(MoodLevel mood) => switch (mood) {
+        MoodLevel.veryLow => t('mood_very_low'),
+        MoodLevel.low => t('mood_low'),
+        MoodLevel.neutral => t('mood_neutral'),
+        MoodLevel.good => t('mood_good'),
+        MoodLevel.great => t('mood_great'),
+      };
+
+  String sleepQualityLabel(SleepQuality quality) => switch (quality) {
+        SleepQuality.restless => t('sleep_q_restless'),
+        SleepQuality.fair => t('sleep_q_fair'),
+        SleepQuality.okay => t('sleep_q_okay'),
+        SleepQuality.good => t('sleep_q_good'),
+        SleepQuality.restorative => t('sleep_q_restorative'),
+      };
+
+  String activityTypeLabel(ActivityType type) => switch (type) {
+        ActivityType.walk => t('activity_walk'),
+        ActivityType.run => t('activity_run'),
+        ActivityType.cycle => t('activity_cycle'),
+        ActivityType.strength => t('activity_strength'),
+        ActivityType.yoga => t('activity_yoga'),
+        ActivityType.swim => t('activity_swim'),
+        ActivityType.stretch => t('activity_stretch'),
+        ActivityType.hike => t('activity_hike'),
+        ActivityType.sport => t('activity_sport'),
+        ActivityType.other => t('activity_other'),
+      };
+
+  String activityIntensityLabel(ActivityIntensity intensity) =>
+      switch (intensity) {
+        ActivityIntensity.light => t('intensity_light'),
+        ActivityIntensity.moderate => t('intensity_moderate'),
+        ActivityIntensity.vigorous => t('intensity_vigorous'),
+      };
+
+  String foodCategoryLabel(FoodCategory category) => switch (category) {
+        FoodCategory.meal => t('food_cat_meal'),
+        FoodCategory.snack => t('food_cat_snack'),
+        FoodCategory.sweet => t('food_cat_sweet'),
+        FoodCategory.fruit => t('food_cat_fruit'),
+        FoodCategory.drink => t('food_cat_drink'),
+        FoodCategory.other => t('food_cat_other'),
+      };
+
+  String analyticsRangeLabel(AnalyticsRange range) => switch (range) {
+        AnalyticsRange.week => t('analytics_range_week'),
+        AnalyticsRange.month => t('analytics_range_month'),
+        AnalyticsRange.quarter => t('analytics_range_90d'),
+        AnalyticsRange.year => t('analytics_range_year'),
+      };
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  bool isSupported(Locale locale) =>
+      const ['en', 'sk', 'de'].contains(locale.languageCode);
+
+  @override
+  Future<AppLocalizations> load(Locale locale) async =>
+      AppLocalizations(locale);
+
+  @override
+  bool shouldReload(covariant LocalizationsDelegate<AppLocalizations> old) =>
+      false;
+}
+
+extension AppLocalizationsX on BuildContext {
+  AppLocalizations get l10n => AppLocalizations.of(this);
+}

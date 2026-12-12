@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/l10n/app_localizations.dart';
 import '../../../core/theme/app_shapes.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/theme/section_colors.dart';
@@ -43,7 +44,10 @@ class _SuggestionsScreenState extends ConsumerState<SuggestionsScreen> {
         ..showSnackBar(
           SnackBar(
             content: Text(
-              'Logged ${food.foodName} (~${food.totalCalories} kcal)',
+              context.l10n.tf('home_food_logged', {
+                'name': food.foodName,
+                'kcal': food.totalCalories,
+              }),
             ),
           ),
         );
@@ -66,7 +70,13 @@ class _SuggestionsScreenState extends ConsumerState<SuggestionsScreen> {
         ..showSnackBar(
           SnackBar(
             content: Text(
-              'Logged ${activity.type.label} · ${UnitConverter.formatActivityDuration(activity.durationMinutes)} (~${activity.effectiveCaloriesBurned} kcal)',
+              context.l10n.tf('ideas_logged_snack', {
+                'type': context.l10n.activityTypeLabel(activity.type),
+                'duration': UnitConverter.formatActivityDuration(
+                  activity.durationMinutes,
+                ),
+                'kcal': activity.effectiveCaloriesBurned,
+              }),
             ),
           ),
         );
@@ -85,6 +95,7 @@ class _SuggestionsScreenState extends ConsumerState<SuggestionsScreen> {
   Widget build(BuildContext context) {
     final todayAsync = ref.watch(todayRecordProvider);
     final prefs = ref.watch(userPreferencesProvider);
+    final l10n = context.l10n;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final brightness = theme.brightness;
@@ -94,27 +105,26 @@ class _SuggestionsScreenState extends ConsumerState<SuggestionsScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Activity ideas'),
+        title: Text(l10n.t('ideas_title')),
         actions: [
           IconButton(
             onPressed: () => _openModeSheet(prefs),
-            tooltip: 'Suggestion mode',
+            tooltip: l10n.t('ideas_mode_tooltip'),
             icon: const Icon(Icons.tune_rounded),
           ),
           const SizedBox(width: 4),
         ],
       ),
       body: todayAsync.when(
-        loading: () =>
-            const ExpressiveLoadingView(label: 'Calculating movement ideas...'),
+        loading: () => ExpressiveLoadingView(label: l10n.t('ideas_loading')),
         error: (e, _) => Center(
           child: Padding(
             padding: AppSpacing.pagePadding,
             child: EmptyStateView(
               icon: Icons.error_outline_rounded,
-              title: 'Unable to load today\'s log',
+              title: l10n.t('ideas_error_title'),
               message: e.toString(),
-              actionLabel: 'Retry',
+              actionLabel: l10n.t('common_retry'),
               onAction: () => ref.invalidate(todayRecordProvider),
             ),
           ),
@@ -133,10 +143,9 @@ class _SuggestionsScreenState extends ConsumerState<SuggestionsScreen> {
                 padding: AppSpacing.pagePadding,
                 child: EmptyStateView(
                   icon: Icons.visibility_off_outlined,
-                  title: 'Activity ideas are off',
-                  message:
-                      'You turned off movement suggestions in Settings. You can re-enable Balance or Extra active mode anytime.',
-                  actionLabel: 'Enable ideas',
+                  title: l10n.t('ideas_off_title'),
+                  message: l10n.t('ideas_off_body'),
+                  actionLabel: l10n.t('ideas_enable'),
                   onAction: () => _openModeSheet(prefs),
                 ),
               ),
@@ -155,19 +164,17 @@ class _SuggestionsScreenState extends ConsumerState<SuggestionsScreen> {
               const SizedBox(height: 12),
 
               // Mandatory non-medical rough estimate disclaimer
-              const EstimateDisclaimerBanner(
-                text:
-                    'Not medical, fitness, or nutritional advice. Calorie intake, burn rates, and activity durations are rough approximations only and are never exact. Your body also naturally uses energy at rest — listen to your body and rest whenever needed.',
+              EstimateDisclaimerBanner(
+                text: l10n.t('disclaimer_ideas'),
               ),
               const SizedBox(height: 14),
 
               if (!plan.hasFoodLogged)
                 EmptyStateView(
                   icon: Icons.restaurant_outlined,
-                  title: 'No food or snacks logged today',
-                  message:
-                      'Log a snack or meal first to see approximate activity types, effort levels, and durations to roughly balance it out.',
-                  actionLabel: 'Log food or snack',
+                  title: l10n.t('ideas_no_food_title'),
+                  message: l10n.t('ideas_no_food_body'),
+                  actionLabel: l10n.t('ideas_log_food_btn'),
                   onAction: () => _logFoodToday(todayKey),
                   compact: true,
                 )
@@ -179,11 +186,10 @@ class _SuggestionsScreenState extends ConsumerState<SuggestionsScreen> {
                 )
               else ...[
                 // Effort filter chips
-                const SectionHeader(
-                  title: 'Movement options',
-                  subtitle:
-                      'Pick an effort level or tap Log on any option below',
-                  padding: EdgeInsets.fromLTRB(4, 4, 4, 10),
+                SectionHeader(
+                  title: l10n.t('ideas_movement_options'),
+                  subtitle: l10n.t('ideas_movement_sub'),
+                  padding: const EdgeInsets.fromLTRB(4, 4, 4, 10),
                 ),
                 SizedBox(
                   height: 40,
@@ -201,7 +207,7 @@ class _SuggestionsScreenState extends ConsumerState<SuggestionsScreen> {
                                 ? activityTone.onContainer
                                 : scheme.onSurface,
                           ),
-                          label: const Text('Recommended pace'),
+                          label: Text(l10n.t('ideas_recommended_pace')),
                           onSelected: (_) {
                             HapticFeedback.selectionClick();
                             setState(() => _effortFilter = null);
@@ -220,7 +226,7 @@ class _SuggestionsScreenState extends ConsumerState<SuggestionsScreen> {
                                   ? activityTone.onContainer
                                   : scheme.onSurface,
                             ),
-                            label: Text(effort.label),
+                            label: Text(l10n.activityIntensityLabel(effort)),
                             onSelected: (_) {
                               HapticFeedback.selectionClick();
                               setState(() => _effortFilter = effort);
@@ -250,9 +256,9 @@ class _SuggestionsScreenState extends ConsumerState<SuggestionsScreen> {
               if (todayRecord != null &&
                   (todayRecord.foodLogs.isNotEmpty ||
                       todayRecord.activities.isNotEmpty)) ...[
-                const SectionHeader(
-                  title: 'Today\'s inputs',
-                  subtitle: 'What these rough estimates are based on',
+                SectionHeader(
+                  title: l10n.t('ideas_todays_inputs'),
+                  subtitle: l10n.t('ideas_todays_inputs_sub'),
                 ),
                 ExpressiveSurface(
                   padding: const EdgeInsets.all(16),
@@ -261,7 +267,7 @@ class _SuggestionsScreenState extends ConsumerState<SuggestionsScreen> {
                     children: [
                       if (todayRecord.foodLogs.isNotEmpty) ...[
                         Text(
-                          'Food & snacks',
+                          l10n.t('journal_section_food'),
                           style: theme.textTheme.labelLarge?.copyWith(
                             color: foodTone.accent,
                           ),
@@ -287,7 +293,7 @@ class _SuggestionsScreenState extends ConsumerState<SuggestionsScreen> {
                         const SizedBox(height: 14),
                       if (todayRecord.activities.isNotEmpty) ...[
                         Text(
-                          'Activities already logged',
+                          l10n.t('ideas_already_logged'),
                           style: theme.textTheme.labelLarge?.copyWith(
                             color: activityTone.accent,
                           ),
@@ -301,7 +307,7 @@ class _SuggestionsScreenState extends ConsumerState<SuggestionsScreen> {
                               MetricPill(
                                 icon: a.type.icon,
                                 label:
-                                    '${a.type.label} ${UnitConverter.formatActivityDuration(a.durationMinutes)} · ~${a.effectiveCaloriesBurned} kcal',
+                                    '${l10n.activityTypeLabel(a.type)} ${UnitConverter.formatActivityDuration(a.durationMinutes)} · ~${a.effectiveCaloriesBurned} kcal',
                                 backgroundColor: activityTone.container,
                                 foregroundColor: activityTone.onContainer,
                               ),
@@ -339,9 +345,10 @@ class _SuggestionHeroCard extends StatelessWidget {
     final foodTone = SectionColors.food(brightness);
     final activityTone = SectionColors.activity(brightness);
 
+    final l10n = context.l10n;
     final modeBadgeText = plan.mode == ActivitySuggestionMode.extra
-        ? 'Extra active (-${plan.extraMarginKcal} kcal)'
-        : 'Balance (~0 net)';
+        ? l10n.tf('ideas_mode_badge_extra', {'kcal': plan.extraMarginKcal})
+        : l10n.t('ideas_mode_badge_balance');
 
     return ExpressiveSurface(
       radius: AppShapes.heroRadius,
@@ -399,7 +406,7 @@ class _SuggestionHeroCard extends StatelessWidget {
                   color: foodTone.accent,
                 ),
                 label: Text(
-                  'Food',
+                  l10n.t('journal_tab_food'),
                   style: TextStyle(color: foodTone.accent),
                 ),
               ),
@@ -408,14 +415,14 @@ class _SuggestionHeroCard extends StatelessWidget {
           const SizedBox(height: 14),
           if (!plan.hasFoodLogged)
             Text(
-              'Log food to see ideas',
+              l10n.t('ideas_log_food_hero'),
               style: theme.textTheme.headlineSmall?.copyWith(
                 fontWeight: FontWeight.w700,
               ),
             )
           else if (plan.isTargetMet)
             Text(
-              'Roughly balanced today',
+              l10n.t('ideas_balanced_hero'),
               style: theme.textTheme.headlineSmall?.copyWith(
                 fontWeight: FontWeight.w700,
                 color: activityTone.onContainer,
@@ -426,7 +433,7 @@ class _SuggestionHeroCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '~${plan.remainingKcal} kcal left to offset',
+                  l10n.tf('ideas_left_to_offset', {'kcal': plan.remainingKcal}),
                   style: AppTypography.tabular(
                     theme.textTheme.headlineSmall?.copyWith(
                       fontWeight: FontWeight.w800,
@@ -437,8 +444,9 @@ class _SuggestionHeroCard extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   plan.burnedKcal > 0
-                      ? 'Already counted ~${plan.burnedKcal} kcal from today\'s logged activity.'
-                      : 'Based on ~${plan.intakeKcal} kcal logged in food & snacks today.',
+                      ? l10n.tf('ideas_counted_burn', {'kcal': plan.burnedKcal})
+                      : l10n
+                          .tf('ideas_based_on_food', {'kcal': plan.intakeKcal}),
                   style: theme.textTheme.bodySmall,
                 ),
               ],
@@ -461,7 +469,7 @@ class _SuggestionHeroCard extends StatelessWidget {
                 Expanded(
                   child: _HeroStatBox(
                     icon: Icons.restaurant_rounded,
-                    label: 'Food logged',
+                    label: l10n.t('ideas_food_logged_box'),
                     value: '~${plan.intakeKcal} kcal',
                     bg: foodTone.container.withValues(alpha: 0.72),
                     fg: foodTone.onContainer,
@@ -471,7 +479,7 @@ class _SuggestionHeroCard extends StatelessWidget {
                 Expanded(
                   child: _HeroStatBox(
                     icon: Icons.directions_walk_rounded,
-                    label: 'Activity logged',
+                    label: l10n.t('ideas_activity_logged_box'),
                     value: '~${plan.burnedKcal} kcal',
                     bg: activityTone.container.withValues(alpha: 0.78),
                     fg: activityTone.onContainer,
@@ -579,7 +587,7 @@ class _ActivitySuggestionCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      suggestion.type.label,
+                      context.l10n.activityTypeLabel(suggestion.type),
                       style: theme.textTheme.titleMedium,
                     ),
                     const SizedBox(height: 2),
@@ -601,7 +609,7 @@ class _ActivitySuggestionCard extends StatelessWidget {
                   foregroundColor: activityTone.onContainer,
                 ),
                 onPressed: onLog,
-                child: const Text('Log'),
+                child: Text(context.l10n.t('common_log')),
               ),
             ],
           ),
@@ -619,7 +627,10 @@ class _ActivitySuggestionCard extends StatelessWidget {
               ),
               MetricPill(
                 icon: Icons.speed_rounded,
-                label: '${suggestion.intensity.label} effort',
+                label: context.l10n.tf('ideas_effort_label', {
+                  'effort':
+                      context.l10n.activityIntensityLabel(suggestion.intensity),
+                }),
               ),
               MetricPill(
                 icon: Icons.local_fire_department_outlined,
@@ -630,7 +641,7 @@ class _ActivitySuggestionCard extends StatelessWidget {
           if (suggestion.isLongSession) ...[
             const SizedBox(height: 10),
             Text(
-              'Longer rough equivalent — feel free to split across smaller sessions or mix activities.',
+              context.l10n.t('ideas_long_session'),
               style: theme.textTheme.bodySmall?.copyWith(
                 color: scheme.onSurfaceVariant,
               ),
@@ -672,13 +683,16 @@ class _BalancedTodayCard extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           Text(
-            'Today\'s logged movement meets your selected mode',
+            context.l10n.t('ideas_balanced_title'),
             style: theme.textTheme.titleMedium,
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 6),
           Text(
-            'Logged ~${plan.burnedKcal} kcal of activity against ~${plan.intakeKcal} kcal of logged food & snacks.',
+            context.l10n.tf('ideas_balanced_body', {
+              'burned': plan.burnedKcal,
+              'intake': plan.intakeKcal,
+            }),
             style: theme.textTheme.bodySmall,
             textAlign: TextAlign.center,
           ),
@@ -691,12 +705,12 @@ class _BalancedTodayCard extends StatelessWidget {
               OutlinedButton.icon(
                 onPressed: onAddFood,
                 icon: const Icon(Icons.add_rounded, size: 18),
-                label: const Text('Log food'),
+                label: Text(context.l10n.t('ideas_log_food_short')),
               ),
               FilledButton.tonalIcon(
                 onPressed: onOpenJournal,
                 icon: const Icon(Icons.edit_note_rounded, size: 18),
-                label: const Text('Open journal'),
+                label: Text(context.l10n.t('ideas_open_journal')),
               ),
             ],
           ),
@@ -717,16 +731,18 @@ class _SuggestionModeSheet extends ConsumerWidget {
     final theme = Theme.of(context);
     final activityTone = SectionColors.activity(theme.brightness);
 
+    final l10n = context.l10n;
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Activity ideas mode', style: theme.textTheme.headlineSmall),
+          Text(l10n.t('ideas_mode_sheet_title'),
+              style: theme.textTheme.headlineSmall),
           const SizedBox(height: 4),
           Text(
-            'Choose how rough movement suggestions compare to logged food & snacks, or turn them off.',
+            l10n.t('ideas_mode_sheet_body'),
             style: theme.textTheme.bodySmall,
           ),
           const SizedBox(height: 16),
@@ -734,18 +750,21 @@ class _SuggestionModeSheet extends ConsumerWidget {
             width: double.infinity,
             child: SegmentedButton<ActivitySuggestionMode>(
               showSelectedIcon: false,
-              segments: const [
+              segments: [
                 ButtonSegment(
                   value: ActivitySuggestionMode.balance,
-                  label: Text('Balance'),
+                  label: Text(
+                      l10n.suggestionModeLabel(ActivitySuggestionMode.balance)),
                 ),
                 ButtonSegment(
                   value: ActivitySuggestionMode.extra,
-                  label: Text('Extra active'),
+                  label: Text(
+                      l10n.suggestionModeLabel(ActivitySuggestionMode.extra)),
                 ),
                 ButtonSegment(
                   value: ActivitySuggestionMode.off,
-                  label: Text('Off'),
+                  label: Text(
+                      l10n.suggestionModeLabel(ActivitySuggestionMode.off)),
                 ),
               ],
               selected: {prefs.suggestionMode},
@@ -760,13 +779,13 @@ class _SuggestionModeSheet extends ConsumerWidget {
           ),
           const SizedBox(height: 10),
           Text(
-            prefs.suggestionMode.description,
+            l10n.suggestionModeDescription(prefs.suggestionMode),
             style: theme.textTheme.bodySmall,
           ),
           if (prefs.suggestionMode == ActivitySuggestionMode.extra) ...[
             const SizedBox(height: 16),
             Text(
-              'Extra activity margin beyond logged food',
+              l10n.t('mode_extra_margin_label'),
               style: theme.textTheme.titleSmall,
             ),
             const SizedBox(height: 8),

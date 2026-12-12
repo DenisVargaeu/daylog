@@ -10,6 +10,7 @@ class PreferencesRepository {
 
   final SharedPreferences _prefs;
 
+  static const _kLanguage = 'daylog_language';
   static const _kThemeMode = 'daylog_theme_mode';
   static const _kUseDynamicColor = 'daylog_use_dynamic_color';
   static const _kWeightUnit = 'daylog_weight_unit';
@@ -31,6 +32,7 @@ class PreferencesRepository {
     final clampedMargin = savedMargin.clamp(100, 300);
 
     return UserPreferences(
+      language: AppLanguage.fromCode(_prefs.getString(_kLanguage)),
       themeMode: themeMode,
       useDynamicColor: _prefs.getBool(_kUseDynamicColor) ?? true,
       weightUnit: WeightUnit.fromName(_prefs.getString(_kWeightUnit)),
@@ -41,6 +43,10 @@ class PreferencesRepository {
       extraActivityMarginKcal: clampedMargin,
       hasCompletedSetup: _prefs.getBool(_kSetupCompleted) ?? false,
     );
+  }
+
+  Future<void> setLanguage(AppLanguage language) async {
+    await _prefs.setString(_kLanguage, language.code);
   }
 
   Future<void> setThemeMode(ThemeMode mode) async {
@@ -87,6 +93,11 @@ class PreferencesNotifier extends StateNotifier<UserPreferences> {
   PreferencesNotifier(this._repo) : super(_repo.load());
 
   final PreferencesRepository _repo;
+
+  Future<void> setLanguage(AppLanguage language) async {
+    state = state.copyWith(language: language);
+    await _repo.setLanguage(language);
+  }
 
   Future<void> setThemeMode(ThemeMode mode) async {
     state = state.copyWith(themeMode: mode);

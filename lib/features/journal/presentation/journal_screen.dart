@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/l10n/app_localizations.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/theme/section_colors.dart';
 import '../../../core/utils/date_utils.dart';
@@ -23,14 +24,14 @@ import 'widgets/food_picker_sheet.dart';
 import 'widgets/sleep_picker_section.dart';
 
 enum _JournalFocusTab {
-  all('All', Icons.apps_rounded),
-  checkin('Check-in', Icons.mood_outlined),
-  food('Food', Icons.restaurant_outlined),
-  activity('Activity', Icons.directions_walk_rounded),
-  more('Habits & Notes', Icons.task_alt_rounded);
+  all('journal_tab_all', Icons.apps_rounded),
+  checkin('journal_tab_checkin', Icons.mood_outlined),
+  food('journal_tab_food', Icons.restaurant_outlined),
+  activity('journal_tab_activity', Icons.directions_walk_rounded),
+  more('journal_tab_habits', Icons.task_alt_rounded);
 
-  const _JournalFocusTab(this.label, this.icon);
-  final String label;
+  const _JournalFocusTab(this.labelKey, this.icon);
+  final String labelKey;
   final IconData icon;
 }
 
@@ -416,7 +417,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
         ..showSnackBar(
           SnackBar(
             content: Text(
-              'Saved journal for ${DaylogDateUtils.formatShortDate(_selectedDate)}',
+              '${context.l10n.t('journal_saved')} · ${DaylogDateUtils.formatShortDate(_selectedDate, locale: context.l10n.languageCode)}',
             ),
           ),
         );
@@ -434,17 +435,25 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
 
   Future<void> _deleteEntry() async {
     if (_existingRecord == null) return;
+    final l10n = context.l10n;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete this entry?'),
+        title: Text(l10n.t('journal_delete_confirm_title')),
         content: Text(
-          'This removes the journal record for ${DaylogDateUtils.formatFriendlyDate(_selectedDate)} from your device.',
+          l10n.tf('journal_delete_confirm_body', {
+            'date': DaylogDateUtils.formatFriendlyDate(
+              _selectedDate,
+              todayLabel: l10n.t('common_today'),
+              yesterdayLabel: l10n.t('common_yesterday'),
+              locale: l10n.languageCode,
+            ),
+          }),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Cancel'),
+            child: Text(l10n.t('common_cancel')),
           ),
           FilledButton(
             style: FilledButton.styleFrom(
@@ -452,7 +461,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
               foregroundColor: Theme.of(context).colorScheme.onError,
             ),
             onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('Delete'),
+            child: Text(l10n.t('common_delete')),
           ),
         ],
       ),
@@ -467,7 +476,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        const SnackBar(content: Text('Journal entry deleted')),
+        SnackBar(content: Text(l10n.t('journal_deleted'))),
       );
 
     if (widget.isStandalonePage && Navigator.of(context).canPop()) {
@@ -548,21 +557,26 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
     final showMore =
         _focusTab == _JournalFocusTab.all || _focusTab == _JournalFocusTab.more;
 
+    final l10n = context.l10n;
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.isStandalonePage ? 'Edit entry' : 'Daily journal'),
+        title: Text(
+          widget.isStandalonePage
+              ? l10n.t('history_edit_entry')
+              : l10n.t('journal_title'),
+        ),
         actions: [
           if (_existingRecord != null)
             IconButton(
               onPressed: _saving ? null : _deleteEntry,
-              tooltip: 'Delete entry',
+              tooltip: l10n.t('journal_delete_entry'),
               icon: Icon(Icons.delete_outline_rounded, color: scheme.error),
             ),
           const SizedBox(width: 4),
         ],
       ),
       body: _loading
-          ? const ExpressiveLoadingView(label: 'Loading entry...')
+          ? ExpressiveLoadingView(label: l10n.t('journal_loading'))
           : Form(
               key: _formKey,
               onChanged: () => _hasUnsavedChanges = true,
@@ -579,7 +593,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                           children: [
                             IconButton.filledTonal(
                               onPressed: () => _stepDate(-1),
-                              tooltip: 'Previous day',
+                              tooltip: l10n.t('journal_prev_day'),
                               icon: const Icon(Icons.chevron_left_rounded),
                             ),
                             Expanded(
@@ -604,6 +618,11 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                           Text(
                                             DaylogDateUtils.formatFriendlyDate(
                                               _selectedDate,
+                                              todayLabel:
+                                                  l10n.t('common_today'),
+                                              yesterdayLabel:
+                                                  l10n.t('common_yesterday'),
+                                              locale: l10n.languageCode,
                                             ),
                                             style: theme.textTheme.titleMedium,
                                           ),
@@ -611,9 +630,9 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                       ),
                                       const SizedBox(height: 2),
                                       Text(
-                                        _existingRecord != null
-                                            ? '$draftSectionsCount sections logged · Tap to change date'
-                                            : 'New entry · Tap to change date',
+                                        l10n.tf('journal_sections_progress', {
+                                          'filled': draftSectionsCount,
+                                        }),
                                         style: theme.textTheme.bodySmall,
                                       ),
                                     ],
@@ -623,7 +642,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                             ),
                             IconButton.filledTonal(
                               onPressed: isToday ? null : () => _stepDate(1),
-                              tooltip: 'Next day',
+                              tooltip: l10n.t('journal_next_day'),
                               icon: const Icon(Icons.chevron_right_rounded),
                             ),
                           ],
@@ -680,7 +699,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                             scheme.onSecondaryContainer)
                                         : scheme.onSurface,
                                   ),
-                                  label: Text(tab.label),
+                                  label: Text(l10n.t(tab.labelKey)),
                                   onSelected: (_) {
                                     HapticFeedback.selectionClick();
                                     setState(() => _focusTab = tab);
@@ -701,7 +720,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                           if (_mood != null) ...[
                             MetricPill(
                               icon: _mood!.icon,
-                              label: _mood!.label,
+                              label: l10n.moodLabel(_mood!),
                               backgroundColor: _mood!
                                   .accentColor(scheme)
                                   .withValues(alpha: 0.16),
@@ -753,7 +772,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                             MetricPill(
                               icon: Icons.task_alt_rounded,
                               label:
-                                  '${_completedHabitIds.length} ${_completedHabitIds.length == 1 ? 'habit' : 'habits'}',
+                                  l10n.habitsCount(_completedHabitIds.length),
                               backgroundColor: habitsTone.container,
                               foregroundColor: habitsTone.onContainer,
                             ),
@@ -763,9 +782,9 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                   ],
 
                   if (showCheckin) ...[
-                    const SectionHeader(
-                      title: 'Daily check-in',
-                      padding: EdgeInsets.fromLTRB(4, 18, 4, 10),
+                    SectionHeader(
+                      title: l10n.t('journal_chapter_checkin'),
+                      padding: const EdgeInsets.fromLTRB(4, 18, 4, 10),
                     ),
 
                     // Mood section
@@ -787,13 +806,13 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      'Mood',
+                                      l10n.t('journal_section_mood'),
                                       style: theme.textTheme.titleMedium,
                                     ),
                                     Text(
                                       _mood != null
-                                          ? _mood!.label
-                                          : 'Optional · How did today feel?',
+                                          ? l10n.moodLabel(_mood!)
+                                          : l10n.t('common_optional'),
                                       style:
                                           theme.textTheme.bodySmall?.copyWith(
                                         color: _mood != null
@@ -810,7 +829,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                     _hasUnsavedChanges = true;
                                     _mood = null;
                                   }),
-                                  child: const Text('Clear'),
+                                  child: Text(l10n.t('common_clear')),
                                 ),
                             ],
                           ),
@@ -877,13 +896,13 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      'Hydration',
+                                      l10n.t('journal_section_hydration'),
                                       style: theme.textTheme.titleMedium,
                                     ),
                                     Text(
                                       hydrationText.isNotEmpty
                                           ? '$hydrationText ${prefs.hydrationUnit.symbol}'
-                                          : 'Optional · Tap chips to add water quickly',
+                                          : l10n.t('common_optional'),
                                       style: AppTypography.tabular(
                                         theme.textTheme.bodySmall?.copyWith(
                                           color: hydrationText.isNotEmpty
@@ -901,7 +920,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                     _hasUnsavedChanges = true;
                                     _hydrationController.clear();
                                   }),
-                                  child: const Text('Clear'),
+                                  child: Text(l10n.t('common_clear')),
                                 ),
                             ],
                           ),
@@ -912,7 +931,8 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                               decimal: true,
                             ),
                             decoration: InputDecoration(
-                              labelText: 'Water intake (optional)',
+                              labelText:
+                                  '${l10n.t('journal_custom_water')} (${l10n.t('common_optional').toLowerCase()})',
                               suffixText: prefs.hydrationUnit.symbol,
                               hintText: prefs.hydrationUnit == HydrationUnit.ml
                                   ? 'e.g. 2000'
@@ -1025,10 +1045,9 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                   ],
 
                   if (showFood || showActivity)
-                    const SectionHeader(
-                      title: 'Food & movement',
-                      subtitle:
-                          'Approximate personal estimates · Not medical advice',
+                    SectionHeader(
+                      title: l10n.t('journal_chapter_food_move'),
+                      subtitle: l10n.t('energy_card_title'),
                     ),
 
                   if (showFood) ...[
@@ -1051,13 +1070,13 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      'Food & snacks',
+                                      l10n.t('journal_section_food'),
                                       style: theme.textTheme.titleMedium,
                                     ),
                                     Text(
                                       _foodLogs.isEmpty
-                                          ? 'Optional · Pick from your offline food DB'
-                                          : '${_foodLogs.length} ${_foodLogs.length == 1 ? 'item' : 'items'} · ~$totalFoodKcal kcal',
+                                          ? l10n.t('journal_no_food')
+                                          : '${_foodLogs.length} · ~$totalFoodKcal kcal',
                                       style: AppTypography.tabular(
                                         theme.textTheme.bodySmall?.copyWith(
                                           color: _foodLogs.isNotEmpty
@@ -1076,7 +1095,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                 ),
                                 onPressed: () => _addOrEditFoodLog(),
                                 icon: const Icon(Icons.add_rounded, size: 18),
-                                label: const Text('Add'),
+                                label: Text(l10n.t('common_add')),
                               ),
                             ],
                           ),
@@ -1124,13 +1143,13 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      'Physical activity',
+                                      l10n.t('journal_section_activity'),
                                       style: theme.textTheme.titleMedium,
                                     ),
                                     Text(
                                       _activities.isEmpty
-                                          ? 'Optional · Walks, workouts, or movement'
-                                          : '${UnitConverter.formatActivityDuration(totalActivityMins)} · ~$totalBurnKcal kcal burn',
+                                          ? l10n.t('journal_no_activity')
+                                          : '${UnitConverter.formatActivityDuration(totalActivityMins)} · ~$totalBurnKcal kcal',
                                       style: AppTypography.tabular(
                                         theme.textTheme.bodySmall?.copyWith(
                                           color: _activities.isNotEmpty
@@ -1149,7 +1168,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                 ),
                                 onPressed: () => _addOrEditActivity(),
                                 icon: const Icon(Icons.add_rounded, size: 18),
-                                label: const Text('Add'),
+                                label: Text(l10n.t('common_add')),
                               ),
                             ],
                           ),
@@ -1186,8 +1205,8 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                   ],
 
                   if (showMore) ...[
-                    const SectionHeader(
-                      title: 'Habits, body & notes',
+                    SectionHeader(
+                      title: l10n.t('journal_chapter_habits_notes'),
                     ),
 
                     // Daily Habits section
@@ -1209,13 +1228,15 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      'Daily habits',
+                                      l10n.t('journal_section_habits'),
                                       style: theme.textTheme.titleMedium,
                                     ),
                                     Text(
                                       _completedHabitIds.isEmpty
-                                          ? 'Tap any habit you completed today'
-                                          : '${_completedHabitIds.length} completed today',
+                                          ? l10n.t('common_optional')
+                                          : l10n.habitsCount(
+                                              _completedHabitIds.length,
+                                            ),
                                       style:
                                           theme.textTheme.bodySmall?.copyWith(
                                         color: _completedHabitIds.isNotEmpty
@@ -1229,18 +1250,18 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                               TextButton.icon(
                                 onPressed: _promptNewHabit,
                                 icon: const Icon(Icons.add_rounded, size: 18),
-                                label: const Text('New'),
+                                label: Text(l10n.t('common_add')),
                               ),
                             ],
                           ),
                           const SizedBox(height: 12),
                           habitsAsync.when(
                             loading: () => const LinearProgressIndicator(),
-                            error: (e, _) => Text('Unable to load habits: $e'),
+                            error: (e, _) => Text(l10n.t('setup_habits_error')),
                             data: (habits) {
                               if (habits.isEmpty) {
                                 return Text(
-                                  'No active habits yet. Tap "New" to add one.',
+                                  l10n.t('journal_no_habits'),
                                   style: theme.textTheme.bodySmall,
                                 );
                               }
@@ -1318,11 +1339,11 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                           CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                          'Body measurements',
+                                          l10n.t('journal_section_body'),
                                           style: theme.textTheme.titleMedium,
                                         ),
                                         Text(
-                                          'Optional · Weight & occasional height log',
+                                          l10n.t('journal_body_optional'),
                                           style: theme.textTheme.bodySmall,
                                         ),
                                       ],
@@ -1356,7 +1377,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                     ),
                                     decoration: InputDecoration(
                                       labelText:
-                                          'Weight (${prefs.weightUnit.symbol}, optional)',
+                                          '${l10n.t('unit_weight')} (${prefs.weightUnit.symbol})',
                                       suffixText: prefs.weightUnit.symbol,
                                     ),
                                     validator: (v) =>
@@ -1374,7 +1395,8 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                         decimal: true,
                                       ),
                                       decoration: InputDecoration(
-                                        labelText: 'Height (cm, optional)',
+                                        labelText:
+                                            '${l10n.t('unit_height')} (cm)',
                                         suffixText: 'cm',
                                         helperText: _latestHeightHelper(
                                           latestHeightAsync.valueOrNull,
@@ -1473,11 +1495,11 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      'Personal notes',
+                                      l10n.t('journal_section_notes'),
                                       style: theme.textTheme.titleMedium,
                                     ),
                                     Text(
-                                      'Optional · Free-form thoughts or context',
+                                      l10n.t('common_optional'),
                                       style: theme.textTheme.bodySmall,
                                     ),
                                   ],
@@ -1491,9 +1513,8 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                             maxLines: 5,
                             minLines: 3,
                             textCapitalization: TextCapitalization.sentences,
-                            decoration: const InputDecoration(
-                              hintText:
-                                  'Reflections, energy, meals, context, or anything you want to remember...',
+                            decoration: InputDecoration(
+                              hintText: l10n.t('journal_notes_hint'),
                             ),
                             validator: DaylogValidators.validateNotes,
                           ),
@@ -1530,9 +1551,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                           ),
                         )
                       : const Icon(Icons.check_rounded),
-                  label: Text(
-                    _existingRecord != null ? 'Update entry' : 'Save entry',
-                  ),
+                  label: Text(l10n.t('journal_save_entry')),
                 ),
               ),
             ),
@@ -1593,7 +1612,7 @@ class _MoodButton extends StatelessWidget {
               ),
               const SizedBox(height: 5),
               Text(
-                level.label,
+                context.l10n.moodLabel(level),
                 style: theme.textTheme.labelSmall?.copyWith(
                   color: selected ? accent : scheme.onSurfaceVariant,
                   fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
@@ -1625,10 +1644,11 @@ class _ActivityTile extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
 
+    final l10n = context.l10n;
     final subtitleParts = <String>[
       UnitConverter.formatActivityDuration(item.durationMinutes),
       '~${item.effectiveCaloriesBurned} kcal',
-      if (item.intensity != null) item.intensity!.label,
+      if (item.intensity != null) l10n.activityIntensityLabel(item.intensity!),
       if (item.note != null && item.note!.isNotEmpty) item.note!,
     ];
 
@@ -1660,7 +1680,7 @@ class _ActivityTile extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(item.type.label,
+                    Text(l10n.activityTypeLabel(item.type),
                         style: theme.textTheme.titleSmall
                             ?.copyWith(color: scheme.onSurface)),
                     const SizedBox(height: 2),
@@ -1804,8 +1824,9 @@ class _NewHabitDialogState extends ConsumerState<_NewHabitDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return AlertDialog(
-      title: const Text('New daily habit'),
+      title: Text(l10n.t('setup_new_habit_dialog_title')),
       content: Form(
         key: _formKey,
         child: Column(
@@ -1816,9 +1837,9 @@ class _NewHabitDialogState extends ConsumerState<_NewHabitDialog> {
               controller: _nameController,
               autofocus: true,
               textCapitalization: TextCapitalization.sentences,
-              decoration: const InputDecoration(
-                labelText: 'Habit name',
-                hintText: 'e.g. Evening walk',
+              decoration: InputDecoration(
+                labelText: l10n.t('setup_new_habit_label'),
+                hintText: l10n.t('setup_new_habit_hint'),
               ),
               validator: DaylogValidators.validateHabitName,
             ),
@@ -1849,11 +1870,11 @@ class _NewHabitDialogState extends ConsumerState<_NewHabitDialog> {
       actions: [
         TextButton(
           onPressed: _saving ? null : () => Navigator.of(context).pop(),
-          child: const Text('Cancel'),
+          child: Text(l10n.t('common_cancel')),
         ),
         FilledButton(
           onPressed: _saving ? null : _submit,
-          child: const Text('Add'),
+          child: Text(l10n.t('common_add')),
         ),
       ],
     );

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../core/l10n/app_localizations.dart';
 import '../../../core/theme/app_shapes.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/version/app_version.dart';
@@ -27,12 +28,18 @@ class AboutScreen extends ConsumerWidget {
       );
       if (!launched && context.mounted) {
         _copyText(
-            context, _websiteUri.toString(), 'Copied https://denisvarga.eu');
+          context,
+          _websiteUri.toString(),
+          context.l10n.t('about_copied_url'),
+        );
       }
     } catch (_) {
       if (context.mounted) {
         _copyText(
-            context, _websiteUri.toString(), 'Copied https://denisvarga.eu');
+          context,
+          _websiteUri.toString(),
+          context.l10n.t('about_copied_url'),
+        );
       }
     }
   }
@@ -56,9 +63,10 @@ class AboutScreen extends ConsumerWidget {
         ref.watch(appVersionProvider).valueOrNull ?? AppVersionInfo.fallback;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final l10n = context.l10n;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('About')),
+      appBar: AppBar(title: Text(l10n.t('about_title'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 36),
         children: [
@@ -80,7 +88,9 @@ class AboutScreen extends ConsumerWidget {
                     borderRadius: BorderRadius.circular(999),
                   ),
                   child: Text(
-                    'Version ${versionInfo.displayVersion}',
+                    l10n.tf('about_version_pill', {
+                      'version': versionInfo.displayVersion,
+                    }),
                     style: AppTypography.tabular(
                       theme.textTheme.labelLarge?.copyWith(
                         color: scheme.onPrimaryContainer,
@@ -92,7 +102,7 @@ class AboutScreen extends ConsumerWidget {
                 ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 320),
                   child: Text(
-                    'A calm, privacy-first daily health and lifestyle journal built offline-first for Android.',
+                    l10n.t('about_tagline'),
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: scheme.onSurfaceVariant,
                     ),
@@ -102,7 +112,7 @@ class AboutScreen extends ConsumerWidget {
               ],
             ),
           ),
-          const SectionHeader(title: 'Creator'),
+          SectionHeader(title: l10n.t('about_section_creator')),
           ExpressiveGroup(
             children: [
               ListTile(
@@ -118,8 +128,8 @@ class AboutScreen extends ConsumerWidget {
                     color: scheme.onPrimaryContainer,
                   ),
                 ),
-                title: const Text('Made by Denis Varga'),
-                subtitle: const Text('Design & development'),
+                title: Text(l10n.t('about_made_by')),
+                subtitle: Text(l10n.t('about_design_dev')),
               ),
               ListTile(
                 leading: Container(
@@ -135,13 +145,13 @@ class AboutScreen extends ConsumerWidget {
                   ),
                 ),
                 title: const Text(_websiteDisplay),
-                subtitle: const Text('Visit website'),
+                subtitle: Text(l10n.t('about_visit_website')),
                 trailing: IconButton(
-                  tooltip: 'Copy link',
+                  tooltip: l10n.t('about_copy_link'),
                   onPressed: () => _copyText(
                     context,
                     _websiteUri.toString(),
-                    'Copied https://denisvarga.eu',
+                    l10n.t('about_copied_url'),
                   ),
                   icon: const Icon(Icons.copy_rounded, size: 20),
                 ),
@@ -149,65 +159,64 @@ class AboutScreen extends ConsumerWidget {
               ),
             ],
           ),
-          const SectionHeader(title: 'Version & diagnostics'),
+          SectionHeader(title: l10n.t('about_section_version')),
           ExpressiveGroup(
             children: [
               ListTile(
                 leading: const Icon(Icons.tag_rounded),
-                title: const Text('App version'),
+                title: Text(l10n.t('about_app_version')),
                 subtitle: Text(
                   'v${versionInfo.fullVersion} · DB schema v${versionInfo.databaseSchemaVersion} · Export v${versionInfo.exportFormatVersion}',
                   style: AppTypography.tabular(theme.textTheme.bodySmall),
                 ),
                 trailing: IconButton(
-                  tooltip: 'Copy version info',
+                  tooltip: l10n.t('about_copy_version'),
                   onPressed: () => _copyText(
                     context,
                     versionInfo.diagnosticSummary,
-                    'Copied version info',
+                    l10n.t('about_copied_version'),
                   ),
                   icon: const Icon(Icons.copy_rounded, size: 20),
                 ),
                 onTap: () => _copyText(
                   context,
                   versionInfo.diagnosticSummary,
-                  'Copied version info',
+                  l10n.t('about_copied_version'),
                 ),
               ),
               ListTile(
                 leading: const Icon(Icons.storage_rounded),
-                title: const Text('Local database'),
+                title: Text(l10n.t('about_local_db')),
                 subtitle: statsAsync.when(
-                  loading: () => const Text('Checking local SQLite storage...'),
-                  error: (_, __) => const Text('SQLite stored on device'),
+                  loading: () => Text(l10n.t('about_checking_db')),
+                  error: (_, __) => Text(l10n.t('about_db_fallback')),
                   data: (stats) => Text(
-                    '${stats.entryCount} ${stats.entryCount == 1 ? 'entry' : 'entries'} · ${stats.habitCount} ${stats.habitCount == 1 ? 'habit' : 'habits'} · ${stats.formattedSize}',
+                    '${l10n.entriesCount(stats.entryCount)} · ${l10n.habitsCount(stats.habitCount)} · ${stats.formattedSize}',
                   ),
                 ),
               ),
-              const ListTile(
-                leading: Icon(Icons.offline_pin_outlined),
-                title: Text('Offline-first design'),
-                subtitle: Text(
+              ListTile(
+                leading: const Icon(Icons.offline_pin_outlined),
+                title: Text(l10n.t('about_offline_title')),
+                subtitle: const Text(
                   'SQLite via Drift · Material 3 Expressive · Android Monet',
                 ),
               ),
             ],
           ),
-          const SectionHeader(title: 'Legal & privacy'),
+          SectionHeader(title: l10n.t('about_section_legal')),
           ExpressiveGroup(
             children: [
               ListTile(
                 leading: const Icon(Icons.shield_outlined),
-                title: const Text('Privacy information'),
-                subtitle:
-                    const Text('No accounts, no cloud sync, zero tracking'),
+                title: Text(l10n.t('settings_privacy_info')),
+                subtitle: Text(l10n.t('about_privacy_sub')),
                 trailing: const Icon(Icons.chevron_right_rounded),
                 onTap: () => context.push('/settings/privacy'),
               ),
               ListTile(
                 leading: const Icon(Icons.description_outlined),
-                title: const Text('Open-source licenses'),
+                title: Text(l10n.t('about_licenses')),
                 trailing: const Icon(Icons.chevron_right_rounded),
                 onTap: () => showLicensePage(
                   context: context,
