@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery — Daylog Android Screenshots</title>
+  <meta
+    name="description"
+    content="Explore all 12 real Android screenshots of Daylog v1.5.0 — Home overview, Daily Journal, Activity Ideas, Calendar History, Analytics charts, Search, and Settings."
+  />
+  <meta name="theme-color" content="#2B6A58" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0F1512" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="assets/daylog-icon.svg" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('daylog-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Daylog home">
+        <img src="assets/daylog-icon.svg" alt="" width="38" height="38" class="brand-icon" />
+        <span class="brand-text">
+          <span class="brand-name">Daylog</span>
+          <span class="brand-version">v1.5.0</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="gallery.html" aria-current="page">Gallery</a>
+        <a href="docs.html">Docs</a>
+        <a href="releases.html">Releases</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch color theme" title="Switch light / dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+          </svg>
+        </button>
+
+        <a class="btn btn-primary btn-sm header-download" href="https://github.com/DenisVargaeu/daylog/releases/download/v1.5.0/daylog-v1.5.0-android.apk">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12"></path>
+            <path d="m7 10 5 5 5-5"></path>
+            <path d="M5 20h14"></path>
+          </svg>
+          <span>Download APK</span>
+        </a>
+
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+      <a href="index.html">Home</a>
+      <a href="gallery.html" aria-current="page">Gallery (12 Screenshots)</a>
+      <a href="docs.html">Documentation</a>
+      <a href="releases.html">Releases &amp; Download</a>
+      <a class="btn btn-primary mobile-download" href="https://github.com/DenisVargaeu/daylog/releases/download/v1.5.0/daylog-v1.5.0-android.apk">
+        Download APK (v1.5.0)
+      </a>
+    </nav>
+  </header>
+
+  <div class="fdroid-banner" role="status">
+    <div class="container fdroid-banner-inner">
+      <div class="fdroid-banner-main">
+        <span class="fdroid-pill">F-Droid · Pending Review</span>
+        <span>
+          F-Droid merge request
+          <a href="https://gitlab.com/fdroid/fdroiddata/-/merge_requests/61763" target="_blank" rel="noopener noreferrer"><code>fdroid/fdroiddata!61763</code></a>
+          passed CI and is pending maintainer review.
+        </span>
+      </div>
+      <a href="releases.html#fdroid">Status &amp; APK download &rarr;</a>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <div>
+          <span class="eyebrow">Visual tour · Daylog v1.5.0</span>
+          <h1>Screenshot Gallery</h1>
+          <p>
+            All 12 screenshots captured directly from Daylog running on Android. Filter by section or click any screen to open the full-resolution lightbox (supports <code>&larr;</code> / <code>&rarr;</code> and <code>Esc</code>).
+          </p>
+        </div>
+        <div class="page-hero-actions">
+          <a class="btn btn-primary btn-sm" href="https://github.com/DenisVargaeu/daylog/releases/download/v1.5.0/daylog-v1.5.0-android.apk">Download v1.5.0 APK</a>
+          <a class="btn btn-outlined btn-sm" href="docs.html">Read Documentation</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header-inline">
+          <div class="filter-bar" role="tablist" aria-label="Filter screenshots" style="margin-bottom: 0;">
+            <button type="button" class="filter-chip is-active" role="tab" aria-selected="true" data-filter="all">All Screenshots (12)</button>
+            <button type="button" class="filter-chip" role="tab" aria-selected="false" data-filter="core">Core Workflow (6)</button>
+            <button type="button" class="filter-chip" role="tab" aria-selected="false" data-filter="charts">Charts &amp; Analytics (4)</button>
+            <button type="button" class="filter-chip" role="tab" aria-selected="false" data-filter="details">Reports, Search &amp; Settings (5)</button>
+          </div>
+          <p class="section-side-copy" id="gallery-count" aria-live="polite">Showing 12 of 12 screenshots</p>
+        </div>
+
+        <div class="gallery-grid-wide" id="gallery-grid">
+          <figure class="shot-card" data-groups="all core">
+            <button type="button" class="shot-trigger shot-detailed" data-shot-index="0" aria-label="Inspect Home Overview full screen">
+              <div class="phone-thumb">
+                <img src="assets/screenshots/home.png" alt="Home Overview with quick-log buttons and 2x2 bento grid" width="1080" height="2392" />
+              </div>
+              <div class="shot-detailed-body">
+                <span class="pill pill-primary">01 · Home</span>
+                <h3>Home Overview</h3>
+                <p>Expressive greeting header, wavy daily completion bar, one-tap <strong>+250 ml</strong>, <strong>+ Food</strong>, and <strong>+ Activity</strong> pills, 2×2 bento summary, and an interactive 7-day rhythm strip.</p>
+                <div class="shot-tags">
+                  <span class="shot-tag">Quick Log</span>
+                  <span class="shot-tag">7-Day Rhythm</span>
+                  <span class="shot-tag">Wavy Progress</span>
+                </div>
+              </div>
+            </button>
+          </figure>
+
+          <figure class="shot-card" data-groups="all core">
+            <button type="button" class="shot-trigger shot-detailed" data-shot-index="1" aria-label="Inspect Daily Journal full screen">
+              <div class="phone-thumb">
+                <img src="assets/screenshots/journal.png" alt="Daily Journal with focused category tabs and semantic colors" width="1080" height="2392" />
+              </div>
+              <div class="shot-detailed-body">
+                <span class="pill pill-primary">02 · Journal</span>
+                <h3>Daily Journal</h3>
+                <p>Focused category tabs (<em>All</em>, <em>Check-in</em>, <em>Food</em>, <em>Activity</em>, <em>Habits &amp; Notes</em>) paired with a live summary strip and distinct semantic category colors.</p>
+                <div class="shot-tags">
+                  <span class="shot-tag">Semantic Colors</span>
+                  <span class="shot-tag">All Optional</span>
+                  <span class="shot-tag">Live Sync</span>
+                </div>
+              </div>
+            </button>
+          </figure>
+
+          <figure class="shot-card" data-groups="all core">
+            <button type="button" class="shot-trigger shot-detailed" data-shot-index="2" aria-label="Inspect Activity Ideas full screen">
+              <div class="phone-thumb">
+                <img src="assets/screenshots/ideas.png" alt="Activity Ideas suggesting approximate movement options" loading="lazy" width="1080" height="2392" />
+              </div>
+              <div class="shot-detailed-body">
+                <span class="pill pill-primary">03 · New in v1.5.0</span>
+                <h3>Activity Ideas</h3>
+                <p>Estimates rough sport &amp; duration options based on logged food minus already-logged sports. Filter by effort, tap <strong>Log</strong> in one tap, or disable completely in Settings.</p>
+                <div class="shot-tags">
+                  <span class="shot-tag">Balance / Extra / Off</span>
+                  <span class="shot-tag">1-Tap Log</span>
+                  <span class="shot-tag">Non-Medical</span>
+                </div>
+              </div>
+            </button>
+          </figure>
+
+          <figure class="shot-card" data-groups="all core details">
+            <button type="button" class="shot-trigger shot-detailed" data-shot-index="3" aria-label="Inspect History Calendar full screen">
+              <div class="phone-thumb">
+                <img src="assets/screenshots/history.png" alt="History calendar with monthly highlights and daily summary" loading="lazy" width="1080" height="2392" />
+              </div>
+              <div class="shot-detailed-body">
+                <span class="pill pill-primary">04 · History</span>
+                <h3>History &amp; Calendar</h3>
+                <p>Expressive monthly calendar with animated squircle day selection, recorded day highlights, mood-tinted markers, and an instant selected-day preview card.</p>
+                <div class="shot-tags">
+                  <span class="shot-tag">Monthly Calendar</span>
+                  <span class="shot-tag">Day Preview</span>
+                  <span class="shot-tag">Edit &amp; Delete</span>
+                </div>
+              </div>
+            </button>
+          </figure>
+
+          <figure class="shot-card" data-groups="all details">
+            <button type="button" class="shot-trigger shot-detailed" data-shot-index="6" aria-label="Inspect Day Detail Report full screen">
+              <div class="phone-thumb">
+                <img src="assets/screenshots/report.png" alt="Day detail report with food logs, activities, and non-medical disclaimer" loading="lazy" width="1080" height="2392" />
+              </div>
+              <div class="shot-detailed-body">
+                <span class="pill pill-surface">05 · Report</span>
+                <h3>Day Detail Report</h3>
+                <p>Structured daily report showing recorded metrics, the Daily Energy Estimate card, food &amp; snack rows, sport sessions with right-aligned <code>~kcal</code>, completed habits, and notes.</p>
+                <div class="shot-tags">
+                  <span class="shot-tag">Food &amp; Sport Rows</span>
+                  <span class="shot-tag">Energy Estimate</span>
+                  <span class="shot-tag">Disclaimer</span>
+                </div>
+              </div>
+            </button>
+          </figure>
+
+          <figure class="shot-card" data-groups="all details">
+            <button type="button" class="shot-trigger shot-detailed" data-shot-index="7" aria-label="Inspect All Entries Search full screen">
+              <div class="phone-thumb">
+                <img src="assets/screenshots/entries.png" alt="Searchable chronological All Entries list" loading="lazy" width="1080" height="2392" />
+              </div>
+              <div class="shot-detailed-body">
+                <span class="pill pill-surface">06 · Search</span>
+                <h3>All Entries &amp; Search</h3>
+                <p>Chronological archive grouped by month with instant local search across personal notes, mood labels, logged food names, activity types, and dates.</p>
+                <div class="shot-tags">
+                  <span class="shot-tag">Instant Search</span>
+                  <span class="shot-tag">Month Groups</span>
+                  <span class="shot-tag">100% Local</span>
+                </div>
+              </div>
+            </button>
+          </figure>
+
+          <figure class="shot-card" data-groups="all core charts">
+            <button type="button" class="shot-trigger shot-detailed" data-shot-index="4" aria-label="Inspect Analytics Overview full screen">
+              <div class="phone-thumb">
+                <img src="assets/screenshots/analytics.png" alt="Analytics overview with color-coded tiles and range picker" loading="lazy" width="1080" height="2392" />
+              </div>
+              <div class="shot-detailed-body">
+                <span class="pill pill-primary">07 · Analytics</span>
+                <h3>Analytics Overview</h3>
+                <p>Switch seamlessly between <strong>Week (7D)</strong>, <strong>Month (30D)</strong>, <strong>90D</strong>, and <strong>Year</strong> ranges with backward/forward stepping, 2×2 tonal tiles, and category filter chips.</p>
+                <div class="shot-tags">
+                  <span class="shot-tag">7D / 30D / 90D / Year</span>
+                  <span class="shot-tag">Honest Gaps</span>
+                </div>
+              </div>
+            </button>
+          </figure>
+
+          <figure class="shot-card" data-groups="all charts">
+            <button type="button" class="shot-trigger shot-detailed" data-shot-index="8" aria-label="Inspect Activity and Energy Charts full screen">
+              <div class="phone-thumb">
+                <img src="assets/screenshots/charts-energy.png" alt="Physical activity bar chart and energy estimates summary" loading="lazy" width="1080" height="2392" />
+              </div>
+              <div class="shot-detailed-body">
+                <span class="pill pill-surface">08 · Charts</span>
+                <h3>Activity &amp; Energy Charts</h3>
+                <p>Interactive <code>fl_chart</code> bar charts showing active minutes by day and approximate food intake vs. activity burn — leaving unlogged days strictly blank.</p>
+                <div class="shot-tags">
+                  <span class="shot-tag">fl_chart</span>
+                  <span class="shot-tag">Touch Tooltips</span>
+                  <span class="shot-tag">Zero-Gap Honest</span>
+                </div>
+              </div>
+            </button>
+          </figure>
+
+          <figure class="shot-card" data-groups="all charts">
+            <button type="button" class="shot-trigger shot-detailed" data-shot-index="9" aria-label="Inspect Mood Overview full screen">
+              <div class="phone-thumb">
+                <img src="assets/screenshots/charts-mood.png" alt="Mood overview trend and frequency distribution" loading="lazy" width="1080" height="2392" />
+              </div>
+              <div class="shot-detailed-body">
+                <span class="pill pill-surface">09 · Mood</span>
+                <h3>Mood Trend &amp; Breakdown</h3>
+                <p>Visualizes your 5-point neutral mood scale over time alongside proportional frequency bars so you can spot patterns calmly without judgment.</p>
+                <div class="shot-tags">
+                  <span class="shot-tag">Mood Timeline</span>
+                  <span class="shot-tag">Distribution Bars</span>
+                </div>
+              </div>
+            </button>
+          </figure>
+
+          <figure class="shot-card" data-groups="all charts">
+            <button type="button" class="shot-trigger shot-detailed" data-shot-index="10" aria-label="Inspect Weight and Habits full screen">
+              <div class="phone-thumb">
+                <img src="assets/screenshots/charts-habits.png" alt="Neutral weight log and habit consistency wavy bars" loading="lazy" width="1080" height="2392" />
+              </div>
+              <div class="shot-detailed-body">
+                <span class="pill pill-surface">10 · Habits &amp; Body</span>
+                <h3>Habits &amp; Neutral Weight Log</h3>
+                <p>Habit completion rates rendered with Material 3 Expressive wavy progress indicators, plus an optional neutral weight chart shown only when measurements exist.</p>
+                <div class="shot-tags">
+                  <span class="shot-tag">Habit Consistency</span>
+                  <span class="shot-tag">Neutral Weight Log</span>
+                </div>
+              </div>
+            </button>
+          </figure>
+
+          <figure class="shot-card" data-groups="all core details">
+            <button type="button" class="shot-trigger shot-detailed" data-shot-index="5" aria-label="Inspect Settings full screen">
+              <div class="phone-thumb">
+                <img src="assets/screenshots/settings.png" alt="Settings with Monet dynamic color, units, and offline backup" loading="lazy" width="1080" height="2392" />
+              </div>
+              <div class="shot-detailed-body">
+                <span class="pill pill-primary">11 · Settings</span>
+                <h3>Settings, Units &amp; Backup</h3>
+                <p>Branded app status header, System/Light/Dark themes, Android Monet Dynamic Color, Activity Ideas mode selector, metric/imperial units, Food &amp; Habit managers, and JSON / SQLite backup.</p>
+                <div class="shot-tags">
+                  <span class="shot-tag">Monet Color</span>
+                  <span class="shot-tag">JSON &amp; SQLite</span>
+                  <span class="shot-tag">Unit Switching</span>
+                </div>
+              </div>
+            </button>
+          </figure>
+
+          <figure class="shot-card" data-groups="all details">
+            <button type="button" class="shot-trigger shot-detailed" data-shot-index="11" aria-label="Inspect About Daylog full screen">
+              <div class="phone-thumb">
+                <img src="assets/screenshots/about.png" alt="About Daylog screen with version diagnostics and credits" loading="lazy" width="1080" height="2392" />
+              </div>
+              <div class="shot-detailed-body">
+                <span class="pill pill-surface">12 · About</span>
+                <h3>About Daylog</h3>
+                <p>Transparent build version, local database size &amp; entry count diagnostics, privacy guarantees, open-source licenses, and creator attribution.</p>
+                <div class="shot-tags">
+                  <span class="shot-tag">Version Info</span>
+                  <span class="shot-tag">MIT Licenses</span>
+                  <span class="shot-tag">denisvarga.eu</span>
+                </div>
+              </div>
+            </button>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <img src="assets/daylog-icon.svg" alt="" width="34" height="34" class="brand-icon" />
+          <span class="brand-name">Daylog</span>
+        </a>
+        <p class="footer-tagline">Calm, privacy-first daily health &amp; lifestyle journal for Android.</p>
+        <p class="footer-credit">
+          Made by <a href="https://denisvarga.eu" target="_blank" rel="noopener noreferrer"><strong>Denis Varga</strong> (denisvarga.eu)</a>
+          · Open source under the <a href="https://github.com/DenisVargaeu/daylog/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <div>
+          <h4>Pages</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="gallery.html">Screenshot Gallery</a></li>
+            <li><a href="docs.html">Documentation</a></li>
+            <li><a href="releases.html">Releases &amp; F-Droid</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Project</h4>
+          <ul>
+            <li><a href="https://github.com/DenisVargaeu/daylog" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
+            <li><a href="https://github.com/DenisVargaeu/daylog/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a></li>
+            <li><a href="https://github.com/DenisVargaeu/daylog/issues" target="_blank" rel="noopener noreferrer">Report an Issue</a></li>
+            <li><a href="https://gitlab.com/fdroid/fdroiddata/-/merge_requests/61763" target="_blank" rel="noopener noreferrer">F-Droid MR !61763 (Pending)</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>Built with Flutter, Material 3 Expressive, Riverpod &amp; SQLite.</span>
+      <span>Zero trackers on the app · Zero trackers on this website.</span>
+    </div>
+  </footer>
+
+  <!-- Accessible Screenshot Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <div class="lightbox-panel">
+      <div class="lightbox-toolbar">
+        <div>
+          <strong id="lightbox-title">Home Overview</strong>
+          <span id="lightbox-counter">1 / 12</span>
+        </div>
+        <div class="lightbox-controls">
+          <button type="button" class="icon-btn" id="lightbox-prev" aria-label="Previous screenshot">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6"></path>
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" id="lightbox-next" aria-label="Next screenshot">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6"></path>
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" id="lightbox-close" aria-label="Close preview" data-close-lightbox>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="lightbox-stage">
+        <img id="lightbox-img" src="" alt="" width="1080" height="2392" />
+      </div>
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

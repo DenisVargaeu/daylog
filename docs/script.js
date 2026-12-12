@@ -8,7 +8,7 @@
       title: 'Home Overview',
       src: 'assets/screenshots/home.png',
       alt: 'Daylog Home overview screen with one-tap quick logging and 2x2 bento summary',
-      caption: 'One-tap +250 ml water, + Food, and + Activity buttons, wavy completion progress, and a 7-day rhythm strip.'
+      caption: 'One-tap +250 ml water, + Food, and + Activity buttons, wavy completion progress, and an interactive 7-day rhythm strip.'
     },
     {
       key: 'journal',
@@ -24,7 +24,7 @@
       title: 'Activity Ideas (v1.5.0)',
       src: 'assets/screenshots/ideas.png',
       alt: 'Activity Ideas suggesting approximate movement options',
-      caption: 'Approximate sport & duration suggestions based on logged food minus already-logged sports, with 1-tap logging.'
+      caption: 'Approximate sport & duration suggestions based on logged food minus already-logged sports, with effort filters and 1-tap logging.'
     },
     {
       key: 'history',
@@ -32,7 +32,7 @@
       title: 'History & Calendar',
       src: 'assets/screenshots/history.png',
       alt: 'History calendar with monthly highlights and daily summary',
-      caption: 'Expressive monthly calendar with squircle selection, mood markers, and daily energy overview.'
+      caption: 'Expressive monthly calendar with squircle day selection, mood markers, and daily energy overview.'
     },
     {
       key: 'analytics',
@@ -48,7 +48,7 @@
       title: 'Settings & Themes',
       src: 'assets/screenshots/settings.png',
       alt: 'Settings with Monet dynamic color, units, and offline backup',
-      caption: 'Monet Dynamic Color, units (kg/lb, ml/fl oz), Activity Ideas modes, and JSON / SQLite local backups.'
+      caption: 'Monet Dynamic Color, metric/imperial units, Activity Ideas modes, and JSON / SQLite local backups.'
     },
     {
       key: 'report',
@@ -100,7 +100,7 @@
     }
   ];
 
-  // Theme Toggle
+  // Theme Toggle (persisted across all pages)
   const root = document.documentElement;
   const themeToggle = document.getElementById('theme-toggle');
 
@@ -135,7 +135,7 @@
     });
   }
 
-  // Hero Interactive Preview Switcher
+  // Hero Interactive Preview Switcher (Home page)
   const heroImg = document.getElementById('hero-screen-img');
   const heroBadge = document.getElementById('hero-screen-badge');
   const heroDesc = document.getElementById('hero-screen-desc');
@@ -169,9 +169,10 @@
     btn.addEventListener('click', () => setHeroPreview(btn.dataset.preview));
   });
 
-  // Gallery Category Filter
+  // Gallery Category Filter (Gallery page)
   const filterChips = document.querySelectorAll('.filter-chip[data-filter]');
   const shotCards = document.querySelectorAll('.shot-card[data-groups]');
+  const galleryCount = document.getElementById('gallery-count');
 
   filterChips.forEach((chip) => {
     chip.addEventListener('click', () => {
@@ -181,14 +182,20 @@
         c.classList.toggle('is-active', active);
         c.setAttribute('aria-selected', String(active));
       });
+      let visible = 0;
       shotCards.forEach((card) => {
         const groups = (card.dataset.groups || '').split(' ');
-        card.hidden = !groups.includes(filter);
+        const show = groups.includes(filter);
+        card.hidden = !show;
+        if (show) visible += 1;
       });
+      if (galleryCount) {
+        galleryCount.textContent = `Showing ${visible} of ${SHOTS.length} screenshots`;
+      }
     });
   });
 
-  // Accessible Lightbox
+  // Accessible Lightbox (Home & Gallery pages)
   const lightbox = document.getElementById('lightbox');
   const lbImg = document.getElementById('lightbox-img');
   const lbTitle = document.getElementById('lightbox-title');
@@ -258,7 +265,34 @@
     if (e.key === 'ArrowRight') renderLightbox(currentShot + 1);
   });
 
-  // Copy SHA-256 & Verification Commands
+  // Docs Sidebar TOC Scroll-Spy (Docs page)
+  const tocLinks = document.querySelectorAll('.docs-toc a[href^="#"]');
+  if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
+    const sections = Array.from(tocLinks)
+      .map((a) => document.querySelector(a.getAttribute('href')))
+      .filter(Boolean);
+
+    const setActiveToc = (id) => {
+      tocLinks.forEach((a) => {
+        a.classList.toggle('is-active', a.getAttribute('href') === `#${id}`);
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveToc(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: '-18% 0px -68% 0px', threshold: 0 }
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
+  }
+
+  // Copy Buttons (Hashes & Code Blocks across Docs & Releases)
   document.querySelectorAll('.copy-btn[data-copy]').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const text = btn.dataset.copy || '';
