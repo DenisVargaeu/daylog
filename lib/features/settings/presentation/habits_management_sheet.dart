@@ -24,82 +24,11 @@ class HabitsManagementSheet extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref, {
     HabitDefinition? existing,
-  }) async {
-    final nameController = TextEditingController(text: existing?.name ?? '');
-    var selectedIcon = existing?.iconKey ?? 'check';
-    final formKey = GlobalKey<FormState>();
-
-    await showDialog<void>(
+  }) {
+    return showDialog<void>(
       context: context,
-      builder: (context) => StatefulBuilder(
-        builder: (context, setDialogState) => AlertDialog(
-          title: Text(existing == null ? 'New habit' : 'Edit habit'),
-          content: Form(
-            key: formKey,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                TextFormField(
-                  controller: nameController,
-                  autofocus: true,
-                  textCapitalization: TextCapitalization.sentences,
-                  decoration: const InputDecoration(
-                    labelText: 'Habit name',
-                    hintText: 'e.g. Evening stretch',
-                  ),
-                  validator: DaylogValidators.validateHabitName,
-                ),
-                const SizedBox(height: 14),
-                Text('Icon', style: Theme.of(context).textTheme.labelLarge),
-                const SizedBox(height: 8),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    for (final entry in HabitDefinition.availableIcons.entries)
-                      ChoiceChip(
-                        selected: selectedIcon == entry.key,
-                        showCheckmark: false,
-                        label: Icon(entry.value, size: 18),
-                        onSelected: (_) =>
-                            setDialogState(() => selectedIcon = entry.key),
-                      ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(context).pop(),
-              child: const Text('Cancel'),
-            ),
-            FilledButton(
-              onPressed: () async {
-                if (!formKey.currentState!.validate()) return;
-                final repo = ref.read(journalRepositoryProvider);
-                if (existing == null) {
-                  await repo.createHabit(
-                    name: nameController.text.trim(),
-                    iconKey: selectedIcon,
-                  );
-                } else {
-                  await repo.updateHabit(
-                    id: existing.id,
-                    name: nameController.text.trim(),
-                    iconKey: selectedIcon,
-                  );
-                }
-                if (context.mounted) Navigator.of(context).pop();
-              },
-              child: Text(existing == null ? 'Add' : 'Save'),
-            ),
-          ],
-        ),
-      ),
+      builder: (_) => _HabitEditorDialog(existing: existing),
     );
-    nameController.dispose();
   }
 
   @override
@@ -243,6 +172,118 @@ class HabitsManagementSheet extends ConsumerWidget {
           ],
         );
       },
+    );
+  }
+}
+
+class _HabitEditorDialog extends ConsumerStatefulWidget {
+  const _HabitEditorDialog({this.existing});
+
+  final HabitDefinition? existing;
+
+  @override
+  ConsumerState<_HabitEditorDialog> createState() => _HabitEditorDialogState();
+}
+
+class _HabitEditorDialogState extends ConsumerState<_HabitEditorDialog> {
+  final _formKey = GlobalKey<FormState>();
+  late final TextEditingController _nameController;
+  late String _selectedIcon;
+  bool _saving = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _nameController = TextEditingController(text: widget.existing?.name ?? '');
+    _selectedIcon = widget.existing?.iconKey ?? 'check';
+  }
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    if (_saving || !_formKey.currentState!.validate()) return;
+    setState(() => _saving = true);
+    final repo = ref.read(journalRepositoryProvider);
+    final existing = widget.existing;
+    try {
+      if (existing == null) {
+        await repo.createHabit(
+          name: _nameController.text.trim(),
+          iconKey: _selectedIcon,
+        );
+      } else {
+        await repo.updateHabit(
+          id: existing.id,
+          name: _nameController.text.trim(),
+          iconKey: _selectedIcon,
+        );
+      }
+      if (mounted) Navigator.of(context).pop();
+    } catch (error) {
+      if (mounted) {
+        setState(() => _saving = false);
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(error.toString())),
+        );
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final existing = widget.existing;
+    return AlertDialog(
+      title: Text(existing == null ? 'New habit' : 'Edit habit'),
+      content: Form(
+        key: _formKey,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            TextFormField(
+              controller: _nameController,
+              autofocus: true,
+              textCapitalization: TextCapitalization.sentences,
+              decoration: const InputDecoration(
+                labelText: 'Habit name',
+                hintText: 'e.g. Evening stretch',
+              ),
+              validator: DaylogValidators.validateHabitName,
+            ),
+            const SizedBox(height: 14),
+            Text('Icon', style: Theme.of(context).textTheme.labelLarge),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final entry in HabitDefinition.availableIcons.entries)
+                  ChoiceChip(
+                    selected: _selectedIcon == entry.key,
+                    showCheckmark: false,
+                    label: Icon(entry.value, size: 18),
+                    onSelected: (_) =>
+                        setState(() => _selectedIcon = entry.key),
+                  ),
+              ],
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: _saving ? null : () => Navigator.of(context).pop(),
+          child: const Text('Cancel'),
+        ),
+        FilledButton(
+          onPressed: _saving ? null : _submit,
+          child: Text(existing == null ? 'Add' : 'Save'),
+        ),
+      ],
     );
   }
 }

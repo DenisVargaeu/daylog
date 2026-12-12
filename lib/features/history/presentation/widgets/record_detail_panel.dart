@@ -7,6 +7,7 @@ import '../../../../core/utils/unit_converter.dart';
 import '../../../../shared/models/daily_record.dart';
 import '../../../../shared/models/user_preferences.dart';
 import '../../../../shared/widgets/empty_state_view.dart';
+import '../../../../shared/widgets/estimate_disclaimer_banner.dart';
 import '../../../../shared/widgets/expressive_section.dart';
 import '../../../../shared/widgets/metric_pill.dart';
 
@@ -140,6 +141,49 @@ class RecordDetailPanel extends StatelessWidget {
             ],
           ),
 
+          // Daily energy estimate summary (only when food or activity is logged)
+          if (r.hasEnergyData) ...[
+            const SizedBox(height: 16),
+            DailyEnergyEstimateCard(
+              intakeKcal: r.totalFoodCalories,
+              burnedKcal: r.totalActivityCalories,
+            ),
+          ],
+
+          // Food & snacks
+          if (r.foodLogs.isNotEmpty) ...[
+            const SizedBox(height: 18),
+            Text('Food & snacks', style: theme.textTheme.titleSmall),
+            const SizedBox(height: 8),
+            for (final food in r.foodLogs)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 6),
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.restaurant_menu_rounded,
+                      size: 18,
+                      color: scheme.primary,
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        [
+                          food.foodName,
+                          '${food.formattedServings} ${food.servingLabel}',
+                          '~${food.totalCalories} kcal',
+                          if (food.note != null && food.note!.isNotEmpty)
+                            food.note!,
+                        ].join(' · '),
+                        style:
+                            AppTypography.tabular(theme.textTheme.bodyMedium),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+
           // Physical activities
           if (r.activities.isNotEmpty) ...[
             const SizedBox(height: 18),
@@ -163,6 +207,7 @@ class RecordDetailPanel extends StatelessWidget {
                           UnitConverter.formatActivityDuration(
                             activity.durationMinutes,
                           ),
+                          '~${activity.effectiveCaloriesBurned} kcal',
                           if (activity.intensity != null)
                             activity.intensity!.label,
                           if (activity.note != null &&

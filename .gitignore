@@ -45,3 +45,4 @@ app.*.map.json
 # Local editor/MCP metadata
 .kdenlive-mcp/
 android/build/
+AGENTS.md

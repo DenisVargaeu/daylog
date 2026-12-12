@@ -1,6 +1,7 @@
 import 'package:daylog/features/analytics/domain/analytics_calculator.dart';
 import 'package:daylog/shared/models/activity_type.dart';
 import 'package:daylog/shared/models/daily_record.dart';
+import 'package:daylog/shared/models/food_item.dart';
 import 'package:daylog/shared/models/mood_level.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -66,7 +67,80 @@ void main() {
         expect(b.avgMoodScore, isNull);
         expect(b.avgHydrationMl, isNull);
         expect(b.totalActivityMinutes, isNull);
+        expect(b.avgFoodCalories, isNull);
+        expect(b.avgBurnedCalories, isNull);
       }
+    });
+
+    test('computes approximate energy intake and burn without zero-filling',
+        () {
+      final now = DateTime(2026, 12, 10);
+      final records = [
+        DailyRecord(
+          dateKey: '2026-12-08',
+          foodLogs: const [
+            FoodLogItem(
+              foodName: 'Dark chocolate',
+              servingLabel: '1 bar (40 g)',
+              servings: 1.0,
+              caloriesPerServing: 220,
+              totalCalories: 220,
+            ),
+            FoodLogItem(
+              foodName: 'Sandwich',
+              servingLabel: '1 medium',
+              servings: 1.0,
+              caloriesPerServing: 350,
+              totalCalories: 350,
+            ),
+          ],
+          activities: const [
+            ActivityItem(
+              type: ActivityType.walk,
+              durationMinutes: 30,
+              estimatedCalories: 120,
+            ),
+          ],
+          createdAt: now,
+          updatedAt: now,
+        ),
+        DailyRecord(
+          dateKey: '2026-12-10',
+          foodLogs: const [
+            FoodLogItem(
+              foodName: 'Apple',
+              servingLabel: '1 medium',
+              servings: 2.0,
+              caloriesPerServing: 95,
+              totalCalories: 190,
+            ),
+          ],
+          createdAt: now,
+          updatedAt: now,
+        ),
+      ];
+
+      final snapshot = AnalyticsCalculator.compute(
+        allRecords: records,
+        activeHabits: const [],
+        range: AnalyticsRange.week,
+        now: now,
+      );
+
+      // Intake averaged strictly across the 2 days with food logs: (570 + 190) / 2 = 380
+      expect(snapshot.foodDaysCount, 2);
+      expect(snapshot.totalFoodCalories, 760);
+      expect(snapshot.avgFoodCalories, 380);
+
+      // Burn averaged strictly across the 1 day with activity: 120 / 1 = 120
+      expect(snapshot.burnedDaysCount, 1);
+      expect(snapshot.totalBurnedCalories, 120);
+      expect(snapshot.avgBurnedCalories, 120);
+
+      // Days without food/activity remain null in buckets
+      final emptyFoodBuckets =
+          snapshot.buckets.where((b) => b.avgFoodCalories == null);
+      expect(emptyFoodBuckets.length, 5);
     });
 
     test('computes yearly 12-month buckets without fabricating empty months',

@@ -1,6 +1,7 @@
 import 'package:daylog/app/daylog_app.dart';
 import 'package:daylog/core/database/app_database.dart';
 import 'package:daylog/core/database/database_provider.dart';
+import 'package:daylog/core/version/app_version.dart';
 import 'package:daylog/features/settings/data/preferences_repository.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/widgets.dart';
@@ -80,7 +81,10 @@ void main() {
     );
     await tester.tap(find.text('About Daylog'));
     await tester.pumpAndSettle();
-    expect(find.text('Version 1.0.1'), findsOneWidget);
+    expect(
+      find.text('Version ${AppVersionInfo.fallbackVersion}'),
+      findsOneWidget,
+    );
     expect(find.text('Made by Denis Varga'), findsOneWidget);
     expect(find.text('denisvarga.eu'), findsOneWidget);
 

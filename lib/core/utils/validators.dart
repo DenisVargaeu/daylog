@@ -21,6 +21,13 @@ abstract final class DaylogValidators {
   static const int maxNotesLength = 5000;
   static const int maxHabitNameLength = 48;
 
+  static const int maxFoodNameLength = 80;
+  static const int maxServingLabelLength = 48;
+  static const int maxCaloriesPerServing = 5000;
+  static const int maxActivityCalories = 10000;
+  static const double minServings = 0.1;
+  static const double maxServings = 50.0;
+
   static String? validateWeightInput(String? raw, WeightUnit unit) {
     if (raw == null || raw.trim().isEmpty) return null; // Optional field
     final normalized = raw.trim().replaceAll(',', '.');
@@ -124,6 +131,67 @@ abstract final class DaylogValidators {
     }
     return null;
   }
+
+  static String? validateFoodName(String? raw) {
+    final trimmed = raw?.trim() ?? '';
+    if (trimmed.isEmpty) return 'Enter a food or snack name';
+    if (trimmed.length > maxFoodNameLength) {
+      return 'Keep under $maxFoodNameLength characters';
+    }
+    return null;
+  }
+
+  static String? validateServingLabel(String? raw) {
+    final trimmed = raw?.trim() ?? '';
+    if (trimmed.isEmpty) return 'Enter a serving description (e.g. 1 bar)';
+    if (trimmed.length > maxServingLabelLength) {
+      return 'Keep under $maxServingLabelLength characters';
+    }
+    return null;
+  }
+
+  static String? validateCaloriesPerServing(String? raw) {
+    if (raw == null || raw.trim().isEmpty) {
+      return 'Enter approximate kcal per serving';
+    }
+    final parsed = int.tryParse(raw.trim());
+    if (parsed == null) return 'Enter a whole number';
+    if (parsed < 0 || parsed > maxCaloriesPerServing) {
+      return 'Enter between 0 and $maxCaloriesPerServing kcal';
+    }
+    return null;
+  }
+
+  static String? validateServingsInput(String? raw) {
+    if (raw == null || raw.trim().isEmpty) {
+      return 'Enter number of servings';
+    }
+    final parsed = double.tryParse(raw.trim().replaceAll(',', '.'));
+    if (parsed == null) return 'Enter a valid number';
+    if (parsed < minServings || parsed > maxServings) {
+      return 'Enter between $minServings and ${maxServings.toInt()}';
+    }
+    return null;
+  }
+
+  static String? validateOptionalActivityCalories(String? raw) {
+    if (raw == null || raw.trim().isEmpty) return null; // Uses auto-estimate
+    final parsed = int.tryParse(raw.trim());
+    if (parsed == null) return 'Enter a whole number';
+    if (parsed < 0 || parsed > maxActivityCalories) {
+      return 'Enter between 0 and $maxActivityCalories kcal';
+    }
+    return null;
+  }
+
+  static bool isValidActivityCalories(int? kcal) =>
+      kcal == null || (kcal >= 0 && kcal <= maxActivityCalories);
+
+  static bool isValidServings(double servings) =>
+      servings >= minServings && servings <= maxServings;
+
+  static bool isValidCaloriesPerServing(int kcal) =>
+      kcal >= 0 && kcal <= maxCaloriesPerServing;
 
   static bool isValidWeightKg(double? kg) =>
       kg == null || (kg >= minWeightKg && kg <= maxWeightKg);

@@ -8,13 +8,16 @@ import '../../../core/utils/date_utils.dart';
 import '../../../core/utils/unit_converter.dart';
 import '../../../core/utils/validators.dart';
 import '../../../shared/models/daily_record.dart';
+import '../../../shared/models/food_item.dart';
 import '../../../shared/models/mood_level.dart';
 import '../../../shared/models/sleep_quality.dart';
 import '../../../shared/models/user_preferences.dart';
+import '../../../shared/widgets/estimate_disclaimer_banner.dart';
 import '../../../shared/widgets/expressive_section.dart';
 import '../data/journal_repository.dart';
 import '../../settings/data/preferences_repository.dart';
 import 'widgets/activity_editor_sheet.dart';
+import 'widgets/food_picker_sheet.dart';
 import 'widgets/sleep_picker_section.dart';
 
 /// Daily journal editor screen.
@@ -50,6 +53,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
   int? _sleepMinutes;
   SleepQuality? _sleepQuality;
   List<ActivityItem> _activities = [];
+  List<FoodLogItem> _foodLogs = [];
   Set<int> _completedHabitIds = {};
 
   final _hydrationController = TextEditingController();
@@ -121,6 +125,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
     _sleepMinutes = record?.sleepMinutes;
     _sleepQuality = record?.sleepQuality;
     _activities = List<ActivityItem>.from(record?.activities ?? const []);
+    _foodLogs = List<FoodLogItem>.from(record?.foodLogs ?? const []);
     _completedHabitIds = Set<int>.from(record?.completedHabitIds ?? const {});
 
     if (record?.hydrationMl != null && record!.hydrationMl! > 0) {
@@ -266,95 +271,28 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
     });
   }
 
-  Future<void> _promptNewHabit() async {
-    final nameController = TextEditingController();
-    String selectedIcon = 'check';
-    final formKey = GlobalKey<FormState>();
+  Future<void> _addOrEditFoodLog({FoodLogItem? existing, int? index}) async {
+    final result = await FoodPickerSheet.show(context, initial: existing);
+    if (result == null) return;
+    setState(() {
+      _hasUnsavedChanges = true;
+      if (index != null) {
+        _foodLogs[index] = result;
+      } else {
+        _foodLogs.add(result);
+      }
+    });
+  }
 
+  Future<void> _promptNewHabit() async {
     final createdId = await showDialog<int>(
       context: context,
-      builder: (context) {
-        return StatefulBuilder(
-          builder: (context, setDialogState) {
-            return AlertDialog(
-              title: const Text('New daily habit'),
-              content: Form(
-                key: formKey,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    TextFormField(
-                      controller: nameController,
-                      autofocus: true,
-                      textCapitalization: TextCapitalization.sentences,
-                      decoration: const InputDecoration(
-                        labelText: 'Habit name',
-                        hintText: 'e.g. Evening walk',
-                      ),
-                      validator: DaylogValidators.validateHabitName,
-                    ),
-                    const SizedBox(height: 14),
-                    Text(
-                      'Icon',
-                      style: Theme.of(context).textTheme.labelLarge,
-                    ),
-                    const SizedBox(height: 8),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: [
-                        for (final entry
-                            in HabitDefinition.availableIcons.entries)
-                          ChoiceChip(
-                            selected: selectedIcon == entry.key,
-                            showCheckmark: false,
-                            label: Icon(entry.value, size: 18),
-                            onSelected: (_) => setDialogState(
-                              () => selectedIcon = entry.key,
-                            ),
-                          ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-              actions: [
-                TextButton(
-                  onPressed: () => Navigator.of(context).pop(),
-                  child: const Text('Cancel'),
-                ),
-                FilledButton(
-                  onPressed: () async {
-                    if (!formKey.currentState!.validate()) return;
-                    try {
-                      final id =
-                          await ref.read(journalRepositoryProvider).createHabit(
-                                name: nameController.text.trim(),
-                                iconKey: selectedIcon,
-                              );
-                      if (context.mounted) Navigator.of(context).pop(id);
-                    } catch (error) {
-                      if (context.mounted) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text(error.toString())),
-                        );
-                      }
-                    }
-                  },
-                  child: const Text('Add'),
-                ),
-              ],
-            );
-          },
-        );
-      },
+      builder: (_) => const _NewHabitDialog(),
     );
-
-    nameController.dispose();
 
     if (createdId != null && mounted) {
       setState(() {
+        _hasUnsavedChanges = true;
         _completedHabitIds.add(createdId);
       });
     }
@@ -429,6 +367,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
           ? null
           : _notesController.text.trim(),
       activities: List.unmodifiable(_activities),
+      foodLogs: List.unmodifiable(_foodLogs),
       completedHabitIds: Set.unmodifiable(_completedHabitIds),
       createdAt: _existingRecord?.createdAt ?? now,
       updatedAt: now,
@@ -808,6 +747,62 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                   ),
                   const SizedBox(height: 14),
 
+                  // Food & Snacks section
+                  ExpressiveSurface(
+                    padding: const EdgeInsets.all(18),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Icon(
+                              Icons.restaurant_rounded,
+                              size: 20,
+                              color: scheme.primary,
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Text(
+                                'Food & snacks',
+                                style: theme.textTheme.titleMedium,
+                              ),
+                            ),
+                            FilledButton.tonalIcon(
+                              onPressed: () => _addOrEditFoodLog(),
+                              icon: const Icon(Icons.add_rounded, size: 18),
+                              label: const Text('Add'),
+                            ),
+                          ],
+                        ),
+                        if (_foodLogs.isEmpty) ...[
+                          const SizedBox(height: 8),
+                          Text(
+                            'Optional · Pick meals or snacks from your offline food list, or add your own.',
+                            style: theme.textTheme.bodySmall,
+                          ),
+                        ] else ...[
+                          const SizedBox(height: 12),
+                          for (var i = 0; i < _foodLogs.length; i++) ...[
+                            _FoodLogTile(
+                              item: _foodLogs[i],
+                              onEdit: () => _addOrEditFoodLog(
+                                existing: _foodLogs[i],
+                                index: i,
+                              ),
+                              onRemove: () => setState(() {
+                                _hasUnsavedChanges = true;
+                                _foodLogs.removeAt(i);
+                              }),
+                            ),
+                            if (i < _foodLogs.length - 1)
+                              const SizedBox(height: 8),
+                          ],
+                        ],
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+
                   // Physical Activity section
                   ExpressiveSurface(
                     padding: const EdgeInsets.all(18),
@@ -850,8 +845,10 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                 existing: _activities[i],
                                 index: i,
                               ),
-                              onRemove: () =>
-                                  setState(() => _activities.removeAt(i)),
+                              onRemove: () => setState(() {
+                                _hasUnsavedChanges = true;
+                                _activities.removeAt(i);
+                              }),
                             ),
                             if (i < _activities.length - 1)
                               const SizedBox(height: 8),
@@ -860,6 +857,19 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                       ],
                     ),
                   ),
+                  if (_foodLogs.isNotEmpty || _activities.isNotEmpty) ...[
+                    const SizedBox(height: 14),
+                    DailyEnergyEstimateCard(
+                      intakeKcal: _foodLogs.fold(
+                        0,
+                        (sum, item) => sum + item.totalCalories,
+                      ),
+                      burnedKcal: _activities.fold(
+                        0,
+                        (sum, item) => sum + item.effectiveCaloriesBurned,
+                      ),
+                    ),
+                  ],
                   const SizedBox(height: 14),
 
                   // Daily Habits section
@@ -1260,6 +1270,7 @@ class _ActivityTile extends StatelessWidget {
 
     final subtitleParts = <String>[
       UnitConverter.formatActivityDuration(item.durationMinutes),
+      '~${item.effectiveCaloriesBurned} kcal',
       if (item.intensity != null) item.intensity!.label,
       if (item.note != null && item.note!.isNotEmpty) item.note!,
     ];
@@ -1314,6 +1325,180 @@ class _ActivityTile extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _FoodLogTile extends StatelessWidget {
+  const _FoodLogTile({
+    required this.item,
+    required this.onEdit,
+    required this.onRemove,
+  });
+
+  final FoodLogItem item;
+  final VoidCallback onEdit;
+  final VoidCallback onRemove;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+
+    final subtitleParts = <String>[
+      '${item.formattedServings} ${item.servingLabel}',
+      '~${item.totalCalories} kcal',
+      if (item.note != null && item.note!.isNotEmpty) item.note!,
+    ];
+
+    return Material(
+      color: scheme.surfaceContainerHigh,
+      borderRadius: BorderRadius.circular(16),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onEdit,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+          child: Row(
+            children: [
+              Container(
+                width: 38,
+                height: 38,
+                decoration: BoxDecoration(
+                  color: scheme.secondaryContainer,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(
+                  Icons.restaurant_menu_rounded,
+                  size: 19,
+                  color: scheme.onSecondaryContainer,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      item.foodName,
+                      style: theme.textTheme.titleSmall
+                          ?.copyWith(color: scheme.onSurface),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      subtitleParts.join(' · '),
+                      style: AppTypography.tabular(theme.textTheme.bodySmall),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
+                ),
+              ),
+              IconButton(
+                onPressed: onRemove,
+                tooltip: 'Remove food',
+                icon: const Icon(Icons.close_rounded, size: 20),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _NewHabitDialog extends ConsumerStatefulWidget {
+  const _NewHabitDialog();
+
+  @override
+  ConsumerState<_NewHabitDialog> createState() => _NewHabitDialogState();
+}
+
+class _NewHabitDialogState extends ConsumerState<_NewHabitDialog> {
+  final _formKey = GlobalKey<FormState>();
+  final _nameController = TextEditingController();
+  String _selectedIcon = 'check';
+  bool _saving = false;
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    if (_saving || !_formKey.currentState!.validate()) return;
+    setState(() => _saving = true);
+    try {
+      final id = await ref.read(journalRepositoryProvider).createHabit(
+            name: _nameController.text.trim(),
+            iconKey: _selectedIcon,
+          );
+      if (mounted) Navigator.of(context).pop(id);
+    } catch (error) {
+      if (mounted) {
+        setState(() => _saving = false);
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(error.toString())),
+        );
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text('New daily habit'),
+      content: Form(
+        key: _formKey,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            TextFormField(
+              controller: _nameController,
+              autofocus: true,
+              textCapitalization: TextCapitalization.sentences,
+              decoration: const InputDecoration(
+                labelText: 'Habit name',
+                hintText: 'e.g. Evening walk',
+              ),
+              validator: DaylogValidators.validateHabitName,
+            ),
+            const SizedBox(height: 14),
+            Text(
+              'Icon',
+              style: Theme.of(context).textTheme.labelLarge,
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final entry in HabitDefinition.availableIcons.entries)
+                  ChoiceChip(
+                    selected: _selectedIcon == entry.key,
+                    showCheckmark: false,
+                    label: Icon(entry.value, size: 18),
+                    onSelected: (_) => setState(
+                      () => _selectedIcon = entry.key,
+                    ),
+                  ),
+              ],
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: _saving ? null : () => Navigator.of(context).pop(),
+          child: const Text('Cancel'),
+        ),
+        FilledButton(
+          onPressed: _saving ? null : _submit,
+          child: const Text('Add'),
+        ),
+      ],
     );
   }
 }

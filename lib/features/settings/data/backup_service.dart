@@ -12,6 +12,7 @@ import '../../../core/utils/date_utils.dart';
 import '../../../core/utils/validators.dart';
 import '../../../shared/models/activity_type.dart';
 import '../../../shared/models/daily_record.dart';
+import '../../../shared/models/food_item.dart';
 import '../../../shared/models/mood_level.dart';
 import '../../../shared/models/sleep_quality.dart';
 import '../../journal/data/journal_repository.dart';
@@ -30,6 +31,7 @@ class ParsedDaylogImport {
     required this.schemaVersion,
     required this.exportedAt,
     required this.habits,
+    this.foodItems = const [],
     required this.records,
     required this.habitKeyByRecordDate,
   });
@@ -37,6 +39,15 @@ class ParsedDaylogImport {
   final int schemaVersion;
   final DateTime? exportedAt;
   final List<({String name, String iconKey, bool isArchived})> habits;
+  final List<
+      ({
+        String name,
+        FoodCategory category,
+        String servingLabel,
+        int caloriesPerServing,
+        bool isCustom,
+        bool isArchived,
+      })> foodItems;
   final List<DailyRecord> records;
 
   /// Maps `dateKey` -> completed habit names (matched case-insensitively on import).
@@ -71,7 +82,7 @@ class BackupService {
   final AppDatabase _db;
   final JournalRepository _repository;
 
-  static const int currentExportVersion = 1;
+  static const int currentExportVersion = 2;
   static const List<int> _sqliteMagicHeader = [
     0x53,
     0x51,
@@ -91,10 +102,11 @@ class BackupService {
     0x00,
   ];
 
-  /// Serializes all habits, daily entries, activities, and habit completions
-  /// into a clean, versioned JSON document.
+  /// Serializes all habits, food catalog items, daily entries, activities,
+  /// food logs, and habit completions into a clean, versioned JSON document.
   Future<String> buildJsonExport() async {
     final habits = await _repository.getAllHabits(includeArchived: true);
+    final foodItems = await _repository.getAllFoodItems(includeArchived: true);
     final records = await _repository.getAllRecords();
     final habitNameById = {for (final h in habits) h.id: h.name};
 
@@ -108,6 +120,17 @@ class BackupService {
             'name': h.name,
             'iconKey': h.iconKey,
             'isArchived': h.isArchived,
+          },
+      ],
+      'foodItems': [
+        for (final f in foodItems)
+          {
+            'name': f.name,
+            'category': f.category.key,
+            'servingLabel': f.servingLabel,
+            'caloriesPerServing': f.caloriesPerServing,
+            'isCustom': f.isCustom,
+            'isArchived': f.isArchived,
           },
       ],
       'entries': [
@@ -127,7 +150,20 @@ class BackupService {
                   'type': a.type.key,
                   'durationMinutes': a.durationMinutes,
                   if (a.intensity != null) 'intensity': a.intensity!.level,
+                  if (a.estimatedCalories != null)
+                    'estimatedCalories': a.estimatedCalories,
                   if (a.note != null) 'note': a.note,
+                },
+            ],
+            'foodLogs': [
+              for (final f in r.foodLogs)
+                {
+                  'foodName': f.foodName,
+                  'servingLabel': f.servingLabel,
+                  'servings': f.servings,
+                  'caloriesPerServing': f.caloriesPerServing,
+                  'totalCalories': f.totalCalories,
+                  if (f.note != null) 'note': f.note,
                 },
             ],
             'completedHabits': [
@@ -194,6 +230,43 @@ class BackupService {
       }
     }
 
+    final foodItemsRaw = decoded['foodItems'];
+    final parsedFoodItems = <({
+      String name,
+      FoodCategory category,
+      String servingLabel,
+      int caloriesPerServing,
+      bool isCustom,
+      bool isArchived,
+    })>[];
+    if (foodItemsRaw is List) {
+      for (final item in foodItemsRaw) {
+        if (item is! Map<String, dynamic>) continue;
+        final name = (item['name'] as String?)?.trim() ?? '';
+        final servingLabel =
+            (item['servingLabel'] as String?)?.trim() ?? '1 serving';
+        final kcal = (item['caloriesPerServing'] as num?)?.round();
+        if (name.isEmpty ||
+            name.length > DaylogValidators.maxFoodNameLength ||
+            servingLabel.isEmpty ||
+            servingLabel.length > DaylogValidators.maxServingLabelLength ||
+            kcal == null ||
+            !DaylogValidators.isValidCaloriesPerServing(kcal)) {
+          continue;
+        }
+        parsedFoodItems.add((
+          name: name,
+          category: FoodCategory.fromKey(
+            (item['category'] as String?) ?? 'snack',
+          ),
+          servingLabel: servingLabel,
+          caloriesPerServing: kcal,
+          isCustom: item['isCustom'] != false,
+          isArchived: item['isArchived'] == true,
+        ));
+      }
+    }
+
     final entriesRaw = decoded['entries'];
     if (entriesRaw is! List) {
       throw const BackupFormatException('Export is missing an entries list.');
@@ -242,6 +315,7 @@ class BackupService {
               duration > DaylogValidators.maxActivityMinutes) {
             continue;
           }
+          final rawCal = (rawAct['estimatedCalories'] as num?)?.round();
           activities.add(
             ActivityItem(
               type: ActivityType.fromKey(typeKey),
@@ -249,7 +323,47 @@ class BackupService {
               intensity: ActivityIntensity.fromLevel(
                 (rawAct['intensity'] as num?)?.round(),
               ),
+              estimatedCalories:
+                  DaylogValidators.isValidActivityCalories(rawCal)
+                      ? rawCal
+                      : null,
               note: rawAct['note'] as String?,
+            ),
+          );
+        }
+      }
+
+      final foodLogs = <FoodLogItem>[];
+      final rawFoodLogs = item['foodLogs'];
+      if (rawFoodLogs is List) {
+        for (final rawFood in rawFoodLogs) {
+          if (rawFood is! Map<String, dynamic>) continue;
+          final foodName = (rawFood['foodName'] as String?)?.trim() ?? '';
+          final servingLabel =
+              (rawFood['servingLabel'] as String?)?.trim() ?? '1 serving';
+          final servings = (rawFood['servings'] as num?)?.toDouble() ?? 1.0;
+          final kcalPerServing =
+              (rawFood['caloriesPerServing'] as num?)?.round();
+          if (foodName.isEmpty ||
+              foodName.length > DaylogValidators.maxFoodNameLength ||
+              servingLabel.isEmpty ||
+              servingLabel.length > DaylogValidators.maxServingLabelLength ||
+              !DaylogValidators.isValidServings(servings) ||
+              kcalPerServing == null ||
+              !DaylogValidators.isValidCaloriesPerServing(kcalPerServing)) {
+            continue;
+          }
+          final totalKcal = (rawFood['totalCalories'] as num?)?.round() ??
+              (servings * kcalPerServing).round();
+          if (totalKcal < 0 || totalKcal > 50000) continue;
+          foodLogs.add(
+            FoodLogItem(
+              foodName: foodName,
+              servingLabel: servingLabel,
+              servings: servings,
+              caloriesPerServing: kcalPerServing,
+              totalCalories: totalKcal,
+              note: rawFood['note'] as String?,
             ),
           );
         }
@@ -277,6 +391,7 @@ class BackupService {
           mood: MoodLevel.fromScore(moodScore),
           notes: notes,
           activities: activities,
+          foodLogs: foodLogs,
           createdAt: now,
           updatedAt: now,
         ),
@@ -287,6 +402,7 @@ class BackupService {
       schemaVersion: version,
       exportedAt: exportedAt,
       habits: parsedHabits,
+      foodItems: parsedFoodItems,
       records: parsedRecords,
       habitKeyByRecordDate: habitNamesByDate,
     );
@@ -300,9 +416,37 @@ class BackupService {
     await _db.transaction(() async {
       if (replaceExisting) {
         await _db.delete(_db.habitLogs).go();
+        await _db.delete(_db.foodLogs).go();
         await _db.delete(_db.activityLogs).go();
         await _db.delete(_db.dailyEntries).go();
         await _db.delete(_db.habits).go();
+        if (parsed.foodItems.isNotEmpty) {
+          await _db.delete(_db.foodItems).go();
+        }
+      }
+
+      // Import food catalog items, deduplicating by lowercase name.
+      if (parsed.foodItems.isNotEmpty) {
+        final existingFoods = await _db.select(_db.foodItems).get();
+        final existingFoodNames = {
+          for (final f in existingFoods) f.name.toLowerCase(),
+        };
+        for (final f in parsed.foodItems) {
+          final key = f.name.toLowerCase();
+          if (!existingFoodNames.contains(key)) {
+            await _db.into(_db.foodItems).insert(
+                  FoodItemsCompanion.insert(
+                    name: f.name,
+                    category: Value(f.category.key),
+                    servingLabel: Value(f.servingLabel),
+                    caloriesPerServing: f.caloriesPerServing,
+                    isCustom: Value(f.isCustom),
+                    isArchived: Value(f.isArchived),
+                  ),
+                );
+            existingFoodNames.add(key);
+          }
+        }
       }
 
       // Build name -> habitId map, inserting missing habits cleanly.

@@ -7,6 +7,7 @@ import '../../../../core/theme/app_typography.dart';
 import '../../../../core/utils/unit_converter.dart';
 import '../../../../shared/models/mood_level.dart';
 import '../../../../shared/models/user_preferences.dart';
+import '../../../../shared/widgets/estimate_disclaimer_banner.dart';
 import '../../../../shared/widgets/expressive_section.dart';
 import '../../../../shared/widgets/metric_pill.dart';
 import '../../domain/analytics_calculator.dart';
@@ -933,6 +934,255 @@ class WeightLogChart extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Neutral grouped bar chart comparing rough estimated food intake vs.
+/// estimated physical activity burn across the selected period.
+class EnergyEstimateChart extends StatelessWidget {
+  const EnergyEstimateChart({super.key, required this.snapshot});
+
+  final AnalyticsSnapshot snapshot;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+
+    if (snapshot.foodDaysCount == 0 && snapshot.burnedDaysCount == 0) {
+      return const _NoMetricDataCard(
+        icon: Icons.restaurant_outlined,
+        title: 'Energy estimates',
+        message: 'No food or activity entries recorded in this period.',
+      );
+    }
+
+    var maxKcal = 500.0;
+    for (final b in snapshot.buckets) {
+      if ((b.avgFoodCalories ?? 0) > maxKcal) {
+        maxKcal = b.avgFoodCalories!;
+      }
+      if ((b.avgBurnedCalories ?? 0) > maxKcal) {
+        maxKcal = b.avgBurnedCalories!;
+      }
+    }
+    final maxY = ((maxKcal / 250).ceil() * 250 + 250).toDouble();
+    final isDense = snapshot.buckets.length > 14;
+    final rodWidth = isDense ? 3.5 : 8.0;
+
+    return ExpressiveSurface(
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _ChartHeader(
+            icon: Icons.balance_rounded,
+            title: 'Energy estimates (approx.)',
+            subtitle: snapshot.range == AnalyticsRange.year
+                ? 'Monthly daily averages · Unrecorded months left blank'
+                : 'Intake vs. activity burn · Unrecorded days left blank',
+          ),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              if (snapshot.avgFoodCalories != null)
+                MetricPill(
+                  icon: Icons.restaurant_rounded,
+                  label:
+                      'Avg intake ~${snapshot.avgFoodCalories} kcal (${snapshot.foodDaysCount}d)',
+                  backgroundColor: scheme.primaryContainer,
+                  foregroundColor: scheme.onPrimaryContainer,
+                ),
+              if (snapshot.avgBurnedCalories != null)
+                MetricPill(
+                  icon: Icons.local_fire_department_outlined,
+                  label:
+                      'Avg burn ~${snapshot.avgBurnedCalories} kcal (${snapshot.burnedDaysCount}d)',
+                  backgroundColor: scheme.tertiaryContainer,
+                  foregroundColor: scheme.onTertiaryContainer,
+                ),
+              if (snapshot.foodDaysCount > 0 || snapshot.burnedDaysCount > 0)
+                MetricPill(
+                  icon: Icons.swap_vert_rounded,
+                  label:
+                      'Total net ${(snapshot.totalFoodCalories - snapshot.totalBurnedCalories) > 0 ? '+' : ''}${snapshot.totalFoodCalories - snapshot.totalBurnedCalories} kcal',
+                ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              _LegendDot(color: scheme.primary, label: 'Intake (est.)'),
+              const SizedBox(width: 14),
+              _LegendDot(color: scheme.tertiary, label: 'Activity burn (est.)'),
+            ],
+          ),
+          const SizedBox(height: 18),
+          SizedBox(
+            height: 200,
+            child: BarChart(
+              BarChartData(
+                minY: 0,
+                maxY: maxY,
+                gridData: FlGridData(
+                  show: true,
+                  drawVerticalLine: false,
+                  horizontalInterval: maxY / 4,
+                  getDrawingHorizontalLine: (_) => FlLine(
+                    color: scheme.outlineVariant.withValues(alpha: 0.35),
+                    strokeWidth: 1,
+                  ),
+                ),
+                borderData: FlBorderData(show: false),
+                titlesData: FlTitlesData(
+                  topTitles: const AxisTitles(
+                    sideTitles: SideTitles(showTitles: false),
+                  ),
+                  rightTitles: const AxisTitles(
+                    sideTitles: SideTitles(showTitles: false),
+                  ),
+                  leftTitles: AxisTitles(
+                    sideTitles: SideTitles(
+                      showTitles: true,
+                      reservedSize: 42,
+                      interval: maxY / 4,
+                      getTitlesWidget: (value, _) {
+                        if (value == 0 || value >= maxY) {
+                          return const SizedBox.shrink();
+                        }
+                        return Text(
+                          '${value.round()}',
+                          style: AppTypography.tabular(
+                            theme.textTheme.labelSmall?.copyWith(
+                              color: scheme.onSurfaceVariant,
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                  bottomTitles: AxisTitles(
+                    sideTitles: SideTitles(
+                      showTitles: true,
+                      reservedSize: 26,
+                      getTitlesWidget: (value, _) {
+                        final idx = value.round();
+                        if (idx < 0 || idx >= snapshot.buckets.length) {
+                          return const SizedBox.shrink();
+                        }
+                        final step =
+                            _xAxisInterval(snapshot.buckets.length).round();
+                        if (idx % step != 0 &&
+                            idx != snapshot.buckets.length - 1) {
+                          return const SizedBox.shrink();
+                        }
+                        return Padding(
+                          padding: const EdgeInsets.only(top: 6),
+                          child: Text(
+                            snapshot.buckets[idx].label,
+                            style: theme.textTheme.labelSmall?.copyWith(
+                              color: scheme.onSurfaceVariant,
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ),
+                barTouchData: BarTouchData(
+                  touchTooltipData: BarTouchTooltipData(
+                    getTooltipColor: (_) => scheme.inverseSurface,
+                    tooltipRoundedRadius: 12,
+                    getTooltipItem: (group, groupIndex, rod, rodIndex) {
+                      final bucket = snapshot.buckets[group.x];
+                      if (bucket.avgFoodCalories == null &&
+                          bucket.avgBurnedCalories == null) {
+                        return null;
+                      }
+                      final lines = <String>[bucket.tooltipLabel];
+                      if (bucket.avgFoodCalories != null) {
+                        lines.add(
+                          'Intake: ~${bucket.avgFoodCalories!.round()} kcal',
+                        );
+                      }
+                      if (bucket.avgBurnedCalories != null) {
+                        lines.add(
+                          'Burn: ~${bucket.avgBurnedCalories!.round()} kcal',
+                        );
+                      }
+                      return BarTooltipItem(
+                        lines.join('\n'),
+                        theme.textTheme.labelMedium!.copyWith(
+                          color: scheme.onInverseSurface,
+                        ),
+                      );
+                    },
+                  ),
+                ),
+                barGroups: [
+                  for (final b in snapshot.buckets)
+                    BarChartGroupData(
+                      x: b.index,
+                      barsSpace: isDense ? 1.5 : 3,
+                      barRods: [
+                        BarChartRodData(
+                          toY: b.avgFoodCalories ?? 0,
+                          width: rodWidth,
+                          color: b.avgFoodCalories != null
+                              ? scheme.primary
+                              : Colors.transparent,
+                          borderRadius: const BorderRadius.vertical(
+                            top: Radius.circular(4),
+                          ),
+                        ),
+                        BarChartRodData(
+                          toY: b.avgBurnedCalories ?? 0,
+                          width: rodWidth,
+                          color: b.avgBurnedCalories != null
+                              ? scheme.tertiary
+                              : Colors.transparent,
+                          borderRadius: const BorderRadius.vertical(
+                            top: Radius.circular(4),
+                          ),
+                        ),
+                      ],
+                    ),
+                ],
+              ),
+              duration: const Duration(milliseconds: 280),
+            ),
+          ),
+          const SizedBox(height: 14),
+          const EstimateDisclaimerBanner(compact: true),
+        ],
+      ),
+    );
+  }
+}
+
+class _LegendDot extends StatelessWidget {
+  const _LegendDot({required this.color, required this.label});
+
+  final Color color;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 10,
+          height: 10,
+          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+        ),
+        const SizedBox(width: 6),
+        Text(label, style: theme.textTheme.labelSmall),
+      ],
     );
   }
 }

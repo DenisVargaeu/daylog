@@ -19,6 +19,7 @@ import '../../../shared/widgets/expressive_section.dart';
 import '../../journal/data/journal_repository.dart';
 import '../data/backup_service.dart';
 import '../data/preferences_repository.dart';
+import 'food_catalog_sheet.dart';
 import 'habits_management_sheet.dart';
 
 final backupServiceProvider = Provider<BackupService>((ref) {
@@ -389,6 +390,15 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     subtitle: const Text('Create, rename, or archive habits'),
                     trailing: const Icon(Icons.chevron_right_rounded),
                     onTap: () => HabitsManagementSheet.show(context),
+                  ),
+                  ListTile(
+                    leading: const Icon(Icons.restaurant_rounded),
+                    title: const Text('Food & snack database'),
+                    subtitle: const Text(
+                      'Add custom foods or edit approx. kcal estimates',
+                    ),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: () => FoodCatalogSheet.show(context),
                   ),
                 ],
               ),

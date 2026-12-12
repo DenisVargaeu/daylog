@@ -40,6 +40,10 @@ class AnalyticsBucket {
     this.hydrationSampleCount = 0,
     this.avgWeightKg,
     this.weightSampleCount = 0,
+    this.avgFoodCalories,
+    this.foodSampleCount = 0,
+    this.avgBurnedCalories,
+    this.burnedSampleCount = 0,
   });
 
   final int index;
@@ -63,6 +67,14 @@ class AnalyticsBucket {
 
   final double? avgWeightKg;
   final int weightSampleCount;
+
+  /// Null when no food/snack entries were recorded in this bucket.
+  final double? avgFoodCalories;
+  final int foodSampleCount;
+
+  /// Null when no physical activity burn was recorded in this bucket.
+  final double? avgBurnedCalories;
+  final int burnedSampleCount;
 }
 
 @immutable
@@ -121,6 +133,12 @@ class AnalyticsSnapshot {
     required this.weightDaysCount,
     required this.latestWeightKg,
     required this.earliestWeightKg,
+    required this.totalFoodCalories,
+    required this.avgFoodCalories,
+    required this.foodDaysCount,
+    required this.totalBurnedCalories,
+    required this.avgBurnedCalories,
+    required this.burnedDaysCount,
     required this.habitStats,
   });
 
@@ -154,6 +172,14 @@ class AnalyticsSnapshot {
   final int weightDaysCount;
   final double? latestWeightKg;
   final double? earliestWeightKg;
+
+  final int totalFoodCalories;
+  final int? avgFoodCalories;
+  final int foodDaysCount;
+
+  final int totalBurnedCalories;
+  final int? avgBurnedCalories;
+  final int burnedDaysCount;
 
   final List<HabitStat> habitStats;
 }
@@ -220,6 +246,8 @@ abstract final class AnalyticsCalculator {
       };
 
       final activeMins = record?.totalActivityMinutes ?? 0;
+      final hasFood = record != null && record.foodLogs.isNotEmpty;
+      final hasActivity = record != null && record.activities.isNotEmpty;
 
       buckets.add(
         AnalyticsBucket(
@@ -242,6 +270,11 @@ abstract final class AnalyticsCalculator {
               (record?.hydrationMl != null && record!.hydrationMl! > 0) ? 1 : 0,
           avgWeightKg: record?.weightKg,
           weightSampleCount: record?.weightKg != null ? 1 : 0,
+          avgFoodCalories: hasFood ? record.totalFoodCalories.toDouble() : null,
+          foodSampleCount: hasFood ? 1 : 0,
+          avgBurnedCalories:
+              hasActivity ? record.totalActivityCalories.toDouble() : null,
+          burnedSampleCount: hasActivity ? 1 : 0,
         ),
       );
     }
@@ -309,6 +342,14 @@ abstract final class AnalyticsCalculator {
           .where((r) => r.weightKg != null)
           .map((r) => r.weightKg!)
           .toList();
+      final foodCalVals = monthRecords
+          .where((r) => r.foodLogs.isNotEmpty)
+          .map((r) => r.totalFoodCalories)
+          .toList();
+      final burnCalVals = monthRecords
+          .where((r) => r.activities.isNotEmpty)
+          .map((r) => r.totalActivityCalories)
+          .toList();
 
       var activeTotal = 0;
       var activeDays = 0;
@@ -346,6 +387,14 @@ abstract final class AnalyticsCalculator {
               ? null
               : weightVals.reduce((a, b) => a + b) / weightVals.length,
           weightSampleCount: weightVals.length,
+          avgFoodCalories: foodCalVals.isEmpty
+              ? null
+              : foodCalVals.reduce((a, b) => a + b) / foodCalVals.length,
+          foodSampleCount: foodCalVals.length,
+          avgBurnedCalories: burnCalVals.isEmpty
+              ? null
+              : burnCalVals.reduce((a, b) => a + b) / burnCalVals.length,
+          burnedSampleCount: burnCalVals.length,
         ),
       );
     }
@@ -461,6 +510,25 @@ abstract final class AnalyticsCalculator {
         .map((r) => r.weightKg!)
         .toList();
 
+    // Approximate energy estimates (strictly recorded days only; never zero-filled)
+    final foodCalVals = chronological
+        .where((r) => r.foodLogs.isNotEmpty)
+        .map((r) => r.totalFoodCalories)
+        .toList();
+    final totalFoodKcal = foodCalVals.fold(0, (a, b) => a + b);
+    final avgFoodKcal = foodCalVals.isEmpty
+        ? null
+        : (totalFoodKcal / foodCalVals.length).round();
+
+    final burnCalVals = chronological
+        .where((r) => r.activities.isNotEmpty)
+        .map((r) => r.totalActivityCalories)
+        .toList();
+    final totalBurnKcal = burnCalVals.fold(0, (a, b) => a + b);
+    final avgBurnKcal = burnCalVals.isEmpty
+        ? null
+        : (totalBurnKcal / burnCalVals.length).round();
+
     // Habit consistency
     final habitStats = [
       for (final habit in activeHabits)
@@ -499,6 +567,12 @@ abstract final class AnalyticsCalculator {
       weightDaysCount: weightVals.length,
       latestWeightKg: weightVals.isEmpty ? null : weightVals.last,
       earliestWeightKg: weightVals.isEmpty ? null : weightVals.first,
+      totalFoodCalories: totalFoodKcal,
+      avgFoodCalories: avgFoodKcal,
+      foodDaysCount: foodCalVals.length,
+      totalBurnedCalories: totalBurnKcal,
+      avgBurnedCalories: avgBurnKcal,
+      burnedDaysCount: burnCalVals.length,
       habitStats: habitStats,
     );
   }

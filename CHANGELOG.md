@@ -4,6 +4,20 @@ All notable changes to **Daylog** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] - 2026-12-12
+
+### Fixed
+- Fixed a `TextEditingController` lifecycle exception (`used after being disposed`) when dismissing the Add/Edit food item and Add/Edit habit dialogs during Android exit and soft-keyboard animations by moving dialog controllers into dedicated stateful dialog widgets
+
+## [1.1.0] - 2026-12-12
+
+### Added
+- **Offline Food & Snack Database**: Local SQLite catalog seeded with 24 everyday foods and snacks, with full support for adding, editing, and archiving custom items from both the Daily Journal picker and Settings (`schemaVersion = 2` with automatic migration from v1)
+- **Daily Food & Snack Logging**: Pick items from your local food list, choose serving quantities (`0.5×`, `1×`, `1.5×`, `2×`, or custom), and log approximate calorie intake per day
+- **Activity Calorie Burn Estimates**: Automatic rough calorie burn estimates for each physical activity based on type, duration, and optional effort level, with optional custom override
+- **Daily Energy Estimate Summary & Analytics**: Neutral intake, activity burn, and estimated net overview across Daily Journal, History, Home, and a new **Energy estimates** chart in Analytics (never zero-filling unrecorded days), paired with a clear non-medical approximate estimate disclaimer everywhere calorie figures appear
+- **Backup v2 Support**: JSON export/import now preserves custom food catalog entries, daily food logs, and activity burn estimates while staying backward-compatible with v1 exports
+
 ## [1.0.1] - 2026-12-11
 
 ### Changed

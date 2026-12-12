@@ -9,6 +9,7 @@ import '../../../core/utils/date_utils.dart';
 import '../../../core/utils/validators.dart';
 import '../../../shared/models/activity_type.dart';
 import '../../../shared/models/daily_record.dart';
+import '../../../shared/models/food_item.dart';
 import '../../../shared/models/mood_level.dart';
 import '../../../shared/models/sleep_quality.dart';
 
@@ -58,6 +59,9 @@ class JournalRepository {
         _db.select(_db.activityLogs).watch().listen((_) => emitLatest()),
       );
       subscriptions.add(
+        _db.select(_db.foodLogs).watch().listen((_) => emitLatest()),
+      );
+      subscriptions.add(
         _db.select(_db.habitLogs).watch().listen((_) => emitLatest()),
       );
     };
@@ -91,6 +95,7 @@ class JournalRepository {
     if (entries.isEmpty) return const [];
 
     final allActivities = await _db.select(_db.activityLogs).get();
+    final allFoodLogs = await _db.select(_db.foodLogs).get();
     final allHabitLogs = await (_db.select(_db.habitLogs)
           ..where((t) => t.completed.equals(true)))
         .get();
@@ -103,6 +108,23 @@ class JournalRepository {
               type: ActivityType.fromKey(row.activityType),
               durationMinutes: row.durationMinutes,
               intensity: ActivityIntensity.fromLevel(row.intensity),
+              estimatedCalories: row.estimatedCalories,
+              note: row.note,
+            ),
+          );
+    }
+
+    final foodLogsByEntry = <int, List<FoodLogItem>>{};
+    for (final row in allFoodLogs) {
+      foodLogsByEntry.putIfAbsent(row.entryId, () => []).add(
+            FoodLogItem(
+              id: row.id,
+              foodItemId: row.foodItemId,
+              foodName: row.foodName,
+              servingLabel: row.servingLabel,
+              servings: row.servings,
+              caloriesPerServing: row.caloriesPerServing,
+              totalCalories: row.totalCalories,
               note: row.note,
             ),
           );
@@ -127,6 +149,7 @@ class JournalRepository {
           notes: entry.notes,
           activities:
               List.unmodifiable(activitiesByEntry[entry.id] ?? const []),
+          foodLogs: List.unmodifiable(foodLogsByEntry[entry.id] ?? const []),
           completedHabitIds:
               Set.unmodifiable(habitsByEntry[entry.id] ?? const <int>{}),
           createdAt: entry.createdAt,
@@ -143,6 +166,10 @@ class JournalRepository {
     if (entry == null) return null;
 
     final activities = await (_db.select(_db.activityLogs)
+          ..where((t) => t.entryId.equals(entry.id)))
+        .get();
+
+    final foodLogs = await (_db.select(_db.foodLogs)
           ..where((t) => t.entryId.equals(entry.id)))
         .get();
 
@@ -169,6 +196,20 @@ class JournalRepository {
             type: ActivityType.fromKey(row.activityType),
             durationMinutes: row.durationMinutes,
             intensity: ActivityIntensity.fromLevel(row.intensity),
+            estimatedCalories: row.estimatedCalories,
+            note: row.note,
+          ),
+      ],
+      foodLogs: [
+        for (final row in foodLogs)
+          FoodLogItem(
+            id: row.id,
+            foodItemId: row.foodItemId,
+            foodName: row.foodName,
+            servingLabel: row.servingLabel,
+            servings: row.servings,
+            caloriesPerServing: row.caloriesPerServing,
+            totalCalories: row.totalCalories,
             note: row.note,
           ),
       ],
@@ -252,8 +293,45 @@ class JournalRepository {
                   activityType: act.type.key,
                   durationMinutes: act.durationMinutes,
                   intensity: Value(act.intensity?.level),
+                  estimatedCalories: Value(act.estimatedCalories),
                   note: Value(
                     act.note?.trim().isEmpty ?? true ? null : act.note!.trim(),
+                  ),
+                ),
+            ],
+          );
+        });
+      }
+
+      // Replace food & snack logs for this entry cleanly.
+      await (_db.delete(_db.foodLogs)..where((t) => t.entryId.equals(entryId)))
+          .go();
+
+      if (record.foodLogs.isNotEmpty) {
+        final validFoodIds =
+            (await _db.select(_db.foodItems).get()).map((f) => f.id).toSet();
+        await _db.batch((b) {
+          b.insertAll(
+            _db.foodLogs,
+            [
+              for (final food in record.foodLogs)
+                FoodLogsCompanion.insert(
+                  entryId: entryId,
+                  foodItemId: Value(
+                    food.foodItemId != null &&
+                            validFoodIds.contains(food.foodItemId)
+                        ? food.foodItemId
+                        : null,
+                  ),
+                  foodName: food.foodName.trim(),
+                  servingLabel: food.servingLabel.trim(),
+                  servings: Value(food.servings),
+                  caloriesPerServing: food.caloriesPerServing,
+                  totalCalories: food.totalCalories,
+                  note: Value(
+                    food.note?.trim().isEmpty ?? true
+                        ? null
+                        : food.note!.trim(),
                   ),
                 ),
             ],
@@ -421,6 +499,139 @@ class JournalRepository {
     await (_db.delete(_db.habits)..where((t) => t.id.equals(id))).go();
   }
 
+  // --- Food & Snack Catalog CRUD ---
+
+  Stream<List<FoodCatalogItem>> watchFoodItems({bool includeArchived = false}) {
+    final query = _db.select(_db.foodItems)
+      ..orderBy([
+        (t) => OrderingTerm.desc(t.isCustom),
+        (t) => OrderingTerm.asc(t.name),
+      ]);
+    if (!includeArchived) {
+      query.where((t) => t.isArchived.equals(false));
+    }
+    return query.watch().map(
+          (rows) => [
+            for (final row in rows)
+              FoodCatalogItem(
+                id: row.id,
+                name: row.name,
+                category: FoodCategory.fromKey(row.category),
+                servingLabel: row.servingLabel,
+                caloriesPerServing: row.caloriesPerServing,
+                isCustom: row.isCustom,
+                isArchived: row.isArchived,
+                createdAt: row.createdAt,
+              ),
+          ],
+        );
+  }
+
+  Future<List<FoodCatalogItem>> getAllFoodItems({
+    bool includeArchived = true,
+  }) async {
+    final query = _db.select(_db.foodItems)
+      ..orderBy([
+        (t) => OrderingTerm.desc(t.isCustom),
+        (t) => OrderingTerm.asc(t.name),
+      ]);
+    if (!includeArchived) {
+      query.where((t) => t.isArchived.equals(false));
+    }
+    final rows = await query.get();
+    return [
+      for (final row in rows)
+        FoodCatalogItem(
+          id: row.id,
+          name: row.name,
+          category: FoodCategory.fromKey(row.category),
+          servingLabel: row.servingLabel,
+          caloriesPerServing: row.caloriesPerServing,
+          isCustom: row.isCustom,
+          isArchived: row.isArchived,
+          createdAt: row.createdAt,
+        ),
+    ];
+  }
+
+  Future<FoodCatalogItem> createFoodItem({
+    required String name,
+    required FoodCategory category,
+    required String servingLabel,
+    required int caloriesPerServing,
+    bool isCustom = true,
+  }) async {
+    final nameErr = DaylogValidators.validateFoodName(name);
+    if (nameErr != null) throw JournalValidationException(nameErr);
+    final servingErr = DaylogValidators.validateServingLabel(servingLabel);
+    if (servingErr != null) throw JournalValidationException(servingErr);
+    if (!DaylogValidators.isValidCaloriesPerServing(caloriesPerServing)) {
+      throw const JournalValidationException(
+        'Approximate calories per serving must be between 0 and 5,000 kcal.',
+      );
+    }
+
+    final id = await _db.into(_db.foodItems).insert(
+          FoodItemsCompanion.insert(
+            name: name.trim(),
+            category: Value(category.key),
+            servingLabel: Value(servingLabel.trim()),
+            caloriesPerServing: caloriesPerServing,
+            isCustom: Value(isCustom),
+          ),
+        );
+
+    final row = await (_db.select(_db.foodItems)..where((t) => t.id.equals(id)))
+        .getSingle();
+    return FoodCatalogItem(
+      id: row.id,
+      name: row.name,
+      category: FoodCategory.fromKey(row.category),
+      servingLabel: row.servingLabel,
+      caloriesPerServing: row.caloriesPerServing,
+      isCustom: row.isCustom,
+      isArchived: row.isArchived,
+      createdAt: row.createdAt,
+    );
+  }
+
+  Future<void> updateFoodItem({
+    required int id,
+    required String name,
+    required FoodCategory category,
+    required String servingLabel,
+    required int caloriesPerServing,
+  }) async {
+    final nameErr = DaylogValidators.validateFoodName(name);
+    if (nameErr != null) throw JournalValidationException(nameErr);
+    final servingErr = DaylogValidators.validateServingLabel(servingLabel);
+    if (servingErr != null) throw JournalValidationException(servingErr);
+    if (!DaylogValidators.isValidCaloriesPerServing(caloriesPerServing)) {
+      throw const JournalValidationException(
+        'Approximate calories per serving must be between 0 and 5,000 kcal.',
+      );
+    }
+
+    await (_db.update(_db.foodItems)..where((t) => t.id.equals(id))).write(
+      FoodItemsCompanion(
+        name: Value(name.trim()),
+        category: Value(category.key),
+        servingLabel: Value(servingLabel.trim()),
+        caloriesPerServing: Value(caloriesPerServing),
+      ),
+    );
+  }
+
+  Future<void> setFoodItemArchived(int id, bool archived) async {
+    await (_db.update(_db.foodItems)..where((t) => t.id.equals(id))).write(
+      FoodItemsCompanion(isArchived: Value(archived)),
+    );
+  }
+
+  Future<void> deleteFoodItem(int id) async {
+    await (_db.delete(_db.foodItems)..where((t) => t.id.equals(id))).go();
+  }
+
   void _validateRecord(DailyRecord record) {
     if (DaylogDateUtils.tryParseDateKey(record.dateKey) == null) {
       throw const JournalValidationException('Invalid entry date.');
@@ -462,6 +673,35 @@ class JournalRepository {
           'Activity duration must be between 1 minute and 24 hours.',
         );
       }
+      if (!DaylogValidators.isValidActivityCalories(act.estimatedCalories)) {
+        throw const JournalValidationException(
+          'Activity calorie estimate must be between 0 and 10,000 kcal.',
+        );
+      }
+    }
+    for (final food in record.foodLogs) {
+      final nameErr = DaylogValidators.validateFoodName(food.foodName);
+      if (nameErr != null) throw JournalValidationException(nameErr);
+      final servingErr =
+          DaylogValidators.validateServingLabel(food.servingLabel);
+      if (servingErr != null) throw JournalValidationException(servingErr);
+      if (!DaylogValidators.isValidServings(food.servings)) {
+        throw const JournalValidationException(
+          'Food servings must be between 0.1 and 50.',
+        );
+      }
+      if (!DaylogValidators.isValidCaloriesPerServing(
+        food.caloriesPerServing,
+      )) {
+        throw const JournalValidationException(
+          'Food calories per serving must be between 0 and 5,000 kcal.',
+        );
+      }
+      if (food.totalCalories < 0 || food.totalCalories > 50000) {
+        throw const JournalValidationException(
+          'Food calorie total is out of range.',
+        );
+      }
     }
   }
 }
@@ -490,6 +730,18 @@ final allHabitsProvider = StreamProvider<List<HabitDefinition>>((ref) {
   return ref
       .watch(journalRepositoryProvider)
       .watchHabits(includeArchived: true);
+});
+
+final activeFoodItemsProvider = StreamProvider<List<FoodCatalogItem>>((ref) {
+  return ref
+      .watch(journalRepositoryProvider)
+      .watchFoodItems(includeArchived: false);
+});
+
+final allFoodItemsProvider = StreamProvider<List<FoodCatalogItem>>((ref) {
+  return ref
+      .watch(journalRepositoryProvider)
+      .watchFoodItems(includeArchived: true);
 });
 
 final latestHeightProvider =

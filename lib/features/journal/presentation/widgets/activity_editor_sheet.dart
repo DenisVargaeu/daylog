@@ -2,11 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../../core/theme/app_shapes.dart';
+import '../../../../core/theme/app_typography.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../shared/models/activity_type.dart';
 import '../../../../shared/models/daily_record.dart';
+import '../../../../shared/widgets/estimate_disclaimer_banner.dart';
 
-/// Modal bottom sheet for adding or editing a physical activity session.
+/// Modal bottom sheet for adding or editing a physical activity session,
+/// including an automatic rough calorie burn estimate (with optional override).
 class ActivityEditorSheet extends StatefulWidget {
   const ActivityEditorSheet({super.key, this.initial});
 
@@ -32,6 +35,7 @@ class _ActivityEditorSheetState extends State<ActivityEditorSheet> {
   final _formKey = GlobalKey<FormState>();
   late ActivityType _type;
   late TextEditingController _durationController;
+  late TextEditingController _caloriesController;
   late TextEditingController _noteController;
   ActivityIntensity? _intensity;
 
@@ -42,6 +46,9 @@ class _ActivityEditorSheetState extends State<ActivityEditorSheet> {
     _durationController = TextEditingController(
       text: widget.initial?.durationMinutes.toString() ?? '30',
     );
+    _caloriesController = TextEditingController(
+      text: widget.initial?.estimatedCalories?.toString() ?? '',
+    );
     _noteController = TextEditingController(text: widget.initial?.note ?? '');
     _intensity = widget.initial?.intensity;
   }
@@ -49,13 +56,23 @@ class _ActivityEditorSheetState extends State<ActivityEditorSheet> {
   @override
   void dispose() {
     _durationController.dispose();
+    _caloriesController.dispose();
     _noteController.dispose();
     super.dispose();
+  }
+
+  int get _autoEstimatedCalories {
+    final duration = int.tryParse(_durationController.text.trim()) ?? 0;
+    return _type.estimateCalories(duration, intensity: _intensity);
   }
 
   void _submit() {
     if (!_formKey.currentState!.validate()) return;
     final duration = int.parse(_durationController.text.trim());
+    final customCalRaw = _caloriesController.text.trim();
+    final estimatedCalories = customCalRaw.isEmpty
+        ? _type.estimateCalories(duration, intensity: _intensity)
+        : int.parse(customCalRaw);
     final note = _noteController.text.trim();
     Navigator.of(context).pop(
       ActivityItem(
@@ -63,6 +80,7 @@ class _ActivityEditorSheetState extends State<ActivityEditorSheet> {
         type: _type,
         durationMinutes: duration,
         intensity: _intensity,
+        estimatedCalories: estimatedCalories,
         note: note.isEmpty ? null : note,
       ),
     );
@@ -73,6 +91,7 @@ class _ActivityEditorSheetState extends State<ActivityEditorSheet> {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
+    final autoEstimate = _autoEstimatedCalories;
 
     return Padding(
       padding: EdgeInsets.fromLTRB(20, 4, 20, 20 + bottomInset),
@@ -138,6 +157,7 @@ class _ActivityEditorSheetState extends State<ActivityEditorSheet> {
                   suffixText: 'min',
                 ),
                 validator: DaylogValidators.validateActivityDuration,
+                onChanged: (_) => setState(() {}),
               ),
               const SizedBox(height: 20),
               Text('Effort (optional)', style: theme.textTheme.titleSmall),
@@ -157,7 +177,62 @@ class _ActivityEditorSheetState extends State<ActivityEditorSheet> {
                     ),
                 ],
               ),
-              const SizedBox(height: 18),
+              const SizedBox(height: 20),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: scheme.surfaceContainerHigh,
+                  borderRadius: BorderRadius.circular(AppShapes.inputRadius),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.local_fire_department_outlined,
+                          size: 18,
+                          color: scheme.primary,
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            'Estimated burn: ~$autoEstimate kcal',
+                            style: AppTypography.tabular(
+                              theme.textTheme.titleSmall?.copyWith(
+                                color: scheme.onSurface,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                    TextFormField(
+                      controller: _caloriesController,
+                      keyboardType: TextInputType.number,
+                      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                      decoration: InputDecoration(
+                        labelText: 'Custom burn estimate (optional)',
+                        hintText: 'Auto: ~$autoEstimate',
+                        suffixText: 'kcal',
+                        helperText:
+                            'Leave blank to use automatic rough estimate',
+                      ),
+                      validator:
+                          DaylogValidators.validateOptionalActivityCalories,
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 10),
+              const EstimateDisclaimerBanner(
+                compact: true,
+                text:
+                    'Not medical advice. Activity calorie burn is a rough estimate only and is never exact.',
+              ),
+              const SizedBox(height: 16),
               TextFormField(
                 controller: _noteController,
                 textCapitalization: TextCapitalization.sentences,

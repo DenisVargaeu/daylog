@@ -33,6 +33,43 @@ class ActivityLogs extends Table {
   TextColumn get activityType => text().withLength(min: 1, max: 32)();
   IntColumn get durationMinutes => integer()();
   IntColumn get intensity => integer().nullable()();
+  IntColumn get estimatedCalories => integer().nullable()();
+  TextColumn get note => text().nullable()();
+}
+
+/// Offline catalog of everyday foods and snacks (seeded + user-customizable).
+///
+/// All calorie values are rough reference estimates and never medical advice.
+class FoodItems extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get name => text().withLength(min: 1, max: 80)();
+  TextColumn get category =>
+      text().withLength(min: 1, max: 24).withDefault(const Constant('snack'))();
+  TextColumn get servingLabel => text()
+      .withLength(min: 1, max: 48)
+      .withDefault(const Constant('1 serving'))();
+  IntColumn get caloriesPerServing => integer()();
+  BoolColumn get isCustom => boolean().withDefault(const Constant(true))();
+  BoolColumn get isArchived => boolean().withDefault(const Constant(false))();
+  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
+}
+
+/// Foods and snacks logged for a specific daily entry (0..N per day).
+class FoodLogs extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get entryId => integer().references(
+        DailyEntries,
+        #id,
+        onDelete: KeyAction.cascade,
+      )();
+  IntColumn get foodItemId => integer()
+      .nullable()
+      .references(FoodItems, #id, onDelete: KeyAction.setNull)();
+  TextColumn get foodName => text().withLength(min: 1, max: 80)();
+  TextColumn get servingLabel => text().withLength(min: 1, max: 48)();
+  RealColumn get servings => real().withDefault(const Constant(1.0))();
+  IntColumn get caloriesPerServing => integer()();
+  IntColumn get totalCalories => integer()();
   TextColumn get note => text().nullable()();
 }
 
@@ -68,7 +105,9 @@ class HabitLogs extends Table {
       ];
 }
 
-@DriftDatabase(tables: [DailyEntries, ActivityLogs, Habits, HabitLogs])
+@DriftDatabase(
+  tables: [DailyEntries, ActivityLogs, Habits, HabitLogs, FoodItems, FoodLogs],
+)
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
@@ -88,16 +127,22 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
         onCreate: (Migrator m) async {
           await m.createAll();
           await _seedStarterHabits();
+          await _seedStarterFoods();
         },
         onUpgrade: (Migrator m, int from, int to) async {
-          // Future schema migrations go here, version by version.
+          if (from < 2) {
+            await m.addColumn(activityLogs, activityLogs.estimatedCalories);
+            await m.createTable(foodItems);
+            await m.createTable(foodLogs);
+            await _seedStarterFoods();
+          }
         },
         beforeOpen: (OpeningDetails details) async {
           await customStatement('PRAGMA foreign_keys = ON;');
@@ -125,6 +170,55 @@ class AppDatabase extends _$AppDatabase {
               name: item.$1,
               iconKey: Value(item.$2),
               sortOrder: Value(item.$3),
+            ),
+        ],
+      );
+    });
+  }
+
+  Future<void> _seedStarterFoods() async {
+    final existing = await select(foodItems).get();
+    if (existing.isNotEmpty) return;
+
+    // Rough everyday reference values (kcal per serving) — never exact.
+    const starterFoods = [
+      ('Dark chocolate', 'sweet', '1 bar (40 g)', 220),
+      ('Milk chocolate', 'sweet', '1 bar (40 g)', 215),
+      ('Chocolate square', 'sweet', '2 squares (15 g)', 80),
+      ('Apple', 'fruit', '1 medium', 95),
+      ('Banana', 'fruit', '1 medium', 105),
+      ('Orange', 'fruit', '1 medium', 65),
+      ('Mixed berries', 'fruit', '1 bowl (150 g)', 80),
+      ('Oatmeal', 'meal', '1 bowl (250 g)', 240),
+      ('Scrambled eggs', 'meal', '2 eggs', 180),
+      ('Bread slice', 'meal', '1 slice (40 g)', 105),
+      ('Sandwich', 'meal', '1 medium', 350),
+      ('Chicken & rice', 'meal', '1 plate', 520),
+      ('Pasta dish', 'meal', '1 plate', 480),
+      ('Salad bowl', 'meal', '1 bowl', 210),
+      ('Pizza slice', 'meal', '1 slice', 285),
+      ('Plain yogurt', 'snack', '1 cup (150 g)', 100),
+      ('Mixed nuts', 'snack', '1 handful (30 g)', 180),
+      ('Granola bar', 'snack', '1 bar (35 g)', 150),
+      ('Potato chips', 'snack', '1 small bag (35 g)', 190),
+      ('Cookie', 'sweet', '1 medium', 110),
+      ('Ice cream scoop', 'sweet', '1 scoop', 140),
+      ('Coffee with milk', 'drink', '1 cup', 60),
+      ('Orange juice', 'drink', '1 glass (250 ml)', 110),
+      ('Smoothie', 'drink', '1 glass (300 ml)', 190),
+    ];
+
+    await batch((b) {
+      b.insertAll(
+        foodItems,
+        [
+          for (final item in starterFoods)
+            FoodItemsCompanion.insert(
+              name: item.$1,
+              category: Value(item.$2),
+              servingLabel: Value(item.$3),
+              caloriesPerServing: item.$4,
+              isCustom: const Value(false),
             ),
         ],
       );

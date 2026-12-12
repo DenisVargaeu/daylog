@@ -294,9 +294,15 @@ class _TodayHeroPanel extends StatelessWidget {
                 if (todayRecord!.totalActivityMinutes > 0)
                   MetricPill(
                     icon: Icons.directions_walk_rounded,
-                    label: UnitConverter.formatActivityDuration(
-                      todayRecord!.totalActivityMinutes,
-                    ),
+                    label:
+                        '${UnitConverter.formatActivityDuration(todayRecord!.totalActivityMinutes)} · ~${todayRecord!.totalActivityCalories} kcal',
+                    backgroundColor: scheme.surface.withValues(alpha: 0.85),
+                    foregroundColor: scheme.onSurface,
+                  ),
+                if (todayRecord!.foodLogs.isNotEmpty)
+                  MetricPill(
+                    icon: Icons.restaurant_rounded,
+                    label: '~${todayRecord!.totalFoodCalories} kcal in',
                     backgroundColor: scheme.surface.withValues(alpha: 0.85),
                     foregroundColor: scheme.onSurface,
                   ),
@@ -564,6 +570,7 @@ class _RecentEntryRow extends StatelessWidget {
         'Sleep ${UnitConverter.formatSleepDuration(record.sleepMinutes!)}',
       if (record.totalActivityMinutes > 0)
         'Active ${UnitConverter.formatActivityDuration(record.totalActivityMinutes)}',
+      if (record.foodLogs.isNotEmpty) '~${record.totalFoodCalories} kcal in',
       if (record.hydrationMl != null && record.hydrationMl! > 0)
         UnitConverter.formatHydration(record.hydrationMl!, prefs.hydrationUnit),
       if (record.completedHabitIds.isNotEmpty)

@@ -160,6 +160,13 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
                 ActivityTrendChart(snapshot: snapshot),
                 const SizedBox(height: 14),
 
+                // Approximate energy estimates (food intake vs. activity burn)
+                if (snapshot.foodDaysCount > 0 ||
+                    snapshot.burnedDaysCount > 0) ...[
+                  EnergyEstimateChart(snapshot: snapshot),
+                  const SizedBox(height: 14),
+                ],
+
                 // Mood chart & distribution
                 MoodAnalyticsCard(snapshot: snapshot),
                 const SizedBox(height: 14),

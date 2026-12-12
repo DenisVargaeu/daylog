@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/utils/date_utils.dart';
 import 'activity_type.dart';
+import 'food_item.dart';
 import 'mood_level.dart';
 import 'sleep_quality.dart';
 
@@ -13,6 +14,7 @@ class ActivityItem {
     required this.type,
     required this.durationMinutes,
     this.intensity,
+    this.estimatedCalories,
     this.note,
   });
 
@@ -20,7 +22,17 @@ class ActivityItem {
   final ActivityType type;
   final int durationMinutes;
   final ActivityIntensity? intensity;
+
+  /// Optional user-specified or saved rough calorie burn estimate (kcal).
+  /// When null, [effectiveCaloriesBurned] computes a rough estimate from type,
+  /// duration, and intensity.
+  final int? estimatedCalories;
   final String? note;
+
+  /// Rough approximate calories burned for this session (never exact).
+  int get effectiveCaloriesBurned =>
+      estimatedCalories ??
+      type.estimateCalories(durationMinutes, intensity: intensity);
 
   ActivityItem copyWith({
     int? id,
@@ -28,6 +40,8 @@ class ActivityItem {
     int? durationMinutes,
     ActivityIntensity? intensity,
     bool clearIntensity = false,
+    int? estimatedCalories,
+    bool clearEstimatedCalories = false,
     String? note,
     bool clearNote = false,
   }) {
@@ -36,6 +50,9 @@ class ActivityItem {
       type: type ?? this.type,
       durationMinutes: durationMinutes ?? this.durationMinutes,
       intensity: clearIntensity ? null : (intensity ?? this.intensity),
+      estimatedCalories: clearEstimatedCalories
+          ? null
+          : (estimatedCalories ?? this.estimatedCalories),
       note: clearNote ? null : (note ?? this.note),
     );
   }
@@ -48,11 +65,19 @@ class ActivityItem {
             type == other.type &&
             durationMinutes == other.durationMinutes &&
             intensity == other.intensity &&
+            estimatedCalories == other.estimatedCalories &&
             note == other.note;
   }
 
   @override
-  int get hashCode => Object.hash(id, type, durationMinutes, intensity, note);
+  int get hashCode => Object.hash(
+        id,
+        type,
+        durationMinutes,
+        intensity,
+        estimatedCalories,
+        note,
+      );
 }
 
 /// User-defined or starter daily habit definition.
@@ -109,7 +134,7 @@ class HabitDefinition {
 }
 
 /// Complete domain representation of a single day's journal entry,
-/// including attached physical activities and completed habit IDs.
+/// including attached physical activities, food/snack logs, and completed habit IDs.
 @immutable
 class DailyRecord {
   const DailyRecord({
@@ -123,6 +148,7 @@ class DailyRecord {
     this.mood,
     this.notes,
     this.activities = const [],
+    this.foodLogs = const [],
     this.completedHabitIds = const {},
     required this.createdAt,
     required this.updatedAt,
@@ -138,6 +164,7 @@ class DailyRecord {
   final MoodLevel? mood;
   final String? notes;
   final List<ActivityItem> activities;
+  final List<FoodLogItem> foodLogs;
   final Set<int> completedHabitIds;
   final DateTime createdAt;
   final DateTime updatedAt;
@@ -146,6 +173,22 @@ class DailyRecord {
 
   int get totalActivityMinutes =>
       activities.fold(0, (sum, item) => sum + item.durationMinutes);
+
+  /// Approximate total calories consumed from logged food & snacks (never exact).
+  int get totalFoodCalories =>
+      foodLogs.fold(0, (sum, item) => sum + item.totalCalories);
+
+  /// Approximate total calories burned from logged activities (never exact).
+  int get totalActivityCalories =>
+      activities.fold(0, (sum, item) => sum + item.effectiveCaloriesBurned);
+
+  /// Whether any food intake or physical activity is recorded for this day.
+  bool get hasEnergyData => foodLogs.isNotEmpty || activities.isNotEmpty;
+
+  /// Neutral approximate difference (`intake - activity burn`), or null when
+  /// neither food nor activity was logged.
+  int? get netEstimatedCalories =>
+      hasEnergyData ? totalFoodCalories - totalActivityCalories : null;
 
   bool get hasAnyContent =>
       weightKg != null ||
@@ -156,6 +199,7 @@ class DailyRecord {
       mood != null ||
       (notes != null && notes!.trim().isNotEmpty) ||
       activities.isNotEmpty ||
+      foodLogs.isNotEmpty ||
       completedHabitIds.isNotEmpty;
 
   /// Count of populated core dimensions for quick overview badges.
@@ -164,6 +208,7 @@ class DailyRecord {
     if (mood != null) count++;
     if (sleepMinutes != null || sleepQuality != null) count++;
     if (hydrationMl != null && hydrationMl! > 0) count++;
+    if (foodLogs.isNotEmpty) count++;
     if (activities.isNotEmpty) count++;
     if (completedHabitIds.isNotEmpty) count++;
     if (weightKg != null || heightCm != null) count++;
@@ -189,6 +234,7 @@ class DailyRecord {
     String? notes,
     bool clearNotes = false,
     List<ActivityItem>? activities,
+    List<FoodLogItem>? foodLogs,
     Set<int>? completedHabitIds,
     DateTime? createdAt,
     DateTime? updatedAt,
@@ -206,6 +252,7 @@ class DailyRecord {
       mood: clearMood ? null : (mood ?? this.mood),
       notes: clearNotes ? null : (notes ?? this.notes),
       activities: activities ?? this.activities,
+      foodLogs: foodLogs ?? this.foodLogs,
       completedHabitIds: completedHabitIds ?? this.completedHabitIds,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
