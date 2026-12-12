@@ -9,7 +9,8 @@
 Built with **Flutter**, **Material 3 Expressive**, **Riverpod**, and **SQLite (Drift)** — zero accounts, zero cloud lock-in, zero tracking.
 
 <p>
-  <a href="https://github.com/DenisVargaeu/daylog/releases"><img src="https://img.shields.io/badge/Version-1.5.0-2B6A58?style=for-the-badge&logo=github&logoColor=white" alt="Version 1.5.0" /></a>
+  <a href="https://github.com/DenisVargaeu/daylog/releases"><img src="https://img.shields.io/badge/Version-1.6.0-2B6A58?style=for-the-badge&logo=github&logoColor=white" alt="Version 1.6.0" /></a>
+  <a href="https://denisvargaeu.github.io/daylog/"><img src="https://img.shields.io/badge/Website-Docs%20%26%20Gallery-2B6A58?style=for-the-badge&logo=githubpages&logoColor=white" alt="Daylog Website" /></a>
   <img src="https://img.shields.io/badge/Platform-Android%20(API%2024%E2%80%9335)-2B6A58?style=for-the-badge&logo=android&logoColor=white" alt="Android API 24-35" />
   <img src="https://img.shields.io/badge/Flutter-Material%203%20Expressive-357F6A?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter Material 3 Expressive" />
   <img src="https://img.shields.io/badge/Storage-Offline%20SQLite%20(Drift)-215546?style=for-the-badge&logo=sqlite&logoColor=white" alt="Offline SQLite via Drift" />
@@ -110,8 +111,10 @@ Built with **Flutter**, **Material 3 Expressive**, **Riverpod**, and **SQLite (D
 
 ## Download
 
-- **GitHub Releases (Latest — [`v1.5.0`](https://github.com/DenisVargaeu/daylog/releases/tag/v1.5.0)):** Signed release APKs and SHA-256 verification checksums are published on [GitHub Releases](https://github.com/DenisVargaeu/daylog/releases).
-  - Direct APK: [`daylog-v1.5.0-android.apk`](https://github.com/DenisVargaeu/daylog/releases/download/v1.5.0/daylog-v1.5.0-android.apk)
+- **Website & Docs:** [denisvargaeu.github.io/daylog](https://denisvargaeu.github.io/daylog/) (Home, 12-screen Gallery, full Documentation, and Releases).
+- **GitHub Releases (Latest — [`v1.6.0`](https://github.com/DenisVargaeu/daylog/releases/tag/v1.6.0)):** Signed release APKs and SHA-256 verification checksums are published on [GitHub Releases](https://github.com/DenisVargaeu/daylog/releases).
+  - Direct APK: [`daylog-v1.6.0-android.apk`](https://github.com/DenisVargaeu/daylog/releases/download/v1.6.0/daylog-v1.6.0-android.apk)
+  - APK SHA-256: `1408580b0aa9f221a26c4568e79932a0136646ab61596cac5bacbf387a5d3f54`
   - Signing Certificate SHA-256: `0a6257a0a0381b150e848353bdc3fd534c636304036d190bad98fe3737d9f1db`
 - **F-Droid:** Currently **pending maintainer review** in [`fdroid/fdroiddata!61763`](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/61763) (official F-Droid CI pipeline passed). Major releases are submitted to F-Droid, while all updates are published directly on GitHub Releases.
 
@@ -179,6 +182,7 @@ Most health apps treat daily life like a leaderboard — pushing subscriptions, 
 
 ### 6. Settings, Units & Portability
 - **Branded App Status Card** showing current version, total entries, and local database size.
+- **First-Time Setup Guide** — 4-step Material 3 Expressive onboarding wizard on first launch (with one-tap Skip and anytime replay from Settings) for theme, Monet Dynamic Color, units, Activity Ideas mode, and starter/custom habits.
 - **Appearance** — System, Light, and Dark themes + **Android Monet Dynamic Color** toggle.
 - **Units** — Instant unit conversion across the entire app (`kg`/`lb`, `cm`/`ft & in`, `ml / L`/`fl oz`).
 - **Journal Managers** — Manage **Daily Habits** and the offline **Food & Snack Database** (add custom items, edit approx. kcal/servings, archive/restore without altering past entries).

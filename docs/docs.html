@@ -38,7 +38,7 @@
         <img src="assets/daylog-icon.svg" alt="" width="38" height="38" class="brand-icon" />
         <span class="brand-text">
           <span class="brand-name">Daylog</span>
-          <span class="brand-version">v1.5.0</span>
+          <span class="brand-version">v1.6.0</span>
         </span>
       </a>
 
@@ -60,7 +60,7 @@
           </svg>
         </button>
 
-        <a class="btn btn-primary btn-sm header-download" href="https://github.com/DenisVargaeu/daylog/releases/download/v1.5.0/daylog-v1.5.0-android.apk">
+        <a class="btn btn-primary btn-sm header-download" href="https://github.com/DenisVargaeu/daylog/releases/download/v1.6.0/daylog-v1.6.0-android.apk">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 3v12"></path>
             <path d="m7 10 5 5 5-5"></path>
@@ -82,8 +82,8 @@
       <a href="gallery.html">Gallery (12 Screenshots)</a>
       <a href="docs.html" aria-current="page">Documentation</a>
       <a href="releases.html">Releases &amp; Download</a>
-      <a class="btn btn-primary mobile-download" href="https://github.com/DenisVargaeu/daylog/releases/download/v1.5.0/daylog-v1.5.0-android.apk">
-        Download APK (v1.5.0)
+      <a class="btn btn-primary mobile-download" href="https://github.com/DenisVargaeu/daylog/releases/download/v1.6.0/daylog-v1.6.0-android.apk">
+        Download APK (v1.6.0)
       </a>
     </nav>
   </header>
@@ -146,10 +146,15 @@
             Daylog targets <strong>Android 7.0+ (API 24–35)</strong> and ships as a single universal APK signed with the official Daylog personal release certificate.
           </p>
           <ol>
-            <li>Download the latest signed APK from <a href="releases.html">Releases</a> (<code>daylog-v1.5.0-android.apk</code>).</li>
+            <li>Download the latest signed APK from <a href="releases.html">Releases</a> (<code>daylog-v1.6.0-android.apk</code>).</li>
             <li>Optional but recommended: verify the SHA-256 file hash and signing certificate fingerprint before installing.</li>
             <li>Open the downloaded <code>.apk</code> file on Android and confirm installation (enable <em>Install unknown apps</em> for your browser or file manager if prompted).</li>
           </ol>
+
+          <h3>First-Time Setup Guide (v1.6.0)</h3>
+          <p>
+            On first launch, Daylog opens a calm 4-step <strong>First-Time Setup Guide</strong> (with one-tap <strong>Skip</strong>) so you can configure your theme &amp; Monet Dynamic Color, measurement units, Activity Ideas mode, and starter/custom daily habits right away. You can replay this guide anytime under <strong>Settings &rarr; First-time setup guide</strong>.
+          </p>
 
           <div class="callout callout-tip">
             <strong>Upgrading without losing data</strong>
@@ -386,6 +391,7 @@
 │   └── version/           # App version info &amp; fallback
 ├── features/
 │   ├── dashboard/         # Home overview &amp; 1-tap quick logging
+│   ├── onboarding/        # 4-step First-Time Setup Guide (v1.6.0)
 │   ├── journal/           # Daily Journal editor, Food &amp; Activity sheets
 │   ├── suggestions/       # Activity Ideas engine &amp; screen (v1.5.0)
 │   ├── history/           # Monthly calendar, Day report &amp; local search

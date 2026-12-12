@@ -6,6 +6,8 @@ import '../../features/analytics/presentation/analytics_screen.dart';
 import '../../features/dashboard/presentation/dashboard_screen.dart';
 import '../../features/history/presentation/history_screen.dart';
 import '../../features/journal/presentation/journal_screen.dart';
+import '../../features/onboarding/presentation/setup_guide_screen.dart';
+import '../../features/settings/data/preferences_repository.dart';
 import '../../features/settings/presentation/about_screen.dart';
 import '../../features/settings/presentation/privacy_info_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
@@ -15,10 +17,19 @@ import 'app_shell.dart';
 final _rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
 
 final appRouterProvider = Provider<GoRouter>((ref) {
+  final hasCompletedSetup = ref.read(userPreferencesProvider).hasCompletedSetup;
   return GoRouter(
     navigatorKey: _rootNavigatorKey,
-    initialLocation: '/home',
+    initialLocation: hasCompletedSetup ? '/home' : '/setup',
     routes: [
+      GoRoute(
+        parentNavigatorKey: _rootNavigatorKey,
+        path: '/setup',
+        builder: (context, state) {
+          final isReplay = state.uri.queryParameters['replay'] == 'true';
+          return SetupGuideScreen(isReplay: isReplay);
+        },
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
           return AppShell(navigationShell: navigationShell);

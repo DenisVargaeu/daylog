@@ -20,8 +20,8 @@ class AppVersionInfo {
     required this.exportFormatVersion,
   });
 
-  static const String fallbackVersion = '1.5.0';
-  static const String fallbackBuildNumber = '8';
+  static const String fallbackVersion = '1.6.0';
+  static const String fallbackBuildNumber = '9';
   static const int currentDatabaseSchemaVersion = 2;
 
   static const AppVersionInfo fallback = AppVersionInfo(

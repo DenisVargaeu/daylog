@@ -65,6 +65,7 @@ class UserPreferences {
     this.hydrationUnit = HydrationUnit.ml,
     this.suggestionMode = ActivitySuggestionMode.balance,
     this.extraActivityMarginKcal = 200,
+    this.hasCompletedSetup = false,
   });
 
   final ThemeMode themeMode;
@@ -74,6 +75,7 @@ class UserPreferences {
   final HydrationUnit hydrationUnit;
   final ActivitySuggestionMode suggestionMode;
   final int extraActivityMarginKcal;
+  final bool hasCompletedSetup;
 
   UserPreferences copyWith({
     ThemeMode? themeMode,
@@ -83,6 +85,7 @@ class UserPreferences {
     HydrationUnit? hydrationUnit,
     ActivitySuggestionMode? suggestionMode,
     int? extraActivityMarginKcal,
+    bool? hasCompletedSetup,
   }) {
     return UserPreferences(
       themeMode: themeMode ?? this.themeMode,
@@ -93,6 +96,7 @@ class UserPreferences {
       suggestionMode: suggestionMode ?? this.suggestionMode,
       extraActivityMarginKcal:
           extraActivityMarginKcal ?? this.extraActivityMarginKcal,
+      hasCompletedSetup: hasCompletedSetup ?? this.hasCompletedSetup,
     );
   }
 
@@ -106,7 +110,8 @@ class UserPreferences {
             heightUnit == other.heightUnit &&
             hydrationUnit == other.hydrationUnit &&
             suggestionMode == other.suggestionMode &&
-            extraActivityMarginKcal == other.extraActivityMarginKcal;
+            extraActivityMarginKcal == other.extraActivityMarginKcal &&
+            hasCompletedSetup == other.hasCompletedSetup;
   }
 
   @override
@@ -118,5 +123,6 @@ class UserPreferences {
         hydrationUnit,
         suggestionMode,
         extraActivityMarginKcal,
+        hasCompletedSetup,
       );
 }

@@ -12,7 +12,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   testWidgets('navigates all 5 Daylog sections and saves a journal entry',
       (WidgetTester tester) async {
-    SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues({'daylog_setup_completed': true});
     final prefs = await SharedPreferences.getInstance();
     final db = AppDatabase(NativeDatabase.memory());
 
@@ -97,6 +97,74 @@ void main() {
     expect(find.text('denisvarga.eu'), findsOneWidget);
 
     // Dispose widget tree cleanly and drain Drift's stream cleanup timers before closing DB.
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(milliseconds: 50));
+    await tester.runAsync(() => db.close());
+    await tester.pump(const Duration(milliseconds: 50));
+  });
+
+  testWidgets('first-time setup guide configures preferences and lands on Home',
+      (WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final db = AppDatabase(NativeDatabase.memory());
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+          appDatabaseProvider.overrideWithValue(db),
+        ],
+        child: const DaylogApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // Step 1: Welcome
+    expect(find.text('Welcome to Daylog'), findsOneWidget);
+    expect(find.text('Step 1 of 4'), findsOneWidget);
+
+    // Step 2: Look & units
+    await tester.tap(find.text('Continue'));
+    await tester.pumpAndSettle();
+    expect(find.text('Make it yours'), findsOneWidget);
+    expect(find.text('Step 2 of 4'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('fl oz'),
+      200,
+      scrollable: find.byWidgetPredicate(
+        (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+      ),
+    );
+    await tester.ensureVisible(find.text('fl oz'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('fl oz'));
+    await tester.pumpAndSettle();
+
+    // Step 3: Activity ideas
+    await tester.tap(find.text('Continue'));
+    await tester.pumpAndSettle();
+    expect(find.text('Activity ideas'), findsOneWidget);
+    expect(find.text('Step 3 of 4'), findsOneWidget);
+
+    await tester.tap(find.text('Extra active'));
+    await tester.pumpAndSettle();
+
+    // Step 4: Starter habits
+    await tester.tap(find.text('Continue'));
+    await tester.pumpAndSettle();
+    expect(find.text('Pick your daily habits'), findsOneWidget);
+    expect(find.text('Step 4 of 4'), findsOneWidget);
+
+    // Finish onboarding -> lands on Home and persists preferences
+    await tester.tap(find.text('Start journaling'));
+    await tester.pumpAndSettle();
+    expect(find.text('Your journal starts here'), findsOneWidget);
+    expect(prefs.getBool('daylog_setup_completed'), isTrue);
+    expect(prefs.getString('daylog_hydration_unit'), 'flOz');
+    expect(prefs.getString('daylog_suggestion_mode'), 'extra');
+
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(milliseconds: 50));
     await tester.runAsync(() => db.close());

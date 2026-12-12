@@ -648,6 +648,17 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 children: [
                   ListTile(
                     leading: const ExpressiveIconBadge(
+                      icon: Icons.auto_awesome_outlined,
+                    ),
+                    title: const Text('First-time setup guide'),
+                    subtitle: const Text(
+                      'Review theme, units, Activity Ideas, and habits',
+                    ),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: () => context.push('/setup?replay=true'),
+                  ),
+                  ListTile(
+                    leading: const ExpressiveIconBadge(
                       icon: Icons.shield_outlined,
                     ),
                     title: const Text('Privacy information'),

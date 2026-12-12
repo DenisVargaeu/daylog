@@ -17,6 +17,7 @@ class PreferencesRepository {
   static const _kHydrationUnit = 'daylog_hydration_unit';
   static const _kSuggestionMode = 'daylog_suggestion_mode';
   static const _kExtraActivityMargin = 'daylog_extra_activity_margin_kcal';
+  static const _kSetupCompleted = 'daylog_setup_completed';
 
   UserPreferences load() {
     final themeStr = _prefs.getString(_kThemeMode);
@@ -38,6 +39,7 @@ class PreferencesRepository {
       suggestionMode:
           ActivitySuggestionMode.fromName(_prefs.getString(_kSuggestionMode)),
       extraActivityMarginKcal: clampedMargin,
+      hasCompletedSetup: _prefs.getBool(_kSetupCompleted) ?? false,
     );
   }
 
@@ -67,6 +69,10 @@ class PreferencesRepository {
 
   Future<void> setExtraActivityMarginKcal(int kcal) async {
     await _prefs.setInt(_kExtraActivityMargin, kcal.clamp(100, 300));
+  }
+
+  Future<void> setHasCompletedSetup(bool value) async {
+    await _prefs.setBool(_kSetupCompleted, value);
   }
 }
 
@@ -116,6 +122,11 @@ class PreferencesNotifier extends StateNotifier<UserPreferences> {
     final safe = kcal.clamp(100, 300);
     state = state.copyWith(extraActivityMarginKcal: safe);
     await _repo.setExtraActivityMarginKcal(safe);
+  }
+
+  Future<void> setHasCompletedSetup(bool completed) async {
+    state = state.copyWith(hasCompletedSetup: completed);
+    await _repo.setHasCompletedSetup(completed);
   }
 }
 
