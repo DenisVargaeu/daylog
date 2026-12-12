@@ -15,6 +15,7 @@ import '../../../core/utils/date_utils.dart';
 import '../../../core/version/app_version.dart';
 import '../../../shared/models/user_preferences.dart';
 import '../../../shared/widgets/daylog_logo.dart';
+import '../../../shared/widgets/expressive_loading_screen.dart';
 import '../../../shared/widgets/expressive_section.dart';
 import '../../journal/data/journal_repository.dart';
 import '../data/backup_service.dart';
@@ -290,9 +291,86 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ListView(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 36),
             children: [
+              ExpressiveSurface(
+                radius: 26,
+                color: scheme.primaryContainer.withValues(alpha: 0.65),
+                showBorder: false,
+                padding: const EdgeInsets.all(18),
+                onTap: () => context.push('/settings/about'),
+                child: Row(
+                  children: [
+                    const DaylogLogo(size: 50, useThemeColors: true),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Text(
+                                'Daylog',
+                                style: theme.textTheme.titleLarge?.copyWith(
+                                  color: scheme.onPrimaryContainer,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 2,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: scheme.onPrimaryContainer
+                                      .withValues(alpha: 0.12),
+                                  borderRadius: BorderRadius.circular(999),
+                                ),
+                                child: Text(
+                                  'v${versionInfo.displayVersion}',
+                                  style: theme.textTheme.labelSmall?.copyWith(
+                                    color: scheme.onPrimaryContainer,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 4),
+                          statsAsync.when(
+                            loading: () => Text(
+                              'Offline journal · stored locally on device',
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: scheme.onPrimaryContainer
+                                    .withValues(alpha: 0.85),
+                              ),
+                            ),
+                            error: (_, __) => Text(
+                              'Offline journal · stored locally on device',
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: scheme.onPrimaryContainer
+                                    .withValues(alpha: 0.85),
+                              ),
+                            ),
+                            data: (stats) => Text(
+                              '${stats.entryCount} ${stats.entryCount == 1 ? 'entry' : 'entries'} · ${stats.formattedSize} · 100% offline',
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: scheme.onPrimaryContainer
+                                    .withValues(alpha: 0.85),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Icon(
+                      Icons.chevron_right_rounded,
+                      color: scheme.onPrimaryContainer,
+                    ),
+                  ],
+                ),
+              ),
               const SectionHeader(
                 title: 'Appearance',
-                padding: EdgeInsets.fromLTRB(4, 8, 4, 10),
+                padding: EdgeInsets.fromLTRB(4, 18, 4, 10),
               ),
               ExpressiveGroup(
                 children: [
@@ -496,7 +574,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             Positioned.fill(
               child: ColoredBox(
                 color: scheme.scrim.withValues(alpha: 0.28),
-                child: const Center(child: CircularProgressIndicator()),
+                child: const Center(
+                  child: ExpressiveLoadingIndicator(size: 56),
+                ),
               ),
             ),
         ],

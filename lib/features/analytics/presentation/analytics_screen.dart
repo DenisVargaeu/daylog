@@ -7,6 +7,7 @@ import '../../../core/theme/app_typography.dart';
 import '../../../core/utils/unit_converter.dart';
 import '../../../shared/models/daily_record.dart';
 import '../../../shared/widgets/empty_state_view.dart';
+import '../../../shared/widgets/expressive_loading_screen.dart';
 import '../../../shared/widgets/expressive_section.dart';
 import '../../journal/data/journal_repository.dart';
 import '../../settings/data/preferences_repository.dart';
@@ -57,7 +58,8 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
         title: const Text('Analytics'),
       ),
       body: recordsAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () =>
+            const ExpressiveLoadingView(label: 'Computing trends...'),
         error: (e, _) => Center(
           child: Padding(
             padding: AppSpacing.pagePadding,
@@ -103,7 +105,7 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
                 color: scheme.surfaceContainerHigh,
                 child: Row(
                   children: [
-                    IconButton(
+                    IconButton.filledTonal(
                       onPressed: () => setState(() => _periodOffset -= 1),
                       tooltip: 'Previous period',
                       icon: const Icon(Icons.chevron_left_rounded),
@@ -127,7 +129,7 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
                         ],
                       ),
                     ),
-                    IconButton(
+                    IconButton.filledTonal(
                       onPressed: _periodOffset >= 0
                           ? null
                           : () => setState(() => _periodOffset += 1),
@@ -249,77 +251,83 @@ class _AnalyticsSummaryStrip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ExpressiveSurface(
-      padding: const EdgeInsets.all(14),
-      child: Column(
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: _SummaryTile(
-                  icon: Icons.bedtime_rounded,
-                  value: snapshot.avgSleepMinutes != null
-                      ? UnitConverter.formatSleepDuration(
-                          snapshot.avgSleepMinutes!,
-                        )
-                      : '—',
-                  label: 'Avg sleep',
-                  caption: snapshot.sleepDaysCount > 0
-                      ? '${snapshot.sleepDaysCount}d logged'
-                      : 'No data',
-                ),
+    final scheme = Theme.of(context).colorScheme;
+    return Column(
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: _SummaryTile(
+                icon: Icons.bedtime_rounded,
+                value: snapshot.avgSleepMinutes != null
+                    ? UnitConverter.formatSleepDuration(
+                        snapshot.avgSleepMinutes!,
+                      )
+                    : '—',
+                label: 'Avg sleep',
+                caption: snapshot.sleepDaysCount > 0
+                    ? '${snapshot.sleepDaysCount}d logged'
+                    : 'No data',
+                surfaceColor: scheme.primaryContainer.withValues(alpha: 0.72),
+                foregroundColor: scheme.onPrimaryContainer,
               ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: _SummaryTile(
-                  icon: Icons.directions_walk_rounded,
-                  value: snapshot.totalActivityMinutes > 0
-                      ? UnitConverter.formatActivityDuration(
-                          snapshot.totalActivityMinutes,
-                        )
-                      : '—',
-                  label: 'Active time',
-                  caption: snapshot.activeDaysCount > 0
-                      ? '${snapshot.activeDaysCount} active d'
-                      : 'No data',
-                ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: _SummaryTile(
+                icon: Icons.directions_walk_rounded,
+                value: snapshot.totalActivityMinutes > 0
+                    ? UnitConverter.formatActivityDuration(
+                        snapshot.totalActivityMinutes,
+                      )
+                    : '—',
+                label: 'Active time',
+                caption: snapshot.activeDaysCount > 0
+                    ? '${snapshot.activeDaysCount} active d'
+                    : 'No data',
+                surfaceColor: scheme.secondaryContainer.withValues(alpha: 0.75),
+                foregroundColor: scheme.onSecondaryContainer,
               ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          Row(
-            children: [
-              Expanded(
-                child: _SummaryTile(
-                  icon: Icons.mood_rounded,
-                  value: snapshot.avgMoodScore != null
-                      ? '${snapshot.avgMoodScore!.toStringAsFixed(1)}/5'
-                      : '—',
-                  label: 'Avg mood',
-                  caption: snapshot.moodDaysCount > 0
-                      ? '${snapshot.moodDaysCount}d logged'
-                      : 'No data',
-                ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 10),
+        Row(
+          children: [
+            Expanded(
+              child: _SummaryTile(
+                icon: Icons.mood_rounded,
+                value: snapshot.avgMoodScore != null
+                    ? '${snapshot.avgMoodScore!.toStringAsFixed(1)}/5'
+                    : '—',
+                label: 'Avg mood',
+                caption: snapshot.moodDaysCount > 0
+                    ? '${snapshot.moodDaysCount}d logged'
+                    : 'No data',
+                surfaceColor: scheme.tertiaryContainer.withValues(alpha: 0.75),
+                foregroundColor: scheme.onTertiaryContainer,
               ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: _SummaryTile(
-                  icon: Icons.restaurant_rounded,
-                  value: snapshot.avgFoodCalories != null
-                      ? '~${snapshot.avgFoodCalories} kcal'
-                      : '${snapshot.loggedDaysCount}/${snapshot.totalCalendarDays}',
-                  label: snapshot.avgFoodCalories != null
-                      ? 'Avg intake'
-                      : 'Days logged',
-                  caption: snapshot.avgFoodCalories != null
-                      ? '${snapshot.foodDaysCount}d approx.'
-                      : 'In period',
-                ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: _SummaryTile(
+                icon: Icons.restaurant_rounded,
+                value: snapshot.avgFoodCalories != null
+                    ? '~${snapshot.avgFoodCalories} kcal'
+                    : '${snapshot.loggedDaysCount}/${snapshot.totalCalendarDays}',
+                label: snapshot.avgFoodCalories != null
+                    ? 'Avg intake'
+                    : 'Days logged',
+                caption: snapshot.avgFoodCalories != null
+                    ? '${snapshot.foodDaysCount}d approx.'
+                    : 'In period',
+                surfaceColor: scheme.surfaceContainerHigh,
+                foregroundColor: scheme.onSurface,
               ),
-            ],
-          ),
-        ],
-      ),
+            ),
+          ],
+        ),
+      ],
     );
   }
 }
@@ -330,35 +338,38 @@ class _SummaryTile extends StatelessWidget {
     required this.value,
     required this.label,
     required this.caption,
+    required this.surfaceColor,
+    required this.foregroundColor,
   });
 
   final IconData icon;
   final String value;
   final String label;
   final String caption;
+  final Color surfaceColor;
+  final Color foregroundColor;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
     return Container(
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(15),
       decoration: BoxDecoration(
-        color: scheme.surfaceContainerHigh,
-        borderRadius: BorderRadius.circular(14),
+        color: surfaceColor,
+        borderRadius: BorderRadius.circular(22),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Icon(icon, size: 15, color: scheme.primary),
+              Icon(icon, size: 17, color: foregroundColor),
               const SizedBox(width: 6),
               Expanded(
                 child: Text(
                   label,
                   style: theme.textTheme.labelMedium?.copyWith(
-                    color: scheme.onSurfaceVariant,
+                    color: foregroundColor.withValues(alpha: 0.85),
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -366,11 +377,14 @@ class _SummaryTile extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: 8),
           Text(
             value,
             style: AppTypography.tabular(
-              theme.textTheme.titleLarge?.copyWith(color: scheme.onSurface),
+              theme.textTheme.headlineSmall?.copyWith(
+                color: foregroundColor,
+                fontWeight: FontWeight.w700,
+              ),
             ),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
@@ -379,7 +393,7 @@ class _SummaryTile extends StatelessWidget {
           Text(
             caption,
             style: theme.textTheme.bodySmall?.copyWith(
-              color: scheme.onSurfaceVariant,
+              color: foregroundColor.withValues(alpha: 0.78),
             ),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
@@ -460,17 +474,12 @@ class _HabitConsistencyCard extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 6),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(999),
-              child: LinearProgressIndicator(
-                value: stat.rateOfRecordedDays.clamp(0.0, 1.0),
-                minHeight: 8,
-                backgroundColor: scheme.surfaceContainerHigh,
-                valueColor: AlwaysStoppedAnimation(scheme.primary),
-              ),
+            const SizedBox(height: 8),
+            ExpressiveWavyProgress(
+              value: stat.rateOfRecordedDays.clamp(0.0, 1.0),
+              height: 10,
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 14),
           ],
         ],
       ),

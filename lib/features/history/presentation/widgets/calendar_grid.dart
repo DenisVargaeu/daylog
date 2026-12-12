@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../../../core/theme/app_shapes.dart';
 import '../../../../core/theme/app_typography.dart';
@@ -51,7 +52,7 @@ class ExpressiveCalendarGrid extends StatelessWidget {
         children: [
           Row(
             children: [
-              IconButton(
+              IconButton.filledTonal(
                 onPressed: onPreviousMonth,
                 tooltip: 'Previous month',
                 icon: const Icon(Icons.chevron_left_rounded),
@@ -77,7 +78,7 @@ class ExpressiveCalendarGrid extends StatelessWidget {
                   onPressed: onJumpToday,
                   child: const Text('Today'),
                 ),
-              IconButton(
+              IconButton.filledTonal(
                 onPressed: isCurrentMonth ? null : onNextMonth,
                 tooltip: 'Next month',
                 icon: const Icon(Icons.chevron_right_rounded),
@@ -137,23 +138,31 @@ class ExpressiveCalendarGrid extends StatelessWidget {
                     : scheme.onSurface;
               }
 
-              return Material(
-                color: bgColor,
-                borderRadius: BorderRadius.circular(AppShapes.chipRadius),
-                clipBehavior: Clip.antiAlias,
-                child: InkWell(
-                  onTap: isFuture ? null : () => onSelectDate(date),
-                  child: Container(
-                    decoration: isToday && !isSelected
-                        ? BoxDecoration(
-                            borderRadius:
-                                BorderRadius.circular(AppShapes.chipRadius),
-                            border: Border.all(
-                              color: scheme.primary,
-                              width: 1.5,
-                            ),
-                          )
-                        : null,
+              return AnimatedContainer(
+                duration: const Duration(milliseconds: 200),
+                curve: Curves.easeOutCubic,
+                decoration: BoxDecoration(
+                  color: bgColor,
+                  borderRadius: BorderRadius.circular(
+                    isSelected ? 18 : AppShapes.chipRadius,
+                  ),
+                  border: isToday && !isSelected
+                      ? Border.all(color: scheme.primary, width: 1.5)
+                      : null,
+                ),
+                child: Material(
+                  color: Colors.transparent,
+                  borderRadius: BorderRadius.circular(
+                    isSelected ? 18 : AppShapes.chipRadius,
+                  ),
+                  clipBehavior: Clip.antiAlias,
+                  child: InkWell(
+                    onTap: isFuture
+                        ? null
+                        : () {
+                            HapticFeedback.selectionClick();
+                            onSelectDate(date);
+                          },
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [

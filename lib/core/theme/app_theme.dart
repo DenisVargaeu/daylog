@@ -152,16 +152,27 @@ abstract final class AppTheme {
         ),
       ),
       chipTheme: ChipThemeData(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppShapes.chipRadius),
+        shape: const StadiumBorder(),
+        side: BorderSide(
+          color: colorScheme.outlineVariant.withValues(alpha: 0.35),
         ),
-        side: BorderSide.none,
-        backgroundColor: colorScheme.surfaceContainerHigh,
+        backgroundColor: colorScheme.surfaceContainerLow,
         selectedColor: colorScheme.secondaryContainer,
         labelStyle: textTheme.labelLarge?.copyWith(
           color: colorScheme.onSurface,
         ),
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      ),
+      sliderTheme: SliderThemeData(
+        trackHeight: 10,
+        activeTrackColor: colorScheme.primary,
+        inactiveTrackColor: colorScheme.surfaceContainerHighest,
+        thumbColor: colorScheme.primary,
+        overlayColor: colorScheme.primary.withValues(alpha: 0.14),
+        valueIndicatorColor: colorScheme.primary,
+        valueIndicatorTextStyle: textTheme.labelMedium?.copyWith(
+          color: colorScheme.onPrimary,
+        ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,

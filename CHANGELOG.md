@@ -4,6 +4,18 @@ All notable changes to **Daylog** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0] - 2026-12-12
+
+### Added
+- **Material 3 Expressive Loading Screen & Indicators**: Added an animated branded startup loading screen (`DaylogLaunchOverlay`), Android 16-inspired morphing scalloped `ExpressiveLoadingIndicator`, wavy `ExpressiveWavyProgress` bars, and tactile spring press feedback (`ExpressiveTapScale`)
+- **One-Tap Quick Logging on Home**: Added quick-log action pills (`+250 ml`, `+ Food`, `+ Activity`) directly below the Home hero card so meals, snacks, water, and movement can be logged in a single tap
+- **Focused Daily Journal Tabs**: Added category focus chips (`All`, `Check-in`, `Food`, `Activity`, `Habits & Notes`) with a wavy completion progress bar so users can jump straight to what they want to log without scrolling
+
+### Changed
+- **Floating Material 3 Expressive Navigation Dock**: Redesigned compact bottom navigation into a floating rounded pill dock with spring-animated indicators and haptic selection feedback
+- **Redesigned Home Layout**: Added a 2×2 today bento overview grid (Mood, Sleep, Hydration, Energy), an interactive 7-day rhythm strip where tapping any day opens its journal entry, and a branded greeting header
+- **Polished History, Analytics & Settings**: Upgraded calendar selection animations, added color-coded tonal 2×2 overview tiles and wavy habit progress bars in Analytics, and added a branded summary banner at the top of Settings
+
 ## [1.2.0] - 2026-12-12
 
 ### Changed

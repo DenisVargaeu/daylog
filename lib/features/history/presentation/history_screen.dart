@@ -9,6 +9,7 @@ import '../../../core/utils/unit_converter.dart';
 import '../../../shared/models/daily_record.dart';
 import '../../../shared/models/user_preferences.dart';
 import '../../../shared/widgets/empty_state_view.dart';
+import '../../../shared/widgets/expressive_loading_screen.dart';
 import '../../../shared/widgets/expressive_section.dart';
 import '../../journal/data/journal_repository.dart';
 import '../../settings/data/preferences_repository.dart';
@@ -114,7 +115,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
         title: const Text('History'),
       ),
       body: recordsAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => const ExpressiveLoadingView(label: 'Loading history...'),
         error: (e, _) => Center(
           child: Padding(
             padding: AppSpacing.pagePadding,

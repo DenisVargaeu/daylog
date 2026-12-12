@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/theme/app_shapes.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/utils/date_utils.dart';
 import '../../../core/utils/unit_converter.dart';
@@ -13,6 +12,7 @@ import '../../../shared/models/mood_level.dart';
 import '../../../shared/models/sleep_quality.dart';
 import '../../../shared/models/user_preferences.dart';
 import '../../../shared/widgets/estimate_disclaimer_banner.dart';
+import '../../../shared/widgets/expressive_loading_screen.dart';
 import '../../../shared/widgets/expressive_section.dart';
 import '../../../shared/widgets/metric_pill.dart';
 import '../data/journal_repository.dart';
@@ -20,6 +20,18 @@ import '../../settings/data/preferences_repository.dart';
 import 'widgets/activity_editor_sheet.dart';
 import 'widgets/food_picker_sheet.dart';
 import 'widgets/sleep_picker_section.dart';
+
+enum _JournalFocusTab {
+  all('All', Icons.apps_rounded),
+  checkin('Check-in', Icons.mood_outlined),
+  food('Food', Icons.restaurant_outlined),
+  activity('Activity', Icons.directions_walk_rounded),
+  more('Habits & Notes', Icons.task_alt_rounded);
+
+  const _JournalFocusTab(this.label, this.icon);
+  final String label;
+  final IconData icon;
+}
 
 /// Daily journal editor screen.
 ///
@@ -49,6 +61,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
   bool _loading = true;
   bool _saving = false;
   bool _showMeasurements = false;
+  _JournalFocusTab _focusTab = _JournalFocusTab.all;
 
   MoodLevel? _mood;
   int? _sleepMinutes;
@@ -507,6 +520,23 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
         _foodLogs.isNotEmpty ||
         _activities.isNotEmpty ||
         _completedHabitIds.isNotEmpty;
+    final draftSectionsCount = [
+      _mood != null,
+      _sleepMinutes != null || _sleepQuality != null,
+      hydrationText.isNotEmpty,
+      _foodLogs.isNotEmpty,
+      _activities.isNotEmpty,
+      _completedHabitIds.isNotEmpty,
+      _notesController.text.trim().isNotEmpty,
+    ].where((filled) => filled).length;
+    final showCheckin = _focusTab == _JournalFocusTab.all ||
+        _focusTab == _JournalFocusTab.checkin;
+    final showFood =
+        _focusTab == _JournalFocusTab.all || _focusTab == _JournalFocusTab.food;
+    final showActivity = _focusTab == _JournalFocusTab.all ||
+        _focusTab == _JournalFocusTab.activity;
+    final showMore =
+        _focusTab == _JournalFocusTab.all || _focusTab == _JournalFocusTab.more;
 
     return Scaffold(
       appBar: AppBar(
@@ -522,71 +552,110 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
         ],
       ),
       body: _loading
-          ? const Center(child: CircularProgressIndicator())
+          ? const ExpressiveLoadingView(label: 'Loading entry...')
           : Form(
               key: _formKey,
               onChanged: () => _hasUnsavedChanges = true,
               child: ListView(
-                padding: const EdgeInsets.fromLTRB(16, 4, 16, 110),
+                padding: const EdgeInsets.fromLTRB(16, 4, 16, 116),
                 children: [
-                  // Date selector bar
+                  // Date selector bar with expressive progress
                   ExpressiveSurface(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                    padding: const EdgeInsets.fromLTRB(8, 8, 8, 12),
                     color: scheme.surfaceContainerHigh,
-                    child: Row(
+                    child: Column(
                       children: [
-                        IconButton(
-                          onPressed: () => _stepDate(-1),
-                          tooltip: 'Previous day',
-                          icon: const Icon(Icons.chevron_left_rounded),
-                        ),
-                        Expanded(
-                          child: InkWell(
-                            onTap: _pickDate,
-                            borderRadius: BorderRadius.circular(14),
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 8),
-                              child: Column(
-                                children: [
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
+                        Row(
+                          children: [
+                            IconButton.filledTonal(
+                              onPressed: () => _stepDate(-1),
+                              tooltip: 'Previous day',
+                              icon: const Icon(Icons.chevron_left_rounded),
+                            ),
+                            Expanded(
+                              child: InkWell(
+                                onTap: _pickDate,
+                                borderRadius: BorderRadius.circular(14),
+                                child: Padding(
+                                  padding:
+                                      const EdgeInsets.symmetric(vertical: 6),
+                                  child: Column(
                                     children: [
-                                      const Icon(
-                                        Icons.calendar_today_rounded,
-                                        size: 16,
+                                      Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          Icon(
+                                            Icons.calendar_today_rounded,
+                                            size: 15,
+                                            color: scheme.primary,
+                                          ),
+                                          const SizedBox(width: 7),
+                                          Text(
+                                            DaylogDateUtils.formatFriendlyDate(
+                                              _selectedDate,
+                                            ),
+                                            style: theme.textTheme.titleMedium,
+                                          ),
+                                        ],
                                       ),
-                                      const SizedBox(width: 8),
+                                      const SizedBox(height: 2),
                                       Text(
-                                        DaylogDateUtils.formatFriendlyDate(
-                                          _selectedDate,
-                                        ),
-                                        style: theme.textTheme.titleMedium,
+                                        _existingRecord != null
+                                            ? '$draftSectionsCount sections logged · Tap to change date'
+                                            : 'New entry · Tap to change date',
+                                        style: theme.textTheme.bodySmall,
                                       ),
                                     ],
                                   ),
-                                  const SizedBox(height: 2),
-                                  Text(
-                                    _existingRecord != null
-                                        ? 'Existing entry · Tap to change date'
-                                        : 'New entry · Tap to change date',
-                                    style: theme.textTheme.bodySmall,
-                                  ),
-                                ],
+                                ),
                               ),
                             ),
-                          ),
+                            IconButton.filledTonal(
+                              onPressed: isToday ? null : () => _stepDate(1),
+                              tooltip: 'Next day',
+                              icon: const Icon(Icons.chevron_right_rounded),
+                            ),
+                          ],
                         ),
-                        IconButton(
-                          onPressed: isToday ? null : () => _stepDate(1),
-                          tooltip: 'Next day',
-                          icon: const Icon(Icons.chevron_right_rounded),
+                        const SizedBox(height: 10),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                          child: ExpressiveWavyProgress(
+                            value: (draftSectionsCount / 6).clamp(0.0, 1.0),
+                            height: 8,
+                          ),
                         ),
                       ],
                     ),
                   ),
+                  const SizedBox(height: 12),
+
+                  // Focused category tabs for easy, zero-scroll entry
+                  SizedBox(
+                    height: 42,
+                    child: ListView(
+                      scrollDirection: Axis.horizontal,
+                      children: [
+                        for (final tab in _JournalFocusTab.values)
+                          Padding(
+                            padding: const EdgeInsets.only(right: 8),
+                            child: ChoiceChip(
+                              selected: _focusTab == tab,
+                              showCheckmark: false,
+                              avatar: Icon(tab.icon, size: 16),
+                              label: Text(tab.label),
+                              onSelected: (_) {
+                                HapticFeedback.selectionClick();
+                                setState(() => _focusTab = tab);
+                              },
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
                   if (hasAnyDraftMetric) ...[
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 10),
                     SingleChildScrollView(
                       scrollDirection: Axis.horizontal,
                       child: Row(
@@ -645,350 +714,361 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                     ),
                   ],
 
-                  const SectionHeader(
-                    title: 'Daily check-in',
-                    padding: EdgeInsets.fromLTRB(4, 18, 4, 10),
-                  ),
+                  if (showCheckin) ...[
+                    const SectionHeader(
+                      title: 'Daily check-in',
+                      padding: EdgeInsets.fromLTRB(4, 18, 4, 10),
+                    ),
 
-                  // Mood section
-                  ExpressiveSurface(
-                    padding: const EdgeInsets.all(18),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            const ExpressiveIconBadge(icon: Icons.mood_rounded),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    'Mood',
-                                    style: theme.textTheme.titleMedium,
-                                  ),
-                                  Text(
-                                    _mood != null
-                                        ? _mood!.label
-                                        : 'Optional · How did today feel?',
-                                    style: theme.textTheme.bodySmall?.copyWith(
-                                      color: _mood != null
-                                          ? _mood!.accentColor(scheme)
-                                          : scheme.onSurfaceVariant,
-                                    ),
-                                  ),
-                                ],
+                    // Mood section
+                    ExpressiveSurface(
+                      padding: const EdgeInsets.all(18),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              const ExpressiveIconBadge(
+                                icon: Icons.mood_rounded,
                               ),
-                            ),
-                            if (_mood != null)
-                              TextButton(
-                                onPressed: () => setState(() {
-                                  _hasUnsavedChanges = true;
-                                  _mood = null;
-                                }),
-                                child: const Text('Clear'),
-                              ),
-                          ],
-                        ),
-                        const SizedBox(height: 14),
-                        Row(
-                          children: [
-                            for (var i = 0;
-                                i < MoodLevel.values.length;
-                                i++) ...[
+                              const SizedBox(width: 12),
                               Expanded(
-                                child: _MoodButton(
-                                  level: MoodLevel.values[i],
-                                  selected: _mood == MoodLevel.values[i],
-                                  onTap: () {
-                                    final target = MoodLevel.values[i];
-                                    setState(() {
-                                      _hasUnsavedChanges = true;
-                                      _mood = _mood == target ? null : target;
-                                    });
-                                  },
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      'Mood',
+                                      style: theme.textTheme.titleMedium,
+                                    ),
+                                    Text(
+                                      _mood != null
+                                          ? _mood!.label
+                                          : 'Optional · How did today feel?',
+                                      style:
+                                          theme.textTheme.bodySmall?.copyWith(
+                                        color: _mood != null
+                                            ? _mood!.accentColor(scheme)
+                                            : scheme.onSurfaceVariant,
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ),
-                              if (i < MoodLevel.values.length - 1)
-                                const SizedBox(width: 6),
+                              if (_mood != null)
+                                TextButton(
+                                  onPressed: () => setState(() {
+                                    _hasUnsavedChanges = true;
+                                    _mood = null;
+                                  }),
+                                  child: const Text('Clear'),
+                                ),
+                            ],
+                          ),
+                          const SizedBox(height: 14),
+                          Row(
+                            children: [
+                              for (var i = 0;
+                                  i < MoodLevel.values.length;
+                                  i++) ...[
+                                Expanded(
+                                  child: _MoodButton(
+                                    level: MoodLevel.values[i],
+                                    selected: _mood == MoodLevel.values[i],
+                                    onTap: () {
+                                      final target = MoodLevel.values[i];
+                                      setState(() {
+                                        _hasUnsavedChanges = true;
+                                        _mood = _mood == target ? null : target;
+                                      });
+                                    },
+                                  ),
+                                ),
+                                if (i < MoodLevel.values.length - 1)
+                                  const SizedBox(width: 6),
+                              ],
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+
+                    // Sleep section
+                    SleepSectionEditor(
+                      sleepMinutes: _sleepMinutes,
+                      sleepQuality: _sleepQuality,
+                      onSleepMinutesChanged: (val) => setState(() {
+                        _hasUnsavedChanges = true;
+                        _sleepMinutes = val;
+                      }),
+                      onSleepQualityChanged: (val) => setState(() {
+                        _hasUnsavedChanges = true;
+                        _sleepQuality = val;
+                      }),
+                    ),
+                    const SizedBox(height: 14),
+
+                    // Hydration section
+                    ExpressiveSurface(
+                      padding: const EdgeInsets.all(18),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              const ExpressiveIconBadge(
+                                icon: Icons.water_drop_rounded,
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      'Hydration',
+                                      style: theme.textTheme.titleMedium,
+                                    ),
+                                    Text(
+                                      hydrationText.isNotEmpty
+                                          ? '$hydrationText ${prefs.hydrationUnit.symbol}'
+                                          : 'Optional · Tap chips to add water quickly',
+                                      style: AppTypography.tabular(
+                                        theme.textTheme.bodySmall?.copyWith(
+                                          color: hydrationText.isNotEmpty
+                                              ? scheme.primary
+                                              : scheme.onSurfaceVariant,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              if (_hydrationController.text.isNotEmpty)
+                                TextButton(
+                                  onPressed: () => setState(() {
+                                    _hasUnsavedChanges = true;
+                                    _hydrationController.clear();
+                                  }),
+                                  child: const Text('Clear'),
+                                ),
+                            ],
+                          ),
+                          const SizedBox(height: 14),
+                          TextFormField(
+                            controller: _hydrationController,
+                            keyboardType: const TextInputType.numberWithOptions(
+                              decimal: true,
+                            ),
+                            decoration: InputDecoration(
+                              labelText: 'Water intake (optional)',
+                              suffixText: prefs.hydrationUnit.symbol,
+                              hintText: prefs.hydrationUnit == HydrationUnit.ml
+                                  ? 'e.g. 2000'
+                                  : 'e.g. 64',
+                            ),
+                            validator: (v) =>
+                                DaylogValidators.validateHydrationInput(
+                              v,
+                              prefs.hydrationUnit,
+                            ),
+                            onChanged: (_) => setState(() {}),
+                          ),
+                          const SizedBox(height: 10),
+                          Wrap(
+                            spacing: 8,
+                            runSpacing: 8,
+                            children: prefs.hydrationUnit == HydrationUnit.ml
+                                ? [
+                                    ActionChip(
+                                      avatar: const Icon(Icons.add_rounded,
+                                          size: 16),
+                                      label: const Text('250 ml'),
+                                      onPressed: () => _incrementHydration(
+                                          250, prefs.hydrationUnit),
+                                    ),
+                                    ActionChip(
+                                      avatar: const Icon(Icons.add_rounded,
+                                          size: 16),
+                                      label: const Text('500 ml'),
+                                      onPressed: () => _incrementHydration(
+                                          500, prefs.hydrationUnit),
+                                    ),
+                                    ActionChip(
+                                      avatar: const Icon(Icons.add_rounded,
+                                          size: 16),
+                                      label: const Text('750 ml'),
+                                      onPressed: () => _incrementHydration(
+                                          750, prefs.hydrationUnit),
+                                    ),
+                                  ]
+                                : [
+                                    ActionChip(
+                                      avatar: const Icon(Icons.add_rounded,
+                                          size: 16),
+                                      label: const Text('8 fl oz'),
+                                      onPressed: () => _incrementHydration(
+                                        UnitConverter.flOzToMl(8),
+                                        prefs.hydrationUnit,
+                                      ),
+                                    ),
+                                    ActionChip(
+                                      avatar: const Icon(Icons.add_rounded,
+                                          size: 16),
+                                      label: const Text('16 fl oz'),
+                                      onPressed: () => _incrementHydration(
+                                        UnitConverter.flOzToMl(16),
+                                        prefs.hydrationUnit,
+                                      ),
+                                    ),
+                                  ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+
+                  if (showFood || showActivity)
+                    const SectionHeader(
+                      title: 'Food & movement',
+                      subtitle:
+                          'Approximate personal estimates · Not medical advice',
+                    ),
+
+                  if (showFood) ...[
+                    // Food & Snacks section
+                    ExpressiveSurface(
+                      padding: const EdgeInsets.all(18),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              const ExpressiveIconBadge(
+                                icon: Icons.restaurant_rounded,
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      'Food & snacks',
+                                      style: theme.textTheme.titleMedium,
+                                    ),
+                                    Text(
+                                      _foodLogs.isEmpty
+                                          ? 'Optional · Pick from your offline food DB'
+                                          : '${_foodLogs.length} ${_foodLogs.length == 1 ? 'item' : 'items'} · ~$totalFoodKcal kcal',
+                                      style: AppTypography.tabular(
+                                        theme.textTheme.bodySmall?.copyWith(
+                                          color: _foodLogs.isNotEmpty
+                                              ? scheme.primary
+                                              : scheme.onSurfaceVariant,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              FilledButton.tonalIcon(
+                                onPressed: () => _addOrEditFoodLog(),
+                                icon: const Icon(Icons.add_rounded, size: 18),
+                                label: const Text('Add'),
+                              ),
+                            ],
+                          ),
+                          if (_foodLogs.isNotEmpty) ...[
+                            const SizedBox(height: 12),
+                            for (var i = 0; i < _foodLogs.length; i++) ...[
+                              _FoodLogTile(
+                                item: _foodLogs[i],
+                                onEdit: () => _addOrEditFoodLog(
+                                  existing: _foodLogs[i],
+                                  index: i,
+                                ),
+                                onRemove: () => setState(() {
+                                  _hasUnsavedChanges = true;
+                                  _foodLogs.removeAt(i);
+                                }),
+                              ),
+                              if (i < _foodLogs.length - 1)
+                                const SizedBox(height: 8),
                             ],
                           ],
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 14),
+                    const SizedBox(height: 12),
+                  ],
 
-                  // Sleep section
-                  SleepSectionEditor(
-                    sleepMinutes: _sleepMinutes,
-                    sleepQuality: _sleepQuality,
-                    onSleepMinutesChanged: (val) => setState(() {
-                      _hasUnsavedChanges = true;
-                      _sleepMinutes = val;
-                    }),
-                    onSleepQualityChanged: (val) => setState(() {
-                      _hasUnsavedChanges = true;
-                      _sleepQuality = val;
-                    }),
-                  ),
-                  const SizedBox(height: 14),
-
-                  // Hydration section
-                  ExpressiveSurface(
-                    padding: const EdgeInsets.all(18),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            const ExpressiveIconBadge(
-                              icon: Icons.water_drop_rounded,
-                            ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    'Hydration',
-                                    style: theme.textTheme.titleMedium,
-                                  ),
-                                  Text(
-                                    hydrationText.isNotEmpty
-                                        ? '$hydrationText ${prefs.hydrationUnit.symbol}'
-                                        : 'Optional · Tap chips to add water quickly',
-                                    style: AppTypography.tabular(
-                                      theme.textTheme.bodySmall?.copyWith(
-                                        color: hydrationText.isNotEmpty
-                                            ? scheme.primary
-                                            : scheme.onSurfaceVariant,
+                  if (showActivity) ...[
+                    // Physical Activity section
+                    ExpressiveSurface(
+                      padding: const EdgeInsets.all(18),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              const ExpressiveIconBadge(
+                                icon: Icons.directions_walk_rounded,
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      'Physical activity',
+                                      style: theme.textTheme.titleMedium,
+                                    ),
+                                    Text(
+                                      _activities.isEmpty
+                                          ? 'Optional · Walks, workouts, or movement'
+                                          : '${UnitConverter.formatActivityDuration(totalActivityMins)} · ~$totalBurnKcal kcal burn',
+                                      style: AppTypography.tabular(
+                                        theme.textTheme.bodySmall?.copyWith(
+                                          color: _activities.isNotEmpty
+                                              ? scheme.primary
+                                              : scheme.onSurfaceVariant,
+                                        ),
                                       ),
                                     ),
-                                  ),
-                                ],
+                                  ],
+                                ),
                               ),
-                            ),
-                            if (_hydrationController.text.isNotEmpty)
-                              TextButton(
-                                onPressed: () => setState(() {
+                              FilledButton.tonalIcon(
+                                onPressed: () => _addOrEditActivity(),
+                                icon: const Icon(Icons.add_rounded, size: 18),
+                                label: const Text('Add'),
+                              ),
+                            ],
+                          ),
+                          if (_activities.isNotEmpty) ...[
+                            const SizedBox(height: 12),
+                            for (var i = 0; i < _activities.length; i++) ...[
+                              _ActivityTile(
+                                item: _activities[i],
+                                onEdit: () => _addOrEditActivity(
+                                  existing: _activities[i],
+                                  index: i,
+                                ),
+                                onRemove: () => setState(() {
                                   _hasUnsavedChanges = true;
-                                  _hydrationController.clear();
+                                  _activities.removeAt(i);
                                 }),
-                                child: const Text('Clear'),
                               ),
-                          ],
-                        ),
-                        const SizedBox(height: 14),
-                        TextFormField(
-                          controller: _hydrationController,
-                          keyboardType: const TextInputType.numberWithOptions(
-                            decimal: true,
-                          ),
-                          decoration: InputDecoration(
-                            labelText: 'Water intake (optional)',
-                            suffixText: prefs.hydrationUnit.symbol,
-                            hintText: prefs.hydrationUnit == HydrationUnit.ml
-                                ? 'e.g. 2000'
-                                : 'e.g. 64',
-                          ),
-                          validator: (v) =>
-                              DaylogValidators.validateHydrationInput(
-                            v,
-                            prefs.hydrationUnit,
-                          ),
-                          onChanged: (_) => setState(() {}),
-                        ),
-                        const SizedBox(height: 10),
-                        Wrap(
-                          spacing: 8,
-                          runSpacing: 8,
-                          children: prefs.hydrationUnit == HydrationUnit.ml
-                              ? [
-                                  ActionChip(
-                                    avatar:
-                                        const Icon(Icons.add_rounded, size: 16),
-                                    label: const Text('250 ml'),
-                                    onPressed: () => _incrementHydration(
-                                        250, prefs.hydrationUnit),
-                                  ),
-                                  ActionChip(
-                                    avatar:
-                                        const Icon(Icons.add_rounded, size: 16),
-                                    label: const Text('500 ml'),
-                                    onPressed: () => _incrementHydration(
-                                        500, prefs.hydrationUnit),
-                                  ),
-                                  ActionChip(
-                                    avatar:
-                                        const Icon(Icons.add_rounded, size: 16),
-                                    label: const Text('750 ml'),
-                                    onPressed: () => _incrementHydration(
-                                        750, prefs.hydrationUnit),
-                                  ),
-                                ]
-                              : [
-                                  ActionChip(
-                                    avatar:
-                                        const Icon(Icons.add_rounded, size: 16),
-                                    label: const Text('8 fl oz'),
-                                    onPressed: () => _incrementHydration(
-                                      UnitConverter.flOzToMl(8),
-                                      prefs.hydrationUnit,
-                                    ),
-                                  ),
-                                  ActionChip(
-                                    avatar:
-                                        const Icon(Icons.add_rounded, size: 16),
-                                    label: const Text('16 fl oz'),
-                                    onPressed: () => _incrementHydration(
-                                      UnitConverter.flOzToMl(16),
-                                      prefs.hydrationUnit,
-                                    ),
-                                  ),
-                                ],
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 14),
-
-                  const SectionHeader(
-                    title: 'Food & movement',
-                    subtitle:
-                        'Approximate personal estimates · Not medical advice',
-                  ),
-
-                  // Food & Snacks section
-                  ExpressiveSurface(
-                    padding: const EdgeInsets.all(18),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            const ExpressiveIconBadge(
-                              icon: Icons.restaurant_rounded,
-                            ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    'Food & snacks',
-                                    style: theme.textTheme.titleMedium,
-                                  ),
-                                  Text(
-                                    _foodLogs.isEmpty
-                                        ? 'Optional · Pick from your offline food DB'
-                                        : '${_foodLogs.length} ${_foodLogs.length == 1 ? 'item' : 'items'} · ~$totalFoodKcal kcal',
-                                    style: AppTypography.tabular(
-                                      theme.textTheme.bodySmall?.copyWith(
-                                        color: _foodLogs.isNotEmpty
-                                            ? scheme.primary
-                                            : scheme.onSurfaceVariant,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            FilledButton.tonalIcon(
-                              onPressed: () => _addOrEditFoodLog(),
-                              icon: const Icon(Icons.add_rounded, size: 18),
-                              label: const Text('Add'),
-                            ),
-                          ],
-                        ),
-                        if (_foodLogs.isNotEmpty) ...[
-                          const SizedBox(height: 12),
-                          for (var i = 0; i < _foodLogs.length; i++) ...[
-                            _FoodLogTile(
-                              item: _foodLogs[i],
-                              onEdit: () => _addOrEditFoodLog(
-                                existing: _foodLogs[i],
-                                index: i,
-                              ),
-                              onRemove: () => setState(() {
-                                _hasUnsavedChanges = true;
-                                _foodLogs.removeAt(i);
-                              }),
-                            ),
-                            if (i < _foodLogs.length - 1)
-                              const SizedBox(height: 8),
+                              if (i < _activities.length - 1)
+                                const SizedBox(height: 8),
+                            ],
                           ],
                         ],
-                      ],
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 12),
+                  ],
 
-                  // Physical Activity section
-                  ExpressiveSurface(
-                    padding: const EdgeInsets.all(18),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            const ExpressiveIconBadge(
-                              icon: Icons.directions_walk_rounded,
-                            ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    'Physical activity',
-                                    style: theme.textTheme.titleMedium,
-                                  ),
-                                  Text(
-                                    _activities.isEmpty
-                                        ? 'Optional · Walks, workouts, or movement'
-                                        : '${UnitConverter.formatActivityDuration(totalActivityMins)} · ~$totalBurnKcal kcal burn',
-                                    style: AppTypography.tabular(
-                                      theme.textTheme.bodySmall?.copyWith(
-                                        color: _activities.isNotEmpty
-                                            ? scheme.primary
-                                            : scheme.onSurfaceVariant,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            FilledButton.tonalIcon(
-                              onPressed: () => _addOrEditActivity(),
-                              icon: const Icon(Icons.add_rounded, size: 18),
-                              label: const Text('Add'),
-                            ),
-                          ],
-                        ),
-                        if (_activities.isNotEmpty) ...[
-                          const SizedBox(height: 12),
-                          for (var i = 0; i < _activities.length; i++) ...[
-                            _ActivityTile(
-                              item: _activities[i],
-                              onEdit: () => _addOrEditActivity(
-                                existing: _activities[i],
-                                index: i,
-                              ),
-                              onRemove: () => setState(() {
-                                _hasUnsavedChanges = true;
-                                _activities.removeAt(i);
-                              }),
-                            ),
-                            if (i < _activities.length - 1)
-                              const SizedBox(height: 8),
-                          ],
-                        ],
-                      ],
-                    ),
-                  ),
-                  if (_foodLogs.isNotEmpty || _activities.isNotEmpty) ...[
+                  if ((showFood || showActivity) &&
+                      (_foodLogs.isNotEmpty || _activities.isNotEmpty)) ...[
                     const SizedBox(height: 12),
                     DailyEnergyEstimateCard(
                       intakeKcal: totalFoodKcal,
@@ -996,302 +1076,307 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                     ),
                   ],
 
-                  const SectionHeader(
-                    title: 'Habits, body & notes',
-                  ),
+                  if (showMore) ...[
+                    const SectionHeader(
+                      title: 'Habits, body & notes',
+                    ),
 
-                  // Daily Habits section
-                  ExpressiveSurface(
-                    padding: const EdgeInsets.all(18),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            const ExpressiveIconBadge(
-                              icon: Icons.task_alt_rounded,
-                            ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    'Daily habits',
-                                    style: theme.textTheme.titleMedium,
-                                  ),
-                                  Text(
-                                    _completedHabitIds.isEmpty
-                                        ? 'Tap any habit you completed today'
-                                        : '${_completedHabitIds.length} completed today',
-                                    style: theme.textTheme.bodySmall?.copyWith(
-                                      color: _completedHabitIds.isNotEmpty
-                                          ? scheme.primary
-                                          : scheme.onSurfaceVariant,
+                    // Daily Habits section
+                    ExpressiveSurface(
+                      padding: const EdgeInsets.all(18),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              const ExpressiveIconBadge(
+                                icon: Icons.task_alt_rounded,
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      'Daily habits',
+                                      style: theme.textTheme.titleMedium,
                                     ),
+                                    Text(
+                                      _completedHabitIds.isEmpty
+                                          ? 'Tap any habit you completed today'
+                                          : '${_completedHabitIds.length} completed today',
+                                      style:
+                                          theme.textTheme.bodySmall?.copyWith(
+                                        color: _completedHabitIds.isNotEmpty
+                                            ? scheme.primary
+                                            : scheme.onSurfaceVariant,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              TextButton.icon(
+                                onPressed: _promptNewHabit,
+                                icon: const Icon(Icons.add_rounded, size: 18),
+                                label: const Text('New'),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 12),
+                          habitsAsync.when(
+                            loading: () => const LinearProgressIndicator(),
+                            error: (e, _) => Text('Unable to load habits: $e'),
+                            data: (habits) {
+                              if (habits.isEmpty) {
+                                return Text(
+                                  'No active habits yet. Tap "New" to add one.',
+                                  style: theme.textTheme.bodySmall,
+                                );
+                              }
+                              return Wrap(
+                                spacing: 8,
+                                runSpacing: 8,
+                                children: [
+                                  for (final habit in habits)
+                                    FilterChip(
+                                      selected:
+                                          _completedHabitIds.contains(habit.id),
+                                      avatar: Icon(
+                                        habit.icon,
+                                        size: 18,
+                                        color: _completedHabitIds
+                                                .contains(habit.id)
+                                            ? scheme.onSecondaryContainer
+                                            : scheme.onSurfaceVariant,
+                                      ),
+                                      label: Text(habit.name),
+                                      onSelected: (selected) {
+                                        HapticFeedback.selectionClick();
+                                        setState(() {
+                                          _hasUnsavedChanges = true;
+                                          if (selected) {
+                                            _completedHabitIds.add(habit.id);
+                                          } else {
+                                            _completedHabitIds.remove(habit.id);
+                                          }
+                                        });
+                                      },
+                                    ),
+                                ],
+                              );
+                            },
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+
+                    // Body Measurements (Optional, neutral, collapsible)
+                    ExpressiveSurface(
+                      padding: const EdgeInsets.all(18),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          InkWell(
+                            onTap: () => setState(
+                              () => _showMeasurements = !_showMeasurements,
+                            ),
+                            borderRadius: BorderRadius.circular(12),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 2),
+                              child: Row(
+                                children: [
+                                  const ExpressiveIconBadge(
+                                    icon: Icons.straighten_rounded,
+                                  ),
+                                  const SizedBox(width: 12),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          'Body measurements',
+                                          style: theme.textTheme.titleMedium,
+                                        ),
+                                        Text(
+                                          'Optional · Weight & occasional height log',
+                                          style: theme.textTheme.bodySmall,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  Icon(
+                                    _showMeasurements
+                                        ? Icons.expand_less_rounded
+                                        : Icons.expand_more_rounded,
                                   ),
                                 ],
                               ),
                             ),
-                            TextButton.icon(
-                              onPressed: _promptNewHabit,
-                              icon: const Icon(Icons.add_rounded, size: 18),
-                              label: const Text('New'),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 12),
-                        habitsAsync.when(
-                          loading: () => const LinearProgressIndicator(),
-                          error: (e, _) => Text('Unable to load habits: $e'),
-                          data: (habits) {
-                            if (habits.isEmpty) {
-                              return Text(
-                                'No active habits yet. Tap "New" to add one.',
-                                style: theme.textTheme.bodySmall,
-                              );
-                            }
-                            return Wrap(
-                              spacing: 8,
-                              runSpacing: 8,
-                              children: [
-                                for (final habit in habits)
-                                  FilterChip(
-                                    selected:
-                                        _completedHabitIds.contains(habit.id),
-                                    avatar: Icon(
-                                      habit.icon,
-                                      size: 18,
-                                      color:
-                                          _completedHabitIds.contains(habit.id)
-                                              ? scheme.onSecondaryContainer
-                                              : scheme.onSurfaceVariant,
-                                    ),
-                                    label: Text(habit.name),
-                                    onSelected: (selected) {
-                                      setState(() {
-                                        _hasUnsavedChanges = true;
-                                        if (selected) {
-                                          _completedHabitIds.add(habit.id);
-                                        } else {
-                                          _completedHabitIds.remove(habit.id);
-                                        }
-                                      });
-                                    },
-                                  ),
-                              ],
-                            );
-                          },
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 14),
-
-                  // Body Measurements (Optional, neutral, collapsible)
-                  ExpressiveSurface(
-                    padding: const EdgeInsets.all(18),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        InkWell(
-                          onTap: () => setState(
-                            () => _showMeasurements = !_showMeasurements,
                           ),
-                          borderRadius: BorderRadius.circular(12),
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 2),
-                            child: Row(
-                              children: [
-                                const ExpressiveIconBadge(
-                                  icon: Icons.straighten_rounded,
-                                ),
-                                const SizedBox(width: 12),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        'Body measurements',
-                                        style: theme.textTheme.titleMedium,
-                                      ),
-                                      Text(
-                                        'Optional · Weight & occasional height log',
-                                        style: theme.textTheme.bodySmall,
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                Icon(
-                                  _showMeasurements
-                                      ? Icons.expand_less_rounded
-                                      : Icons.expand_more_rounded,
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                        AnimatedCrossFade(
-                          duration: const Duration(milliseconds: 220),
-                          crossFadeState: _showMeasurements
-                              ? CrossFadeState.showSecond
-                              : CrossFadeState.showFirst,
-                          firstChild: const SizedBox.shrink(),
-                          secondChild: Padding(
-                            padding: const EdgeInsets.only(top: 16),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                TextFormField(
-                                  controller: _weightController,
-                                  keyboardType:
-                                      const TextInputType.numberWithOptions(
-                                    decimal: true,
-                                  ),
-                                  decoration: InputDecoration(
-                                    labelText:
-                                        'Weight (${prefs.weightUnit.symbol}, optional)',
-                                    suffixText: prefs.weightUnit.symbol,
-                                  ),
-                                  validator: (v) =>
-                                      DaylogValidators.validateWeightInput(
-                                    v,
-                                    prefs.weightUnit,
-                                  ),
-                                ),
-                                const SizedBox(height: 14),
-                                if (prefs.heightUnit == HeightUnit.cm)
+                          AnimatedCrossFade(
+                            duration: const Duration(milliseconds: 220),
+                            crossFadeState: _showMeasurements
+                                ? CrossFadeState.showSecond
+                                : CrossFadeState.showFirst,
+                            firstChild: const SizedBox.shrink(),
+                            secondChild: Padding(
+                              padding: const EdgeInsets.only(top: 16),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
                                   TextFormField(
-                                    controller: _heightCmController,
+                                    controller: _weightController,
                                     keyboardType:
                                         const TextInputType.numberWithOptions(
                                       decimal: true,
                                     ),
                                     decoration: InputDecoration(
-                                      labelText: 'Height (cm, optional)',
-                                      suffixText: 'cm',
-                                      helperText: _latestHeightHelper(
-                                        latestHeightAsync.valueOrNull,
-                                        prefs.heightUnit,
-                                      ),
+                                      labelText:
+                                          'Weight (${prefs.weightUnit.symbol}, optional)',
+                                      suffixText: prefs.weightUnit.symbol,
                                     ),
-                                    validator:
-                                        DaylogValidators.validateHeightCmInput,
-                                  )
-                                else ...[
-                                  Row(
-                                    children: [
-                                      Expanded(
-                                        child: TextFormField(
-                                          controller: _heightFeetController,
-                                          keyboardType: TextInputType.number,
-                                          inputFormatters: [
-                                            FilteringTextInputFormatter
-                                                .digitsOnly,
-                                          ],
-                                          decoration: const InputDecoration(
-                                            labelText: 'Height (ft)',
-                                            suffixText: 'ft',
-                                          ),
-                                          validator: (v) => DaylogValidators
-                                              .validateHeightFeetInchesInput(
-                                            v,
-                                            _heightInchesController.text,
-                                          ),
-                                        ),
-                                      ),
-                                      const SizedBox(width: 10),
-                                      Expanded(
-                                        child: TextFormField(
-                                          controller: _heightInchesController,
-                                          keyboardType: const TextInputType
-                                              .numberWithOptions(decimal: true),
-                                          decoration: const InputDecoration(
-                                            labelText: 'Inches',
-                                            suffixText: 'in',
-                                          ),
-                                          validator: (v) => DaylogValidators
-                                              .validateHeightFeetInchesInput(
-                                            _heightFeetController.text,
-                                            v,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
+                                    validator: (v) =>
+                                        DaylogValidators.validateWeightInput(
+                                      v,
+                                      prefs.weightUnit,
+                                    ),
                                   ),
-                                  if (_latestHeightHelper(
-                                        latestHeightAsync.valueOrNull,
-                                        prefs.heightUnit,
-                                      ) !=
-                                      null)
-                                    Padding(
-                                      padding: const EdgeInsets.only(
-                                        top: 6,
-                                        left: 12,
+                                  const SizedBox(height: 14),
+                                  if (prefs.heightUnit == HeightUnit.cm)
+                                    TextFormField(
+                                      controller: _heightCmController,
+                                      keyboardType:
+                                          const TextInputType.numberWithOptions(
+                                        decimal: true,
                                       ),
-                                      child: Text(
-                                        _latestHeightHelper(
+                                      decoration: InputDecoration(
+                                        labelText: 'Height (cm, optional)',
+                                        suffixText: 'cm',
+                                        helperText: _latestHeightHelper(
                                           latestHeightAsync.valueOrNull,
                                           prefs.heightUnit,
-                                        )!,
-                                        style: theme.textTheme.bodySmall,
+                                        ),
                                       ),
+                                      validator: DaylogValidators
+                                          .validateHeightCmInput,
+                                    )
+                                  else ...[
+                                    Row(
+                                      children: [
+                                        Expanded(
+                                          child: TextFormField(
+                                            controller: _heightFeetController,
+                                            keyboardType: TextInputType.number,
+                                            inputFormatters: [
+                                              FilteringTextInputFormatter
+                                                  .digitsOnly,
+                                            ],
+                                            decoration: const InputDecoration(
+                                              labelText: 'Height (ft)',
+                                              suffixText: 'ft',
+                                            ),
+                                            validator: (v) => DaylogValidators
+                                                .validateHeightFeetInchesInput(
+                                              v,
+                                              _heightInchesController.text,
+                                            ),
+                                          ),
+                                        ),
+                                        const SizedBox(width: 10),
+                                        Expanded(
+                                          child: TextFormField(
+                                            controller: _heightInchesController,
+                                            keyboardType: const TextInputType
+                                                .numberWithOptions(
+                                                decimal: true),
+                                            decoration: const InputDecoration(
+                                              labelText: 'Inches',
+                                              suffixText: 'in',
+                                            ),
+                                            validator: (v) => DaylogValidators
+                                                .validateHeightFeetInchesInput(
+                                              _heightFeetController.text,
+                                              v,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
                                     ),
-                                ],
-                              ],
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 14),
-
-                  // Personal notes
-                  ExpressiveSurface(
-                    padding: const EdgeInsets.all(18),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            const ExpressiveIconBadge(
-                              icon: Icons.notes_rounded,
-                            ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    'Personal notes',
-                                    style: theme.textTheme.titleMedium,
-                                  ),
-                                  Text(
-                                    'Optional · Free-form thoughts or context',
-                                    style: theme.textTheme.bodySmall,
-                                  ),
+                                    if (_latestHeightHelper(
+                                          latestHeightAsync.valueOrNull,
+                                          prefs.heightUnit,
+                                        ) !=
+                                        null)
+                                      Padding(
+                                        padding: const EdgeInsets.only(
+                                          top: 6,
+                                          left: 12,
+                                        ),
+                                        child: Text(
+                                          _latestHeightHelper(
+                                            latestHeightAsync.valueOrNull,
+                                            prefs.heightUnit,
+                                          )!,
+                                          style: theme.textTheme.bodySmall,
+                                        ),
+                                      ),
+                                  ],
                                 ],
                               ),
                             ),
-                          ],
-                        ),
-                        const SizedBox(height: 14),
-                        TextFormField(
-                          controller: _notesController,
-                          maxLines: 5,
-                          minLines: 3,
-                          textCapitalization: TextCapitalization.sentences,
-                          decoration: const InputDecoration(
-                            hintText:
-                                'Reflections, energy, meals, context, or anything you want to remember...',
                           ),
-                          validator: DaylogValidators.validateNotes,
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
+                    const SizedBox(height: 14),
+
+                    // Personal notes
+                    ExpressiveSurface(
+                      padding: const EdgeInsets.all(18),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              const ExpressiveIconBadge(
+                                icon: Icons.notes_rounded,
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      'Personal notes',
+                                      style: theme.textTheme.titleMedium,
+                                    ),
+                                    Text(
+                                      'Optional · Free-form thoughts or context',
+                                      style: theme.textTheme.bodySmall,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 14),
+                          TextFormField(
+                            controller: _notesController,
+                            maxLines: 5,
+                            minLines: 3,
+                            textCapitalization: TextCapitalization.sentences,
+                            decoration: const InputDecoration(
+                              hintText:
+                                  'Reflections, energy, meals, context, or anything you want to remember...',
+                            ),
+                            validator: DaylogValidators.validateNotes,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),
@@ -1360,34 +1445,34 @@ class _MoodButton extends StatelessWidget {
     final scheme = theme.colorScheme;
     final accent = level.accentColor(scheme);
 
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 180),
-      curve: Curves.easeOutCubic,
-      decoration: BoxDecoration(
-        color: selected
-            ? accent.withValues(alpha: 0.18)
-            : scheme.surfaceContainerHigh,
-        borderRadius: BorderRadius.circular(AppShapes.chipRadius),
-        border: selected ? Border.all(color: accent, width: 1.5) : null,
-      ),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(AppShapes.chipRadius),
+    return ExpressiveTapScale(
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 220),
+        curve: Curves.easeOutBack,
+        decoration: BoxDecoration(
+          color: selected
+              ? accent.withValues(alpha: 0.2)
+              : scheme.surfaceContainerHigh,
+          borderRadius: BorderRadius.circular(18),
+          border: selected ? Border.all(color: accent, width: 1.8) : null,
+        ),
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
+          padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 4),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(
                 level.icon,
-                size: 24,
+                size: 25,
                 color: selected ? accent : scheme.onSurfaceVariant,
               ),
-              const SizedBox(height: 4),
+              const SizedBox(height: 5),
               Text(
                 level.label,
                 style: theme.textTheme.labelSmall?.copyWith(
                   color: selected ? accent : scheme.onSurfaceVariant,
+                  fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
                 ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,

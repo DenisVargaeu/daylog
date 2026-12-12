@@ -5,9 +5,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/router/app_router.dart';
 import '../core/theme/app_theme.dart';
 import '../features/settings/data/preferences_repository.dart';
+import '../shared/widgets/expressive_loading_screen.dart';
 
 /// Root widget wiring Material 3 Expressive themes, Android Monet dynamic color,
-/// and GoRouter navigation.
+/// GoRouter navigation, and the expressive startup loading screen.
 class DaylogApp extends ConsumerWidget {
   const DaylogApp({super.key});
 
@@ -34,6 +35,9 @@ class DaylogApp extends ConsumerWidget {
           darkTheme: darkTheme,
           themeMode: prefs.themeMode,
           routerConfig: router,
+          builder: (context, child) => DaylogLaunchOverlay(
+            child: child ?? const SizedBox.shrink(),
+          ),
         );
       },
     );

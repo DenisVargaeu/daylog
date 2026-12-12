@@ -395,6 +395,52 @@ class JournalRepository {
     }
   }
 
+  /// Quickly appends a food/snack log to [dateKey], creating the entry if needed.
+  Future<void> addFoodLog(String dateKey, FoodLogItem item) async {
+    final existing = await getRecordByDateKey(dateKey);
+    final now = DateTime.now();
+    if (existing != null) {
+      await saveRecord(
+        existing.copyWith(
+          foodLogs: [...existing.foodLogs, item],
+          updatedAt: now,
+        ),
+      );
+    } else {
+      await saveRecord(
+        DailyRecord(
+          dateKey: dateKey,
+          foodLogs: [item],
+          createdAt: now,
+          updatedAt: now,
+        ),
+      );
+    }
+  }
+
+  /// Quickly appends a physical activity to [dateKey], creating the entry if needed.
+  Future<void> addActivity(String dateKey, ActivityItem item) async {
+    final existing = await getRecordByDateKey(dateKey);
+    final now = DateTime.now();
+    if (existing != null) {
+      await saveRecord(
+        existing.copyWith(
+          activities: [...existing.activities, item],
+          updatedAt: now,
+        ),
+      );
+    } else {
+      await saveRecord(
+        DailyRecord(
+          dateKey: dateKey,
+          activities: [item],
+          createdAt: now,
+          updatedAt: now,
+        ),
+      );
+    }
+  }
+
   /// Deletes an entry (and cascaded activities / habit logs) by canonical date key.
   Future<void> deleteRecordByDateKey(String dateKey) async {
     await (_db.delete(_db.dailyEntries)
