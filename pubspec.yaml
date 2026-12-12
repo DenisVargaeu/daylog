@@ -1,7 +1,7 @@
 name: daylog
 description: "Daylog — Personal offline-first daily health and lifestyle journal."
 publish_to: 'none'
-version: 1.7.0+10
+version: 1.8.0+11
 
 environment:
   sdk: ^3.5.4
@@ -31,6 +31,10 @@ dependencies:
   # Formatting & Utilities
   intl: ^0.20.3
   collection: ^1.18.0
+
+  # Security (Offline PIN hashing & BiometricPrompt)
+  crypto: ^3.0.6
+  local_auth: ^2.3.0
 
   # Export / Import & Backup
   file_picker: ^8.1.4

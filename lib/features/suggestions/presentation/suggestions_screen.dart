@@ -95,6 +95,9 @@ class _SuggestionsScreenState extends ConsumerState<SuggestionsScreen> {
   Widget build(BuildContext context) {
     final todayAsync = ref.watch(todayRecordProvider);
     final prefs = ref.watch(userPreferencesProvider);
+    final latestWeight = ref.watch(latestWeightProvider);
+    final effectiveWeightKg =
+        prefs.useWeightForEstimates ? latestWeight?.weightKg : null;
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
@@ -135,6 +138,7 @@ class _SuggestionsScreenState extends ConsumerState<SuggestionsScreen> {
             mode: prefs.suggestionMode,
             extraMarginKcal: prefs.extraActivityMarginKcal,
             intensityFilter: _effortFilter,
+            userWeightKg: effectiveWeightKg,
           );
 
           if (plan.isDisabled) {
@@ -158,6 +162,7 @@ class _SuggestionsScreenState extends ConsumerState<SuggestionsScreen> {
               // Live energy & balance hero card
               _SuggestionHeroCard(
                 plan: plan,
+                weightUnit: prefs.weightUnit,
                 onTapMode: () => _openModeSheet(prefs),
                 onQuickAddFood: () => _logFoodToday(todayKey),
               ),
@@ -329,11 +334,13 @@ class _SuggestionsScreenState extends ConsumerState<SuggestionsScreen> {
 class _SuggestionHeroCard extends StatelessWidget {
   const _SuggestionHeroCard({
     required this.plan,
+    required this.weightUnit,
     required this.onTapMode,
     required this.onQuickAddFood,
   });
 
   final ActivitySuggestionPlan plan;
+  final WeightUnit weightUnit;
   final VoidCallback onTapMode;
   final VoidCallback onQuickAddFood;
 
@@ -449,6 +456,21 @@ class _SuggestionHeroCard extends StatelessWidget {
                           .tf('ideas_based_on_food', {'kcal': plan.intakeKcal}),
                   style: theme.textTheme.bodySmall,
                 ),
+                if (plan.appliedWeightKg != null) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    l10n.tf('weight_adjusted_badge', {
+                      'weight': UnitConverter.formatWeight(
+                        plan.appliedWeightKg!,
+                        weightUnit,
+                      ),
+                    }),
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: activityTone.accent,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
               ],
             ),
           if (plan.hasFoodLogged) ...[

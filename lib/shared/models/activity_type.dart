@@ -27,17 +27,35 @@ enum ActivityType {
   final String label;
   final IconData icon;
 
-  /// Rough reference estimate (kcal/min) at moderate effort.
+  /// Reference body weight (kg) that [approxKcalPerMinute] is calibrated for.
+  static const double referenceWeightKg = 70.0;
+
+  /// Rough reference estimate (kcal/min) at moderate effort for a 70 kg person.
   final double approxKcalPerMinute;
+
+  /// Computes a rough kcal/min rate, optionally scaled by the user's logged
+  /// body weight (standard MET linear mass scaling, clamped to 25–250 kg).
+  double kcalPerMinute({
+    ActivityIntensity? intensity,
+    double? weightKg,
+  }) {
+    final multiplier = intensity?.calorieMultiplier ?? 1.0;
+    final weightScale = weightKg != null
+        ? weightKg.clamp(25.0, 250.0) / referenceWeightKg
+        : 1.0;
+    return approxKcalPerMinute * multiplier * weightScale;
+  }
 
   /// Computes a rough approximate energy burn estimate for [durationMinutes].
   int estimateCalories(
     int durationMinutes, {
     ActivityIntensity? intensity,
+    double? weightKg,
   }) {
     if (durationMinutes <= 0) return 0;
-    final multiplier = intensity?.calorieMultiplier ?? 1.0;
-    return (approxKcalPerMinute * multiplier * durationMinutes).round();
+    return (kcalPerMinute(intensity: intensity, weightKg: weightKg) *
+            durationMinutes)
+        .round();
   }
 
   static ActivityType fromKey(String key) {

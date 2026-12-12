@@ -85,6 +85,7 @@ class UserPreferences {
     this.hydrationUnit = HydrationUnit.ml,
     this.suggestionMode = ActivitySuggestionMode.balance,
     this.extraActivityMarginKcal = 200,
+    this.useWeightForEstimates = true,
     this.hasCompletedSetup = false,
   });
 
@@ -96,6 +97,7 @@ class UserPreferences {
   final HydrationUnit hydrationUnit;
   final ActivitySuggestionMode suggestionMode;
   final int extraActivityMarginKcal;
+  final bool useWeightForEstimates;
   final bool hasCompletedSetup;
 
   UserPreferences copyWith({
@@ -107,6 +109,7 @@ class UserPreferences {
     HydrationUnit? hydrationUnit,
     ActivitySuggestionMode? suggestionMode,
     int? extraActivityMarginKcal,
+    bool? useWeightForEstimates,
     bool? hasCompletedSetup,
   }) {
     return UserPreferences(
@@ -119,6 +122,8 @@ class UserPreferences {
       suggestionMode: suggestionMode ?? this.suggestionMode,
       extraActivityMarginKcal:
           extraActivityMarginKcal ?? this.extraActivityMarginKcal,
+      useWeightForEstimates:
+          useWeightForEstimates ?? this.useWeightForEstimates,
       hasCompletedSetup: hasCompletedSetup ?? this.hasCompletedSetup,
     );
   }
@@ -135,6 +140,7 @@ class UserPreferences {
             hydrationUnit == other.hydrationUnit &&
             suggestionMode == other.suggestionMode &&
             extraActivityMarginKcal == other.extraActivityMarginKcal &&
+            useWeightForEstimates == other.useWeightForEstimates &&
             hasCompletedSetup == other.hasCompletedSetup;
   }
 
@@ -148,6 +154,7 @@ class UserPreferences {
         hydrationUnit,
         suggestionMode,
         extraActivityMarginKcal,
+        useWeightForEstimates,
         hasCompletedSetup,
       );
 }

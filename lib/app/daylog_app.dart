@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 import '../core/l10n/app_localizations.dart';
 import '../core/router/app_router.dart';
 import '../core/theme/app_theme.dart';
+import '../features/security/presentation/app_lock_screen.dart';
 import '../features/settings/data/preferences_repository.dart';
 import '../shared/widgets/expressive_loading_screen.dart';
 
@@ -49,7 +50,9 @@ class DaylogApp extends ConsumerWidget {
           themeMode: prefs.themeMode,
           routerConfig: router,
           builder: (context, child) => DaylogLaunchOverlay(
-            child: child ?? const SizedBox.shrink(),
+            child: AppLockGate(
+              child: child ?? const SizedBox.shrink(),
+            ),
           ),
         );
       },

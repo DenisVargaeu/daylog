@@ -438,6 +438,38 @@ const Map<String, String> translationsEn = {
   'about_privacy_sub': 'No accounts, no cloud sync, zero tracking',
   'about_licenses': 'Open-source licenses',
 
+  // Weight-adjusted MET & App Lock (v1.8.0)
+  'weight_adjusted_badge': 'Adjusted for latest logged weight ({weight})',
+  'settings_weight_estimates': 'Weight-adjusted burn estimates',
+  'settings_weight_estimates_sub':
+      'Scale rough MET activity estimates using your latest logged weight',
+  'settings_section_security': 'Security',
+  'settings_section_security_sub':
+      'Protect your local journal with PIN or biometrics',
+  'settings_app_lock': 'App lock (PIN)',
+  'settings_app_lock_sub': 'Require a 4-digit PIN when opening Daylog',
+  'settings_biometric_lock': 'Unlock with biometrics',
+  'settings_biometric_lock_sub':
+      'Use fingerprint or face unlock alongside your PIN',
+  'settings_biometric_unavailable':
+      'No biometric sensor or enrolled biometrics found on this device',
+  'settings_change_pin': 'Change PIN',
+  'settings_change_pin_sub': 'Update your 4-digit unlock PIN',
+  'lock_screen_title': 'Daylog is locked',
+  'lock_enter_pin': 'Enter your 4-digit PIN',
+  'lock_wrong_pin': 'Incorrect PIN. Try again.',
+  'lock_use_biometrics': 'Unlock with biometrics',
+  'lock_biometric_reason': 'Unlock your private Daylog journal',
+  'lock_create_pin_title': 'Set a 4-digit PIN',
+  'lock_create_pin_sub': 'Choose a 4-digit PIN stored locally as a salted hash',
+  'lock_confirm_pin_title': 'Confirm your PIN',
+  'lock_confirm_pin_sub': 'Enter the same 4-digit PIN again',
+  'lock_verify_current_pin': 'Verify current PIN',
+  'lock_pin_mismatch': 'PINs did not match. Start again.',
+  'lock_enabled_msg': 'App lock enabled',
+  'lock_disabled_msg': 'App lock disabled',
+  'lock_pin_changed_msg': 'PIN updated',
+
   // Plural helpers
   'entry_one': '{n} entry',
   'entry_many': '{n} entries',

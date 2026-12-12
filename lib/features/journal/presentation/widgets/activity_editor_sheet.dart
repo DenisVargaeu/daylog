@@ -1,18 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/app_shapes.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/theme/section_colors.dart';
+import '../../../../core/utils/unit_converter.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../shared/models/activity_type.dart';
 import '../../../../shared/models/daily_record.dart';
 import '../../../../shared/widgets/estimate_disclaimer_banner.dart';
+import '../../../settings/data/preferences_repository.dart';
+import '../../data/journal_repository.dart';
 
 /// Modal bottom sheet for adding or editing a physical activity session,
-/// including an automatic rough calorie burn estimate (with optional override).
-class ActivityEditorSheet extends StatefulWidget {
+/// including an automatic rough calorie burn estimate (optionally scaled by
+/// the user's latest logged body weight).
+class ActivityEditorSheet extends ConsumerStatefulWidget {
   const ActivityEditorSheet({super.key, this.initial});
 
   final ActivityItem? initial;
@@ -30,10 +35,11 @@ class ActivityEditorSheet extends StatefulWidget {
   }
 
   @override
-  State<ActivityEditorSheet> createState() => _ActivityEditorSheetState();
+  ConsumerState<ActivityEditorSheet> createState() =>
+      _ActivityEditorSheetState();
 }
 
-class _ActivityEditorSheetState extends State<ActivityEditorSheet> {
+class _ActivityEditorSheetState extends ConsumerState<ActivityEditorSheet> {
   final _formKey = GlobalKey<FormState>();
   late ActivityType _type;
   late TextEditingController _durationController;
@@ -63,9 +69,19 @@ class _ActivityEditorSheetState extends State<ActivityEditorSheet> {
     super.dispose();
   }
 
-  int get _autoEstimatedCalories {
+  double? get _effectiveWeightKg {
+    final prefs = ref.read(userPreferencesProvider);
+    if (!prefs.useWeightForEstimates) return null;
+    return ref.read(latestWeightProvider)?.weightKg;
+  }
+
+  int _computeAutoEstimatedCalories(double? weightKg) {
     final duration = int.tryParse(_durationController.text.trim()) ?? 0;
-    return _type.estimateCalories(duration, intensity: _intensity);
+    return _type.estimateCalories(
+      duration,
+      intensity: _intensity,
+      weightKg: weightKg,
+    );
   }
 
   void _submit() {
@@ -73,7 +89,11 @@ class _ActivityEditorSheetState extends State<ActivityEditorSheet> {
     final duration = int.parse(_durationController.text.trim());
     final customCalRaw = _caloriesController.text.trim();
     final estimatedCalories = customCalRaw.isEmpty
-        ? _type.estimateCalories(duration, intensity: _intensity)
+        ? _type.estimateCalories(
+            duration,
+            intensity: _intensity,
+            weightKg: _effectiveWeightKg,
+          )
         : int.parse(customCalRaw);
     final note = _noteController.text.trim();
     Navigator.of(context).pop(
@@ -93,9 +113,13 @@ class _ActivityEditorSheetState extends State<ActivityEditorSheet> {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final l10n = context.l10n;
+    final prefs = ref.watch(userPreferencesProvider);
+    final latestWeight = ref.watch(latestWeightProvider);
+    final effectiveWeightKg =
+        prefs.useWeightForEstimates ? latestWeight?.weightKg : null;
     final activityTone = SectionColors.activity(theme.brightness);
     final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
-    final autoEstimate = _autoEstimatedCalories;
+    final autoEstimate = _computeAutoEstimatedCalories(effectiveWeightKg);
 
     return Padding(
       padding: EdgeInsets.fromLTRB(20, 4, 20, 20 + bottomInset),
@@ -206,13 +230,31 @@ class _ActivityEditorSheetState extends State<ActivityEditorSheet> {
                         ),
                         const SizedBox(width: 8),
                         Expanded(
-                          child: Text(
-                            '${l10n.t('energy_burned')}: ~$autoEstimate kcal',
-                            style: AppTypography.tabular(
-                              theme.textTheme.titleSmall?.copyWith(
-                                color: activityTone.onContainer,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                '${l10n.t('energy_burned')}: ~$autoEstimate kcal',
+                                style: AppTypography.tabular(
+                                  theme.textTheme.titleSmall?.copyWith(
+                                    color: activityTone.onContainer,
+                                  ),
+                                ),
                               ),
-                            ),
+                              if (effectiveWeightKg != null)
+                                Text(
+                                  l10n.tf('weight_adjusted_badge', {
+                                    'weight': UnitConverter.formatWeight(
+                                      effectiveWeightKg,
+                                      prefs.weightUnit,
+                                    ),
+                                  }),
+                                  style: theme.textTheme.labelSmall?.copyWith(
+                                    color: activityTone.onContainer
+                                        .withValues(alpha: 0.8),
+                                  ),
+                                ),
+                            ],
                           ),
                         ),
                       ],

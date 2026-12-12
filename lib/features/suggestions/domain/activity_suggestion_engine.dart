@@ -49,6 +49,7 @@ class ActivitySuggestionPlan {
     required this.remainingKcal,
     required this.progress,
     required this.suggestions,
+    this.appliedWeightKg,
   });
 
   final ActivitySuggestionMode mode;
@@ -59,6 +60,10 @@ class ActivitySuggestionPlan {
   final int remainingKcal;
   final double progress;
   final List<ActivitySuggestion> suggestions;
+
+  /// When non-null, movement burn rates and durations were scaled using this
+  /// logged body weight (kg) rather than the default 70 kg reference.
+  final double? appliedWeightKg;
 
   bool get isDisabled => mode == ActivitySuggestionMode.off;
   bool get hasFoodLogged => intakeKcal > 0;
@@ -123,10 +128,12 @@ abstract final class ActivitySuggestionEngine {
     required ActivitySuggestionMode mode,
     required int extraMarginKcal,
     ActivityIntensity? intensityFilter,
+    double? userWeightKg,
   }) {
     final intake = todayRecord?.totalFoodCalories ?? 0;
     final burned = todayRecord?.totalActivityCalories ?? 0;
     final safeMargin = extraMarginKcal.clamp(100, 300);
+    final effectiveWeight = userWeightKg?.clamp(25.0, 250.0);
 
     if (mode == ActivitySuggestionMode.off || intake <= 0) {
       return ActivitySuggestionPlan(
@@ -138,6 +145,7 @@ abstract final class ActivitySuggestionEngine {
         remainingKcal: 0,
         progress: 0,
         suggestions: const [],
+        appliedWeightKg: effectiveWeight,
       );
     }
 
@@ -157,14 +165,17 @@ abstract final class ActivitySuggestionEngine {
         remainingKcal: 0,
         progress: 1.0,
         suggestions: const [],
+        appliedWeightKg: effectiveWeight,
       );
     }
 
     final suggestions = <ActivitySuggestion>[];
     for (final entry in _catalog) {
       final intensity = intensityFilter ?? entry.defaultIntensity;
-      final kcalPerMin =
-          entry.type.approxKcalPerMinute * intensity.calorieMultiplier;
+      final kcalPerMin = entry.type.kcalPerMinute(
+        intensity: intensity,
+        weightKg: effectiveWeight,
+      );
       if (kcalPerMin <= 0) continue;
 
       final exactMinutes = remaining / kcalPerMin;
@@ -173,6 +184,7 @@ abstract final class ActivitySuggestionEngine {
       final estBurn = entry.type.estimateCalories(
         roundedMinutes,
         intensity: intensity,
+        weightKg: effectiveWeight,
       );
 
       suggestions.add(
@@ -198,6 +210,7 @@ abstract final class ActivitySuggestionEngine {
       remainingKcal: remaining,
       progress: progress,
       suggestions: List.unmodifiable(suggestions),
+      appliedWeightKg: effectiveWeight,
     );
   }
 }

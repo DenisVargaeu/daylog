@@ -443,6 +443,38 @@ const Map<String, String> translationsSk = {
   'about_privacy_sub': 'Žiadne účty, žiadny cloud, nulové sledovanie',
   'about_licenses': 'Open-source licencie',
 
+  // Weight-adjusted MET & App Lock (v1.8.0)
+  'weight_adjusted_badge': 'Prispôsobené poslednej váhe ({weight})',
+  'settings_weight_estimates': 'Odhad spálenia podľa hmotnosti',
+  'settings_weight_estimates_sub':
+      'Spresniť orientačný MET výpočet pohybu podľa poslednej zapísanej váhy',
+  'settings_section_security': 'Zabezpečenie',
+  'settings_section_security_sub':
+      'Chráňte svoj lokálny denník PIN kódom alebo biometriou',
+  'settings_app_lock': 'Zamknutie aplikácie (PIN)',
+  'settings_app_lock_sub': 'Vyžadovať 4-miestny PIN pri otvorení Daylogu',
+  'settings_biometric_lock': 'Odomknutie biometriou',
+  'settings_biometric_lock_sub':
+      'Použiť odtlačok prsta alebo tvár spolu s PIN-om',
+  'settings_biometric_unavailable':
+      'Na tomto zariadení nie je dostupná alebo nastavená biometria',
+  'settings_change_pin': 'Zmeniť PIN',
+  'settings_change_pin_sub': 'Nastaviť nový 4-miestny PIN kód',
+  'lock_screen_title': 'Daylog je zamknutý',
+  'lock_enter_pin': 'Zadajte svoj 4-miestny PIN',
+  'lock_wrong_pin': 'Nesprávny PIN. Skúste to znova.',
+  'lock_use_biometrics': 'Odomknúť biometriou',
+  'lock_biometric_reason': 'Odomknite svoj súkromný denník Daylog',
+  'lock_create_pin_title': 'Nastavte 4-miestny PIN',
+  'lock_create_pin_sub': 'PIN sa ukladá len lokálne ako solený hash',
+  'lock_confirm_pin_title': 'Potvrďte svoj PIN',
+  'lock_confirm_pin_sub': 'Zadajte rovnaký 4-miestny PIN ešte raz',
+  'lock_verify_current_pin': 'Overiť aktuálny PIN',
+  'lock_pin_mismatch': 'PIN kódy sa nezhodujú. Skúste znova.',
+  'lock_enabled_msg': 'Zamknutie aplikácie zapnuté',
+  'lock_disabled_msg': 'Zamknutie aplikácie vypnuté',
+  'lock_pin_changed_msg': 'PIN kód bol zmenený',
+
   // Plural helpers
   'entry_one': '{n} záznam',
   'entry_many': '{n} záznamov',

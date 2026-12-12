@@ -446,6 +446,38 @@ const Map<String, String> translationsDe = {
   'about_privacy_sub': 'Kein Konto, keine Cloud, kein Tracking',
   'about_licenses': 'Open-Source-Lizenzen',
 
+  // Weight-adjusted MET & App Lock (v1.8.0)
+  'weight_adjusted_badge': 'Angepasst an letztes Gewicht ({weight})',
+  'settings_weight_estimates': 'Gewichtsbasierte Verbrauchsschätzung',
+  'settings_weight_estimates_sub':
+      'Grobe MET-Aktivitätswerte anhand deines zuletzt erfassten Gewichts skalieren',
+  'settings_section_security': 'Sicherheit',
+  'settings_section_security_sub':
+      'Schütze dein lokales Tagebuch mit PIN oder Biometrie',
+  'settings_app_lock': 'App-Sperre (PIN)',
+  'settings_app_lock_sub': '4-stellige PIN beim Öffnen von Daylog abfragen',
+  'settings_biometric_lock': 'Mit Biometrie entsperren',
+  'settings_biometric_lock_sub':
+      'Fingerabdruck oder Gesichtserkennung zusätzlich zur PIN nutzen',
+  'settings_biometric_unavailable':
+      'Auf diesem Gerät ist keine Biometrie verfügbar oder eingerichtet',
+  'settings_change_pin': 'PIN ändern',
+  'settings_change_pin_sub': 'Neue 4-stellige Entsperr-PIN festlegen',
+  'lock_screen_title': 'Daylog ist gesperrt',
+  'lock_enter_pin': '4-stellige PIN eingeben',
+  'lock_wrong_pin': 'Falsche PIN. Bitte erneut versuchen.',
+  'lock_use_biometrics': 'Mit Biometrie entsperren',
+  'lock_biometric_reason': 'Entsperre dein privates Daylog-Tagebuch',
+  'lock_create_pin_title': '4-stellige PIN festlegen',
+  'lock_create_pin_sub': 'Wird nur lokal als gesalzener Hash gespeichert',
+  'lock_confirm_pin_title': 'PIN bestätigen',
+  'lock_confirm_pin_sub': 'Dieselbe 4-stellige PIN erneut eingeben',
+  'lock_verify_current_pin': 'Aktuelle PIN prüfen',
+  'lock_pin_mismatch': 'PINs stimmen nicht überein. Bitte neu eingeben.',
+  'lock_enabled_msg': 'App-Sperre aktiviert',
+  'lock_disabled_msg': 'App-Sperre deaktiviert',
+  'lock_pin_changed_msg': 'PIN aktualisiert',
+
   // Plural helpers
   'entry_one': '{n} Eintrag',
   'entry_many': '{n} Einträge',

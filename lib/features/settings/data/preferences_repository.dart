@@ -18,6 +18,7 @@ class PreferencesRepository {
   static const _kHydrationUnit = 'daylog_hydration_unit';
   static const _kSuggestionMode = 'daylog_suggestion_mode';
   static const _kExtraActivityMargin = 'daylog_extra_activity_margin_kcal';
+  static const _kUseWeightForEstimates = 'daylog_use_weight_for_estimates';
   static const _kSetupCompleted = 'daylog_setup_completed';
 
   UserPreferences load() {
@@ -41,6 +42,7 @@ class PreferencesRepository {
       suggestionMode:
           ActivitySuggestionMode.fromName(_prefs.getString(_kSuggestionMode)),
       extraActivityMarginKcal: clampedMargin,
+      useWeightForEstimates: _prefs.getBool(_kUseWeightForEstimates) ?? true,
       hasCompletedSetup: _prefs.getBool(_kSetupCompleted) ?? false,
     );
   }
@@ -75,6 +77,10 @@ class PreferencesRepository {
 
   Future<void> setExtraActivityMarginKcal(int kcal) async {
     await _prefs.setInt(_kExtraActivityMargin, kcal.clamp(100, 300));
+  }
+
+  Future<void> setUseWeightForEstimates(bool value) async {
+    await _prefs.setBool(_kUseWeightForEstimates, value);
   }
 
   Future<void> setHasCompletedSetup(bool value) async {
@@ -133,6 +139,11 @@ class PreferencesNotifier extends StateNotifier<UserPreferences> {
     final safe = kcal.clamp(100, 300);
     state = state.copyWith(extraActivityMarginKcal: safe);
     await _repo.setExtraActivityMarginKcal(safe);
+  }
+
+  Future<void> setUseWeightForEstimates(bool enabled) async {
+    state = state.copyWith(useWeightForEstimates: enabled);
+    await _repo.setUseWeightForEstimates(enabled);
   }
 
   Future<void> setHasCompletedSetup(bool completed) async {

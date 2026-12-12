@@ -20,6 +20,8 @@ import '../../../shared/widgets/daylog_logo.dart';
 import '../../../shared/widgets/expressive_loading_screen.dart';
 import '../../../shared/widgets/expressive_section.dart';
 import '../../journal/data/journal_repository.dart';
+import '../../security/data/app_lock_service.dart';
+import '../../security/presentation/pin_setup_sheet.dart';
 import '../data/backup_service.dart';
 import '../data/preferences_repository.dart';
 import 'food_catalog_sheet.dart';
@@ -274,10 +276,47 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     }
   }
 
+  Future<void> _toggleAppLock(bool enable) async {
+    final l10n = context.l10n;
+    final lockNotifier = ref.read(appLockProvider.notifier);
+
+    if (enable) {
+      final newPin = await PinSetupSheet.showCreate(context);
+      if (newPin == null) return;
+      await lockNotifier.enableWithPin(newPin);
+      if (mounted) _showMessage(l10n.t('lock_enabled_msg'));
+    } else {
+      final verified = await PinSetupSheet.showVerify(
+        context,
+        verify: lockNotifier.verifyPin,
+      );
+      if (!verified) return;
+      await lockNotifier.disableLock();
+      if (mounted) _showMessage(l10n.t('lock_disabled_msg'));
+    }
+  }
+
+  Future<void> _changePin() async {
+    final l10n = context.l10n;
+    final lockNotifier = ref.read(appLockProvider.notifier);
+    final verified = await PinSetupSheet.showVerify(
+      context,
+      verify: lockNotifier.verifyPin,
+    );
+    if (!verified || !mounted) return;
+
+    final nextPin = await PinSetupSheet.showCreate(context);
+    if (nextPin == null) return;
+    await lockNotifier.changePin(nextPin);
+    if (mounted) _showMessage(l10n.t('lock_pin_changed_msg'));
+  }
+
   @override
   Widget build(BuildContext context) {
     final prefs = ref.watch(userPreferencesProvider);
     final prefsNotifier = ref.read(userPreferencesProvider.notifier);
+    final lockState = ref.watch(appLockProvider);
+    final biometricAvailableAsync = ref.watch(biometricAvailableProvider);
     final statsAsync = ref.watch(databaseStatsProvider);
     final versionInfo =
         ref.watch(appVersionProvider).valueOrNull ?? AppVersionInfo.fallback;
@@ -648,6 +687,64 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       ],
                     ),
                   ),
+                  SwitchListTile(
+                    secondary: ExpressiveIconBadge(
+                      icon: Icons.monitor_weight_outlined,
+                      backgroundColor:
+                          SectionColors.body(theme.brightness).container,
+                      foregroundColor:
+                          SectionColors.body(theme.brightness).onContainer,
+                    ),
+                    title: Text(l10n.t('settings_weight_estimates')),
+                    subtitle: Text(l10n.t('settings_weight_estimates_sub')),
+                    value: prefs.useWeightForEstimates,
+                    onChanged: prefsNotifier.setUseWeightForEstimates,
+                  ),
+                ],
+              ),
+              SectionHeader(
+                title: l10n.t('settings_section_security'),
+                subtitle: l10n.t('settings_section_security_sub'),
+              ),
+              ExpressiveGroup(
+                children: [
+                  SwitchListTile(
+                    secondary: const ExpressiveIconBadge(
+                      icon: Icons.lock_outline_rounded,
+                    ),
+                    title: Text(l10n.t('settings_app_lock')),
+                    subtitle: Text(l10n.t('settings_app_lock_sub')),
+                    value: lockState.isEnabled,
+                    onChanged: _toggleAppLock,
+                  ),
+                  if (lockState.isEnabled) ...[
+                    SwitchListTile(
+                      secondary: const ExpressiveIconBadge(
+                        icon: Icons.fingerprint_rounded,
+                      ),
+                      title: Text(l10n.t('settings_biometric_lock')),
+                      subtitle: Text(
+                        biometricAvailableAsync.valueOrNull == true
+                            ? l10n.t('settings_biometric_lock_sub')
+                            : l10n.t('settings_biometric_unavailable'),
+                      ),
+                      value: lockState.biometricEnabled,
+                      onChanged: biometricAvailableAsync.valueOrNull == true
+                          ? (v) => ref
+                              .read(appLockProvider.notifier)
+                              .setBiometricEnabled(v)
+                          : null,
+                    ),
+                    ListTile(
+                      leading: const ExpressiveIconBadge(
+                        icon: Icons.pin_outlined,
+                      ),
+                      title: Text(l10n.t('settings_change_pin')),
+                      subtitle: Text(l10n.t('settings_change_pin_sub')),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: _changePin,
+                    ),
+                  ],
                 ],
               ),
               SectionHeader(

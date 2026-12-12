@@ -4,6 +4,12 @@ All notable changes to **Daylog** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.8.0] - 2026-12-12
+
+### Added
+- **App Lock (4-Digit PIN + Biometrics)**: Protect your private Daylog journal locally with a 4-digit PIN (stored strictly offline as a randomly salted SHA-256 hash — never plaintext) and optional Fingerprint/Face unlock (`local_auth`). Automatically locks on launch and whenever Daylog moves to the background, with controls under *Settings → Security* to enable, disable, toggle biometrics, or change your PIN
+- **Weight-Adjusted Activity Burn Estimates (Neutral MET Scaling)**: Rough physical activity burn estimates and Activity Ideas durations now optionally scale using your latest logged body weight (`MET × weight_kg`, calibrated to a 70 kg reference and toggleable under *Settings → Journal*). Stays strictly neutral with clear non-medical approximate disclaimers and zero ideal-weight judgments
+
 ## [1.7.0] - 2026-12-12
 
 ### Added

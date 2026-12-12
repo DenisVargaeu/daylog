@@ -179,5 +179,94 @@ void main() {
       expect(lightWalk.intensity, ActivityIntensity.light);
       expect(vigorousWalk.durationMinutes, lessThan(lightWalk.durationMinutes));
     });
+
+    test('scales ActivityType.estimateCalories proportionally with body weight',
+        () {
+      final baseline = ActivityType.run.estimateCalories(
+        30,
+        intensity: ActivityIntensity.moderate,
+      );
+      final at70 = ActivityType.run.estimateCalories(
+        30,
+        intensity: ActivityIntensity.moderate,
+        weightKg: 70,
+      );
+      final at140 = ActivityType.run.estimateCalories(
+        30,
+        intensity: ActivityIntensity.moderate,
+        weightKg: 140,
+      );
+      final at35 = ActivityType.run.estimateCalories(
+        30,
+        intensity: ActivityIntensity.moderate,
+        weightKg: 35,
+      );
+
+      expect(at70, baseline);
+      expect(at140, closeTo(baseline * 2, 1));
+      expect(at35, closeTo(baseline / 2, 1));
+
+      // Extreme inputs are clamped safely to [25, 250] kg
+      final atMinClamp = ActivityType.walk.estimateCalories(
+        60,
+        weightKg: 5,
+      );
+      final at25 = ActivityType.walk.estimateCalories(
+        60,
+        weightKg: 25,
+      );
+      expect(atMinClamp, at25);
+
+      final atMaxClamp = ActivityType.walk.estimateCalories(
+        60,
+        weightKg: 500,
+      );
+      final at250 = ActivityType.walk.estimateCalories(
+        60,
+        weightKg: 250,
+      );
+      expect(atMaxClamp, at250);
+    });
+
+    test('uses logged body weight to adjust suggestion durations', () {
+      final record = DailyRecord(
+        dateKey: '2026-12-12',
+        foodLogs: const [
+          FoodLogItem(
+            foodName: 'Pasta bowl',
+            servingLabel: '1 bowl',
+            servings: 1.0,
+            caloriesPerServing: 450,
+            totalCalories: 450,
+          ),
+        ],
+        createdAt: now,
+        updatedAt: now,
+      );
+
+      final heavierPlan = ActivitySuggestionEngine.compute(
+        todayRecord: record,
+        mode: ActivitySuggestionMode.balance,
+        extraMarginKcal: 200,
+        userWeightKg: 105,
+      );
+      final lighterPlan = ActivitySuggestionEngine.compute(
+        todayRecord: record,
+        mode: ActivitySuggestionMode.balance,
+        extraMarginKcal: 200,
+        userWeightKg: 50,
+      );
+
+      expect(heavierPlan.appliedWeightKg, 105);
+      expect(lighterPlan.appliedWeightKg, 50);
+
+      final heavierWalk = heavierPlan.suggestions
+          .firstWhere((s) => s.type == ActivityType.walk);
+      final lighterWalk = lighterPlan.suggestions
+          .firstWhere((s) => s.type == ActivityType.walk);
+
+      expect(
+          heavierWalk.durationMinutes, lessThan(lighterWalk.durationMinutes));
+    });
   });
 }

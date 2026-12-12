@@ -796,3 +796,18 @@ final latestHeightProvider =
   ref.watch(allRecordsProvider);
   return ref.watch(journalRepositoryProvider).getLatestRecordedHeight();
 });
+
+/// Reactive latest logged body weight (kg) derived from [allRecordsProvider],
+/// optionally used to scale rough MET activity burn estimates.
+final latestWeightProvider = Provider<({double weightKg, String dateKey})?>((
+  ref,
+) {
+  final records = ref.watch(allRecordsProvider).valueOrNull;
+  if (records == null) return null;
+  for (final record in records) {
+    if (record.weightKg != null) {
+      return (weightKg: record.weightKg!, dateKey: record.dateKey);
+    }
+  }
+  return null;
+});

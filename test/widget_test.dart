@@ -2,6 +2,7 @@ import 'package:daylog/app/daylog_app.dart';
 import 'package:daylog/core/database/app_database.dart';
 import 'package:daylog/core/database/database_provider.dart';
 import 'package:daylog/core/version/app_version.dart';
+import 'package:daylog/features/security/data/app_lock_service.dart';
 import 'package:daylog/features/settings/data/preferences_repository.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/widgets.dart';
@@ -216,6 +217,52 @@ void main() {
     expect(find.text('Einstellungen'), findsAtLeastNWidgets(1));
     expect(find.text('Start'), findsOneWidget);
     expect(prefs.getString('daylog_language'), 'de');
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(milliseconds: 50));
+    await tester.runAsync(() => db.close());
+    await tester.pump(const Duration(milliseconds: 50));
+  });
+
+  testWidgets('app lock blocks access until the correct 4-digit PIN is entered',
+      (WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues({'daylog_setup_completed': true});
+    final prefs = await SharedPreferences.getInstance();
+    final lockService = AppLockService(prefs);
+    await lockService.setPinAndEnable('1357');
+    final db = AppDatabase(NativeDatabase.memory());
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+          appDatabaseProvider.overrideWithValue(db),
+        ],
+        child: const DaylogApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // Lock screen is shown above the app
+    expect(find.text('Daylog is locked'), findsOneWidget);
+
+    // Wrong PIN shows error and keeps app locked
+    for (final digit in ['0', '0', '0', '0']) {
+      await tester.tap(find.text(digit).last);
+      await tester.pump();
+    }
+    await tester.pumpAndSettle();
+    expect(find.text('Incorrect PIN. Try again.'), findsOneWidget);
+    expect(find.text('Daylog is locked'), findsOneWidget);
+
+    // Correct PIN unlocks cleanly to Home
+    for (final digit in ['1', '3', '5', '7']) {
+      await tester.tap(find.text(digit).last);
+      await tester.pump();
+    }
+    await tester.pumpAndSettle();
+    expect(find.text('Daylog is locked'), findsNothing);
+    expect(find.text('Your journal starts here'), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(milliseconds: 50));
