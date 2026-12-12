@@ -9,6 +9,7 @@ import '../../features/journal/presentation/journal_screen.dart';
 import '../../features/settings/presentation/about_screen.dart';
 import '../../features/settings/presentation/privacy_info_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
+import '../../features/suggestions/presentation/suggestions_screen.dart';
 import 'app_shell.dart';
 
 final _rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
@@ -36,6 +37,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: '/journal',
                 builder: (context, state) => const JournalScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/ideas',
+                builder: (context, state) => const SuggestionsScreen(),
               ),
             ],
           ),

@@ -9,7 +9,7 @@
 Built with **Flutter**, **Material 3 Expressive**, **Riverpod**, and **SQLite (Drift)** — zero accounts, zero cloud lock-in, zero tracking.
 
 <p>
-  <a href="https://github.com/DenisVargaeu/daylog/releases/tag/v1.3.0"><img src="https://img.shields.io/badge/Latest-v1.3.0-2B6A58?style=for-the-badge&logo=github&logoColor=white" alt="Latest Release v1.3.0" /></a>
+  <a href="https://github.com/DenisVargaeu/daylog/releases"><img src="https://img.shields.io/badge/Version-1.5.0-2B6A58?style=for-the-badge&logo=github&logoColor=white" alt="Version 1.5.0" /></a>
   <img src="https://img.shields.io/badge/Platform-Android%20(API%2024%E2%80%9335)-2B6A58?style=for-the-badge&logo=android&logoColor=white" alt="Android API 24-35" />
   <img src="https://img.shields.io/badge/Flutter-Material%203%20Expressive-357F6A?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter Material 3 Expressive" />
   <img src="https://img.shields.io/badge/Storage-Offline%20SQLite%20(Drift)-215546?style=for-the-badge&logo=sqlite&logoColor=white" alt="Offline SQLite via Drift" />
@@ -18,6 +18,7 @@ Built with **Flutter**, **Material 3 Expressive**, **Riverpod**, and **SQLite (D
 </p>
 
 <p>
+  <a href="#screenshots">Screenshots</a> •
   <a href="#download">Download</a> •
   <a href="#why-daylog">Why Daylog</a> •
   <a href="#features">Features</a> •
@@ -33,10 +34,84 @@ Built with **Flutter**, **Material 3 Expressive**, **Riverpod**, and **SQLite (D
 
 ---
 
+## Screenshots
+
+<div align="center">
+<table>
+  <tr>
+    <td align="center">
+      <img src="screenshots/screenshot-20261212-124352.png" alt="Home overview with quick-log buttons and 2x2 bento grid" width="230" /><br />
+      <strong>Home Overview</strong>
+    </td>
+    <td align="center">
+      <img src="screenshots/screenshot-20261212-124405.png" alt="Daily Journal with focused category tabs and semantic colors" width="230" /><br />
+      <strong>Daily Journal</strong>
+    </td>
+    <td align="center">
+      <img src="screenshots/screenshot-20261212-124418.png" alt="Activity Ideas suggesting approximate movement options" width="230" /><br />
+      <strong>Activity Ideas</strong>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="screenshots/screenshot-20261212-124430.png" alt="History calendar with monthly highlights and daily energy estimate" width="230" /><br />
+      <strong>History & Calendar</strong>
+    </td>
+    <td align="center">
+      <img src="screenshots/screenshot-20261212-124441.png" alt="Analytics overview with color-coded tiles and category filters" width="230" /><br />
+      <strong>Analytics</strong>
+    </td>
+    <td align="center">
+      <img src="screenshots/screenshot-20261212-124500.png" alt="Settings with Monet dynamic color, units, and offline managers" width="230" /><br />
+      <strong>Settings</strong>
+    </td>
+  </tr>
+</table>
+</div>
+
+<details>
+<summary><strong>More screenshots (Day Report, Search, Charts, Habits & About)</strong></summary>
+<br />
+<div align="center">
+<table>
+  <tr>
+    <td align="center">
+      <img src="screenshots/screenshot-20261212-124437.png" alt="Day detail report with food logs, activities, and non-medical disclaimer" width="230" /><br />
+      <strong>Day Report Detail</strong>
+    </td>
+    <td align="center">
+      <img src="screenshots/screenshot-20261212-124434.png" alt="Searchable chronological All Entries list" width="230" /><br />
+      <strong>All Entries & Search</strong>
+    </td>
+    <td align="center">
+      <img src="screenshots/screenshot-20261212-124448.png" alt="Physical activity bar chart and energy estimates summary" width="230" /><br />
+      <strong>Activity & Energy Charts</strong>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="screenshots/screenshot-20261212-124452.png" alt="Mood overview trend and frequency distribution" width="230" /><br />
+      <strong>Mood Overview</strong>
+    </td>
+    <td align="center">
+      <img src="screenshots/screenshot-20261212-124455.png" alt="Neutral weight log and teal habit consistency" width="230" /><br />
+      <strong>Weight & Habits</strong>
+    </td>
+    <td align="center">
+      <img src="screenshots/screenshot-20261212-124503.png" alt="About Daylog screen with version diagnostics" width="230" /><br />
+      <strong>About Daylog</strong>
+    </td>
+  </tr>
+</table>
+</div>
+</details>
+
+---
+
 ## Download
 
-- **GitHub Releases (Latest — [`v1.3.0`](https://github.com/DenisVargaeu/daylog/releases/tag/v1.3.0)):** Signed release APKs and SHA-256 verification checksums are published on [GitHub Releases](https://github.com/DenisVargaeu/daylog/releases).
-  - Direct APK: [`daylog-v1.3.0-android.apk`](https://github.com/DenisVargaeu/daylog/releases/download/v1.3.0/daylog-v1.3.0-android.apk)
+- **GitHub Releases (Latest — [`v1.5.0`](https://github.com/DenisVargaeu/daylog/releases/tag/v1.5.0)):** Signed release APKs and SHA-256 verification checksums are published on [GitHub Releases](https://github.com/DenisVargaeu/daylog/releases).
+  - Direct APK: [`daylog-v1.5.0-android.apk`](https://github.com/DenisVargaeu/daylog/releases/download/v1.5.0/daylog-v1.5.0-android.apk)
   - Signing Certificate SHA-256: `0a6257a0a0381b150e848353bdc3fd534c636304036d190bad98fe3737d9f1db`
 - **F-Droid:** Currently **pending maintainer review** in [`fdroid/fdroiddata!61763`](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/61763) (official F-Droid CI pipeline passed). Major releases are submitted to F-Droid, while all updates are published directly on GitHub Releases.
 
@@ -80,12 +155,17 @@ Most health apps treat daily life like a leaderboard — pushing subscriptions, 
   - **Personal Notes** — Distraction-free freeform daily reflection.
 - **Live Sync** — External quick updates (such as logging water, food, or activity from Home) automatically sync into the editor without overwriting unsaved typing.
 
-### 3. History
+### 3. Activity Ideas (Optional Tab)
+- **Smart Movement Suggestions** — Based on today's logged food & snacks, automatically subtracting physical activities you already logged today.
+- **Sport, Effort & Duration** — Displays achievable rough movement equivalents across Walk, Cycling, Run, Swimming, Strength, Sport, Hike, Yoga, and Mobility with effort filters (`Recommended pace`, `Light`, `Moderate`, `Vigorous`) and **one-tap `Log`**.
+- **Configurable Modes in Settings** — Choose **Balance** (`~0` net), **Extra active** (`-100`, `-200`, or `-300 kcal` margin), or **Off** (hides the `Ideas` tab completely).
+
+### 4. History
 - **Expressive Monthly Calendar** with animated squircle day selection, tonal highlights, and mood-accented markers.
 - **Structured Day Detail Report** displaying recorded metrics, Daily Energy Estimate card, structured Food & Snacks and Physical Activity rows with right-aligned `~kcal`, completed habits (including archived habits so history never breaks), and personal notes with direct **Edit** and **Delete** actions.
 - **Searchable All-Entries View** grouped chronologically by month — search across notes, moods, foods, activities, and dates.
 
-### 4. Analytics
+### 5. Analytics
 - **Four Time Ranges**: **Week (7D)**, **Month (30D)**, **90D**, and **Year (12-Month Overview)** with backward/forward period navigation.
 - **2×2 Tonal Bento Overview & Category Filter Chips** (`All`, `Sleep`, `Activity & Energy`, `Mood`, `Habits & Body`) for fast, focused exploration.
 - **Interactive `fl_chart` Visualizations** with touch tooltips and strict missing-data handling:
@@ -97,7 +177,7 @@ Most health apps treat daily life like a leaderboard — pushing subscriptions, 
   - **Habit Consistency** completion rates with Material 3 Expressive wavy progress bars.
   - **Weight Log** neutral measurement chart (shown only when weight records exist in the selected range).
 
-### 5. Settings, Units & Portability
+### 6. Settings, Units & Portability
 - **Branded App Status Card** showing current version, total entries, and local database size.
 - **Appearance** — System, Light, and Dark themes + **Android Monet Dynamic Color** toggle.
 - **Units** — Instant unit conversion across the entire app (`kg`/`lb`, `cm`/`ft & in`, `ml / L`/`fl oz`).
@@ -135,7 +215,7 @@ Daylog implements **Material 3 Expressive** principles inspired by modern Androi
 - **Dynamic Color (Android Monet)**: Automatically derives light and dark `ColorScheme`s from the user's wallpaper on Android 12+, with a calm botanical sage (`#2B6A58`) fallback palette when disabled or unavailable.
 - **Branded Startup Loading & Organic Motion**: Features an animated Material 3 Expressive launch screen (`DaylogLaunchOverlay`), morphing scalloped loading indicators (`ExpressiveLoadingIndicator`), wavy progress bars (`ExpressiveWavyProgress`), and spring press feedback (`ExpressiveTapScale`) with subtle haptics.
 - **Adaptive & Themed Launcher Icon**: Includes Android adaptive vector foreground/background layers, Android 13+ Material You `<monochrome>` themed icon support, and high-DPI PNG mipmaps (`mdpi` through `xxxhdpi`).
-- **Tonal Layering & Expressive Grouping**: Uses Android 16 grouped-surface geometry (`22dp` outer radii, `6dp` inner radii), consistent `ExpressiveIconBadge`s, subtle hairline surface definition, and stadium pill chips.
+- **Tonal Layering & Semantic Category Colors**: Uses Android 16 grouped-surface geometry (`22dp` outer radii, `6dp` inner radii), consistent `ExpressiveIconBadge`s, and distinct harmonious light/dark category colors (`SectionColors`: Water blue, Sport green, Food warm orange, Sleep indigo, Mood amber, Habits teal, Body slate, Notes rose).
 - **Tabular Typography**: Numeric metrics, durations, calorie estimates, calendar cells, and chart axes use `FontFeature.tabularFigures()` for crisp alignment.
 - **Floating Pill Navigation & Responsive Rail**: Uses a floating rounded pill navigation dock on phones and automatically adapts to a branded `NavigationRail` with centered content (`840dp` max width) on tablets and foldables.
 - **Edge-to-Edge & Predictive Back**: Transparent system bars and `android:enableOnBackInvokedCallback="true"`.

@@ -493,6 +493,104 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     trailing: const Icon(Icons.chevron_right_rounded),
                     onTap: () => FoodCatalogSheet.show(context),
                   ),
+                  Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            ExpressiveIconBadge(
+                              icon: Icons.bolt_rounded,
+                              backgroundColor:
+                                  SectionColors.activity(theme.brightness)
+                                      .container,
+                              foregroundColor:
+                                  SectionColors.activity(theme.brightness)
+                                      .onContainer,
+                            ),
+                            const SizedBox(width: 14),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'Activity ideas',
+                                    style: theme.textTheme.bodyLarge,
+                                  ),
+                                  Text(
+                                    prefs.suggestionMode.description,
+                                    style: theme.textTheme.bodySmall,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 12),
+                        SizedBox(
+                          width: double.infinity,
+                          child: SegmentedButton<ActivitySuggestionMode>(
+                            showSelectedIcon: false,
+                            segments: const [
+                              ButtonSegment(
+                                value: ActivitySuggestionMode.balance,
+                                label: Text('Balance'),
+                              ),
+                              ButtonSegment(
+                                value: ActivitySuggestionMode.extra,
+                                label: Text('Extra active'),
+                              ),
+                              ButtonSegment(
+                                value: ActivitySuggestionMode.off,
+                                label: Text('Off'),
+                              ),
+                            ],
+                            selected: {prefs.suggestionMode},
+                            onSelectionChanged: (s) =>
+                                prefsNotifier.setSuggestionMode(s.first),
+                          ),
+                        ),
+                        if (prefs.suggestionMode ==
+                            ActivitySuggestionMode.extra) ...[
+                          const SizedBox(height: 12),
+                          Text(
+                            'Extra activity margin beyond logged food',
+                            style: theme.textTheme.labelMedium?.copyWith(
+                              color: scheme.onSurfaceVariant,
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          Wrap(
+                            spacing: 8,
+                            children: [
+                              for (final margin in const [100, 200, 300])
+                                ChoiceChip(
+                                  selected:
+                                      prefs.extraActivityMarginKcal == margin,
+                                  showCheckmark: false,
+                                  selectedColor:
+                                      SectionColors.activity(theme.brightness)
+                                          .container,
+                                  labelStyle:
+                                      theme.textTheme.labelLarge?.copyWith(
+                                    color:
+                                        prefs.extraActivityMarginKcal == margin
+                                            ? SectionColors.activity(
+                                                theme.brightness,
+                                              ).onContainer
+                                            : scheme.onSurface,
+                                  ),
+                                  label: Text('-$margin kcal'),
+                                  onSelected: (_) => prefsNotifier
+                                      .setExtraActivityMarginKcal(margin),
+                                ),
+                            ],
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
                 ],
               ),
               const SectionHeader(

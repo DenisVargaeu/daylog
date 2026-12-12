@@ -1,15 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/settings/data/preferences_repository.dart';
+import '../../shared/models/user_preferences.dart';
 import '../../shared/widgets/daylog_logo.dart';
+
+typedef _NavDestination = ({
+  int branchIndex,
+  String label,
+  IconData icon,
+  IconData selectedIcon,
+});
 
 /// Responsive Material 3 Expressive navigation shell.
 ///
 /// Uses a floating Material 3 Expressive pill navigation dock on compact
 /// Android screens and switches to a [NavigationRail] with centered content on
-/// tablets and foldables.
-class AppShell extends StatelessWidget {
+/// tablets and foldables. Dynamically hides the `Ideas` destination when
+/// activity suggestions are turned off in Settings.
+class AppShell extends ConsumerWidget {
   const AppShell({
     super.key,
     required this.navigationShell,
@@ -17,44 +28,77 @@ class AppShell extends StatelessWidget {
 
   final StatefulNavigationShell navigationShell;
 
-  static const _destinations = [
+  static const int _ideasBranchIndex = 2;
+
+  static const List<_NavDestination> _allDestinations = [
     (
+      branchIndex: 0,
       label: 'Home',
       icon: Icons.home_outlined,
       selectedIcon: Icons.home_rounded,
     ),
     (
+      branchIndex: 1,
       label: 'Journal',
       icon: Icons.edit_note_outlined,
       selectedIcon: Icons.edit_note_rounded,
     ),
     (
+      branchIndex: _ideasBranchIndex,
+      label: 'Ideas',
+      icon: Icons.bolt_outlined,
+      selectedIcon: Icons.bolt_rounded,
+    ),
+    (
+      branchIndex: 3,
       label: 'History',
       icon: Icons.calendar_month_outlined,
       selectedIcon: Icons.calendar_month_rounded,
     ),
     (
+      branchIndex: 4,
       label: 'Analytics',
       icon: Icons.insights_outlined,
       selectedIcon: Icons.insights_rounded,
     ),
     (
+      branchIndex: 5,
       label: 'Settings',
       icon: Icons.settings_outlined,
       selectedIcon: Icons.settings_rounded,
     ),
   ];
 
-  void _onSelect(int index) {
+  void _onSelectBranch(int branchIndex) {
     HapticFeedback.selectionClick();
     navigationShell.goBranch(
-      index,
-      initialLocation: index == navigationShell.currentIndex,
+      branchIndex,
+      initialLocation: branchIndex == navigationShell.currentIndex,
     );
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final prefs = ref.watch(userPreferencesProvider);
+    final showIdeas = prefs.suggestionMode != ActivitySuggestionMode.off;
+
+    // If the user disables Ideas while currently on the Ideas tab, return Home cleanly.
+    if (!showIdeas && navigationShell.currentIndex == _ideasBranchIndex) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        navigationShell.goBranch(0);
+      });
+    }
+
+    final visibleDestinations = [
+      for (final d in _allDestinations)
+        if (showIdeas || d.branchIndex != _ideasBranchIndex) d,
+    ];
+
+    final activeVisibleIndex = visibleDestinations.indexWhere(
+      (d) => d.branchIndex == navigationShell.currentIndex,
+    );
+    final safeSelectedIndex = activeVisibleIndex >= 0 ? activeVisibleIndex : 0;
+
     final width = MediaQuery.sizeOf(context).width;
     final useRail = width >= 720;
 
@@ -64,8 +108,9 @@ class AppShell extends StatelessWidget {
           child: Row(
             children: [
               NavigationRail(
-                selectedIndex: navigationShell.currentIndex,
-                onDestinationSelected: _onSelect,
+                selectedIndex: safeSelectedIndex,
+                onDestinationSelected: (idx) =>
+                    _onSelectBranch(visibleDestinations[idx].branchIndex),
                 labelType: NavigationRailLabelType.all,
                 groupAlignment: -0.85,
                 leading: const Padding(
@@ -73,7 +118,7 @@ class AppShell extends StatelessWidget {
                   child: DaylogLogo(size: 36, useThemeColors: true),
                 ),
                 destinations: [
-                  for (final d in _destinations)
+                  for (final d in visibleDestinations)
                     NavigationRailDestination(
                       icon: Icon(d.icon),
                       selectedIcon: Icon(d.selectedIcon),
@@ -99,9 +144,10 @@ class AppShell extends StatelessWidget {
     return Scaffold(
       body: navigationShell,
       bottomNavigationBar: _ExpressiveFloatingNavBar(
-        selectedIndex: navigationShell.currentIndex,
-        onSelect: _onSelect,
-        destinations: _destinations,
+        selectedIndex: safeSelectedIndex,
+        onSelect: (idx) =>
+            _onSelectBranch(visibleDestinations[idx].branchIndex),
+        destinations: visibleDestinations,
       ),
     );
   }
@@ -116,18 +162,16 @@ class _ExpressiveFloatingNavBar extends StatelessWidget {
 
   final int selectedIndex;
   final ValueChanged<int> onSelect;
-  final List<({String label, IconData icon, IconData selectedIcon})>
-      destinations;
+  final List<_NavDestination> destinations;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
+    final scheme = Theme.of(context).colorScheme;
 
     return SafeArea(
       top: false,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(12, 4, 12, 10),
+        padding: const EdgeInsets.fromLTRB(10, 4, 10, 10),
         child: Material(
           color: scheme.surfaceContainerHigh,
           shape: RoundedRectangleBorder(
@@ -139,7 +183,7 @@ class _ExpressiveFloatingNavBar extends StatelessWidget {
           ),
           clipBehavior: Clip.antiAlias,
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
             child: Row(
               children: [
                 for (var i = 0; i < destinations.length; i++)
@@ -149,6 +193,7 @@ class _ExpressiveFloatingNavBar extends StatelessWidget {
                       icon: destinations[i].icon,
                       selectedIcon: destinations[i].selectedIcon,
                       selected: i == selectedIndex,
+                      compact: destinations.length > 5,
                       onTap: () => onSelect(i),
                     ),
                   ),
@@ -167,6 +212,7 @@ class _NavDockItem extends StatelessWidget {
     required this.icon,
     required this.selectedIcon,
     required this.selected,
+    required this.compact,
     required this.onTap,
   });
 
@@ -174,6 +220,7 @@ class _NavDockItem extends StatelessWidget {
   final IconData icon;
   final IconData selectedIcon;
   final bool selected;
+  final bool compact;
   final VoidCallback onTap;
 
   @override
@@ -196,29 +243,32 @@ class _NavDockItem extends StatelessWidget {
               AnimatedContainer(
                 duration: const Duration(milliseconds: 240),
                 curve: Curves.easeOutBack,
-                width: selected ? 54 : 36,
-                height: 32,
+                width: selected ? (compact ? 44 : 54) : 34,
+                height: 30,
                 decoration: BoxDecoration(
                   color:
                       selected ? scheme.secondaryContainer : Colors.transparent,
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(15),
                 ),
                 child: Icon(
                   selected ? selectedIcon : icon,
-                  size: 22,
+                  size: compact ? 21 : 22,
                   color: selected
                       ? scheme.onSecondaryContainer
                       : scheme.onSurfaceVariant,
                 ),
               ),
               const SizedBox(height: 3),
-              Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.labelSmall?.copyWith(
-                  fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                  color: selected ? scheme.onSurface : scheme.onSurfaceVariant,
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                    color:
+                        selected ? scheme.onSurface : scheme.onSurfaceVariant,
+                  ),
                 ),
               ),
             ],

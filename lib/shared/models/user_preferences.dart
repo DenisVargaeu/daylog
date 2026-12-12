@@ -39,6 +39,22 @@ enum HydrationUnit {
   }
 }
 
+/// Controls the optional Activity Ideas tab and how approximate movement
+/// suggestions relate to today's logged food & snack estimates.
+enum ActivitySuggestionMode {
+  balance('Balance', 'Roughly match logged food & snack intake (~0 net)'),
+  extra('Extra active', 'Go beyond logged intake into an active margin'),
+  off('Off', 'Hide the Activity Ideas tab from navigation');
+
+  const ActivitySuggestionMode(this.label, this.description);
+  final String label;
+  final String description;
+
+  static ActivitySuggestionMode fromName(String? value) {
+    return values.firstWhere((e) => e.name == value, orElse: () => balance);
+  }
+}
+
 @immutable
 class UserPreferences {
   const UserPreferences({
@@ -47,6 +63,8 @@ class UserPreferences {
     this.weightUnit = WeightUnit.kg,
     this.heightUnit = HeightUnit.cm,
     this.hydrationUnit = HydrationUnit.ml,
+    this.suggestionMode = ActivitySuggestionMode.balance,
+    this.extraActivityMarginKcal = 200,
   });
 
   final ThemeMode themeMode;
@@ -54,6 +72,8 @@ class UserPreferences {
   final WeightUnit weightUnit;
   final HeightUnit heightUnit;
   final HydrationUnit hydrationUnit;
+  final ActivitySuggestionMode suggestionMode;
+  final int extraActivityMarginKcal;
 
   UserPreferences copyWith({
     ThemeMode? themeMode,
@@ -61,6 +81,8 @@ class UserPreferences {
     WeightUnit? weightUnit,
     HeightUnit? heightUnit,
     HydrationUnit? hydrationUnit,
+    ActivitySuggestionMode? suggestionMode,
+    int? extraActivityMarginKcal,
   }) {
     return UserPreferences(
       themeMode: themeMode ?? this.themeMode,
@@ -68,6 +90,9 @@ class UserPreferences {
       weightUnit: weightUnit ?? this.weightUnit,
       heightUnit: heightUnit ?? this.heightUnit,
       hydrationUnit: hydrationUnit ?? this.hydrationUnit,
+      suggestionMode: suggestionMode ?? this.suggestionMode,
+      extraActivityMarginKcal:
+          extraActivityMarginKcal ?? this.extraActivityMarginKcal,
     );
   }
 
@@ -79,7 +104,9 @@ class UserPreferences {
             useDynamicColor == other.useDynamicColor &&
             weightUnit == other.weightUnit &&
             heightUnit == other.heightUnit &&
-            hydrationUnit == other.hydrationUnit;
+            hydrationUnit == other.hydrationUnit &&
+            suggestionMode == other.suggestionMode &&
+            extraActivityMarginKcal == other.extraActivityMarginKcal;
   }
 
   @override
@@ -89,5 +116,7 @@ class UserPreferences {
         weightUnit,
         heightUnit,
         hydrationUnit,
+        suggestionMode,
+        extraActivityMarginKcal,
       );
 }

@@ -47,6 +47,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Logged today'), findsOneWidget);
 
+    // Navigate to Ideas tab and verify activity suggestions screen renders
+    await tester.tap(find.text('Ideas'));
+    await tester.pumpAndSettle();
+    expect(find.text('Activity ideas'), findsOneWidget);
+
     // Navigate to History tab
     await tester.tap(find.text('History'));
     await tester.pumpAndSettle();

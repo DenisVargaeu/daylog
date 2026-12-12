@@ -15,6 +15,8 @@ class PreferencesRepository {
   static const _kWeightUnit = 'daylog_weight_unit';
   static const _kHeightUnit = 'daylog_height_unit';
   static const _kHydrationUnit = 'daylog_hydration_unit';
+  static const _kSuggestionMode = 'daylog_suggestion_mode';
+  static const _kExtraActivityMargin = 'daylog_extra_activity_margin_kcal';
 
   UserPreferences load() {
     final themeStr = _prefs.getString(_kThemeMode);
@@ -24,12 +26,18 @@ class PreferencesRepository {
       _ => ThemeMode.system,
     };
 
+    final savedMargin = _prefs.getInt(_kExtraActivityMargin) ?? 200;
+    final clampedMargin = savedMargin.clamp(100, 300);
+
     return UserPreferences(
       themeMode: themeMode,
       useDynamicColor: _prefs.getBool(_kUseDynamicColor) ?? true,
       weightUnit: WeightUnit.fromName(_prefs.getString(_kWeightUnit)),
       heightUnit: HeightUnit.fromName(_prefs.getString(_kHeightUnit)),
       hydrationUnit: HydrationUnit.fromName(_prefs.getString(_kHydrationUnit)),
+      suggestionMode:
+          ActivitySuggestionMode.fromName(_prefs.getString(_kSuggestionMode)),
+      extraActivityMarginKcal: clampedMargin,
     );
   }
 
@@ -51,6 +59,14 @@ class PreferencesRepository {
 
   Future<void> setHydrationUnit(HydrationUnit unit) async {
     await _prefs.setString(_kHydrationUnit, unit.name);
+  }
+
+  Future<void> setSuggestionMode(ActivitySuggestionMode mode) async {
+    await _prefs.setString(_kSuggestionMode, mode.name);
+  }
+
+  Future<void> setExtraActivityMarginKcal(int kcal) async {
+    await _prefs.setInt(_kExtraActivityMargin, kcal.clamp(100, 300));
   }
 }
 
@@ -89,6 +105,17 @@ class PreferencesNotifier extends StateNotifier<UserPreferences> {
   Future<void> setHydrationUnit(HydrationUnit unit) async {
     state = state.copyWith(hydrationUnit: unit);
     await _repo.setHydrationUnit(unit);
+  }
+
+  Future<void> setSuggestionMode(ActivitySuggestionMode mode) async {
+    state = state.copyWith(suggestionMode: mode);
+    await _repo.setSuggestionMode(mode);
+  }
+
+  Future<void> setExtraActivityMarginKcal(int kcal) async {
+    final safe = kcal.clamp(100, 300);
+    state = state.copyWith(extraActivityMarginKcal: safe);
+    await _repo.setExtraActivityMarginKcal(safe);
   }
 }
 

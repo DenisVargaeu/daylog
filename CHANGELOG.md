@@ -4,6 +4,13 @@ All notable changes to **Daylog** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.0] - 2026-12-12
+
+### Added
+- **Activity Ideas Navigation Tab (`Ideas`)**: New bottom-navigation destination that suggests approximate physical activities (sport type, effort level, and rounded duration) based on today's logged food & snacks while automatically subtracting physical activity already recorded today
+- **Configurable Activity Ideas Modes in Settings**: Choose between **Balance** (roughly match logged intake, `~0` net), **Extra active** (add an optional `-100`, `-200`, or `-300 kcal` active margin), or **Off** (hides the `Ideas` tab from navigation completely)
+- **One-Tap Suggestion Logging & Effort Filter**: Filter movement options by effort (`Recommended pace`, `Light`, `Moderate`, `Vigorous`) and tap **Log** on any suggestion to pre-fill and save directly to today's journal, accompanied by a clear non-medical approximate disclaimer
+
 ## [1.4.0] - 2026-12-12
 
 ### Added
