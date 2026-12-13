@@ -29,10 +29,13 @@ class DaylogApp extends ConsumerWidget {
         final lightTheme = AppTheme.build(
           brightness: Brightness.light,
           dynamicScheme: prefs.useDynamicColor ? lightDynamic : null,
+          colorTheme: prefs.colorTheme,
         );
         final darkTheme = AppTheme.build(
           brightness: Brightness.dark,
           dynamicScheme: prefs.useDynamicColor ? darkDynamic : null,
+          colorTheme: prefs.colorTheme,
+          amoledDark: prefs.amoledDark,
         );
 
         return MaterialApp.router(

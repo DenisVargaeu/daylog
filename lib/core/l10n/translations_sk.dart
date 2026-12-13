@@ -495,6 +495,24 @@ const Map<String, String> translationsSk = {
   'settings_widget_hide_details_sub':
       'Zamaskovať denné hodnoty na widgete, keď je zapnutý PIN zámok',
 
+  // Custom Themes, AMOLED Dark & Quick UX (v1.10.0)
+  'color_theme_forest': 'Les',
+  'color_theme_ocean': 'Oceán',
+  'color_theme_terracotta': 'Terakota',
+  'color_theme_indigo': 'Indigo',
+  'color_theme_sage': 'Šalvia',
+  'color_theme_amber': 'Jantár',
+  'settings_color_palette': 'Farebná téma',
+  'settings_color_palette_sub': 'Vyberte si ladenú Material 3 paletu',
+  'settings_color_palette_monet_hint':
+      'Aktívne farby tapety — ťuknutím prepnete na vlastnú paletu',
+  'settings_amoled_dark': 'Čisto čierny tmavý režim',
+  'settings_amoled_dark_sub': 'Pravé #000000 AMOLED pozadie v tmavom režime',
+  'theme_quick_title': 'Vzhľad a téma',
+  'theme_quick_sub': 'Rýchlo prepnite režim, farbu alebo AMOLED čiernu',
+  'home_quick_mood_prompt': 'Ako sa dnes cítite?',
+  'home_mood_logged': 'Nálada zapísaná: {mood}',
+
   // Plural helpers
   'entry_one': '{n} záznam',
   'entry_many': '{n} záznamov',

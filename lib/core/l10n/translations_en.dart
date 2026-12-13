@@ -491,6 +491,24 @@ const Map<String, String> translationsEn = {
   'settings_widget_hide_details_sub':
       'Mask daily values on the widget while PIN lock is enabled',
 
+  // Custom Themes, AMOLED Dark & Quick UX (v1.10.0)
+  'color_theme_forest': 'Forest',
+  'color_theme_ocean': 'Ocean',
+  'color_theme_terracotta': 'Clay',
+  'color_theme_indigo': 'Indigo',
+  'color_theme_sage': 'Sage',
+  'color_theme_amber': 'Amber',
+  'settings_color_palette': 'Color theme',
+  'settings_color_palette_sub': 'Pick a handcrafted Material 3 palette',
+  'settings_color_palette_monet_hint':
+      'Wallpaper colors active — tap any palette to switch',
+  'settings_amoled_dark': 'Pure black dark mode',
+  'settings_amoled_dark_sub': 'True #000000 AMOLED background in dark theme',
+  'theme_quick_title': 'Appearance & theme',
+  'theme_quick_sub': 'Switch mode, palette, or AMOLED black anytime',
+  'home_quick_mood_prompt': 'How are you feeling today?',
+  'home_mood_logged': 'Logged mood: {mood}',
+
   // Plural helpers
   'entry_one': '{n} entry',
   'entry_many': '{n} entries',

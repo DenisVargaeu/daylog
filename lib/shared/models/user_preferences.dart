@@ -1,5 +1,61 @@
 import 'package:flutter/material.dart';
 
+/// Handcrafted Material 3 Expressive color themes for Daylog.
+enum AppColorTheme {
+  forest(
+    'forest',
+    'Forest',
+    Color(0xFF2B6A58),
+    Color(0xFF52B788),
+  ),
+  ocean(
+    'ocean',
+    'Ocean',
+    Color(0xFF1B658E),
+    Color(0xFF56A8D8),
+  ),
+  terracotta(
+    'terracotta',
+    'Terracotta',
+    Color(0xFFB5533C),
+    Color(0xFFE08B6D),
+  ),
+  indigo(
+    'indigo',
+    'Indigo',
+    Color(0xFF4355B9),
+    Color(0xFF8393E8),
+  ),
+  sage(
+    'sage',
+    'Sage',
+    Color(0xFF4E7A51),
+    Color(0xFF8BB88E),
+  ),
+  amber(
+    'amber',
+    'Amber',
+    Color(0xFF9C6514),
+    Color(0xFFDBA44B),
+  );
+
+  const AppColorTheme(
+    this.key,
+    this.label,
+    this.seedColor,
+    this.accentPreviewColor,
+  );
+
+  final String key;
+  final String label;
+  final Color seedColor;
+  final Color accentPreviewColor;
+
+  static AppColorTheme fromKey(String? key) {
+    return values.firstWhere((e) => e.key == key, orElse: () => forest);
+  }
+}
+
 /// Supported application display languages (English is the default).
 enum AppLanguage {
   en('en', 'English', 'English'),
@@ -80,6 +136,8 @@ class UserPreferences {
     this.language = AppLanguage.en,
     this.themeMode = ThemeMode.system,
     this.useDynamicColor = true,
+    this.colorTheme = AppColorTheme.forest,
+    this.amoledDark = false,
     this.weightUnit = WeightUnit.kg,
     this.heightUnit = HeightUnit.cm,
     this.hydrationUnit = HydrationUnit.ml,
@@ -93,6 +151,8 @@ class UserPreferences {
   final AppLanguage language;
   final ThemeMode themeMode;
   final bool useDynamicColor;
+  final AppColorTheme colorTheme;
+  final bool amoledDark;
   final WeightUnit weightUnit;
   final HeightUnit heightUnit;
   final HydrationUnit hydrationUnit;
@@ -106,6 +166,8 @@ class UserPreferences {
     AppLanguage? language,
     ThemeMode? themeMode,
     bool? useDynamicColor,
+    AppColorTheme? colorTheme,
+    bool? amoledDark,
     WeightUnit? weightUnit,
     HeightUnit? heightUnit,
     HydrationUnit? hydrationUnit,
@@ -119,6 +181,8 @@ class UserPreferences {
       language: language ?? this.language,
       themeMode: themeMode ?? this.themeMode,
       useDynamicColor: useDynamicColor ?? this.useDynamicColor,
+      colorTheme: colorTheme ?? this.colorTheme,
+      amoledDark: amoledDark ?? this.amoledDark,
       weightUnit: weightUnit ?? this.weightUnit,
       heightUnit: heightUnit ?? this.heightUnit,
       hydrationUnit: hydrationUnit ?? this.hydrationUnit,
@@ -140,6 +204,8 @@ class UserPreferences {
             language == other.language &&
             themeMode == other.themeMode &&
             useDynamicColor == other.useDynamicColor &&
+            colorTheme == other.colorTheme &&
+            amoledDark == other.amoledDark &&
             weightUnit == other.weightUnit &&
             heightUnit == other.heightUnit &&
             hydrationUnit == other.hydrationUnit &&
@@ -155,6 +221,8 @@ class UserPreferences {
         language,
         themeMode,
         useDynamicColor,
+        colorTheme,
+        amoledDark,
         weightUnit,
         heightUnit,
         hydrationUnit,

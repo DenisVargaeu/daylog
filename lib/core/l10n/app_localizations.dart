@@ -81,6 +81,15 @@ class AppLocalizations {
         ThemeMode.dark => t('theme_dark'),
       };
 
+  String colorThemeLabel(AppColorTheme theme) => switch (theme) {
+        AppColorTheme.forest => t('color_theme_forest'),
+        AppColorTheme.ocean => t('color_theme_ocean'),
+        AppColorTheme.terracotta => t('color_theme_terracotta'),
+        AppColorTheme.indigo => t('color_theme_indigo'),
+        AppColorTheme.sage => t('color_theme_sage'),
+        AppColorTheme.amber => t('color_theme_amber'),
+      };
+
   String suggestionModeLabel(ActivitySuggestionMode mode) => switch (mode) {
         ActivitySuggestionMode.balance => t('mode_balance'),
         ActivitySuggestionMode.extra => t('mode_extra'),

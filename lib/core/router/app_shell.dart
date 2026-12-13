@@ -175,6 +175,8 @@ class _ExpressiveFloatingNavBar extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(10, 4, 10, 10),
         child: Material(
           color: scheme.surfaceContainerHigh,
+          elevation: 3,
+          shadowColor: scheme.shadow.withValues(alpha: 0.16),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(28),
             side: BorderSide(
@@ -242,8 +244,8 @@ class _NavDockItem extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               AnimatedContainer(
-                duration: const Duration(milliseconds: 240),
-                curve: Curves.easeOutBack,
+                duration: const Duration(milliseconds: 220),
+                curve: Curves.easeOutCubic,
                 width: selected ? (compact ? 44 : 54) : 34,
                 height: 30,
                 decoration: BoxDecoration(

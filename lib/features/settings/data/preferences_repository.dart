@@ -13,6 +13,8 @@ class PreferencesRepository {
   static const _kLanguage = 'daylog_language';
   static const _kThemeMode = 'daylog_theme_mode';
   static const _kUseDynamicColor = 'daylog_use_dynamic_color';
+  static const _kColorTheme = 'daylog_color_theme';
+  static const _kAmoledDark = 'daylog_amoled_dark';
   static const _kWeightUnit = 'daylog_weight_unit';
   static const _kHeightUnit = 'daylog_height_unit';
   static const _kHydrationUnit = 'daylog_hydration_unit';
@@ -37,6 +39,8 @@ class PreferencesRepository {
       language: AppLanguage.fromCode(_prefs.getString(_kLanguage)),
       themeMode: themeMode,
       useDynamicColor: _prefs.getBool(_kUseDynamicColor) ?? true,
+      colorTheme: AppColorTheme.fromKey(_prefs.getString(_kColorTheme)),
+      amoledDark: _prefs.getBool(_kAmoledDark) ?? false,
       weightUnit: WeightUnit.fromName(_prefs.getString(_kWeightUnit)),
       heightUnit: HeightUnit.fromName(_prefs.getString(_kHeightUnit)),
       hydrationUnit: HydrationUnit.fromName(_prefs.getString(_kHydrationUnit)),
@@ -59,6 +63,14 @@ class PreferencesRepository {
 
   Future<void> setUseDynamicColor(bool value) async {
     await _prefs.setBool(_kUseDynamicColor, value);
+  }
+
+  Future<void> setColorTheme(AppColorTheme theme) async {
+    await _prefs.setString(_kColorTheme, theme.key);
+  }
+
+  Future<void> setAmoledDark(bool value) async {
+    await _prefs.setBool(_kAmoledDark, value);
   }
 
   Future<void> setWeightUnit(WeightUnit unit) async {
@@ -119,6 +131,22 @@ class PreferencesNotifier extends StateNotifier<UserPreferences> {
   Future<void> setUseDynamicColor(bool enabled) async {
     state = state.copyWith(useDynamicColor: enabled);
     await _repo.setUseDynamicColor(enabled);
+  }
+
+  /// Selects a custom handcrafted color palette and automatically turns off
+  /// Monet wallpaper dynamic color so the new palette applies immediately.
+  Future<void> selectColorTheme(AppColorTheme theme) async {
+    state = state.copyWith(
+      colorTheme: theme,
+      useDynamicColor: false,
+    );
+    await _repo.setColorTheme(theme);
+    await _repo.setUseDynamicColor(false);
+  }
+
+  Future<void> setAmoledDark(bool enabled) async {
+    state = state.copyWith(amoledDark: enabled);
+    await _repo.setAmoledDark(enabled);
   }
 
   Future<void> setWeightUnit(WeightUnit unit) async {

@@ -11,6 +11,7 @@ import '../../../core/theme/section_colors.dart';
 import '../../../core/utils/date_utils.dart';
 import '../../../core/utils/unit_converter.dart';
 import '../../../shared/models/daily_record.dart';
+import '../../../shared/models/mood_level.dart';
 import '../../../shared/models/user_preferences.dart';
 import '../../../shared/widgets/daylog_logo.dart';
 import '../../../shared/widgets/empty_state_view.dart';
@@ -20,10 +21,34 @@ import '../../journal/data/journal_repository.dart';
 import '../../journal/presentation/widgets/activity_editor_sheet.dart';
 import '../../journal/presentation/widgets/food_picker_sheet.dart';
 import '../../settings/data/preferences_repository.dart';
+import '../../settings/presentation/theme_picker_widgets.dart';
 import '../domain/dashboard_summary.dart';
 
 class DashboardScreen extends ConsumerWidget {
   const DashboardScreen({super.key});
+
+  Future<void> _quickSetMood(
+    BuildContext context,
+    WidgetRef ref,
+    String todayKey,
+    MoodLevel mood,
+  ) async {
+    HapticFeedback.lightImpact();
+    await ref.read(journalRepositoryProvider).setMood(todayKey, mood);
+    if (context.mounted) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(
+            content: Text(
+              context.l10n.tf('home_mood_logged', {
+                'mood': context.l10n.moodLabel(mood),
+              }),
+            ),
+          ),
+        );
+    }
+  }
 
   Future<void> _quickAddWater(
     BuildContext context,
@@ -140,6 +165,7 @@ class DashboardScreen extends ConsumerWidget {
                       _ExpressiveHomeHeader(
                         now: now,
                         onTapLogo: () => context.push('/settings/about'),
+                        onTapTheme: () => ThemeQuickPickerSheet.show(context),
                       ),
                       const SizedBox(height: 16),
 
@@ -163,6 +189,15 @@ class DashboardScreen extends ConsumerWidget {
                         onQuickActivity: () =>
                             _quickAddActivity(context, ref, todayKey),
                       ),
+
+                      // 1-tap mood check-in when mood hasn't been logged yet today
+                      if (summary.todayRecord?.mood == null) ...[
+                        const SizedBox(height: 12),
+                        _QuickMoodCheckInCard(
+                          onSelectMood: (mood) =>
+                              _quickSetMood(context, ref, todayKey, mood),
+                        ),
+                      ],
 
                       // Today's 2x2 Bento Grid when logged
                       if (summary.todayRecord != null &&
@@ -242,10 +277,12 @@ class _ExpressiveHomeHeader extends StatelessWidget {
   const _ExpressiveHomeHeader({
     required this.now,
     required this.onTapLogo,
+    required this.onTapTheme,
   });
 
   final DateTime now;
   final VoidCallback onTapLogo;
+  final VoidCallback onTapTheme;
 
   @override
   Widget build(BuildContext context) {
@@ -289,9 +326,90 @@ class _ExpressiveHomeHeader extends StatelessWidget {
               ],
             ),
           ),
+          IconButton.filledTonal(
+            tooltip: context.l10n.t('theme_quick_title'),
+            onPressed: onTapTheme,
+            icon: const Icon(Icons.palette_outlined, size: 20),
+          ),
+          const SizedBox(width: 8),
           ExpressiveTapScale(
             onTap: onTapLogo,
             child: const DaylogLogo(size: 46, useThemeColors: true),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _QuickMoodCheckInCard extends StatelessWidget {
+  const _QuickMoodCheckInCard({
+    required this.onSelectMood,
+  });
+
+  final ValueChanged<MoodLevel> onSelectMood;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final l10n = context.l10n;
+    final moodTone = SectionColors.mood(theme.brightness);
+
+    return ExpressiveSurface(
+      radius: 22,
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              ExpressiveIconBadge(
+                icon: Icons.mood_rounded,
+                backgroundColor: moodTone.container,
+                foregroundColor: moodTone.onContainer,
+                size: 30,
+                iconSize: 17,
+                radius: 10,
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  l10n.t('home_quick_mood_prompt'),
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    color: scheme.onSurface,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              for (final mood in MoodLevel.values)
+                Tooltip(
+                  message: l10n.moodLabel(mood),
+                  child: Material(
+                    color: mood.accentColor(scheme).withValues(alpha: 0.14),
+                    shape: const CircleBorder(),
+                    clipBehavior: Clip.antiAlias,
+                    child: InkWell(
+                      onTap: () => onSelectMood(mood),
+                      child: SizedBox(
+                        width: 48,
+                        height: 48,
+                        child: Icon(
+                          mood.icon,
+                          size: 26,
+                          color: mood.accentColor(scheme),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
           ),
         ],
       ),

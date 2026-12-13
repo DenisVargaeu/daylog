@@ -441,6 +441,29 @@ class JournalRepository {
     }
   }
 
+  /// Quickly sets or updates the mood for [dateKey], creating the entry if needed.
+  Future<void> setMood(String dateKey, MoodLevel mood) async {
+    final existing = await getRecordByDateKey(dateKey);
+    final now = DateTime.now();
+    if (existing != null) {
+      await saveRecord(
+        existing.copyWith(
+          mood: mood,
+          updatedAt: now,
+        ),
+      );
+    } else {
+      await saveRecord(
+        DailyRecord(
+          dateKey: dateKey,
+          mood: mood,
+          createdAt: now,
+          updatedAt: now,
+        ),
+      );
+    }
+  }
+
   /// Deletes an entry (and cascaded activities / habit logs) by canonical date key.
   Future<void> deleteRecordByDateKey(String dateKey) async {
     await (_db.delete(_db.dailyEntries)

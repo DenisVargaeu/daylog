@@ -4,6 +4,17 @@ All notable changes to **Daylog** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.10.0] - 2026-12-13
+
+### Added
+- **6 Custom Material 3 Expressive Color Themes (`AppColorTheme`)**: Choose from **Forest**, **Ocean**, **Terracotta**, **Indigo**, **Sage**, and **Amber** via a visual two-tone swatch picker in Settings, First-Time Setup, and a new **Quick Theme Sheet** right in the Home header — tapping any palette switches live immediately
+- **AMOLED Pure Black Dark Mode**: Optional true `#000000` OLED dark background with subtle elevated tonal containers under *Settings → Appearance & language* and the Quick Theme Sheet
+- **1-Tap Home Mood Check-In**: Log today's mood in a single tap straight from Home whenever today's mood hasn't been recorded yet
+- **Quick-Jump Settings Navigation**: Added one-tap section chips (`Units`, `Journal`, `Security`, `Widget`, `Backup`) at the top of Settings to jump straight to any preference without scrolling
+
+### Changed
+- **Refined Material 3 Expressive Polish**: Cleaner compact Settings layout with distinct semantic icon badges for every section, softer floating dock elevation in `AppShell`, and sharper list typography across all screens
+
 ## [1.9.0] - 2026-12-13
 
 ### Added

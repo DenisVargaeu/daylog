@@ -14,6 +14,7 @@ import '../../../shared/widgets/expressive_loading_screen.dart';
 import '../../../shared/widgets/expressive_section.dart';
 import '../../journal/data/journal_repository.dart';
 import '../../settings/data/preferences_repository.dart';
+import '../../settings/presentation/theme_picker_widgets.dart';
 
 /// Material 3 Expressive first-time setup guide allowing new users to
 /// choose language (default English, plus Slovak & German), appearance,
@@ -413,6 +414,17 @@ class _LookAndUnitsStep extends ConsumerWidget {
                         notifier.setThemeMode(s.first);
                       },
                     ),
+                  ),
+                  const SizedBox(height: 14),
+                  Text(
+                    l10n.t('settings_color_palette'),
+                    style: theme.textTheme.titleSmall,
+                  ),
+                  const SizedBox(height: 8),
+                  ThemePalettePicker(
+                    selectedTheme: prefs.colorTheme,
+                    isDynamicColorActive: prefs.useDynamicColor,
+                    onSelectTheme: notifier.selectColorTheme,
                   ),
                 ],
               ),

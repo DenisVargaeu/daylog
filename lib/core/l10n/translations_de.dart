@@ -499,6 +499,25 @@ const Map<String, String> translationsDe = {
   'settings_widget_hide_details_sub':
       'Tageswerte im Widget verbergen, solange die PIN-Sperre aktiv ist',
 
+  // Custom Themes, AMOLED Dark & Quick UX (v1.10.0)
+  'color_theme_forest': 'Wald',
+  'color_theme_ocean': 'Ozean',
+  'color_theme_terracotta': 'Ton',
+  'color_theme_indigo': 'Indigo',
+  'color_theme_sage': 'Salbei',
+  'color_theme_amber': 'Bernstein',
+  'settings_color_palette': 'Farbschema',
+  'settings_color_palette_sub': 'Wähle eine abgestimmte Material-3-Palette',
+  'settings_color_palette_monet_hint':
+      'Hintergrundfarben aktiv — tippe auf eine Palette zum Wechseln',
+  'settings_amoled_dark': 'Tiefschwarzer Dunkelmodus',
+  'settings_amoled_dark_sub':
+      'Echter #000000-AMOLED-Hintergrund im Dunkelmodus',
+  'theme_quick_title': 'Darstellung & Thema',
+  'theme_quick_sub': 'Modus, Farbpalette oder AMOLED-Schwarz schnell wechseln',
+  'home_quick_mood_prompt': 'Wie fühlst du dich heute?',
+  'home_mood_logged': 'Stimmung gespeichert: {mood}',
+
   // Plural helpers
   'entry_one': '{n} Eintrag',
   'entry_many': '{n} Einträge',

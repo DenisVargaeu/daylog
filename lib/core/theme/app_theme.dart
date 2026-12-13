@@ -1,27 +1,42 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../shared/models/user_preferences.dart';
 import 'app_shapes.dart';
 import 'app_typography.dart';
 
 /// Builds the Material 3 Expressive light and dark themes for Daylog.
 ///
-/// Supports Android Monet dynamic color palettes when available and enabled,
-/// falling back to a calm botanical sage palette designed for daily reflection.
+/// Supports Android Monet dynamic color palettes, 6 curated custom palettes,
+/// and optional AMOLED pure-black dark mode surfaces.
 abstract final class AppTheme {
-  /// Calm botanical sage seed color used when dynamic color is off or unavailable.
+  /// Default calm botanical forest seed color.
   static const Color fallbackSeedColor = Color(0xFF2B6A58);
 
   static ThemeData build({
     required Brightness brightness,
     ColorScheme? dynamicScheme,
+    AppColorTheme colorTheme = AppColorTheme.forest,
+    bool amoledDark = false,
   }) {
-    final colorScheme = dynamicScheme != null
+    final baseScheme = dynamicScheme != null
         ? _refineDynamicScheme(dynamicScheme, brightness)
         : ColorScheme.fromSeed(
-            seedColor: fallbackSeedColor,
+            seedColor: colorTheme.seedColor,
             brightness: brightness,
           );
+
+    final isDark = brightness == Brightness.dark;
+    final colorScheme = (isDark && amoledDark)
+        ? baseScheme.copyWith(
+            surface: const Color(0xFF000000),
+            surfaceContainerLowest: const Color(0xFF000000),
+            surfaceContainerLow: const Color(0xFF0C0F0E),
+            surfaceContainer: const Color(0xFF121614),
+            surfaceContainerHigh: const Color(0xFF191F1C),
+            surfaceContainerHighest: const Color(0xFF222926),
+          )
+        : baseScheme;
 
     final base = ThemeData(
       useMaterial3: true,
@@ -30,7 +45,6 @@ abstract final class AppTheme {
     );
 
     final textTheme = AppTypography.buildTextTheme(base.textTheme, colorScheme);
-    final isDark = brightness == Brightness.dark;
 
     return base.copyWith(
       textTheme: textTheme,
@@ -232,9 +246,19 @@ abstract final class AppTheme {
         ),
       ),
       dividerTheme: DividerThemeData(
-        color: colorScheme.outlineVariant.withValues(alpha: 0.5),
+        color: colorScheme.outlineVariant.withValues(alpha: 0.45),
         thickness: 1,
         space: 1,
+      ),
+      listTileTheme: ListTileThemeData(
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+        titleTextStyle: textTheme.bodyLarge?.copyWith(
+          fontWeight: FontWeight.w600,
+          color: colorScheme.onSurface,
+        ),
+        subtitleTextStyle: textTheme.bodySmall?.copyWith(
+          color: colorScheme.onSurfaceVariant,
+        ),
       ),
       cardTheme: CardThemeData(
         elevation: 0,

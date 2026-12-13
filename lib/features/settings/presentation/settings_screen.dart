@@ -27,6 +27,7 @@ import '../data/backup_service.dart';
 import '../data/preferences_repository.dart';
 import 'food_catalog_sheet.dart';
 import 'habits_management_sheet.dart';
+import 'theme_picker_widgets.dart';
 
 final backupServiceProvider = Provider<BackupService>((ref) {
   final db = ref.watch(appDatabaseProvider);
@@ -49,6 +50,23 @@ class SettingsScreen extends ConsumerStatefulWidget {
 
 class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   bool _busy = false;
+
+  final _unitsKey = GlobalKey();
+  final _journalKey = GlobalKey();
+  final _securityKey = GlobalKey();
+  final _widgetKey = GlobalKey();
+  final _backupKey = GlobalKey();
+
+  void _jumpTo(GlobalKey key) {
+    final target = key.currentContext;
+    if (target == null) return;
+    Scrollable.ensureVisible(
+      target,
+      duration: const Duration(milliseconds: 320),
+      curve: Curves.easeOutCubic,
+      alignment: 0.05,
+    );
+  }
 
   void _showMessage(String message) {
     if (!mounted) return;
@@ -350,11 +368,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 radius: 26,
                 color: scheme.primaryContainer.withValues(alpha: 0.65),
                 showBorder: false,
-                padding: const EdgeInsets.all(18),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 14,
+                ),
                 onTap: () => context.push('/settings/about'),
                 child: Row(
                   children: [
-                    const DaylogLogo(size: 50, useThemeColors: true),
+                    const DaylogLogo(size: 46, useThemeColors: true),
                     const SizedBox(width: 14),
                     Expanded(
                       child: Column(
@@ -366,7 +387,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                                 'Daylog',
                                 style: theme.textTheme.titleLarge?.copyWith(
                                   color: scheme.onPrimaryContainer,
-                                  fontWeight: FontWeight.w700,
+                                  fontWeight: FontWeight.w800,
                                 ),
                               ),
                               const SizedBox(width: 8),
@@ -384,12 +405,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                                   'v${versionInfo.displayVersion}',
                                   style: theme.textTheme.labelSmall?.copyWith(
                                     color: scheme.onPrimaryContainer,
+                                    fontWeight: FontWeight.w700,
                                   ),
                                 ),
                               ),
                             ],
                           ),
-                          const SizedBox(height: 4),
+                          const SizedBox(height: 3),
                           statsAsync.when(
                             loading: () => Text(
                               l10n.t('settings_offline_banner'),
@@ -426,14 +448,46 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   ],
                 ),
               ),
+              const SizedBox(height: 12),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  _SettingsJumpChip(
+                    icon: Icons.straighten_rounded,
+                    label: l10n.t('settings_section_units'),
+                    onTap: () => _jumpTo(_unitsKey),
+                  ),
+                  _SettingsJumpChip(
+                    icon: Icons.book_outlined,
+                    label: l10n.t('settings_section_journal'),
+                    onTap: () => _jumpTo(_journalKey),
+                  ),
+                  _SettingsJumpChip(
+                    icon: Icons.lock_outline_rounded,
+                    label: l10n.t('settings_section_security'),
+                    onTap: () => _jumpTo(_securityKey),
+                  ),
+                  _SettingsJumpChip(
+                    icon: Icons.widgets_outlined,
+                    label: l10n.t('settings_section_widget'),
+                    onTap: () => _jumpTo(_widgetKey),
+                  ),
+                  _SettingsJumpChip(
+                    icon: Icons.backup_outlined,
+                    label: l10n.t('settings_section_backup'),
+                    onTap: () => _jumpTo(_backupKey),
+                  ),
+                ],
+              ),
               SectionHeader(
                 title: l10n.t('settings_section_appearance'),
-                padding: const EdgeInsets.fromLTRB(4, 18, 4, 10),
+                padding: const EdgeInsets.fromLTRB(4, 16, 4, 8),
               ),
               ExpressiveGroup(
                 children: [
                   Padding(
-                    padding: const EdgeInsets.all(16),
+                    padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -441,27 +495,20 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                           children: [
                             const ExpressiveIconBadge(
                               icon: Icons.translate_rounded,
+                              size: 34,
+                              iconSize: 18,
                             ),
-                            const SizedBox(width: 14),
+                            const SizedBox(width: 12),
                             Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    l10n.t('settings_language'),
-                                    style: theme.textTheme.titleSmall
-                                        ?.copyWith(color: scheme.onSurface),
-                                  ),
-                                  Text(
-                                    l10n.t('settings_language_sub'),
-                                    style: theme.textTheme.bodySmall,
-                                  ),
-                                ],
+                              child: Text(
+                                l10n.t('settings_language'),
+                                style: theme.textTheme.titleSmall
+                                    ?.copyWith(color: scheme.onSurface),
                               ),
                             ),
                           ],
                         ),
-                        const SizedBox(height: 12),
+                        const SizedBox(height: 10),
                         SizedBox(
                           width: double.infinity,
                           child: SegmentedButton<AppLanguage>(
@@ -482,13 +529,27 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     ),
                   ),
                   Padding(
-                    padding: const EdgeInsets.all(16),
+                    padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(l10n.t('settings_theme'),
-                            style: theme.textTheme.titleSmall
-                                ?.copyWith(color: scheme.onSurface)),
+                        Row(
+                          children: [
+                            const ExpressiveIconBadge(
+                              icon: Icons.contrast_rounded,
+                              size: 34,
+                              iconSize: 18,
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Text(
+                                l10n.t('settings_theme'),
+                                style: theme.textTheme.titleSmall
+                                    ?.copyWith(color: scheme.onSurface),
+                              ),
+                            ),
+                          ],
+                        ),
                         const SizedBox(height: 10),
                         SizedBox(
                           width: double.infinity,
@@ -522,22 +583,79 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       ],
                     ),
                   ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            const ExpressiveIconBadge(
+                              icon: Icons.palette_rounded,
+                              size: 34,
+                              iconSize: 18,
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    l10n.t('settings_color_palette'),
+                                    style: theme.textTheme.titleSmall
+                                        ?.copyWith(color: scheme.onSurface),
+                                  ),
+                                  Text(
+                                    prefs.useDynamicColor
+                                        ? l10n.t(
+                                            'settings_color_palette_monet_hint',
+                                          )
+                                        : l10n.t('settings_color_palette_sub'),
+                                    style: theme.textTheme.bodySmall,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 12),
+                        ThemePalettePicker(
+                          selectedTheme: prefs.colorTheme,
+                          isDynamicColorActive: prefs.useDynamicColor,
+                          onSelectTheme: prefsNotifier.selectColorTheme,
+                        ),
+                      ],
+                    ),
+                  ),
                   SwitchListTile(
                     secondary: const ExpressiveIconBadge(
-                      icon: Icons.palette_outlined,
+                      icon: Icons.auto_awesome_rounded,
                     ),
                     title: Text(l10n.t('settings_dynamic_color')),
                     subtitle: Text(l10n.t('settings_dynamic_color_sub')),
                     value: prefs.useDynamicColor,
                     onChanged: prefsNotifier.setUseDynamicColor,
                   ),
+                  SwitchListTile(
+                    secondary: const ExpressiveIconBadge(
+                      icon: Icons.dark_mode_rounded,
+                    ),
+                    title: Text(l10n.t('settings_amoled_dark')),
+                    subtitle: Text(l10n.t('settings_amoled_dark_sub')),
+                    value: prefs.amoledDark,
+                    onChanged: prefsNotifier.setAmoledDark,
+                  ),
                 ],
               ),
-              SectionHeader(title: l10n.t('settings_section_units')),
+              SectionHeader(
+                key: _unitsKey,
+                title: l10n.t('settings_section_units'),
+              ),
               ExpressiveGroup(
                 children: [
                   _UnitPreferenceTile<WeightUnit>(
                     icon: Icons.monitor_weight_outlined,
+                    badgeColors: SectionColors.body(theme.brightness),
                     title: l10n.t('unit_weight'),
                     value: prefs.weightUnit,
                     options: const [
@@ -548,6 +666,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   ),
                   _UnitPreferenceTile<HeightUnit>(
                     icon: Icons.straighten_rounded,
+                    badgeColors: SectionColors.sleep(theme.brightness),
                     title: l10n.t('unit_height'),
                     value: prefs.heightUnit,
                     options: const [
@@ -558,6 +677,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   ),
                   _UnitPreferenceTile<HydrationUnit>(
                     icon: Icons.water_drop_outlined,
+                    badgeColors: SectionColors.hydration(theme.brightness),
                     title: l10n.t('unit_hydration'),
                     value: prefs.hydrationUnit,
                     options: const [
@@ -568,7 +688,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   ),
                 ],
               ),
-              SectionHeader(title: l10n.t('settings_section_journal')),
+              SectionHeader(
+                key: _journalKey,
+                title: l10n.t('settings_section_journal'),
+              ),
               ExpressiveGroup(
                 children: [
                   ListTile(
@@ -716,6 +839,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 ],
               ),
               SectionHeader(
+                key: _securityKey,
                 title: l10n.t('settings_section_security'),
                 subtitle: l10n.t('settings_section_security_sub'),
               ),
@@ -761,6 +885,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 ],
               ),
               SectionHeader(
+                key: _widgetKey,
                 title: l10n.t('settings_section_widget'),
                 subtitle: l10n.t('settings_section_widget_sub'),
               ),
@@ -791,6 +916,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 ],
               ),
               SectionHeader(
+                key: _backupKey,
                 title: l10n.t('settings_section_backup'),
                 subtitle: l10n.t('settings_section_backup_sub'),
               ),
@@ -903,6 +1029,53 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   }
 }
 
+class _SettingsJumpChip extends StatelessWidget {
+  const _SettingsJumpChip({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return Material(
+      color: scheme.surfaceContainerHigh.withValues(alpha: 0.75),
+      shape: StadiumBorder(
+        side: BorderSide(
+          color: scheme.outlineVariant.withValues(alpha: 0.35),
+        ),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: 15, color: scheme.primary),
+              const SizedBox(width: 6),
+              Text(
+                label,
+                style: theme.textTheme.labelMedium?.copyWith(
+                  fontWeight: FontWeight.w600,
+                  color: scheme.onSurface,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _UnitPreferenceTile<T> extends StatelessWidget {
   const _UnitPreferenceTile({
     required this.icon,
@@ -910,6 +1083,7 @@ class _UnitPreferenceTile<T> extends StatelessWidget {
     required this.value,
     required this.options,
     required this.onChanged,
+    this.badgeColors,
   });
 
   final IconData icon;
@@ -917,15 +1091,20 @@ class _UnitPreferenceTile<T> extends StatelessWidget {
   final T value;
   final List<(T, String)> options;
   final ValueChanged<T> onChanged;
+  final CategoryTone? badgeColors;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       child: Row(
         children: [
-          ExpressiveIconBadge(icon: icon),
+          ExpressiveIconBadge(
+            icon: icon,
+            backgroundColor: badgeColors?.container,
+            foregroundColor: badgeColors?.onContainer,
+          ),
           const SizedBox(width: 14),
           Expanded(
             child: Text(title, style: theme.textTheme.bodyLarge),
