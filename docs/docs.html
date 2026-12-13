@@ -38,7 +38,7 @@
         <img src="assets/daylog-icon.svg" alt="" width="38" height="38" class="brand-icon" />
         <span class="brand-text">
           <span class="brand-name">Daylog</span>
-          <span class="brand-version">v1.8.0</span>
+          <span class="brand-version">v1.9.0</span>
         </span>
       </a>
 
@@ -60,7 +60,7 @@
           </svg>
         </button>
 
-        <a class="btn btn-primary btn-sm header-download" href="https://github.com/DenisVargaeu/daylog/releases/download/v1.8.0/daylog-v1.8.0-android.apk">
+        <a class="btn btn-primary btn-sm header-download" href="https://github.com/DenisVargaeu/daylog/releases/download/v1.9.0/daylog-v1.9.0-android.apk">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 3v12"></path>
             <path d="m7 10 5 5 5-5"></path>
@@ -82,8 +82,8 @@
       <a href="gallery.html">Gallery (12 Screenshots)</a>
       <a href="docs.html" aria-current="page">Documentation</a>
       <a href="releases.html">Releases &amp; Download</a>
-      <a class="btn btn-primary mobile-download" href="https://github.com/DenisVargaeu/daylog/releases/download/v1.8.0/daylog-v1.8.0-android.apk">
-        Download APK (v1.8.0)
+      <a class="btn btn-primary mobile-download" href="https://github.com/DenisVargaeu/daylog/releases/download/v1.9.0/daylog-v1.9.0-android.apk">
+        Download APK (v1.9.0)
       </a>
     </nav>
   </header>
@@ -132,10 +132,15 @@
             Daylog targets <strong>Android 7.0+ (API 24–35)</strong> and ships as a single universal APK signed with the official Daylog personal release certificate.
           </p>
           <ol>
-            <li>Download the latest signed APK from <a href="releases.html">Releases</a> (<code>daylog-v1.8.0-android.apk</code>).</li>
+            <li>Download the latest signed APK from <a href="releases.html">Releases</a> (<code>daylog-v1.9.0-android.apk</code>).</li>
             <li>Optional but recommended: verify the SHA-256 file hash and signing certificate fingerprint before installing.</li>
             <li>Open the downloaded <code>.apk</code> file on Android and confirm installation (enable <em>Install unknown apps</em> for your browser or file manager if prompted).</li>
           </ol>
+
+          <h3>Android Home Screen Widget (v1.9.0)</h3>
+          <p>
+            Pin Daylog's native Material 3 widget right from <strong>Settings &rarr; Home screen widget</strong> (or long-press your Android launcher) to see today's hydration, mood, movement, and habits at a glance — with Android 12+ Monet wallpaper colors, instant offline <strong><code>+250 ml</code></strong> water taps that sync into SQLite on next launch, and optional privacy masking when App Lock is enabled.
+          </p>
 
           <h3>App Lock (PIN &amp; Biometrics) &amp; Weight-Adjusted MET (v1.8.0)</h3>
           <p>
@@ -387,6 +392,7 @@
 │   ├── journal/           # Daily Journal editor, Food &amp; Activity sheets
 │   ├── suggestions/       # Activity Ideas engine &amp; screen (v1.5.0)
 │   ├── security/          # Offline salted-PIN &amp; Biometric App Lock (v1.8.0)
+│   ├── widget/            # Native Android Home Screen Widget sync bridge (v1.9.0)
 │   ├── history/           # Monthly calendar, Day report &amp; local search
 │   ├── analytics/         # fl_chart visualizations &amp; range calculators
 │   └── settings/          # Preferences, Monet, Backup/Restore, Privacy &amp; About

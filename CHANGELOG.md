@@ -4,6 +4,13 @@ All notable changes to **Daylog** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.9.0] - 2026-12-13
+
+### Added
+- **Android Home Screen Widget (Material 3 Expressive + Monet Dynamic Color)**: Native resizable home screen widget displaying today's hydration, mood, activity duration, and habit progress — automatically adapting to Android 12+ Material You wallpaper colors (with Daylog Forest Green light/dark theme on Android 7–11)
+- **One-Tap Offline Water Logging & Deep Link**: Tap **`+250 ml`** (or **`+8 fl oz`**) directly from the Android home screen even while Daylog is closed — the widget updates immediately and syncs cleanly into local SQLite on next launch/resume, and tapping **Log today** opens today's Daily Journal (still protected by App Lock when enabled)
+- **Home Screen Widget Controls in Settings**: Added a **Home screen widget** section in Settings with one-tap widget pinning (`requestPinAppWidget` on Android 8+) and a **Hide details when App Lock is on** privacy toggle, fully localized in **English**, **Slovenčina**, and **Deutsch**
+
 ## [1.8.0] - 2026-12-12
 
 ### Added

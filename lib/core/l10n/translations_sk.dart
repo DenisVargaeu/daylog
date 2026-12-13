@@ -475,6 +475,26 @@ const Map<String, String> translationsSk = {
   'lock_disabled_msg': 'Zamknutie aplikácie vypnuté',
   'lock_pin_changed_msg': 'PIN kód bol zmenený',
 
+  // Android Home Screen Widget (v1.9.0)
+  'widget_water': 'Voda',
+  'widget_mood': 'Nálada',
+  'widget_activity': 'Pohyb',
+  'widget_habits': 'Zvyky',
+  'widget_log_today': 'Zapísať deň',
+  'widget_private': 'Súkromné',
+  'settings_section_widget': 'Widget na plochu',
+  'settings_section_widget_sub':
+      'Dnešný prehľad a rýchle pridanie vody priamo z plochy Androidu',
+  'settings_widget_pin': 'Pridať widget na plochu',
+  'settings_widget_pin_sub':
+      'Umiestniť Material 3 widget Daylogu na domácu obrazovku',
+  'settings_widget_pinned_msg': 'Potvrďte pridanie Daylog widgetu na plochu',
+  'settings_widget_manual_hint':
+      'Podržte prst na ploche Androidu, otvorte Widgety a vyberte Daylog',
+  'settings_widget_hide_details': 'Skryť údaje pri zapnutom zámku',
+  'settings_widget_hide_details_sub':
+      'Zamaskovať denné hodnoty na widgete, keď je zapnutý PIN zámok',
+
   // Plural helpers
   'entry_one': '{n} záznam',
   'entry_many': '{n} záznamov',

@@ -470,6 +470,27 @@ const Map<String, String> translationsEn = {
   'lock_disabled_msg': 'App lock disabled',
   'lock_pin_changed_msg': 'PIN updated',
 
+  // Android Home Screen Widget (v1.9.0)
+  'widget_water': 'Water',
+  'widget_mood': 'Mood',
+  'widget_activity': 'Activity',
+  'widget_habits': 'Habits',
+  'widget_log_today': 'Log today',
+  'widget_private': 'Private',
+  'settings_section_widget': 'Home screen widget',
+  'settings_section_widget_sub':
+      'Glance at today and log water right from your Android home screen',
+  'settings_widget_pin': 'Add widget to home screen',
+  'settings_widget_pin_sub':
+      'Place the Material 3 Daylog widget on your Android launcher',
+  'settings_widget_pinned_msg':
+      'Confirm adding the Daylog widget on your launcher',
+  'settings_widget_manual_hint':
+      'Long-press your Android home screen, open Widgets, and choose Daylog',
+  'settings_widget_hide_details': 'Hide details when App Lock is on',
+  'settings_widget_hide_details_sub':
+      'Mask daily values on the widget while PIN lock is enabled',
+
   // Plural helpers
   'entry_one': '{n} entry',
   'entry_many': '{n} entries',

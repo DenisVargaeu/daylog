@@ -86,6 +86,7 @@ class UserPreferences {
     this.suggestionMode = ActivitySuggestionMode.balance,
     this.extraActivityMarginKcal = 200,
     this.useWeightForEstimates = true,
+    this.hideWidgetDetailsWhenLocked = false,
     this.hasCompletedSetup = false,
   });
 
@@ -98,6 +99,7 @@ class UserPreferences {
   final ActivitySuggestionMode suggestionMode;
   final int extraActivityMarginKcal;
   final bool useWeightForEstimates;
+  final bool hideWidgetDetailsWhenLocked;
   final bool hasCompletedSetup;
 
   UserPreferences copyWith({
@@ -110,6 +112,7 @@ class UserPreferences {
     ActivitySuggestionMode? suggestionMode,
     int? extraActivityMarginKcal,
     bool? useWeightForEstimates,
+    bool? hideWidgetDetailsWhenLocked,
     bool? hasCompletedSetup,
   }) {
     return UserPreferences(
@@ -124,6 +127,8 @@ class UserPreferences {
           extraActivityMarginKcal ?? this.extraActivityMarginKcal,
       useWeightForEstimates:
           useWeightForEstimates ?? this.useWeightForEstimates,
+      hideWidgetDetailsWhenLocked:
+          hideWidgetDetailsWhenLocked ?? this.hideWidgetDetailsWhenLocked,
       hasCompletedSetup: hasCompletedSetup ?? this.hasCompletedSetup,
     );
   }
@@ -141,6 +146,7 @@ class UserPreferences {
             suggestionMode == other.suggestionMode &&
             extraActivityMarginKcal == other.extraActivityMarginKcal &&
             useWeightForEstimates == other.useWeightForEstimates &&
+            hideWidgetDetailsWhenLocked == other.hideWidgetDetailsWhenLocked &&
             hasCompletedSetup == other.hasCompletedSetup;
   }
 
@@ -155,6 +161,7 @@ class UserPreferences {
         suggestionMode,
         extraActivityMarginKcal,
         useWeightForEstimates,
+        hideWidgetDetailsWhenLocked,
         hasCompletedSetup,
       );
 }

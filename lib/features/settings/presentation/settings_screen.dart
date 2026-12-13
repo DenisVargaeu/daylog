@@ -22,6 +22,7 @@ import '../../../shared/widgets/expressive_section.dart';
 import '../../journal/data/journal_repository.dart';
 import '../../security/data/app_lock_service.dart';
 import '../../security/presentation/pin_setup_sheet.dart';
+import '../../widget/data/home_widget_service.dart';
 import '../data/backup_service.dart';
 import '../data/preferences_repository.dart';
 import 'food_catalog_sheet.dart';
@@ -309,6 +310,18 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     if (nextPin == null) return;
     await lockNotifier.changePin(nextPin);
     if (mounted) _showMessage(l10n.t('lock_pin_changed_msg'));
+  }
+
+  Future<void> _pinHomeWidget() async {
+    final l10n = context.l10n;
+    final service = ref.read(homeWidgetServiceProvider);
+    final pinned = await service.requestPinWidget();
+    if (!mounted) return;
+    _showMessage(
+      pinned
+          ? l10n.t('settings_widget_pinned_msg')
+          : l10n.t('settings_widget_manual_hint'),
+    );
   }
 
   @override
@@ -745,6 +758,36 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       onTap: _changePin,
                     ),
                   ],
+                ],
+              ),
+              SectionHeader(
+                title: l10n.t('settings_section_widget'),
+                subtitle: l10n.t('settings_section_widget_sub'),
+              ),
+              ExpressiveGroup(
+                children: [
+                  ListTile(
+                    leading: ExpressiveIconBadge(
+                      icon: Icons.widgets_outlined,
+                      backgroundColor:
+                          SectionColors.hydration(theme.brightness).container,
+                      foregroundColor:
+                          SectionColors.hydration(theme.brightness).onContainer,
+                    ),
+                    title: Text(l10n.t('settings_widget_pin')),
+                    subtitle: Text(l10n.t('settings_widget_pin_sub')),
+                    trailing: const Icon(Icons.add_circle_outline_rounded),
+                    onTap: _pinHomeWidget,
+                  ),
+                  SwitchListTile(
+                    secondary: const ExpressiveIconBadge(
+                      icon: Icons.visibility_off_outlined,
+                    ),
+                    title: Text(l10n.t('settings_widget_hide_details')),
+                    subtitle: Text(l10n.t('settings_widget_hide_details_sub')),
+                    value: prefs.hideWidgetDetailsWhenLocked,
+                    onChanged: prefsNotifier.setHideWidgetDetailsWhenLocked,
+                  ),
                 ],
               ),
               SectionHeader(

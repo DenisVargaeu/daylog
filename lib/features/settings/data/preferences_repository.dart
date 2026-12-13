@@ -19,6 +19,7 @@ class PreferencesRepository {
   static const _kSuggestionMode = 'daylog_suggestion_mode';
   static const _kExtraActivityMargin = 'daylog_extra_activity_margin_kcal';
   static const _kUseWeightForEstimates = 'daylog_use_weight_for_estimates';
+  static const _kHideWidgetDetails = 'daylog_widget_hide_details';
   static const _kSetupCompleted = 'daylog_setup_completed';
 
   UserPreferences load() {
@@ -43,6 +44,7 @@ class PreferencesRepository {
           ActivitySuggestionMode.fromName(_prefs.getString(_kSuggestionMode)),
       extraActivityMarginKcal: clampedMargin,
       useWeightForEstimates: _prefs.getBool(_kUseWeightForEstimates) ?? true,
+      hideWidgetDetailsWhenLocked: _prefs.getBool(_kHideWidgetDetails) ?? false,
       hasCompletedSetup: _prefs.getBool(_kSetupCompleted) ?? false,
     );
   }
@@ -81,6 +83,10 @@ class PreferencesRepository {
 
   Future<void> setUseWeightForEstimates(bool value) async {
     await _prefs.setBool(_kUseWeightForEstimates, value);
+  }
+
+  Future<void> setHideWidgetDetailsWhenLocked(bool value) async {
+    await _prefs.setBool(_kHideWidgetDetails, value);
   }
 
   Future<void> setHasCompletedSetup(bool value) async {
@@ -144,6 +150,11 @@ class PreferencesNotifier extends StateNotifier<UserPreferences> {
   Future<void> setUseWeightForEstimates(bool enabled) async {
     state = state.copyWith(useWeightForEstimates: enabled);
     await _repo.setUseWeightForEstimates(enabled);
+  }
+
+  Future<void> setHideWidgetDetailsWhenLocked(bool hidden) async {
+    state = state.copyWith(hideWidgetDetailsWhenLocked: hidden);
+    await _repo.setHideWidgetDetailsWhenLocked(hidden);
   }
 
   Future<void> setHasCompletedSetup(bool completed) async {

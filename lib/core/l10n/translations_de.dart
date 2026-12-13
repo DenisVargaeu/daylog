@@ -478,6 +478,27 @@ const Map<String, String> translationsDe = {
   'lock_disabled_msg': 'App-Sperre deaktiviert',
   'lock_pin_changed_msg': 'PIN aktualisiert',
 
+  // Android Home Screen Widget (v1.9.0)
+  'widget_water': 'Wasser',
+  'widget_mood': 'Stimmung',
+  'widget_activity': 'Aktivität',
+  'widget_habits': 'Gewohnheiten',
+  'widget_log_today': 'Heute loggen',
+  'widget_private': 'Privat',
+  'settings_section_widget': 'Startbildschirm-Widget',
+  'settings_section_widget_sub':
+      'Heutiger Überblick und schnelles Wasser-Loggen direkt vom Startbildschirm',
+  'settings_widget_pin': 'Widget zum Startbildschirm hinzufügen',
+  'settings_widget_pin_sub':
+      'Das Material-3-Widget von Daylog direkt auf dem Launcher platzieren',
+  'settings_widget_pinned_msg':
+      'Bestätige das Hinzufügen des Daylog-Widgets auf dem Startbildschirm',
+  'settings_widget_manual_hint':
+      'Tippe lange auf deinen Startbildschirm, öffne Widgets und wähle Daylog',
+  'settings_widget_hide_details': 'Details bei aktiver App-Sperre ausblenden',
+  'settings_widget_hide_details_sub':
+      'Tageswerte im Widget verbergen, solange die PIN-Sperre aktiv ist',
+
   // Plural helpers
   'entry_one': '{n} Eintrag',
   'entry_many': '{n} Einträge',
