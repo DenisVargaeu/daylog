@@ -59,6 +59,12 @@ class _HomeWidgetSyncGateState extends ConsumerState<HomeWidgetSyncGate>
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
       _drainPendingWater();
+      final todayKey = DaylogDateUtils.toDateKey(DateTime.now());
+      if (_lastPushedSnapshot != null &&
+          _lastPushedSnapshot!.dateKey != todayKey &&
+          mounted) {
+        setState(() {});
+      }
     }
   }
 

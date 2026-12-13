@@ -518,6 +518,42 @@ const Map<String, String> translationsDe = {
   'home_quick_mood_prompt': 'Wie fühlst du dich heute?',
   'home_mood_logged': 'Stimmung gespeichert: {mood}',
 
+  // v2.0.0 stability, unsaved guard & backup localization
+  'common_new': 'Neu',
+  'common_icon': 'Symbol',
+  'food_how_much': 'Wie viel?',
+  'journal_unsaved_title': 'Ungespeicherte Änderungen verwerfen?',
+  'journal_unsaved_body':
+      'Du hast ungespeicherte Änderungen für diesen Tag. Ohne Speichern verlassen?',
+  'journal_keep_editing': 'Weiter bearbeiten',
+  'journal_discard': 'Verwerfen',
+  'journal_load_error': 'Eintrag konnte nicht geladen werden: {error}',
+  'journal_fix_fields':
+      'Bitte korrigiere die markierten Felder vor dem Speichern.',
+  'journal_need_one_detail':
+      'Bitte gib mindestens ein Detail vor dem Speichern ein.',
+  'journal_save_error': 'Eintrag konnte nicht gespeichert werden: {error}',
+  'journal_last_recorded': 'Zuletzt erfasst: {value} ({date})',
+  'backup_export_ok': 'JSON erfolgreich exportiert',
+  'backup_export_cancelled': 'Export abgebrochen',
+  'backup_export_failed': 'Export fehlgeschlagen: {error}',
+  'backup_import_title': 'Daylog-Daten importieren',
+  'backup_import_body':
+      'Gefunden: {entries} und {habits}.\n\nZusammenführen fügt importierte Tage hinzu und aktualisiert bestehende Daten. Alle ersetzen löscht zuerst aktuelle Daten.',
+  'backup_replace_all': 'Alle ersetzen',
+  'backup_merge': 'Zusammenführen',
+  'backup_imported_msg': 'Importiert: {entries}',
+  'backup_import_failed': 'Import fehlgeschlagen: {error}',
+  'backup_sqlite_saved': 'Datenbanksicherung gespeichert',
+  'backup_cancelled': 'Sicherung abgebrochen',
+  'backup_sqlite_failed': 'Datenbanksicherung fehlgeschlagen: {error}',
+  'backup_restore_title': 'Datenbanksicherung wiederherstellen?',
+  'backup_restore_body':
+      'Dies ersetzt deine aktuelle lokale Tagebuch-Datenbank durch die gewählte SQLite-Sicherung. Erstelle vorher am besten ein Backup.',
+  'backup_restore_action': 'Wiederherstellen',
+  'backup_restore_ok': 'Datenbank erfolgreich wiederhergestellt',
+  'backup_restore_failed': 'Wiederherstellung fehlgeschlagen: {error}',
+
   // Plural helpers
   'entry_one': '{n} Eintrag',
   'entry_many': '{n} Einträge',

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/l10n/app_localizations.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../shared/widgets/empty_state_view.dart';
 import '../../../shared/widgets/estimate_disclaimer_banner.dart';
@@ -72,7 +73,7 @@ class _FoodCatalogSheetState extends ConsumerState<FoodCatalogSheet> {
                   FilledButton.tonalIcon(
                     onPressed: () => showFoodCatalogItemDialog(context, ref),
                     icon: const Icon(Icons.add_rounded, size: 18),
-                    label: const Text('New'),
+                    label: Text(context.l10n.t('common_new')),
                   ),
                 ],
               ),
@@ -204,7 +205,8 @@ class _FoodCatalogSheetState extends ConsumerState<FoodCatalogSheet> {
                                   onPressed: () => ref
                                       .read(journalRepositoryProvider)
                                       .setFoodItemArchived(item.id, false),
-                                  child: const Text('Restore'),
+                                  child: Text(
+                                      context.l10n.t('backup_restore_action')),
                                 ),
                               ),
                           ],

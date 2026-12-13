@@ -199,7 +199,7 @@ class _FoodCatalogItemDialogState
       actions: [
         TextButton(
           onPressed: _saving ? null : () => Navigator.of(context).pop(),
-          child: const Text('Cancel'),
+          child: Text(context.l10n.t('common_cancel')),
         ),
         FilledButton(
           onPressed: _saving ? null : _submit,
@@ -383,7 +383,10 @@ class _FoodPickerSheetState extends ConsumerState<FoodPickerSheet> {
                 ],
               ),
               const SizedBox(height: 18),
-              Text('How much?', style: theme.textTheme.titleSmall),
+              Text(
+                context.l10n.t('food_how_much'),
+                style: theme.textTheme.titleSmall,
+              ),
               const SizedBox(height: 10),
               Wrap(
                 spacing: 8,
@@ -470,7 +473,7 @@ class _FoodPickerSheetState extends ConsumerState<FoodPickerSheet> {
                   Expanded(
                     child: OutlinedButton(
                       onPressed: () => Navigator.of(context).pop(),
-                      child: const Text('Cancel'),
+                      child: Text(context.l10n.t('common_cancel')),
                     ),
                   ),
                   const SizedBox(width: AppSpacing.sm),

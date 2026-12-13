@@ -4,6 +4,18 @@ All notable changes to **Daylog** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] - 2026-12-13
+
+### Highlights (Major Milestone Release)
+Daylog **2.0.0** consolidates the complete Material 3 Expressive experience — 6 custom color themes + AMOLED Pure Black dark mode, native Android Home Screen Widget with Monet colors & offline `+250 ml` logging, salted-PIN & Biometric App Lock, weight-adjusted MET calorie estimates, offline **EN / SK / DE** localization, Activity Ideas, 4-step First-Time Setup Guide, and 100% from-source SQLite — with critical privacy, data-safety, and localization fixes.
+
+### Fixed & Hardened
+- **Strict Zero-Cloud Android Backup (`AndroidManifest.xml`):** Explicitly disabled Android Auto Backup (`android:allowBackup="false"`, `android:fullBackupContent="false"`) so your local SQLite journal and salted PIN hash are never uploaded to cloud backups by the OS
+- **Unsaved Journal Changes Protection:** Switching dates or navigating back on a standalone entry page while edits are unsaved now asks for confirmation (*Discard unsaved changes?*) instead of silently losing input
+- **Crash-Safe Atomic SQLite Backup Validation & Restore:** SQLite backup validation now runs on an isolated temporary copy (never modifying the user's original backup file), and restoring stages the file before closing and atomically swapping `daylog.sqlite`
+- **Home Screen Widget Midnight Rollover Sync:** Resuming Daylog after midnight now immediately refreshes the Android Home Screen Widget snapshot for the new day even when the app remained warm in memory
+- **Complete Localization Pass (`EN` / `SK` / `DE`):** Localized all remaining dialogs and snackbars across Backup/Import/Restore, Daily Journal validation, Food Picker, Habits Manager, and Food Catalog
+
 ## [1.10.0] - 2026-12-13
 
 ### Added

@@ -532,8 +532,17 @@ class BackupService {
       }
     }
 
-    // Open in a short-lived NativeDatabase to confirm expected Daylog tables exist.
-    final tempDb = AppDatabase(NativeDatabase(candidateFile));
+    // Validate against a temporary copy so we never mutate the user's backup
+    // file (and safely support read-only SAF paths).
+    final tempDir = await getTemporaryDirectory();
+    final validationCopy = File(
+      p.join(
+        tempDir.path,
+        'daylog-validate-${DateTime.now().microsecondsSinceEpoch}.sqlite',
+      ),
+    );
+    await candidateFile.copy(validationCopy.path);
+    final tempDb = AppDatabase(NativeDatabase(validationCopy));
     try {
       final result = await tempDb
           .customSelect(
@@ -553,16 +562,32 @@ class BackupService {
       );
     } finally {
       await tempDb.close();
+      for (final suffix in ['', '-wal', '-shm']) {
+        final f = File('${validationCopy.path}$suffix');
+        if (await f.exists()) {
+          try {
+            await f.delete();
+          } catch (_) {}
+        }
+      }
     }
   }
 
-  /// Replaces the local SQLite database file with [verifiedBackup].
+  /// Atomically replaces the local SQLite database file with [verifiedBackup].
   /// Caller MUST increment `databaseEpochProvider` immediately afterward.
   Future<void> restoreSqliteBackup(File verifiedBackup) async {
     await validateSqliteBackupFile(verifiedBackup);
     final targetFile = await AppDatabase.getDatabaseFile();
 
-    // Close active DB cleanly before replacing file on disk.
+    // Stage the backup beside the target BEFORE closing the active DB so an
+    // I/O or disk-full error cannot leave the current database half-overwritten.
+    final stagedFile = File('${targetFile.path}.restore_tmp');
+    if (await stagedFile.exists()) {
+      await stagedFile.delete();
+    }
+    await verifiedBackup.copy(stagedFile.path);
+
+    // Close active DB cleanly before swapping the file on disk.
     await _db.close();
 
     // Remove WAL/SHM sidecar files if present so SQLite opens cleanly.
@@ -570,8 +595,9 @@ class BackupService {
     final shmFile = File('${targetFile.path}-shm');
     if (await walFile.exists()) await walFile.delete();
     if (await shmFile.exists()) await shmFile.delete();
+    if (await targetFile.exists()) await targetFile.delete();
 
-    await verifiedBackup.copy(targetFile.path);
+    await stagedFile.rename(targetFile.path);
   }
 
   /// Computes local database statistics for the About / Settings screen.

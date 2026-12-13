@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/l10n/app_localizations.dart';
 import '../../../core/utils/validators.dart';
 import '../../../shared/models/daily_record.dart';
 import '../../../shared/widgets/empty_state_view.dart';
@@ -67,7 +68,7 @@ class HabitsManagementSheet extends ConsumerWidget {
                   FilledButton.tonalIcon(
                     onPressed: () => _showHabitDialog(context, ref),
                     icon: const Icon(Icons.add_rounded, size: 18),
-                    label: const Text('New'),
+                    label: Text(context.l10n.t('common_new')),
                   ),
                 ],
               ),
@@ -158,7 +159,8 @@ class HabitsManagementSheet extends ConsumerWidget {
                                   onPressed: () => ref
                                       .read(journalRepositoryProvider)
                                       .setHabitArchived(habit.id, false),
-                                  child: const Text('Restore'),
+                                  child: Text(
+                                      context.l10n.t('backup_restore_action')),
                                 ),
                               ),
                           ],
@@ -255,7 +257,10 @@ class _HabitEditorDialogState extends ConsumerState<_HabitEditorDialog> {
               validator: DaylogValidators.validateHabitName,
             ),
             const SizedBox(height: 14),
-            Text('Icon', style: Theme.of(context).textTheme.labelLarge),
+            Text(
+              context.l10n.t('common_icon'),
+              style: Theme.of(context).textTheme.labelLarge,
+            ),
             const SizedBox(height: 8),
             Wrap(
               spacing: 8,
@@ -277,11 +282,15 @@ class _HabitEditorDialogState extends ConsumerState<_HabitEditorDialog> {
       actions: [
         TextButton(
           onPressed: _saving ? null : () => Navigator.of(context).pop(),
-          child: const Text('Cancel'),
+          child: Text(context.l10n.t('common_cancel')),
         ),
         FilledButton(
           onPressed: _saving ? null : _submit,
-          child: Text(existing == null ? 'Add' : 'Save'),
+          child: Text(
+            existing == null
+                ? context.l10n.t('common_add')
+                : context.l10n.t('common_save'),
+          ),
         ),
       ],
     );

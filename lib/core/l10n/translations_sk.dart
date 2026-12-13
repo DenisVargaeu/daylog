@@ -513,6 +513,40 @@ const Map<String, String> translationsSk = {
   'home_quick_mood_prompt': 'Ako sa dnes cítite?',
   'home_mood_logged': 'Nálada zapísaná: {mood}',
 
+  // v2.0.0 stability, unsaved guard & backup localization
+  'common_new': 'Nový',
+  'common_icon': 'Ikona',
+  'food_how_much': 'Koľko?',
+  'journal_unsaved_title': 'Zahodiť neuložené zmeny?',
+  'journal_unsaved_body':
+      'Pre tento deň máte neuložené úpravy. Chcete odísť bez uloženia?',
+  'journal_keep_editing': 'Pokračovať v úpravách',
+  'journal_discard': 'Zahodiť',
+  'journal_load_error': 'Nepodarilo sa načítať záznam: {error}',
+  'journal_fix_fields': 'Pred uložením opravte zvýraznené polia.',
+  'journal_need_one_detail': 'Pred uložením zadajte aspoň jeden údaj.',
+  'journal_save_error': 'Nepodarilo sa uložiť záznam: {error}',
+  'journal_last_recorded': 'Naposledy zapísané: {value} ({date})',
+  'backup_export_ok': 'JSON úspešne exportovaný',
+  'backup_export_cancelled': 'Export zrušený',
+  'backup_export_failed': 'Export zlyhal: {error}',
+  'backup_import_title': 'Importovať dáta Daylogu',
+  'backup_import_body':
+      'Nájdené: {entries} a {habits}.\n\nZlúčiť pridá nové dni a aktualizuje zhodné dátumy bez straty ostatných dní. Nahradiť všetko najskôr vymaže aktuálne dáta.',
+  'backup_replace_all': 'Nahradiť všetko',
+  'backup_merge': 'Zlúčiť',
+  'backup_imported_msg': 'Importované: {entries}',
+  'backup_import_failed': 'Import zlyhal: {error}',
+  'backup_sqlite_saved': 'Záloha databázy uložená',
+  'backup_cancelled': 'Záloha zrušená',
+  'backup_sqlite_failed': 'Záloha databázy zlyhala: {error}',
+  'backup_restore_title': 'Obnoviť zálohu databázy?',
+  'backup_restore_body':
+      'Týmto nahradíte aktuálnu lokálnu databázu denníka vybraným SQLite súborom. Predtým si odporúčame spraviť zálohu.',
+  'backup_restore_action': 'Obnoviť',
+  'backup_restore_ok': 'Databáza bola úspešne obnovená',
+  'backup_restore_failed': 'Obnovenie zlyhalo: {error}',
+
   // Plural helpers
   'entry_one': '{n} záznam',
   'entry_many': '{n} záznamov',

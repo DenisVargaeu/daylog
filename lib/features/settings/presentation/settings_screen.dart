@@ -92,21 +92,25 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           allowedExtensions: const ['json'],
           bytes: bytes,
         );
+        if (!mounted) return;
         if (savedPath != null) {
-          _showMessage('Exported JSON successfully');
+          _showMessage(context.l10n.t('backup_export_ok'));
         } else {
-          // Offer share sheet fallback if user dismissed SAF picker? No, cancel means cancel.
-          _showMessage('Export cancelled');
+          _showMessage(context.l10n.t('backup_export_cancelled'));
         }
       } else {
         final tempDir = await getTemporaryDirectory();
         final file = File(p.join(tempDir.path, fileName));
         await file.writeAsBytes(bytes);
         await Share.shareXFiles([XFile(file.path)], text: 'Daylog JSON export');
-        _showMessage('Export written to ${file.path}');
+        if (mounted) {
+          _showMessage(context.l10n.t('backup_export_ok'));
+        }
       }
     } catch (error) {
-      _showMessage('Export failed: $error');
+      if (mounted) {
+        _showMessage(context.l10n.tf('backup_export_failed', {'error': error}));
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -127,7 +131,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         subject: 'Daylog journal export',
       );
     } catch (error) {
-      _showMessage('Could not share export: $error');
+      if (mounted) {
+        _showMessage(context.l10n.tf('backup_export_failed', {'error': error}));
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -137,7 +143,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     setState(() => _busy = true);
     try {
       final picked = await FilePicker.platform.pickFiles(
-        dialogTitle: 'Select Daylog JSON export',
+        dialogTitle: context.l10n.t('settings_import_json'),
         type: FileType.custom,
         allowedExtensions: const ['json'],
         withData: true,
@@ -162,26 +168,29 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       if (!mounted) return;
       setState(() => _busy = false);
 
+      final l10n = context.l10n;
       final mode = await showDialog<String>(
         context: context,
         builder: (context) => AlertDialog(
-          title: const Text('Import Daylog data'),
+          title: Text(l10n.t('backup_import_title')),
           content: Text(
-            'Found ${parsed.records.length} ${parsed.records.length == 1 ? 'entry' : 'entries'} and ${parsed.habits.length} ${parsed.habits.length == 1 ? 'habit' : 'habits'}.\n\n'
-            'Merge adds imported entries and updates matching dates while keeping other existing days. Replace clears current data first.',
+            l10n.tf('backup_import_body', {
+              'entries': l10n.entriesCount(parsed.records.length),
+              'habits': l10n.habitsCount(parsed.habits.length),
+            }),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(),
-              child: const Text('Cancel'),
+              child: Text(l10n.t('common_cancel')),
             ),
             OutlinedButton(
               onPressed: () => Navigator.of(context).pop('replace'),
-              child: const Text('Replace all'),
+              child: Text(l10n.t('backup_replace_all')),
             ),
             FilledButton(
               onPressed: () => Navigator.of(context).pop('merge'),
-              child: const Text('Merge'),
+              child: Text(l10n.t('backup_merge')),
             ),
           ],
         ),
@@ -194,17 +203,24 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         replaceExisting: mode == 'replace',
       );
       ref.invalidate(databaseStatsProvider);
-      _showMessage(
-        'Imported ${parsed.records.length} ${parsed.records.length == 1 ? 'entry' : 'entries'}',
-      );
+      if (mounted) {
+        _showMessage(
+          context.l10n.tf('backup_imported_msg', {
+            'entries': context.l10n.entriesCount(parsed.records.length),
+          }),
+        );
+      }
     } catch (error) {
-      _showMessage('Import failed: $error');
+      if (mounted) {
+        _showMessage(context.l10n.tf('backup_import_failed', {'error': error}));
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
   }
 
   Future<void> _backupSqlite() async {
+    final dialogTitle = context.l10n.t('settings_backup_sqlite');
     setState(() => _busy = true);
     try {
       final service = ref.read(backupServiceProvider);
@@ -214,25 +230,28 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
 
       if (Platform.isAndroid || Platform.isIOS) {
         final savedPath = await FilePicker.platform.saveFile(
-          dialogTitle: 'Save SQLite database backup',
+          dialogTitle: dialogTitle,
           fileName: fileName,
           type: FileType.any,
           bytes: bytes,
         );
+        if (!mounted) return;
         if (savedPath != null) {
-          _showMessage('Database backup saved');
+          _showMessage(context.l10n.t('backup_sqlite_saved'));
         } else {
-          _showMessage('Backup cancelled');
+          _showMessage(context.l10n.t('backup_cancelled'));
         }
       } else {
         await Share.shareXFiles(
           [XFile(backupFile.path)],
           subject: 'Daylog SQLite backup',
         );
-        _showMessage('Database backup created at ${backupFile.path}');
+        if (mounted) _showMessage(context.l10n.t('backup_sqlite_saved'));
       }
     } catch (error) {
-      _showMessage('Database backup failed: $error');
+      if (mounted) {
+        _showMessage(context.l10n.tf('backup_sqlite_failed', {'error': error}));
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -242,7 +261,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     setState(() => _busy = true);
     try {
       final picked = await FilePicker.platform.pickFiles(
-        dialogTitle: 'Select Daylog SQLite backup',
+        dialogTitle: context.l10n.t('settings_restore_sqlite'),
         type: FileType.any,
       );
       if (picked == null ||
@@ -258,17 +277,16 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       if (!mounted) return;
       setState(() => _busy = false);
 
+      final l10n = context.l10n;
       final confirmed = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
-          title: const Text('Restore database backup?'),
-          content: const Text(
-            'This replaces your current local journal database with the selected SQLite backup file. Consider exporting a backup first.',
-          ),
+          title: Text(l10n.t('backup_restore_title')),
+          content: Text(l10n.t('backup_restore_body')),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(false),
-              child: const Text('Cancel'),
+              child: Text(l10n.t('common_cancel')),
             ),
             FilledButton(
               style: FilledButton.styleFrom(
@@ -276,7 +294,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 foregroundColor: Theme.of(context).colorScheme.onError,
               ),
               onPressed: () => Navigator.of(context).pop(true),
-              child: const Text('Restore'),
+              child: Text(l10n.t('backup_restore_action')),
             ),
           ],
         ),
@@ -287,9 +305,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       await service.restoreSqliteBackup(candidate);
       // Increment database epoch so Riverpod reopens the restored database.
       ref.read(databaseEpochProvider.notifier).state++;
-      _showMessage('Database restored successfully');
+      ref.invalidate(databaseStatsProvider);
+      if (mounted) _showMessage(context.l10n.t('backup_restore_ok'));
     } catch (error) {
-      _showMessage('Restore failed: $error');
+      if (mounted) {
+        _showMessage(
+          context.l10n.tf('backup_restore_failed', {'error': error}),
+        );
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }

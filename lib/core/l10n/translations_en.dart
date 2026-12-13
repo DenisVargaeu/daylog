@@ -509,6 +509,40 @@ const Map<String, String> translationsEn = {
   'home_quick_mood_prompt': 'How are you feeling today?',
   'home_mood_logged': 'Logged mood: {mood}',
 
+  // v2.0.0 stability, unsaved guard & backup localization
+  'common_new': 'New',
+  'common_icon': 'Icon',
+  'food_how_much': 'How much?',
+  'journal_unsaved_title': 'Discard unsaved changes?',
+  'journal_unsaved_body':
+      'You have unsaved edits for this day. Leave without saving?',
+  'journal_keep_editing': 'Keep editing',
+  'journal_discard': 'Discard',
+  'journal_load_error': 'Could not load entry: {error}',
+  'journal_fix_fields': 'Please fix the highlighted fields before saving.',
+  'journal_need_one_detail': 'Record at least one detail before saving.',
+  'journal_save_error': 'Could not save entry: {error}',
+  'journal_last_recorded': 'Last recorded: {value} ({date})',
+  'backup_export_ok': 'Exported JSON successfully',
+  'backup_export_cancelled': 'Export cancelled',
+  'backup_export_failed': 'Export failed: {error}',
+  'backup_import_title': 'Import Daylog data',
+  'backup_import_body':
+      'Found {entries} and {habits}.\n\nMerge adds imported entries and updates matching dates while keeping other existing days. Replace clears current data first.',
+  'backup_replace_all': 'Replace all',
+  'backup_merge': 'Merge',
+  'backup_imported_msg': 'Imported {entries}',
+  'backup_import_failed': 'Import failed: {error}',
+  'backup_sqlite_saved': 'Database backup saved',
+  'backup_cancelled': 'Backup cancelled',
+  'backup_sqlite_failed': 'Database backup failed: {error}',
+  'backup_restore_title': 'Restore database backup?',
+  'backup_restore_body':
+      'This replaces your current local journal database with the selected SQLite backup file. Consider exporting a backup first.',
+  'backup_restore_action': 'Restore',
+  'backup_restore_ok': 'Database restored successfully',
+  'backup_restore_failed': 'Restore failed: {error}',
+
   // Plural helpers
   'entry_one': '{n} entry',
   'entry_many': '{n} entries',
