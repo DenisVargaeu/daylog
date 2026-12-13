@@ -1,0 +1,60 @@
+Privacy Policy for Daylog
+=========================
+
+Effective Date: December 13, 2026
+Application: Daylog (Package ID: com.daylog.daylog)
+Developer: Denis Varga (https://denisvarga.eu)
+Source Code: https://github.com/DenisVargaeu/daylog
+License: MIT License (Open Source)
+
+1. Summary
+----------
+Daylog is a privacy-first, 100% offline personal daily health and lifestyle journal for Android.
+We do not collect, transmit, sell, rent, or share any of your personal data.
+
+2. Zero Data Collection & Zero Network Access
+---------------------------------------------
+- Daylog does NOT declare or request the Android INTERNET permission.
+- Daylog does NOT require accounts, sign-in, email addresses, or cloud sync.
+- Daylog contains ZERO advertisements, ZERO analytics SDKs, ZERO telemetry, and ZERO third-party tracking libraries.
+- Because the application cannot access the internet, no information you enter ever leaves your device unless you explicitly choose to export and share a backup file yourself.
+
+3. Local Storage & Cloud Backup Opt-Out
+---------------------------------------
+- All journal entries (mood, sleep, hydration, food & snack logs, physical activities, daily habits, body measurements, and personal notes) are stored exclusively on your device inside a local SQLite database.
+- App preferences (language, theme, units, and widget snapshot) are stored locally on your device using Android SharedPreferences.
+- Daylog explicitly disables Android OS cloud Auto Backup (android:allowBackup="false") so your private local database and preferences are not automatically uploaded to third-party cloud backups.
+
+4. App Lock & Biometric Authentication
+--------------------------------------
+- If you enable App Lock, your 4-digit PIN is never stored in plaintext. It is combined with a random 16-byte salt and stored strictly locally as a SHA-256 hash.
+- If you enable optional Fingerprint or Face unlock, authentication is handled entirely by the Android operating system (BiometricPrompt). Daylog only receives a yes/no unlock result and never accesses, reads, or stores biometric templates or raw sensor data.
+
+5. Android Home Screen Widget
+-----------------------------
+- If you place the optional Daylog widget on your Android home screen, a minimal offline summary of today's log is cached locally on your device so the widget can render and log water without network access.
+- You can optionally hide personal values on the widget while App Lock is enabled in Settings.
+
+6. User-Initiated Backups & Exports
+-----------------------------------
+- Daylog lets you manually export your data as a JSON file or a raw SQLite (.sqlite) database copy, and import or restore backups locally.
+- Any file you export or share is controlled entirely by you and the destination app or folder you select.
+
+7. Non-Medical Disclaimer
+-------------------------
+Daylog is a personal lifestyle journal and is NOT a medical device or medical, nutritional, or fitness advice. All calorie intake and activity burn figures are rough personal estimates only and are never exact.
+
+8. Open-Source Verification
+---------------------------
+Daylog is completely open source under the MIT License. Anyone can inspect the full source code and verify every claim in this Privacy Policy at:
+https://github.com/DenisVargaeu/daylog
+
+9. Changes to This Policy
+-------------------------
+If this Privacy Policy is ever updated, the updated version will be published in the official Daylog GitHub repository with a new effective date.
+
+10. Contact
+-----------
+Developer: Denis Varga
+Website: https://denisvarga.eu
+Project & Support: https://github.com/DenisVargaeu/daylog/issues
