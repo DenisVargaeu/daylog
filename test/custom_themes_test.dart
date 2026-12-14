@@ -1,7 +1,10 @@
+import 'package:daylog/core/l10n/app_localizations.dart';
 import 'package:daylog/core/theme/app_theme.dart';
 import 'package:daylog/features/settings/data/preferences_repository.dart';
+import 'package:daylog/features/settings/presentation/theme_picker_widgets.dart';
 import 'package:daylog/shared/models/user_preferences.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -74,5 +77,60 @@ void main() {
       expect(reloaded.useDynamicColor, isFalse);
       expect(reloaded.amoledDark, isTrue);
     });
+
+    testWidgets(
+      'ThemePalettePicker paints non-zero circular swatches and notifies on tap',
+      (tester) async {
+        AppColorTheme? picked;
+
+        await tester.pumpWidget(
+          MaterialApp(
+            locale: const Locale('en'),
+            localizationsDelegates: const [
+              AppLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: Scaffold(
+              body: Padding(
+                padding: const EdgeInsets.all(16),
+                child: ThemePalettePicker(
+                  selectedTheme: AppColorTheme.forest,
+                  isDynamicColorActive: false,
+                  onSelectTheme: (theme) => picked = theme,
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        // All 6 palette swatch CustomPaints must have a real visible size (> 30px)
+        final swatchPaints = find.descendant(
+          of: find.byType(ThemePalettePicker),
+          matching: find.byType(CustomPaint),
+        );
+        final paintedSwatches = tester
+            .widgetList<CustomPaint>(swatchPaints)
+            .where((w) => w.painter != null)
+            .toList();
+        expect(paintedSwatches.length, AppColorTheme.values.length);
+
+        for (final element in swatchPaints.evaluate()) {
+          final widget = element.widget as CustomPaint;
+          if (widget.painter == null) continue;
+          final renderBox = element.renderObject! as RenderBox;
+          expect(renderBox.size.width, greaterThanOrEqualTo(30));
+          expect(renderBox.size.height, greaterThanOrEqualTo(30));
+        }
+
+        // Tapping Indigo fires onSelectTheme with AppColorTheme.indigo
+        await tester.tap(find.text('Indigo'));
+        await tester.pump();
+        expect(picked, AppColorTheme.indigo);
+      },
+    );
   });
 }

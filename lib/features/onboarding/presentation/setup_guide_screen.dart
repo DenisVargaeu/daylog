@@ -16,9 +16,9 @@ import '../../journal/data/journal_repository.dart';
 import '../../settings/data/preferences_repository.dart';
 import '../../settings/presentation/theme_picker_widgets.dart';
 
-/// Material 3 Expressive first-time setup guide allowing new users to
-/// choose language (default English, plus Slovak & German), appearance,
-/// units, Activity Ideas mode, and starter habits.
+/// Flagship Material 3 Expressive first-time setup guide allowing new users to
+/// choose language (default English, plus Slovak & German), custom color theme,
+/// AMOLED dark mode, units, Activity Ideas mode, and starter habits.
 ///
 /// Can also be replayed anytime from Settings (`isReplay: true`).
 class SetupGuideScreen extends ConsumerStatefulWidget {
@@ -57,7 +57,7 @@ class _SetupGuideScreenState extends ConsumerState<SetupGuideScreen> {
     HapticFeedback.selectionClick();
     _pageController.animateToPage(
       target,
-      duration: const Duration(milliseconds: 320),
+      duration: const Duration(milliseconds: 340),
       curve: Curves.easeOutCubic,
     );
   }
@@ -102,9 +102,9 @@ class _SetupGuideScreenState extends ConsumerState<SetupGuideScreen> {
             constraints: const BoxConstraints(maxWidth: 640),
             child: Column(
               children: [
-                // Top progress & skip header
+                // Expressive top progress header
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 14, 16, 8),
+                  padding: const EdgeInsets.fromLTRB(20, 12, 16, 6),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
@@ -116,7 +116,7 @@ class _SetupGuideScreenState extends ConsumerState<SetupGuideScreen> {
                               vertical: 6,
                             ),
                             decoration: BoxDecoration(
-                              color: scheme.secondaryContainer,
+                              color: scheme.primaryContainer,
                               borderRadius: BorderRadius.circular(999),
                             ),
                             child: Text(
@@ -125,10 +125,37 @@ class _SetupGuideScreenState extends ConsumerState<SetupGuideScreen> {
                                 'total': _totalSteps,
                               }),
                               style: theme.textTheme.labelMedium?.copyWith(
-                                color: scheme.onSecondaryContainer,
-                                fontWeight: FontWeight.w700,
+                                color: scheme.onPrimaryContainer,
+                                fontWeight: FontWeight.w800,
                               ),
                             ),
+                          ),
+                          const SizedBox(width: 12),
+                          // Expressive animated step dots
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              for (var i = 0; i < _totalSteps; i++) ...[
+                                GestureDetector(
+                                  onTap: () => _goToStep(i),
+                                  child: AnimatedContainer(
+                                    duration: const Duration(milliseconds: 260),
+                                    curve: Curves.easeOutCubic,
+                                    width: i == _currentStep ? 24 : 8,
+                                    height: 8,
+                                    decoration: BoxDecoration(
+                                      color: i <= _currentStep
+                                          ? scheme.primary
+                                          : scheme.outlineVariant
+                                              .withValues(alpha: 0.5),
+                                      borderRadius: BorderRadius.circular(999),
+                                    ),
+                                  ),
+                                ),
+                                if (i < _totalSteps - 1)
+                                  const SizedBox(width: 5),
+                              ],
+                            ],
                           ),
                           const Spacer(),
                           TextButton(
@@ -141,10 +168,10 @@ class _SetupGuideScreenState extends ConsumerState<SetupGuideScreen> {
                           ),
                         ],
                       ),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 8),
                       ExpressiveWavyProgress(
                         value: (_currentStep + 1) / _totalSteps,
-                        height: 10,
+                        height: 9,
                       ),
                     ],
                   ),
@@ -166,52 +193,71 @@ class _SetupGuideScreenState extends ConsumerState<SetupGuideScreen> {
                   ),
                 ),
 
-                // Bottom action bar
-                Container(
-                  padding: const EdgeInsets.fromLTRB(20, 12, 20, 18),
-                  decoration: BoxDecoration(
-                    color: scheme.surface,
-                    border: Border(
-                      top: BorderSide(
-                        color: scheme.outlineVariant.withValues(alpha: 0.35),
+                // Floating Material 3 Expressive bottom action dock
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 14),
+                  child: Material(
+                    color: scheme.surfaceContainerHigh,
+                    elevation: 2,
+                    shadowColor: scheme.shadow.withValues(alpha: 0.14),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(28),
+                      side: BorderSide(
+                        color: scheme.outlineVariant.withValues(alpha: 0.32),
                       ),
                     ),
-                  ),
-                  child: Row(
-                    children: [
-                      if (_currentStep > 0) ...[
-                        OutlinedButton.icon(
-                          onPressed: _finishing
-                              ? null
-                              : () => _goToStep(_currentStep - 1),
-                          icon: const Icon(Icons.arrow_back_rounded, size: 18),
-                          label: Text(l10n.t('common_back')),
-                        ),
-                        const SizedBox(width: 12),
-                      ],
-                      Expanded(
-                        child: FilledButton.icon(
-                          onPressed: _finishing
-                              ? null
-                              : isLastStep
-                                  ? _completeSetup
-                                  : () => _goToStep(_currentStep + 1),
-                          icon: Icon(
-                            isLastStep
-                                ? Icons.check_rounded
-                                : Icons.arrow_forward_rounded,
-                            size: 20,
+                    child: Padding(
+                      padding: const EdgeInsets.all(10),
+                      child: Row(
+                        children: [
+                          if (_currentStep > 0) ...[
+                            FilledButton.tonalIcon(
+                              style: FilledButton.styleFrom(
+                                minimumSize: const Size(52, 52),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 18,
+                                  vertical: 12,
+                                ),
+                              ),
+                              onPressed: _finishing
+                                  ? null
+                                  : () => _goToStep(_currentStep - 1),
+                              icon: const Icon(
+                                Icons.arrow_back_rounded,
+                                size: 19,
+                              ),
+                              label: Text(l10n.t('common_back')),
+                            ),
+                            const SizedBox(width: 10),
+                          ],
+                          Expanded(
+                            child: FilledButton.icon(
+                              style: FilledButton.styleFrom(
+                                minimumSize: const Size(0, 52),
+                              ),
+                              onPressed: _finishing
+                                  ? null
+                                  : isLastStep
+                                      ? _completeSetup
+                                      : () => _goToStep(_currentStep + 1),
+                              icon: Icon(
+                                isLastStep
+                                    ? Icons.check_rounded
+                                    : Icons.arrow_forward_rounded,
+                                size: 20,
+                              ),
+                              label: Text(
+                                isLastStep
+                                    ? (widget.isReplay
+                                        ? l10n.t('common_done')
+                                        : l10n.t('setup_start_journaling'))
+                                    : l10n.t('common_continue'),
+                              ),
+                            ),
                           ),
-                          label: Text(
-                            isLastStep
-                                ? (widget.isReplay
-                                    ? l10n.t('common_done')
-                                    : l10n.t('setup_start_journaling'))
-                                : l10n.t('common_continue'),
-                          ),
-                        ),
+                        ],
                       ),
-                    ],
+                    ),
                   ),
                 ),
               ],
@@ -240,71 +286,98 @@ class _WelcomeAndLanguageStep extends ConsumerWidget {
     final notifier = ref.read(userPreferencesProvider.notifier);
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+      padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
       children: [
-        Container(
-          padding: const EdgeInsets.all(22),
-          decoration: BoxDecoration(
-            color: scheme.primaryContainer.withValues(alpha: 0.48),
-            borderRadius: BorderRadius.circular(AppShapes.heroRadius),
-            border: Border.all(
-              color: scheme.outlineVariant.withValues(alpha: 0.3),
+        // Organic Material 3 Expressive Welcome Hero
+        ClipRRect(
+          borderRadius: BorderRadius.circular(32),
+          child: CustomPaint(
+            painter: _ExpressiveHeroBackdropPainter(
+              baseColor: scheme.primaryContainer.withValues(
+                alpha: brightness == Brightness.dark ? 0.55 : 0.72,
+              ),
+              blobA: scheme.tertiaryContainer.withValues(alpha: 0.48),
+              blobB: scheme.secondaryContainer.withValues(alpha: 0.55),
+            ),
+            child: Container(
+              padding: const EdgeInsets.fromLTRB(22, 22, 22, 20),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(32),
+                border: Border.all(
+                  color: scheme.outlineVariant.withValues(alpha: 0.3),
+                ),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      const DaylogLogo(size: 56, useThemeColors: false),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              l10n.t('setup_welcome_title'),
+                              style: theme.textTheme.headlineSmall?.copyWith(
+                                fontWeight: FontWeight.w800,
+                                color: scheme.onPrimaryContainer,
+                                letterSpacing: -0.4,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              l10n.t('setup_welcome_body'),
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: scheme.onPrimaryContainer
+                                    .withValues(alpha: 0.85),
+                                height: 1.35,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const DaylogLogo(size: 56, useThemeColors: false),
-              const SizedBox(height: 14),
-              Text(
-                l10n.t('setup_welcome_title'),
-                style: theme.textTheme.headlineMedium?.copyWith(
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                l10n.t('setup_welcome_body'),
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: scheme.onSurfaceVariant,
-                ),
-              ),
-            ],
-          ),
         ),
+
+        // Tactile 3-Card Live Language Switcher (visible above the fold!)
         SectionHeader(
           title: l10n.t('setup_choose_language'),
           subtitle: l10n.t('setup_language_default_hint'),
           padding: const EdgeInsets.fromLTRB(4, 16, 4, 8),
         ),
-        ExpressiveSurface(
-          padding: const EdgeInsets.all(14),
-          child: SizedBox(
-            width: double.infinity,
-            child: SegmentedButton<AppLanguage>(
-              showSelectedIcon: false,
-              segments: [
-                for (final lang in AppLanguage.values)
-                  ButtonSegment(
-                    value: lang,
-                    label: Text(lang.nativeName),
-                  ),
-              ],
-              selected: {prefs.language},
-              onSelectionChanged: (s) {
-                HapticFeedback.selectionClick();
-                notifier.setLanguage(s.first);
-              },
-            ),
-          ),
+        Row(
+          children: [
+            for (var i = 0; i < AppLanguage.values.length; i++) ...[
+              Expanded(
+                child: _LanguageTileCard(
+                  language: AppLanguage.values[i],
+                  selected: prefs.language == AppLanguage.values[i],
+                  onTap: () {
+                    HapticFeedback.selectionClick();
+                    notifier.setLanguage(AppLanguage.values[i]);
+                  },
+                ),
+              ),
+              if (i < AppLanguage.values.length - 1) const SizedBox(width: 8),
+            ],
+          ],
         ),
+
         const SizedBox(height: 14),
         ExpressiveGroup(
           children: [
             ListTile(
               contentPadding: const EdgeInsets.symmetric(
                 horizontal: 16,
-                vertical: 4,
+                vertical: 6,
               ),
               leading: ExpressiveIconBadge(
                 icon: Icons.shield_outlined,
@@ -317,7 +390,7 @@ class _WelcomeAndLanguageStep extends ConsumerWidget {
             ListTile(
               contentPadding: const EdgeInsets.symmetric(
                 horizontal: 16,
-                vertical: 4,
+                vertical: 6,
               ),
               leading: ExpressiveIconBadge(
                 icon: Icons.palette_outlined,
@@ -330,7 +403,7 @@ class _WelcomeAndLanguageStep extends ConsumerWidget {
             ListTile(
               contentPadding: const EdgeInsets.symmetric(
                 horizontal: 16,
-                vertical: 4,
+                vertical: 6,
               ),
               leading: ExpressiveIconBadge(
                 icon: Icons.insights_rounded,
@@ -343,6 +416,95 @@ class _WelcomeAndLanguageStep extends ConsumerWidget {
           ],
         ),
       ],
+    );
+  }
+}
+
+class _LanguageTileCard extends StatelessWidget {
+  const _LanguageTileCard({
+    required this.language,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final AppLanguage language;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+
+    return ExpressiveTapScale(
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 220),
+        curve: Curves.easeOutCubic,
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+        decoration: BoxDecoration(
+          color:
+              selected ? scheme.primaryContainer : scheme.surfaceContainerLow,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(
+            color: selected
+                ? scheme.primary
+                : scheme.outlineVariant.withValues(alpha: 0.35),
+            width: selected ? 2 : 1,
+          ),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 3,
+                  ),
+                  decoration: BoxDecoration(
+                    color: selected
+                        ? scheme.primary
+                        : scheme.surfaceContainerHighest,
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                  child: Text(
+                    language.code.toUpperCase(),
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      fontWeight: FontWeight.w800,
+                      color:
+                          selected ? scheme.onPrimary : scheme.onSurfaceVariant,
+                    ),
+                  ),
+                ),
+                if (selected) ...[
+                  const SizedBox(width: 4),
+                  Icon(
+                    Icons.check_circle_rounded,
+                    size: 16,
+                    color: scheme.primary,
+                  ),
+                ],
+              ],
+            ),
+            const SizedBox(height: 8),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                language.nativeName,
+                maxLines: 1,
+                style: theme.textTheme.labelLarge?.copyWith(
+                  fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+                  color:
+                      selected ? scheme.onPrimaryContainer : scheme.onSurface,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -360,22 +522,18 @@ class _LookAndUnitsStep extends ConsumerWidget {
     final notifier = ref.read(userPreferencesProvider.notifier);
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+      padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
       children: [
-        Text(
-          l10n.t('setup_look_title'),
-          style: theme.textTheme.headlineSmall?.copyWith(
-            fontWeight: FontWeight.w800,
-          ),
+        _StepHeroBanner(
+          icon: Icons.palette_rounded,
+          title: l10n.t('setup_look_title'),
+          subtitle: l10n.t('setup_look_body'),
+          trailing: _LiveThemeMiniPreview(prefs: prefs),
         ),
-        const SizedBox(height: 6),
-        Text(
-          l10n.t('setup_look_body'),
-          style: theme.textTheme.bodyMedium?.copyWith(
-            color: scheme.onSurfaceVariant,
-          ),
+        SectionHeader(
+          title: l10n.t('settings_section_appearance'),
+          padding: const EdgeInsets.fromLTRB(4, 16, 4, 8),
         ),
-        SectionHeader(title: l10n.t('settings_section_appearance')),
         ExpressiveGroup(
           children: [
             Padding(
@@ -383,8 +541,12 @@ class _LookAndUnitsStep extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(l10n.t('settings_theme'),
-                      style: theme.textTheme.titleSmall),
+                  Text(
+                    l10n.t('settings_theme'),
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      color: scheme.onSurface,
+                    ),
+                  ),
                   const SizedBox(height: 10),
                   SizedBox(
                     width: double.infinity,
@@ -393,8 +555,10 @@ class _LookAndUnitsStep extends ConsumerWidget {
                       segments: [
                         ButtonSegment(
                           value: ThemeMode.system,
-                          icon: const Icon(Icons.brightness_auto_rounded,
-                              size: 18),
+                          icon: const Icon(
+                            Icons.brightness_auto_rounded,
+                            size: 18,
+                          ),
                           label: Text(l10n.t('theme_system')),
                         ),
                         ButtonSegment(
@@ -418,9 +582,18 @@ class _LookAndUnitsStep extends ConsumerWidget {
                   const SizedBox(height: 14),
                   Text(
                     l10n.t('settings_color_palette'),
-                    style: theme.textTheme.titleSmall,
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      color: scheme.onSurface,
+                    ),
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 2),
+                  Text(
+                    prefs.useDynamicColor
+                        ? l10n.t('settings_color_palette_monet_hint')
+                        : l10n.t('settings_color_palette_sub'),
+                    style: theme.textTheme.bodySmall,
+                  ),
+                  const SizedBox(height: 10),
                   ThemePalettePicker(
                     selectedTheme: prefs.colorTheme,
                     isDynamicColorActive: prefs.useDynamicColor,
@@ -431,7 +604,7 @@ class _LookAndUnitsStep extends ConsumerWidget {
             ),
             SwitchListTile(
               secondary: const ExpressiveIconBadge(
-                icon: Icons.color_lens_outlined,
+                icon: Icons.auto_awesome_rounded,
               ),
               title: Text(l10n.t('settings_dynamic_color')),
               subtitle: Text(l10n.t('settings_dynamic_color_sub')),
@@ -441,6 +614,18 @@ class _LookAndUnitsStep extends ConsumerWidget {
                 notifier.setUseDynamicColor(value);
               },
             ),
+            SwitchListTile(
+              secondary: const ExpressiveIconBadge(
+                icon: Icons.contrast_rounded,
+              ),
+              title: Text(l10n.t('settings_amoled_dark')),
+              subtitle: Text(l10n.t('settings_amoled_dark_sub')),
+              value: prefs.amoledDark,
+              onChanged: (value) {
+                HapticFeedback.selectionClick();
+                notifier.setAmoledDark(value);
+              },
+            ),
           ],
         ),
         SectionHeader(title: l10n.t('settings_section_units')),
@@ -448,6 +633,7 @@ class _LookAndUnitsStep extends ConsumerWidget {
           children: [
             _SetupUnitRow<WeightUnit>(
               icon: Icons.monitor_weight_outlined,
+              tone: SectionColors.body(theme.brightness),
               title: l10n.t('unit_weight'),
               value: prefs.weightUnit,
               options: const [
@@ -461,6 +647,7 @@ class _LookAndUnitsStep extends ConsumerWidget {
             ),
             _SetupUnitRow<HeightUnit>(
               icon: Icons.height_rounded,
+              tone: SectionColors.sleep(theme.brightness),
               title: l10n.t('unit_height'),
               value: prefs.heightUnit,
               options: const [
@@ -474,6 +661,7 @@ class _LookAndUnitsStep extends ConsumerWidget {
             ),
             _SetupUnitRow<HydrationUnit>(
               icon: Icons.water_drop_outlined,
+              tone: SectionColors.hydration(theme.brightness),
               title: l10n.t('unit_hydration'),
               value: prefs.hydrationUnit,
               options: const [
@@ -488,6 +676,81 @@ class _LookAndUnitsStep extends ConsumerWidget {
           ],
         ),
       ],
+    );
+  }
+}
+
+class _LiveThemeMiniPreview extends StatelessWidget {
+  const _LiveThemeMiniPreview({required this.prefs});
+
+  final UserPreferences prefs;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 260),
+      width: 68,
+      height: 52,
+      padding: const EdgeInsets.all(7),
+      decoration: BoxDecoration(
+        color: scheme.surface,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: scheme.primary.withValues(alpha: 0.45),
+          width: 1.5,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 14,
+                height: 14,
+                decoration: BoxDecoration(
+                  color: scheme.primary,
+                  shape: BoxShape.circle,
+                ),
+              ),
+              const SizedBox(width: 5),
+              Expanded(
+                child: Container(
+                  height: 6,
+                  decoration: BoxDecoration(
+                    color: scheme.secondaryContainer,
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          Row(
+            children: [
+              Expanded(
+                child: Container(
+                  height: 12,
+                  decoration: BoxDecoration(
+                    color: scheme.primaryContainer,
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 4),
+              Container(
+                width: 18,
+                height: 12,
+                decoration: BoxDecoration(
+                  color: scheme.primary,
+                  borderRadius: BorderRadius.circular(6),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }
@@ -508,22 +771,15 @@ class _ActivityIdeasStep extends ConsumerWidget {
     final notifier = ref.read(userPreferencesProvider.notifier);
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+      padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
       children: [
-        Text(
-          l10n.t('setup_ideas_title'),
-          style: theme.textTheme.headlineSmall?.copyWith(
-            fontWeight: FontWeight.w800,
-          ),
+        _StepHeroBanner(
+          icon: Icons.bolt_rounded,
+          title: l10n.t('setup_ideas_title'),
+          subtitle: l10n.t('setup_ideas_body'),
+          tone: activityTone,
         ),
-        const SizedBox(height: 6),
-        Text(
-          l10n.t('setup_ideas_body'),
-          style: theme.textTheme.bodyMedium?.copyWith(
-            color: scheme.onSurfaceVariant,
-          ),
-        ),
-        const SizedBox(height: 18),
+        const SizedBox(height: 16),
         _ModeOptionCard(
           icon: Icons.balance_rounded,
           title: l10n.suggestionModeLabel(ActivitySuggestionMode.balance),
@@ -606,21 +862,30 @@ class _StarterHabitsStep extends ConsumerWidget {
     final l10n = context.l10n;
     final habitsTone = SectionColors.habits(theme.brightness);
     final habitsAsync = ref.watch(allHabitsProvider);
+    final activeCount =
+        habitsAsync.valueOrNull?.where((h) => !h.isArchived).length ?? 0;
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+      padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
       children: [
-        Text(
-          l10n.t('setup_habits_title'),
-          style: theme.textTheme.headlineSmall?.copyWith(
-            fontWeight: FontWeight.w800,
-          ),
-        ),
-        const SizedBox(height: 6),
-        Text(
-          l10n.t('setup_habits_body'),
-          style: theme.textTheme.bodyMedium?.copyWith(
-            color: scheme.onSurfaceVariant,
+        _StepHeroBanner(
+          icon: Icons.task_alt_rounded,
+          title: l10n.t('setup_habits_title'),
+          subtitle: l10n.t('setup_habits_body'),
+          tone: habitsTone,
+          trailing: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
+            decoration: BoxDecoration(
+              color: habitsTone.container,
+              borderRadius: BorderRadius.circular(999),
+            ),
+            child: Text(
+              l10n.habitsCount(activeCount),
+              style: theme.textTheme.labelMedium?.copyWith(
+                color: habitsTone.onContainer,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
           ),
         ),
         const SizedBox(height: 16),
@@ -641,9 +906,9 @@ class _StarterHabitsStep extends ConsumerWidget {
                   ExpressiveGroup(
                     children: [
                       for (final HabitDefinition habit in habits)
-                        CheckboxListTile(
+                        SwitchListTile(
                           secondary: ExpressiveIconBadge(
-                            icon: Icons.check_circle_outline_rounded,
+                            icon: habit.icon,
                             backgroundColor: habit.isArchived
                                 ? scheme.surfaceContainerHighest
                                 : habitsTone.container,
@@ -662,13 +927,13 @@ class _StarterHabitsStep extends ConsumerWidget {
                             HapticFeedback.selectionClick();
                             ref
                                 .read(journalRepositoryProvider)
-                                .setHabitArchived(habit.id, !(checked ?? true));
+                                .setHabitArchived(habit.id, !checked);
                           },
                         ),
                     ],
                   ),
                 const SizedBox(height: 14),
-                OutlinedButton.icon(
+                FilledButton.tonalIcon(
                   onPressed: onAddHabit,
                   icon: const Icon(Icons.add_rounded),
                   label: Text(l10n.t('setup_add_custom_habit')),
@@ -677,29 +942,27 @@ class _StarterHabitsStep extends ConsumerWidget {
             );
           },
         ),
-        const SizedBox(height: 18),
-        Container(
+        const SizedBox(height: 16),
+        ExpressiveSurface(
+          radius: 22,
+          color: scheme.primaryContainer.withValues(alpha: 0.45),
           padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            color: scheme.surfaceContainerLow,
-            borderRadius: BorderRadius.circular(AppShapes.inputRadius),
-            border: Border.all(
-              color: scheme.outlineVariant.withValues(alpha: 0.35),
-            ),
-          ),
           child: Row(
             children: [
-              Icon(
-                Icons.auto_awesome_outlined,
-                size: 20,
-                color: scheme.primary,
+              ExpressiveIconBadge(
+                icon: Icons.auto_awesome_rounded,
+                backgroundColor: scheme.primary,
+                foregroundColor: scheme.onPrimary,
+                size: 34,
+                iconSize: 18,
               ),
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
                   l10n.t('setup_all_set_note'),
                   style: theme.textTheme.bodySmall?.copyWith(
-                    color: scheme.onSurfaceVariant,
+                    color: scheme.onPrimaryContainer,
+                    fontWeight: FontWeight.w500,
                   ),
                 ),
               ),
@@ -708,6 +971,115 @@ class _StarterHabitsStep extends ConsumerWidget {
         ),
       ],
     );
+  }
+}
+
+class _StepHeroBanner extends StatelessWidget {
+  const _StepHeroBanner({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    this.tone,
+    this.trailing,
+  });
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final CategoryTone? tone;
+  final Widget? trailing;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final containerBg = tone?.container.withValues(alpha: 0.5) ??
+        scheme.primaryContainer.withValues(alpha: 0.5);
+    final iconBg = tone?.container ?? scheme.primaryContainer;
+    final iconFg = tone?.onContainer ?? scheme.onPrimaryContainer;
+
+    return ExpressiveSurface(
+      radius: 28,
+      color: containerBg,
+      padding: const EdgeInsets.all(18),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          ExpressiveIconBadge(
+            icon: icon,
+            backgroundColor: iconBg,
+            foregroundColor: iconFg,
+            size: 46,
+            iconSize: 24,
+            radius: 16,
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: theme.textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -0.3,
+                  ),
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  subtitle,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                    height: 1.35,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          if (trailing != null) ...[
+            const SizedBox(width: 10),
+            trailing!,
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _ExpressiveHeroBackdropPainter extends CustomPainter {
+  const _ExpressiveHeroBackdropPainter({
+    required this.baseColor,
+    required this.blobA,
+    required this.blobB,
+  });
+
+  final Color baseColor;
+  final Color blobA;
+  final Color blobB;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.drawRect(
+      Offset.zero & size,
+      Paint()..color = baseColor,
+    );
+    canvas.drawCircle(
+      Offset(size.width * 0.92, size.height * 0.12),
+      size.height * 0.65,
+      Paint()..color = blobA,
+    );
+    canvas.drawCircle(
+      Offset(size.width * 0.12, size.height * 1.05),
+      size.height * 0.55,
+      Paint()..color = blobB,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _ExpressiveHeroBackdropPainter oldDelegate) {
+    return oldDelegate.baseColor != baseColor ||
+        oldDelegate.blobA != blobA ||
+        oldDelegate.blobB != blobB;
   }
 }
 
@@ -739,68 +1111,66 @@ class _ModeOptionCard extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
 
-    return Material(
-      color: selected
-          ? containerColor.withValues(alpha: 0.45)
-          : scheme.surfaceContainerLow,
-      borderRadius: BorderRadius.circular(AppShapes.containerRadius),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(AppShapes.containerRadius),
-        onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(AppShapes.containerRadius),
-            border: Border.all(
-              width: selected ? 2 : 1,
-              color: selected
-                  ? accentColor
-                  : scheme.outlineVariant.withValues(alpha: 0.35),
+    return ExpressiveTapScale(
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 220),
+        curve: Curves.easeOutCubic,
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: selected
+              ? containerColor.withValues(alpha: 0.48)
+              : scheme.surfaceContainerLow,
+          borderRadius: BorderRadius.circular(AppShapes.containerRadius),
+          border: Border.all(
+            width: selected ? 2 : 1,
+            color: selected
+                ? accentColor
+                : scheme.outlineVariant.withValues(alpha: 0.35),
+          ),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                ExpressiveIconBadge(
+                  icon: icon,
+                  backgroundColor: containerColor,
+                  foregroundColor: onContainerColor,
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        subtitle,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: scheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Icon(
+                  selected
+                      ? Icons.check_circle_rounded
+                      : Icons.radio_button_off_rounded,
+                  color: selected ? accentColor : scheme.outline,
+                ),
+              ],
             ),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  ExpressiveIconBadge(
-                    icon: icon,
-                    backgroundColor: containerColor,
-                    foregroundColor: onContainerColor,
-                  ),
-                  const SizedBox(width: 14),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          title,
-                          style: theme.textTheme.titleMedium?.copyWith(
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          subtitle,
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            color: scheme.onSurfaceVariant,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Icon(
-                    selected
-                        ? Icons.radio_button_checked_rounded
-                        : Icons.radio_button_off_rounded,
-                    color: selected ? accentColor : scheme.outline,
-                  ),
-                ],
-              ),
-              if (footer != null) footer!,
-            ],
-          ),
+            if (footer != null) footer!,
+          ],
         ),
       ),
     );
@@ -814,6 +1184,7 @@ class _SetupUnitRow<T> extends StatelessWidget {
     required this.value,
     required this.options,
     required this.onChanged,
+    this.tone,
   });
 
   final IconData icon;
@@ -821,15 +1192,20 @@ class _SetupUnitRow<T> extends StatelessWidget {
   final T value;
   final List<(T, String)> options;
   final ValueChanged<T> onChanged;
+  final CategoryTone? tone;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       child: Row(
         children: [
-          ExpressiveIconBadge(icon: icon),
+          ExpressiveIconBadge(
+            icon: icon,
+            backgroundColor: tone?.container,
+            foregroundColor: tone?.onContainer,
+          ),
           const SizedBox(width: 14),
           Expanded(
             child: Text(title, style: theme.textTheme.bodyLarge),

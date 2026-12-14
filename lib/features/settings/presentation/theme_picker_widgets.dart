@@ -75,9 +75,17 @@ class _PaletteSwatchItem extends StatelessWidget {
       label: label,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 2),
+        borderRadius: BorderRadius.circular(16),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 220),
+          curve: Curves.easeOutCubic,
+          padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 2),
+          decoration: BoxDecoration(
+            color: selected
+                ? palette.seedColor.withValues(alpha: 0.14)
+                : Colors.transparent,
+            borderRadius: BorderRadius.circular(16),
+          ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -92,32 +100,31 @@ class _PaletteSwatchItem extends StatelessWidget {
                   border: Border.all(
                     color: selected
                         ? ringColor
-                        : scheme.outlineVariant.withValues(alpha: 0.45),
+                        : scheme.outlineVariant.withValues(alpha: 0.55),
                     width: selected ? 2.5 : 1.2,
                   ),
                 ),
-                child: ClipOval(
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      Column(
-                        children: [
-                          Expanded(child: ColoredBox(color: palette.seedColor)),
-                          Expanded(
-                            child: ColoredBox(
-                              color: palette.accentPreviewColor,
-                            ),
-                          ),
-                        ],
-                      ),
-                      if (selected)
-                        Center(
+                child: CustomPaint(
+                  size: const Size(38, 38),
+                  painter: _TwoToneSwatchPainter(
+                    primaryColor: palette.seedColor,
+                    accentColor: palette.accentPreviewColor,
+                  ),
+                  child: selected
+                      ? Center(
                           child: Container(
                             width: 20,
                             height: 20,
-                            decoration: const BoxDecoration(
+                            decoration: BoxDecoration(
                               color: Colors.white,
                               shape: BoxShape.circle,
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withValues(alpha: 0.18),
+                                  blurRadius: 3,
+                                  offset: const Offset(0, 1),
+                                ),
+                              ],
                             ),
                             child: Icon(
                               Icons.check_rounded,
@@ -125,12 +132,11 @@ class _PaletteSwatchItem extends StatelessWidget {
                               color: palette.seedColor,
                             ),
                           ),
-                        ),
-                    ],
-                  ),
+                        )
+                      : null,
                 ),
               ),
-              const SizedBox(height: 5),
+              const SizedBox(height: 6),
               FittedBox(
                 fit: BoxFit.scaleDown,
                 child: Text(
@@ -147,6 +153,54 @@ class _PaletteSwatchItem extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+/// Paints a crisp circular two-tone Material 3 color swatch with guaranteed
+/// full-area fill (never collapsing to zero width inside flex layouts).
+class _TwoToneSwatchPainter extends CustomPainter {
+  const _TwoToneSwatchPainter({
+    required this.primaryColor,
+    required this.accentColor,
+  });
+
+  final Color primaryColor;
+  final Color accentColor;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final radius = size.shortestSide / 2;
+    final center = Offset(size.width / 2, size.height / 2);
+    final rect = Rect.fromCircle(center: center, radius: radius);
+
+    final primaryPaint = Paint()
+      ..color = primaryColor
+      ..style = PaintingStyle.fill
+      ..isAntiAlias = true;
+    final accentPaint = Paint()
+      ..color = accentColor
+      ..style = PaintingStyle.fill
+      ..isAntiAlias = true;
+
+    // Upper-left half: seed primary color
+    canvas.drawCircle(center, radius, primaryPaint);
+
+    // Lower-right diagonal half: bright accent tone
+    canvas.save();
+    canvas.clipPath(Path()..addOval(rect));
+    final diagonalHalf = Path()
+      ..moveTo(size.width, 0)
+      ..lineTo(size.width, size.height)
+      ..lineTo(0, size.height)
+      ..close();
+    canvas.drawPath(diagonalHalf, accentPaint);
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(covariant _TwoToneSwatchPainter oldDelegate) {
+    return oldDelegate.primaryColor != primaryColor ||
+        oldDelegate.accentColor != accentColor;
   }
 }
 

@@ -4,6 +4,14 @@ All notable changes to **Daylog** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.0] - 2026-12-14
+
+### Changed
+- **Material 3 Expressive First-Time Setup Redesign (`SetupGuideScreen`):** Completely reimagined the 4-step onboarding experience with organic painted hero banners, animated multi-pill step indicators + wavy progress bar, a floating rounded bottom action dock, tactile `EN / SK / DE` language cards, a live real-time theme & AMOLED mini-preview on Step 2, spring-pressable Activity Ideas cards, and icon-badged starter habits
+
+### Fixed
+- **Color Theme Swatch Fill (`ThemePalettePicker`):** Fixed an issue where the 6 color palette swatches (Forest, Ocean, Terracotta, Indigo, Sage, Amber) rendered empty/unfilled inside Settings, Quick Theme Sheet, and First-Time Setup due to zero-width `ColoredBox` layout collapse — replaced with a custom diagonal two-tone circular painter (`CustomPaint`) with active pill highlight and elevated checkmark badge
+
 ## [2.1.0] - 2026-12-14
 
 ### Added
