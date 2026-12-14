@@ -19,9 +19,11 @@ A clear and concise description of the bug.
 What you expected to happen.
 
 ## Environment
-- **Daylog Version** (Settings → About → tap App version to copy):
-- **Android Version / Device**:
-- **Theme / Dynamic Color**:
+- **Daylog Version** (*Settings → About → tap App version to copy*):
+- **Android Version & Device**:
+- **Language (`EN` / `SK` / `DE`)**:
+- **Theme / Custom Palette / AMOLED / Monet**:
+- **App Lock or Home Screen Widgets involved?** (`Yes` / `No`):
 
 ## Screenshots / Logs
 If applicable, add screenshots or error messages.

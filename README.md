@@ -352,13 +352,14 @@ flutter build apk --release
 
 *(When modifying Drift tables, run `dart run build_runner build --force-jit --build-filter="lib/core/database/**" --delete-conflicting-outputs`. For local release signing, create a gitignored `android/key.properties` with `storePassword`, `keyPassword`, `keyAlias`, and `storeFile`.)*
 
-### Test Suite Coverage (`50` passing tests under `test/`)
+### Test Suite Coverage (`54` passing tests under `test/`)
 - `test/unit_converter_and_validators_test.dart` — Unit conversions, input range validation & calendar grids
-- `test/database_and_backup_test.dart` & `test/backup_and_bugfixes_test.dart` — SQLite CRUD, JSON v2/v1 round-trips, atomic backup validation, `setMood`
+- `test/database_and_backup_test.dart` & `test/backup_and_bugfixes_test.dart` — SQLite CRUD, JSON v1/v2/v3 round-trips, atomic backup validation, `setMood`
+- `test/book_reading_tracker_test.dart` — Book CRUD, daily page logging, reading progress deltas, missing-day gaps & JSON v3 round-trip
 - `test/analytics_calculator_test.dart` — Missing-data guarantees across weekly & yearly buckets
 - `test/activity_suggestion_engine_test.dart` — Activity Ideas & weight-adjusted MET scaling
 - `test/app_lock_test.dart` — Salted SHA-256 PIN hashing, constant-time verification & lifecycle auto-lock
-- `test/custom_themes_test.dart` — All 6 Material 3 palettes, AMOLED `#000000` dark surfaces & persistence
+- `test/custom_themes_test.dart` — All 6 Material 3 palettes, AMOLED `#000000` dark surfaces, swatch rendering & persistence
 - `test/home_widget_test.dart` — 4-widget snapshot formatting, privacy masking & `MethodChannel` sync
 - `test/localization_test.dart` — 100% key parity across `EN`, `SK`, and `DE`
 - `test/widget_test.dart` — Full E2E navigation, Setup Guide, live language switching & PIN lock screen
@@ -373,8 +374,9 @@ flutter build apk --release
 - **[PRIVACY_POLICY.txt](PRIVACY_POLICY.txt)** — Plain-English zero-collection privacy policy
 - **[CONTRIBUTING.md](CONTRIBUTING.md)** — Architecture guidelines and PR workflow
 - **[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)** — Contributor Covenant v2.1
-- **[SECURITY.md](SECURITY.md)** — Local security model & disclosure policy
-- **[LICENSE](LICENSE)** — MIT License
+- **[SECURITY.md](SECURITY.md)** — Local security model, APK verification & vulnerability disclosure
+- **[LICENSE](LICENSE)** — MIT License (`Copyright (c) 2026 Denis Varga`)
+- **[THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)** — Public Domain SQLite `3.52.0` & open-source dependency attributions
 
 ---
 

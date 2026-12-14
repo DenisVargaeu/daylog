@@ -1,7 +1,7 @@
 Privacy Policy for Daylog
 =========================
 
-Effective Date: December 13, 2026
+Effective Date: December 14, 2026
 Application: Daylog (Package ID: com.daylog.daylog)
 Developer: Denis Varga (https://denisvarga.eu)
 Source Code: https://github.com/DenisVargaeu/daylog
@@ -21,23 +21,23 @@ We do not collect, transmit, sell, rent, or share any of your personal data.
 
 3. Local Storage & Cloud Backup Opt-Out
 ---------------------------------------
-- All journal entries (mood, sleep, hydration, food & snack logs, physical activities, daily habits, body measurements, and personal notes) are stored exclusively on your device inside a local SQLite database.
-- App preferences (language, theme, units, and widget snapshot) are stored locally on your device using Android SharedPreferences.
-- Daylog explicitly disables Android OS cloud Auto Backup (android:allowBackup="false") so your private local database and preferences are not automatically uploaded to third-party cloud backups.
+- All journal entries (mood, sleep, hydration, food & snack logs, physical activities, book reading progress, daily habits, body measurements, and personal notes) are stored exclusively on your device inside a local SQLite database (compiled from Public Domain SQLite source).
+- App preferences (language, color theme, AMOLED mode, units, and home screen widget snapshot) are stored locally on your device using Android SharedPreferences.
+- Daylog explicitly disables Android OS cloud Auto Backup (android:allowBackup="false" and android:fullBackupContent="false") so your private local database and preferences are not automatically uploaded to third-party cloud backups.
 
 4. App Lock & Biometric Authentication
 --------------------------------------
-- If you enable App Lock, your 4-digit PIN is never stored in plaintext. It is combined with a random 16-byte salt and stored strictly locally as a SHA-256 hash.
+- If you enable App Lock, your 4-digit PIN is never stored in plaintext. It is combined with a random 16-byte cryptographic salt and stored strictly locally as a SHA-256 hash.
 - If you enable optional Fingerprint or Face unlock, authentication is handled entirely by the Android operating system (BiometricPrompt). Daylog only receives a yes/no unlock result and never accesses, reads, or stores biometric templates or raw sensor data.
 
-5. Android Home Screen Widget
------------------------------
-- If you place the optional Daylog widget on your Android home screen, a minimal offline summary of today's log is cached locally on your device so the widget can render and log water without network access.
-- You can optionally hide personal values on the widget while App Lock is enabled in Settings.
+5. Android Home Screen Widgets
+------------------------------
+- If you place any of the optional Daylog home screen widgets (Today Summary, Quick Hydration, Quick Mood, or Energy & Habits) on your Android home screen, a minimal offline summary of today's log is cached locally on your device so widgets can render and record quick hydration or mood taps without network access.
+- You can optionally hide personal values on all widgets while App Lock is enabled in Settings.
 
 6. User-Initiated Backups & Exports
 -----------------------------------
-- Daylog lets you manually export your data as a JSON file or a raw SQLite (.sqlite) database copy, and import or restore backups locally.
+- Daylog lets you manually export your data as a versioned JSON file (including entries, habits, food catalog, books, and reading logs) or a raw SQLite (.sqlite) database copy, and import or restore backups locally.
 - Any file you export or share is controlled entirely by you and the destination app or folder you select.
 
 7. Non-Medical Disclaimer
