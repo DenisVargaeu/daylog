@@ -4,6 +4,15 @@ All notable changes to **Daylog** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.0] - 2026-12-14
+
+### Added
+- **Expanded Android Home Screen Widget Suite (4 Native Material 3 Widgets):** Added 3 brand-new home screen widgets alongside Today Summary (`4×2`), all supporting Android 12+ Monet wallpaper colors, Light/Dark themes, and App Lock privacy masking:
+  - **Quick Hydration (`2×2`):** Compact daily water total with instant offline **`+250 ml`** and **`+500 ml`** (or `+8 fl oz` / `+16 fl oz`) buttons
+  - **Quick Mood (`4×1`):** 5 neutral mood buttons right on your Android home screen — tap any mood to log offline immediately and sync cleanly into local SQLite
+  - **Energy & Habits (`4×2`):** At-a-glance rough food intake, activity burn, and daily habit progress with 1-tap shortcuts to **Activity Ideas** (`/ideas`) and **Log today** (`/journal`)
+- **Cross-Widget Live Sync & 1-Tap Pinning in Settings:** Tapping water or mood on any widget instantly updates all placed Daylog widgets together, and *Settings → Home screen widget* now lets you pin each of the 4 widgets directly in one tap (EN / SK / DE)
+
 ## [2.0.0] - 2026-12-13
 
 ### Highlights (Major Milestone Release)

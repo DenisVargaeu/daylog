@@ -5,14 +5,15 @@ import '../../../core/l10n/app_localizations.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/utils/date_utils.dart';
 import '../../../shared/models/daily_record.dart';
+import '../../../shared/models/user_preferences.dart';
 import '../../journal/data/journal_repository.dart';
 import '../../security/data/app_lock_service.dart';
 import '../../settings/data/preferences_repository.dart';
 import '../data/home_widget_service.dart';
 
-/// Keeps the Android Home Screen Widget in sync with today's journal record,
-/// applies pending offline `+250 ml` water taps into SQLite on launch/resume,
-/// and handles deep-link route taps (`/journal`, `/home`) from the widget.
+/// Keeps all 4 Android Home Screen Widgets in sync with today's journal record,
+/// applies pending offline water and mood taps into SQLite on launch/resume,
+/// and handles deep-link route taps (`/home`, `/journal`, `/ideas`).
 class HomeWidgetSyncGate extends ConsumerStatefulWidget {
   const HomeWidgetSyncGate({
     super.key,
@@ -29,7 +30,7 @@ class _HomeWidgetSyncGateState extends ConsumerState<HomeWidgetSyncGate>
     with WidgetsBindingObserver {
   late final HomeWidgetService _service;
   HomeWidgetSnapshot? _lastPushedSnapshot;
-  bool _drainingPendingWater = false;
+  bool _drainingPendingData = false;
 
   @override
   void initState() {
@@ -38,12 +39,12 @@ class _HomeWidgetSyncGateState extends ConsumerState<HomeWidgetSyncGate>
 
     _service = ref.read(homeWidgetServiceProvider);
     _service.setCallbacks(
-      onPendingWaterChanged: _drainPendingWater,
+      onPendingDataChanged: _drainPendingWidgetData,
       onRouteRequested: _handleRouteRequest,
     );
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _drainPendingWater();
+      _drainPendingWidgetData();
       _consumeLaunchRoute();
     });
   }
@@ -58,7 +59,7 @@ class _HomeWidgetSyncGateState extends ConsumerState<HomeWidgetSyncGate>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
-      _drainPendingWater();
+      _drainPendingWidgetData();
       final todayKey = DaylogDateUtils.toDateKey(DateTime.now());
       if (_lastPushedSnapshot != null &&
           _lastPushedSnapshot!.dateKey != todayKey &&
@@ -68,26 +69,30 @@ class _HomeWidgetSyncGateState extends ConsumerState<HomeWidgetSyncGate>
     }
   }
 
-  Future<void> _drainPendingWater() async {
-    if (_drainingPendingWater || !mounted) return;
-    _drainingPendingWater = true;
+  Future<void> _drainPendingWidgetData() async {
+    if (_drainingPendingData || !mounted) return;
+    _drainingPendingData = true;
     try {
-      final pending =
-          await ref.read(homeWidgetServiceProvider).consumePendingWater();
-      if (pending == null || !mounted) return;
-      await ref
-          .read(journalRepositoryProvider)
-          .addHydration(pending.dateKey, pending.deltaMl);
+      final repo = ref.read(journalRepositoryProvider);
+
+      final pendingWater = await _service.consumePendingWater();
+      if (pendingWater != null && mounted) {
+        await repo.addHydration(pendingWater.dateKey, pendingWater.deltaMl);
+      }
+
+      final pendingMood = await _service.consumePendingMood();
+      if (pendingMood != null && mounted) {
+        await repo.setMood(pendingMood.dateKey, pendingMood.mood);
+      }
     } catch (_) {
       // Never crash lifecycle sync on transient DB/channel errors
     } finally {
-      _drainingPendingWater = false;
+      _drainingPendingData = false;
     }
   }
 
   Future<void> _consumeLaunchRoute() async {
-    final route =
-        await ref.read(homeWidgetServiceProvider).consumeLaunchRoute();
+    final route = await _service.consumeLaunchRoute();
     if (route != null && mounted) {
       _handleRouteRequest(route);
     }
@@ -97,7 +102,12 @@ class _HomeWidgetSyncGateState extends ConsumerState<HomeWidgetSyncGate>
     if (!mounted) return;
     final prefs = ref.read(userPreferencesProvider);
     if (!prefs.hasCompletedSetup) return;
-    if (route == '/home' || route == '/journal') {
+    if (route == '/ideas' &&
+        prefs.suggestionMode == ActivitySuggestionMode.off) {
+      ref.read(appRouterProvider).go('/home');
+      return;
+    }
+    if (route == '/home' || route == '/journal' || route == '/ideas') {
       ref.read(appRouterProvider).go(route);
     }
   }
@@ -107,7 +117,7 @@ class _HomeWidgetSyncGateState extends ConsumerState<HomeWidgetSyncGate>
     _lastPushedSnapshot = snapshot;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      ref.read(homeWidgetServiceProvider).updateWidget(snapshot);
+      _service.updateWidget(snapshot);
     });
   }
 

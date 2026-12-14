@@ -9,7 +9,7 @@
 Built with **Flutter**, **Material 3 Expressive**, **Riverpod**, and **SQLite (Drift)** — zero accounts, zero cloud lock-in, zero tracking.
 
 <p>
-  <a href="https://github.com/DenisVargaeu/daylog/releases"><img src="https://img.shields.io/badge/Version-2.0.0-2B6A58?style=for-the-badge&logo=github&logoColor=white" alt="Version 2.0.0" /></a>
+  <a href="https://github.com/DenisVargaeu/daylog/releases"><img src="https://img.shields.io/badge/Version-2.1.0-2B6A58?style=for-the-badge&logo=github&logoColor=white" alt="Version 2.1.0" /></a>
   <a href="https://denisvargaeu.github.io/daylog/"><img src="https://img.shields.io/badge/Website-Docs%20%26%20Gallery-2B6A58?style=for-the-badge&logo=githubpages&logoColor=white" alt="Daylog Website" /></a>
   <img src="https://img.shields.io/badge/Platform-Android%20(API%2024%E2%80%9335)-2B6A58?style=for-the-badge&logo=android&logoColor=white" alt="Android API 24-35" />
   <img src="https://img.shields.io/badge/Flutter-Material%203%20Expressive-357F6A?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter Material 3 Expressive" />
@@ -111,9 +111,9 @@ Built with **Flutter**, **Material 3 Expressive**, **Riverpod**, and **SQLite (D
 ## Download
 
 - **Website & Docs:** [denisvargaeu.github.io/daylog](https://denisvargaeu.github.io/daylog/) (Home, 12-screen Gallery, full Documentation, and Releases).
-- **GitHub Releases (Latest — [`v2.0.0`](https://github.com/DenisVargaeu/daylog/releases/tag/v2.0.0)):** Signed release APKs and SHA-256 verification checksums are published on [GitHub Releases](https://github.com/DenisVargaeu/daylog/releases).
-  - Direct APK: [`daylog-v2.0.0-android.apk`](https://github.com/DenisVargaeu/daylog/releases/download/v2.0.0/daylog-v2.0.0-android.apk)
-  - APK SHA-256: `e62e718254955611ec505579d1cad692ac3b414934ececa2007096c8c94ea1ad`
+- **GitHub Releases (Latest — [`v2.1.0`](https://github.com/DenisVargaeu/daylog/releases/tag/v2.1.0)):** Signed release APKs and SHA-256 verification checksums are published on [GitHub Releases](https://github.com/DenisVargaeu/daylog/releases).
+  - Direct APK: [`daylog-v2.1.0-android.apk`](https://github.com/DenisVargaeu/daylog/releases/download/v2.1.0/daylog-v2.1.0-android.apk)
+  - APK SHA-256: `75fdae628309d69ca0e95b41ea47fabd5d5ad50598c5eb1e37b7cd12c6f25f73`
   - Signing Certificate SHA-256: `0a6257a0a0381b150e848353bdc3fd534c636304036d190bad98fe3737d9f1db`
 - **Automatic Updates (Obtainium):** Add `https://github.com/DenisVargaeu/daylog` to **Obtainium** on Android to automatically track and install new signed GitHub Releases.
 - **Store Availability:** Daylog is distributed directly via signed **GitHub Releases** (and open-source self-builds) — it is **not** listed on F-Droid or Google Play.

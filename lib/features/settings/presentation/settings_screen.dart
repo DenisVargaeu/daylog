@@ -353,10 +353,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     if (mounted) _showMessage(l10n.t('lock_pin_changed_msg'));
   }
 
-  Future<void> _pinHomeWidget() async {
+  Future<void> _pinHomeWidget([
+    DaylogWidgetType type = DaylogWidgetType.summary,
+  ]) async {
     final l10n = context.l10n;
     final service = ref.read(homeWidgetServiceProvider);
-    final pinned = await service.requestPinWidget();
+    final pinned = await service.requestPinWidget(type);
     if (!mounted) return;
     _showMessage(
       pinned
@@ -915,17 +917,52 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               ExpressiveGroup(
                 children: [
                   ListTile(
-                    leading: ExpressiveIconBadge(
+                    leading: const ExpressiveIconBadge(
                       icon: Icons.widgets_outlined,
+                    ),
+                    title: Text(l10n.t('settings_widget_pin')),
+                    subtitle: Text(l10n.t('settings_widget_pin_sub')),
+                    trailing: const Icon(Icons.add_circle_outline_rounded),
+                    onTap: () => _pinHomeWidget(DaylogWidgetType.summary),
+                  ),
+                  ListTile(
+                    leading: ExpressiveIconBadge(
+                      icon: Icons.water_drop_rounded,
                       backgroundColor:
                           SectionColors.hydration(theme.brightness).container,
                       foregroundColor:
                           SectionColors.hydration(theme.brightness).onContainer,
                     ),
-                    title: Text(l10n.t('settings_widget_pin')),
-                    subtitle: Text(l10n.t('settings_widget_pin_sub')),
+                    title: Text(l10n.t('settings_widget_water_title')),
+                    subtitle: Text(l10n.t('settings_widget_water_sub')),
                     trailing: const Icon(Icons.add_circle_outline_rounded),
-                    onTap: _pinHomeWidget,
+                    onTap: () => _pinHomeWidget(DaylogWidgetType.water),
+                  ),
+                  ListTile(
+                    leading: ExpressiveIconBadge(
+                      icon: Icons.mood_rounded,
+                      backgroundColor:
+                          SectionColors.mood(theme.brightness).container,
+                      foregroundColor:
+                          SectionColors.mood(theme.brightness).onContainer,
+                    ),
+                    title: Text(l10n.t('settings_widget_mood_title')),
+                    subtitle: Text(l10n.t('settings_widget_mood_sub')),
+                    trailing: const Icon(Icons.add_circle_outline_rounded),
+                    onTap: () => _pinHomeWidget(DaylogWidgetType.mood),
+                  ),
+                  ListTile(
+                    leading: ExpressiveIconBadge(
+                      icon: Icons.bolt_rounded,
+                      backgroundColor:
+                          SectionColors.activity(theme.brightness).container,
+                      foregroundColor:
+                          SectionColors.activity(theme.brightness).onContainer,
+                    ),
+                    title: Text(l10n.t('settings_widget_energy_title')),
+                    subtitle: Text(l10n.t('settings_widget_energy_sub')),
+                    trailing: const Icon(Icons.add_circle_outline_rounded),
+                    onTap: () => _pinHomeWidget(DaylogWidgetType.energy),
                   ),
                   SwitchListTile(
                     secondary: const ExpressiveIconBadge(

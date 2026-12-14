@@ -543,6 +543,21 @@ const Map<String, String> translationsEn = {
   'backup_restore_ok': 'Database restored successfully',
   'backup_restore_failed': 'Restore failed: {error}',
 
+  // Expanded Android Widget Suite (v2.1.0)
+  'widget_energy_title': 'Energy & Habits',
+  'widget_intake': 'Intake',
+  'widget_burn': 'Burn',
+  'widget_est_only': 'Est. only',
+  'settings_widget_water_title': 'Add Water widget (2×2)',
+  'settings_widget_water_sub':
+      'Quick hydration total with offline +250 ml & +500 ml taps',
+  'settings_widget_mood_title': 'Add Quick Mood widget (4×1)',
+  'settings_widget_mood_sub':
+      'Log your mood in 1 tap right from your home screen',
+  'settings_widget_energy_title': 'Add Energy & Habits widget (4×2)',
+  'settings_widget_energy_sub':
+      'Rough intake, activity burn, habits & Activity Ideas shortcut',
+
   // Plural helpers
   'entry_one': '{n} entry',
   'entry_many': '{n} entries',

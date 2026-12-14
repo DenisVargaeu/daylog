@@ -547,6 +547,21 @@ const Map<String, String> translationsSk = {
   'backup_restore_ok': 'Databáza bola úspešne obnovená',
   'backup_restore_failed': 'Obnovenie zlyhalo: {error}',
 
+  // Expanded Android Widget Suite (v2.1.0)
+  'widget_energy_title': 'Energia a zvyky',
+  'widget_intake': 'Príjem',
+  'widget_burn': 'Pohyb',
+  'widget_est_only': 'Len odhad',
+  'settings_widget_water_title': 'Pridať widget Voda (2×2)',
+  'settings_widget_water_sub':
+      'Rýchly stav vody s offline tlačidlami +250 ml a +500 ml',
+  'settings_widget_mood_title': 'Pridať widget Nálada (4×1)',
+  'settings_widget_mood_sub':
+      'Zapíšte dnešnú náladu 1 ťuknutím priamo z plochy',
+  'settings_widget_energy_title': 'Pridať widget Energia a zvyky (4×2)',
+  'settings_widget_energy_sub':
+      'Orientačný príjem, pohyb, zvyky a skratka na Nápady',
+
   // Plural helpers
   'entry_one': '{n} záznam',
   'entry_many': '{n} záznamov',

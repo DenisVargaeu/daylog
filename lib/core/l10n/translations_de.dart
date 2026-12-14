@@ -554,6 +554,21 @@ const Map<String, String> translationsDe = {
   'backup_restore_ok': 'Datenbank erfolgreich wiederhergestellt',
   'backup_restore_failed': 'Wiederherstellung fehlgeschlagen: {error}',
 
+  // Expanded Android Widget Suite (v2.1.0)
+  'widget_energy_title': 'Energie & Gewohnheiten',
+  'widget_intake': 'Aufnahme',
+  'widget_burn': 'Aktivität',
+  'widget_est_only': 'Nur Schätzung',
+  'settings_widget_water_title': 'Wasser-Widget hinzufügen (2×2)',
+  'settings_widget_water_sub':
+      'Trinkmenge mit Offline-Buttons für +250 ml & +500 ml',
+  'settings_widget_mood_title': 'Stimmungs-Widget hinzufügen (4×1)',
+  'settings_widget_mood_sub':
+      'Stimmung mit 1 Tipp direkt vom Startbildschirm erfassen',
+  'settings_widget_energy_title': 'Energie- & Gewohnheiten-Widget (4×2)',
+  'settings_widget_energy_sub':
+      'Grobe Aufnahme, Verbrauch, Gewohnheiten & Ideen-Shortcut',
+
   // Plural helpers
   'entry_one': '{n} Eintrag',
   'entry_many': '{n} Einträge',

@@ -32,6 +32,7 @@
         </activity>
         <receiver
             android:name=".DaylogHomeWidgetProvider"
+            android:label="@string/widget_summary_label"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -40,6 +41,42 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/daylog_home_widget_info" />
+        </receiver>
+        <receiver
+            android:name=".DaylogWaterWidgetProvider"
+            android:label="@string/widget_water_label"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.daylog.daylog.ACTION_WATER_WIDGET_SMALL" />
+                <action android:name="com.daylog.daylog.ACTION_WATER_WIDGET_LARGE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/daylog_water_widget_info" />
+        </receiver>
+        <receiver
+            android:name=".DaylogMoodWidgetProvider"
+            android:label="@string/widget_mood_label"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.daylog.daylog.ACTION_MOOD_WIDGET_SET" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/daylog_mood_widget_info" />
+        </receiver>
+        <receiver
+            android:name=".DaylogEnergyWidgetProvider"
+            android:label="@string/widget_energy_label"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/daylog_energy_widget_info" />
         </receiver>
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->

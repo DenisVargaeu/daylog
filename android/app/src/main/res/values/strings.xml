@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="widget_summary_label">Daylog · Today</string>
     <string name="widget_description">See today\'s water, mood, movement, and habits at a glance — and log water with one tap.</string>
+    <string name="widget_water_label">Daylog · Water</string>
+    <string name="widget_water_description">Compact 2×2 hydration tracker with instant offline +250 ml and +500 ml buttons.</string>
+    <string name="widget_mood_label">Daylog · Quick Mood</string>
+    <string name="widget_mood_description">Log your mood in one tap right from your Android home screen — 100% offline.</string>
+    <string name="widget_energy_label">Daylog · Energy &amp; Habits</string>
+    <string name="widget_energy_description">Glance at today\'s rough food intake, activity burn, and habits with quick Activity Ideas access.</string>
 </resources>

@@ -42,7 +42,7 @@ class MainActivity : FlutterFragmentActivity() {
                     val args = call.arguments as? Map<String, Any?>
                     if (args != null) {
                         DaylogHomeWidgetStore.saveSnapshot(this, args)
-                        DaylogHomeWidgetProvider.updateAllWidgets(this)
+                        DaylogHomeWidgetProvider.updateAllWidgetTypes(this)
                     }
                     result.success(true)
                 }
@@ -61,6 +61,20 @@ class MainActivity : FlutterFragmentActivity() {
                     }
                 }
 
+                "consumePendingMood" -> {
+                    val pending = DaylogHomeWidgetStore.consumePendingMood(this)
+                    if (pending != null) {
+                        result.success(
+                            mapOf(
+                                "dateKey" to pending.dateKey,
+                                "moodScore" to pending.moodScore,
+                            ),
+                        )
+                    } else {
+                        result.success(null)
+                    }
+                }
+
                 "consumeLaunchRoute" -> {
                     val route = pendingLaunchRoute
                     pendingLaunchRoute = null
@@ -72,7 +86,10 @@ class MainActivity : FlutterFragmentActivity() {
                 }
 
                 "requestPinWidget" -> {
-                    result.success(DaylogHomeWidgetProvider.requestPinWidget(this))
+                    val widgetType = (call.arguments as? String) ?: "summary"
+                    result.success(
+                        DaylogHomeWidgetProvider.requestPinWidget(this, widgetType),
+                    )
                 }
 
                 else -> result.notImplemented()
@@ -91,7 +108,7 @@ class MainActivity : FlutterFragmentActivity() {
 
     private fun extractRouteFromIntent(intent: Intent?): String? {
         val route = intent?.getStringExtra(DaylogHomeWidgetProvider.EXTRA_ROUTE)
-        if (route == "/home" || route == "/journal") {
+        if (route == "/home" || route == "/journal" || route == "/ideas") {
             pendingLaunchRoute = route
             return route
         }
@@ -105,9 +122,9 @@ class MainActivity : FlutterFragmentActivity() {
         @Volatile
         private var activeChannel: MethodChannel? = null
 
-        fun notifyWidgetWaterAdded() {
+        fun notifyWidgetDataChanged() {
             mainHandler.post {
-                activeChannel?.invokeMethod("onPendingWaterChanged", null)
+                activeChannel?.invokeMethod("onPendingWidgetDataChanged", null)
             }
         }
     }
