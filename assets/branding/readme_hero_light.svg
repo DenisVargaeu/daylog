@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 340" width="1120" height="340" role="img" aria-label="Daylog Material 3 Expressive Hero Banner (Light)">
+  <defs>
+    <radialGradient id="icon-bg-l" cx="33%" cy="28%" r="85%">
+      <stop offset="0%" stop-color="#357F6A"/>
+      <stop offset="100%" stop-color="#215546"/>
+    </radialGradient>
+    <linearGradient id="card-bg-l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F1F8F4"/>
+      <stop offset="100%" stop-color="#E3F2EB"/>
+    </linearGradient>
+    <clipPath id="card-clip-l">
+      <rect x="8" y="8" width="1104" height="324" rx="38"/>
+    </clipPath>
+  </defs>
+
+  <!-- Outer M3 Expressive Surface -->
+  <rect x="8" y="8" width="1104" height="324" rx="38" fill="url(#card-bg-l)" stroke="#C6DFD3" stroke-width="1.5"/>
+
+  <!-- Organic M3 Expressive Tonal Shapes (clipped) -->
+  <g clip-path="url(#card-clip-l)">
+    <circle cx="1010" cy="60" r="145" fill="#CDE8DC" fill-opacity="0.65"/>
+    <circle cx="1065" cy="275" r="120" fill="#B5DFCD" fill-opacity="0.45"/>
+    <circle cx="880" cy="310" r="85" fill="#D8EEFA" fill-opacity="0.55"/>
+    <!-- Expressive Wavy Line Accent -->
+    <path d="M 60 288 Q 100 272 140 288 T 220 288 T 300 288 T 380 288 T 460 288"
+          fill="none" stroke="#2B6A58" stroke-width="4" stroke-linecap="round" stroke-opacity="0.32"/>
+  </g>
+
+  <!-- Daylog Squircle App Icon -->
+  <g transform="translate(64, 62) scale(1.25)">
+    <rect x="0" y="0" width="108" height="108" rx="28" fill="url(#icon-bg-l)"/>
+    <rect x="30" y="33" width="50" height="48" rx="9" fill="#A7E3CE" fill-opacity="0.32"/>
+    <rect x="26" y="27" width="48" height="52" rx="10" fill="#F4FAF7"/>
+    <circle cx="43" cy="43" r="6.5" fill="#2B6A58"/>
+    <circle cx="59" cy="43" r="3.5" fill="#5EB89C"/>
+    <rect x="36" y="56" width="28" height="5" rx="2.5" fill="#2B6A58" fill-opacity="0.85"/>
+    <rect x="36" y="65.5" width="20" height="5" rx="2.5" fill="#5EB89C"/>
+  </g>
+
+  <!-- Title & Expressive Subtitle -->
+  <text x="234" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="56" font-weight="800" letter-spacing="-1.6" fill="#13201B">Daylog</text>
+
+  <!-- Version Pill next to Title -->
+  <rect x="436" y="72" width="104" height="36" rx="18" fill="#2B6A58"/>
+  <text x="488" y="95" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">v2.1.0</text>
+
+  <text x="234" y="156" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="500" fill="#364C43">
+    Calm, privacy-first daily health &amp; lifestyle journal for Android.
+  </text>
+  <text x="234" y="186" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="500" fill="#4C655B">
+    Zero accounts · Zero INTERNET permission · Zero tracking · 100% open source (MIT)
+  </text>
+
+  <!-- Material 3 Expressive Feature Pills -->
+  <g transform="translate(234, 212)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="700">
+    <rect x="0" y="0" width="194" height="36" rx="18" fill="#D4EDE2"/>
+    <text x="97" y="23" text-anchor="middle" fill="#134536">Material 3 Expressive</text>
+
+    <rect x="206" y="0" width="166" height="36" rx="18" fill="#D8EEFA"/>
+    <text x="289" y="23" text-anchor="middle" fill="#0D4E73">4 Android Widgets</text>
+
+    <rect x="384" y="0" width="156" height="36" rx="18" fill="#FCE5D8"/>
+    <text x="462" y="23" text-anchor="middle" fill="#7D3219">6 Custom Themes</text>
+
+    <rect x="552" y="0" width="158" height="36" rx="18" fill="#E3E2FA"/>
+    <text x="631" y="23" text-anchor="middle" fill="#2F377D">PIN + Biometrics</text>
+
+    <rect x="722" y="0" width="108" height="36" rx="18" fill="#FFF0CF"/>
+    <text x="776" y="23" text-anchor="middle" fill="#6E4A08">EN · SK · DE</text>
+  </g>
+</svg>

@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 350" width="1120" height="350" role="img" aria-label="Daylog 4 Native Android Material 3 Home Screen Widgets (Light)">
+  <rect x="6" y="6" width="1108" height="338" rx="34" fill="#F2F8F5" stroke="#CBE0D6" stroke-width="1.5"/>
+
+  <text x="36" y="46" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="800" letter-spacing="1.4" fill="#2B6A58">4 NATIVE ANDROID HOME SCREEN WIDGETS · MONET READY</text>
+
+  <!-- 1. Today Overview (4x2) -->
+  <g transform="translate(36, 68)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+    <rect x="0" y="0" width="356" height="246" rx="28" fill="#FFFFFF" stroke="#D3E5DC" stroke-width="1.4"/>
+    <circle cx="30" cy="32" r="14" fill="#2B6A58"/>
+    <rect x="24" y="25" width="12" height="14" rx="3" fill="#F4FAF7"/>
+    <text x="54" y="31" font-size="15" font-weight="800" fill="#171D1A">Daylog</text>
+    <text x="54" y="46" font-size="11" fill="#52655C">Mon, Dec 14</text>
+    <rect x="234" y="18" width="104" height="26" rx="13" fill="#D6EFE4"/>
+    <text x="286" y="35" text-anchor="middle" font-size="11" font-weight="700" fill="#154A3B">Logged today</text>
+
+    <!-- 4 tiles -->
+    <g transform="translate(18, 66)">
+      <rect x="0" y="0" width="75" height="92" rx="16" fill="#EAF3EE"/>
+      <text x="37" y="44" text-anchor="middle" font-size="15" font-weight="800" fill="#171D1A">1.5 L</text>
+      <text x="37" y="66" text-anchor="middle" font-size="11" fill="#4C6057">Water</text>
+
+      <rect x="82" y="0" width="75" height="92" rx="16" fill="#EAF3EE"/>
+      <text x="119" y="44" text-anchor="middle" font-size="15" font-weight="800" fill="#171D1A">Good</text>
+      <text x="119" y="66" text-anchor="middle" font-size="11" fill="#4C6057">Mood</text>
+
+      <rect x="164" y="0" width="75" height="92" rx="16" fill="#EAF3EE"/>
+      <text x="201" y="44" text-anchor="middle" font-size="15" font-weight="800" fill="#171D1A">45 min</text>
+      <text x="201" y="66" text-anchor="middle" font-size="11" fill="#4C6057">Activity</text>
+
+      <rect x="246" y="0" width="74" height="92" rx="16" fill="#EAF3EE"/>
+      <text x="283" y="44" text-anchor="middle" font-size="15" font-weight="800" fill="#171D1A">3/5</text>
+      <text x="283" y="66" text-anchor="middle" font-size="11" fill="#4C6057">Habits</text>
+    </g>
+
+    <!-- Action Pills -->
+    <rect x="18" y="178" width="154" height="44" rx="22" fill="#D8EEFA"/>
+    <text x="95" y="205" text-anchor="middle" font-size="13" font-weight="800" fill="#0D4E73">+250 ml</text>
+    <rect x="184" y="178" width="154" height="44" rx="22" fill="#2B6A58"/>
+    <text x="261" y="205" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">Log today</text>
+  </g>
+
+  <!-- 2. Quick Hydration (2x2) -->
+  <g transform="translate(410, 68)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+    <rect x="0" y="0" width="194" height="246" rx="28" fill="#FFFFFF" stroke="#D3E5DC" stroke-width="1.4"/>
+    <circle cx="34" cy="34" r="16" fill="#D8EEFA"/>
+    <path d="M34 25 L39 32 A6 6 0 1 1 29 32 Z" fill="#0D4E73"/>
+    <text x="58" y="39" font-size="14" font-weight="700" fill="#4C6057">Water · 2×2</text>
+
+    <text x="20" y="102" font-size="34" font-weight="800" fill="#171D1A">1.5 L</text>
+
+    <rect x="18" y="128" width="158" height="42" rx="21" fill="#D8EEFA"/>
+    <text x="97" y="154" text-anchor="middle" font-size="14" font-weight="800" fill="#0D4E73">+250 ml</text>
+
+    <rect x="18" y="180" width="158" height="42" rx="21" fill="#2B6A58"/>
+    <text x="97" y="206" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFFFF">+500 ml</text>
+  </g>
+
+  <!-- 3. Quick Mood (4x1) + 4. Energy & Habits (4x2 compact) stacked on right -->
+  <g transform="translate(622, 68)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+    <!-- Quick Mood 4x1 -->
+    <rect x="0" y="0" width="462" height="104" rx="26" fill="#FFFFFF" stroke="#D3E5DC" stroke-width="1.4"/>
+    <text x="20" y="30" font-size="14" font-weight="800" fill="#171D1A">Quick Mood · 4×1</text>
+    <rect x="374" y="13" width="68" height="24" rx="12" fill="#D6EFE4"/>
+    <text x="408" y="29" text-anchor="middle" font-size="11" font-weight="700" fill="#154A3B">Good</text>
+
+    <!-- 5 Mood circles -->
+    <g transform="translate(24, 46)">
+      <circle cx="32" cy="22" r="20" fill="#EAF3EE"/>
+      <text x="32" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#4C6057">1</text>
+      <circle cx="118" cy="22" r="20" fill="#EAF3EE"/>
+      <text x="118" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#4C6057">2</text>
+      <circle cx="204" cy="22" r="20" fill="#EAF3EE"/>
+      <text x="204" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#4C6057">3</text>
+      <circle cx="290" cy="22" r="20" fill="#D6EFE4" stroke="#2B6A58" stroke-width="2.5"/>
+      <text x="290" y="27" text-anchor="middle" font-size="14" font-weight="800" fill="#154A3B">4</text>
+      <circle cx="376" cy="22" r="20" fill="#EAF3EE"/>
+      <text x="376" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#4C6057">5</text>
+    </g>
+
+    <!-- Energy & Habits 4x2 -->
+    <g transform="translate(0, 118)">
+      <rect x="0" y="0" width="462" height="128" rx="26" fill="#FFFFFF" stroke="#D3E5DC" stroke-width="1.4"/>
+      <text x="20" y="28" font-size="14" font-weight="800" fill="#171D1A">Energy &amp; Habits · 4×2</text>
+      <rect x="366" y="12" width="76" height="22" rx="11" fill="#D6EFE4"/>
+      <text x="404" y="27" text-anchor="middle" font-size="10" font-weight="700" fill="#154A3B">Est. only</text>
+
+      <!-- 3 mini tiles + 2 pills -->
+      <rect x="18" y="42" width="136" height="44" rx="14" fill="#EAF3EE"/>
+      <text x="86" y="61" text-anchor="middle" font-size="13" font-weight="800" fill="#171D1A">~1420 kcal</text>
+      <text x="86" y="77" text-anchor="middle" font-size="10" fill="#4C6057">Intake</text>
+
+      <rect x="163" y="42" width="136" height="44" rx="14" fill="#EAF3EE"/>
+      <text x="231" y="61" text-anchor="middle" font-size="13" font-weight="800" fill="#171D1A">~340 kcal</text>
+      <text x="231" y="77" text-anchor="middle" font-size="10" fill="#4C6057">Burn</text>
+
+      <rect x="308" y="42" width="136" height="44" rx="14" fill="#EAF3EE"/>
+      <text x="376" y="61" text-anchor="middle" font-size="13" font-weight="800" fill="#171D1A">3/5</text>
+      <text x="376" y="77" text-anchor="middle" font-size="10" fill="#4C6057">Habits</text>
+
+      <rect x="18" y="94" width="208" height="24" rx="12" fill="#D6EFE4"/>
+      <text x="122" y="110" text-anchor="middle" font-size="11" font-weight="800" fill="#154A3B">Ideas</text>
+      <rect x="236" y="94" width="208" height="24" rx="12" fill="#2B6A58"/>
+      <text x="340" y="110" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">Log today</text>
+    </g>
+  </g>
+</svg>

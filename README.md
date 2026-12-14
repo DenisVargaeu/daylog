@@ -1,36 +1,81 @@
 <div align="center">
 
-<img src="assets/branding/daylog_icon.svg" alt="Daylog App Icon" width="112" height="112" />
+<a href="https://denisvargaeu.github.io/daylog/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/branding/readme_hero_dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/branding/readme_hero_light.svg" />
+    <img src="assets/branding/readme_hero_light.svg" alt="Daylog — Calm, privacy-first daily health and lifestyle journal for Android" width="100%" />
+  </picture>
+</a>
 
-# Daylog
-
-### A calm, offline-first daily health & lifestyle journal for Android.
-
-Built with **Flutter**, **Material 3 Expressive**, **Riverpod**, and **SQLite (Drift)** — zero accounts, zero cloud lock-in, zero tracking.
+<br /><br />
 
 <p>
-  <a href="https://github.com/DenisVargaeu/daylog/releases"><img src="https://img.shields.io/badge/Version-2.1.0-2B6A58?style=for-the-badge&logo=github&logoColor=white" alt="Version 2.1.0" /></a>
-  <a href="https://denisvargaeu.github.io/daylog/"><img src="https://img.shields.io/badge/Website-Docs%20%26%20Gallery-2B6A58?style=for-the-badge&logo=githubpages&logoColor=white" alt="Daylog Website" /></a>
-  <img src="https://img.shields.io/badge/Platform-Android%20(API%2024%E2%80%9335)-2B6A58?style=for-the-badge&logo=android&logoColor=white" alt="Android API 24-35" />
-  <img src="https://img.shields.io/badge/Flutter-Material%203%20Expressive-357F6A?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter Material 3 Expressive" />
-  <img src="https://img.shields.io/badge/Storage-Offline%20SQLite%20(Drift)-215546?style=for-the-badge&logo=sqlite&logoColor=white" alt="Offline SQLite via Drift" />
+  <a href="https://github.com/DenisVargaeu/daylog/releases/download/v2.1.0/daylog-v2.1.0-android.apk"><img src="https://img.shields.io/badge/Download_APK-v2.1.0-2B6A58?style=for-the-badge&logo=android&logoColor=white" alt="Download Daylog v2.1.0 APK" /></a>
+  <a href="https://denisvargaeu.github.io/daylog/"><img src="https://img.shields.io/badge/Website-Docs_%26_Gallery-357F6A?style=for-the-badge&logo=githubpages&logoColor=white" alt="Daylog Website" /></a>
+  <a href="https://github.com/DenisVargaeu/daylog/releases"><img src="https://img.shields.io/badge/Releases-GitHub_%2B_Obtainium-215546?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Releases" /></a>
+  <a href="PRIVACY_POLICY.txt"><img src="https://img.shields.io/badge/Internet_Permission-Zero-0D4E73?style=for-the-badge&logo=shield&logoColor=white" alt="Zero Internet Permission" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-5EB89C?style=for-the-badge" alt="MIT License" /></a>
 </p>
 
 <p>
-  <a href="#screenshots">Screenshots</a> •
-  <a href="#download">Download</a> •
-  <a href="#why-daylog">Why Daylog</a> •
-  <a href="#features">Features</a> •
-  <a href="#design-system">Design System</a> •
-  <a href="#architecture">Architecture</a> •
-  <a href="#database--data-model">Database</a> •
-  <a href="#backup--data-portability">Portability</a> •
-  <a href="#getting-started">Getting Started</a> •
-  <a href="#contributing">Contributing</a>
+  <a href="#download">Download</a> ·
+  <a href="#screenshots">Screenshots</a> ·
+  <a href="#android-home-screen-widgets">4 Widgets</a> ·
+  <a href="#material-3-expressive--theme-studio">Themes</a> ·
+  <a href="#what-you-can-track">Features</a> ·
+  <a href="#privacy--neutral-philosophy">Privacy</a> ·
+  <a href="#architecture--build-from-source">Developers</a>
 </p>
 
 </div>
+
+---
+
+## Why Daylog?
+
+Most health apps turn everyday life into a noisy leaderboard — demanding accounts, subscriptions, cloud uploads, and guilt-inducing calorie pressure while breaking charts by turning unlogged days into `0`. **Daylog is built to be the calm opposite.**
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>100% Offline &amp; Zero Cloud</h3>
+      No accounts, no ads, no analytics, and strictly <strong>zero <code>INTERNET</code> permission</strong>. Android OS cloud Auto Backup is explicitly disabled (<code>allowBackup="false"</code>) so your SQLite journal never leaves your phone.
+    </td>
+    <td width="50%" valign="top">
+      <h3>Neutral Health Philosophy</h3>
+      Every field is optional. Zero body-shaming, zero BMI verdicts, zero diet pressure, and honest charts that render real gaps for unlogged days instead of faking zeroes.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>Native Android 16 Craft</h3>
+      Designed around <strong>Material 3 Expressive</strong> geometry, wavy progress bars, floating pill navigation, <strong>6 custom color themes + AMOLED Pure Black</strong>, Monet wallpaper colors, and <strong>4 native home screen widgets</strong>.
+    </td>
+    <td width="50%" valign="top">
+      <h3>Private &amp; Portable</h3>
+      Lock Daylog locally with a salted SHA-256 <strong>4-digit PIN + Fingerprint/Face unlock</strong>, switch live between <strong>English, Slovenčina, and Deutsch</strong>, and export anytime as <strong>JSON</strong> or raw <strong><code>.sqlite</code></strong>.
+    </td>
+  </tr>
+</table>
+
+---
+
+## Download
+
+> [!TIP]
+> **Automatic Android Updates:** Add `https://github.com/DenisVargaeu/daylog` to **[Obtainium](https://github.com/ImranR98/Obtainium)** to receive signed GitHub Releases automatically without any app store.
+
+| Detail | Value |
+| --- | --- |
+| **Latest Release** | [**`v2.1.0`** (`versionCode 15`)](https://github.com/DenisVargaeu/daylog/releases/tag/v2.1.0) |
+| **Direct Signed APK** | [`daylog-v2.1.0-android.apk`](https://github.com/DenisVargaeu/daylog/releases/download/v2.1.0/daylog-v2.1.0-android.apk) *(Android 7.0+ · API 24–35)* |
+| **APK SHA-256** | `75fdae628309d69ca0e95b41ea47fabd5d5ad50598c5eb1e37b7cd12c6f25f73` |
+| **Signing Cert SHA-256** | `0a6257a0a0381b150e848353bdc3fd534c636304036d190bad98fe3737d9f1db` |
+| **Website & Full Docs** | [denisvargaeu.github.io/daylog](https://denisvargaeu.github.io/daylog/) |
+| **Distribution** | Signed **GitHub Releases**, **Obtainium**, and open-source self-builds *(not on F-Droid or Google Play)* |
+
+All releases from `v1.0.1` onward share the same release signing certificate and monotonic `versionCode`, so newer APKs install cleanly over older versions without losing local data.
 
 ---
 
@@ -55,14 +100,14 @@ Built with **Flutter**, **Material 3 Expressive**, **Riverpod**, and **SQLite (D
   <tr>
     <td align="center">
       <img src="screenshots/screenshot-20261212-124430.png" alt="History calendar with monthly highlights and daily energy estimate" width="230" /><br />
-      <strong>History & Calendar</strong>
+      <strong>History &amp; Calendar</strong>
     </td>
     <td align="center">
       <img src="screenshots/screenshot-20261212-124441.png" alt="Analytics overview with color-coded tiles and category filters" width="230" /><br />
       <strong>Analytics</strong>
     </td>
     <td align="center">
-      <img src="screenshots/screenshot-20261212-124500.png" alt="Settings with Monet dynamic color, units, and offline managers" width="230" /><br />
+      <img src="screenshots/screenshot-20261212-124500.png" alt="Settings with Theme Studio, units, widgets, and offline backups" width="230" /><br />
       <strong>Settings</strong>
     </td>
   </tr>
@@ -70,7 +115,7 @@ Built with **Flutter**, **Material 3 Expressive**, **Riverpod**, and **SQLite (D
 </div>
 
 <details>
-<summary><strong>More screenshots (Day Report, Search, Charts, Habits & About)</strong></summary>
+<summary><strong>Explore 6 more screens (Day Report, Search, Charts, Mood, Weight &amp; About)</strong></summary>
 <br />
 <div align="center">
 <table>
@@ -81,11 +126,11 @@ Built with **Flutter**, **Material 3 Expressive**, **Riverpod**, and **SQLite (D
     </td>
     <td align="center">
       <img src="screenshots/screenshot-20261212-124434.png" alt="Searchable chronological All Entries list" width="230" /><br />
-      <strong>All Entries & Search</strong>
+      <strong>All Entries &amp; Search</strong>
     </td>
     <td align="center">
       <img src="screenshots/screenshot-20261212-124448.png" alt="Physical activity bar chart and energy estimates summary" width="230" /><br />
-      <strong>Activity & Energy Charts</strong>
+      <strong>Activity &amp; Energy Charts</strong>
     </td>
   </tr>
   <tr>
@@ -95,7 +140,7 @@ Built with **Flutter**, **Material 3 Expressive**, **Riverpod**, and **SQLite (D
     </td>
     <td align="center">
       <img src="screenshots/screenshot-20261212-124455.png" alt="Neutral weight log and teal habit consistency" width="230" /><br />
-      <strong>Weight & Habits</strong>
+      <strong>Weight &amp; Habits</strong>
     </td>
     <td align="center">
       <img src="screenshots/screenshot-20261212-124503.png" alt="About Daylog screen with version diagnostics" width="230" /><br />
@@ -108,419 +153,233 @@ Built with **Flutter**, **Material 3 Expressive**, **Riverpod**, and **SQLite (D
 
 ---
 
-## Download
+## Android Home Screen Widgets
 
-- **Website & Docs:** [denisvargaeu.github.io/daylog](https://denisvargaeu.github.io/daylog/) (Home, 12-screen Gallery, full Documentation, and Releases).
-- **GitHub Releases (Latest — [`v2.1.0`](https://github.com/DenisVargaeu/daylog/releases/tag/v2.1.0)):** Signed release APKs and SHA-256 verification checksums are published on [GitHub Releases](https://github.com/DenisVargaeu/daylog/releases).
-  - Direct APK: [`daylog-v2.1.0-android.apk`](https://github.com/DenisVargaeu/daylog/releases/download/v2.1.0/daylog-v2.1.0-android.apk)
-  - APK SHA-256: `75fdae628309d69ca0e95b41ea47fabd5d5ad50598c5eb1e37b7cd12c6f25f73`
-  - Signing Certificate SHA-256: `0a6257a0a0381b150e848353bdc3fd534c636304036d190bad98fe3737d9f1db`
-- **Automatic Updates (Obtainium):** Add `https://github.com/DenisVargaeu/daylog` to **Obtainium** on Android to automatically track and install new signed GitHub Releases.
-- **Store Availability:** Daylog is distributed directly via signed **GitHub Releases** (and open-source self-builds) — it is **not** listed on F-Droid or Google Play.
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/branding/readme_widgets_dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/branding/readme_widgets_light.svg" />
+    <img src="assets/branding/readme_widgets_light.svg" alt="Daylog 4 Native Android Material 3 Home Screen Widgets" width="100%" />
+  </picture>
+</div>
+
+<br />
+
+Pin any of Daylog's **4 native Kotlin Material 3 widgets** directly from **Settings → Home screen widget** (Android 8+) or your launcher's widget picker. Every widget adapts to **Android 12+ Material You wallpaper colors**, resets cleanly after midnight, stays cross-synced in real time, and respects **App Lock privacy masking (`•••`)**.
+
+| Widget | Size | What It Does Offline |
+| --- | :---: | --- |
+| **Today Overview** | `4×2` | Live Water, Mood, Activity, and Habits summary + instant `+250 ml` (`+8 fl oz`) tap & `Log today` shortcut. |
+| **Quick Hydration** | `2×2` | Big daily water total with two instant offline tap buttons: **`+250 ml`** and **`+500 ml`** (`+8` / `+16 fl oz`). |
+| **Quick Mood** | `4×1` | 5 tactile neutral mood buttons right on your launcher — log mood in 1 tap even while Daylog is closed. |
+| **Energy & Habits** | `4×2` | At-a-glance rough food intake, activity burn, and habit progress + 1-tap **Ideas** (`/ideas`) and **Log today** pills. |
 
 ---
 
-## Why Daylog?
+## Material 3 Expressive & Theme Studio
 
-Most health apps treat daily life like a leaderboard — pushing subscriptions, accounts, calorie guilt, and broken charts that punish missed days by dropping to zero. **Daylog takes the opposite approach.**
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/branding/readme_themes_dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/branding/readme_themes_light.svg" />
+    <img src="assets/branding/readme_themes_light.svg" alt="Daylog Material 3 Theme Studio with 6 handcrafted color palettes and AMOLED Pure Black" width="100%" />
+  </picture>
+</div>
+
+<br />
+
+- **6 Handcrafted Color Palettes**: Switch live between **Forest**, **Ocean**, **Clay (Terracotta)**, **Indigo**, **Sage**, and **Amber** from Settings, the 4-step Setup Guide, or the 1-tap **Quick Theme Sheet** right in the Home header.
+- **Android Monet Dynamic Color**: Automatically harmonizes with your wallpaper on Android 12+.
+- **AMOLED Pure Black Dark Mode**: Optional true `#000000` OLED dark surface with crisp tonal card separation.
+- **Organic Expressive Motion**: Branded startup launch overlay, morphing scalloped loading indicators, wavy progress bars (`ExpressiveWavyProgress`), Android 16 grouped-card geometry (`22dp` outer / `6dp` inner radii), floating pill dock (adapting to a `NavigationRail` on tablets), tabular numbers, and edge-to-edge predictive back.
+- **Distinct Semantic Category Colors (`SectionColors`)**:
+
+| Water | Activity | Food & Snacks | Sleep | Mood | Habits | Body | Notes |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Ocean Blue | Emerald Green | Terracotta | Calm Indigo | Warm Amber | Crisp Teal | Neutral Slate | Soft Rose |
+
+---
+
+## What You Can Track
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Home &amp; 1-Tap Quick Actions</strong><br />
+      Greeting header, wavy daily progress hero, <strong>1-tap Water / Food / Activity / Mood logging</strong>, 2×2 today bento grid, interactive 7-day rhythm strip, and recent entries.
+    </td>
+    <td width="50%" valign="top">
+      <strong>Focused Daily Journal</strong><br />
+      Category focus chips (<code>All</code>, <code>Check-in</code>, <code>Food</code>, <code>Activity</code>, <code>Habits &amp; Notes</code>), unsaved-change protection when switching dates, and live sync from quick actions.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Offline Food &amp; Snack Database</strong><br />
+      24 pre-seeded everyday foods &amp; snacks + unlimited custom items, quick serving multipliers (<code>0.5×</code>–<code>3×</code>), and neutral daily energy summaries.
+    </td>
+    <td width="50%" valign="top">
+      <strong>Activities, MET Scaling &amp; Ideas</strong><br />
+      10 activity types with optional weight-adjusted rough MET burn estimates, plus an optional <strong>Activity Ideas</strong> tab (<code>Balance</code>, <code>Extra active</code>, or <code>Off</code>).
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>History &amp; Honest Analytics</strong><br />
+      Monthly calendar, full-text local search across notes/foods/activities, and <code>7D / 30D / 90D / Year</code> interactive <code>fl_chart</code> graphs that never zero-fill missing days.
+    </td>
+    <td width="50%" valign="top">
+      <strong>Security, Languages &amp; Portability</strong><br />
+      4-digit salted SHA-256 PIN + Fingerprint/Face unlock, live <strong>English / Slovenčina / Deutsch</strong> switching, instant unit conversion (<code>kg/lb</code>, <code>cm/ft-in</code>, <code>ml/fl oz</code>), JSON v2 &amp; atomic <code>.sqlite</code> backups.
+    </td>
+  </tr>
+</table>
+
+> [!NOTE]
+> **Non-Medical Disclaimer:** Daylog is a calm personal lifestyle journal and is **not** a medical or nutritional advice tool. All calorie intake and exercise burn numbers are rough personal estimates only and are never exact.
+
+---
+
+## Privacy & Neutral Philosophy
 
 | Principle | What Daylog Does | What Daylog Never Does |
 | --- | --- | --- |
-| **Privacy by Architecture** | Stores every entry locally in an app-private SQLite database with one-tap JSON and `.sqlite` backups. | No accounts, no forced cloud sync, no ads, no telemetry, no third-party trackers. |
-| **Neutral Self-Reflection** | Keeps every single journal field optional and uses calm, factual language throughout. | No body-shaming copy, no BMI judgments, no ideal-weight targets, no calorie restriction prompts. |
-| **Honest Analytics** | Computes averages strictly over recorded days and renders true visual gaps (`nullSpot`) for unrecorded days. | Never invents missing entries or treats unlogged days as `0`. |
-| **First-Party Android Craft** | Embraces Material 3 Expressive shapes, Android Monet dynamic color, edge-to-edge UI, and themed monochrome icons. | No generic dashboard card soup, glassmorphism, neon gradients, or web-app chrome. |
+| **Strict Zero-Network** | Declares zero `INTERNET` permission and disables OS cloud backup (`allowBackup="false"`). | Never connects to servers, clouds, ad networks, or analytics SDKs. |
+| **Local Security** | Hashes optional 4-digit PINs with a random 16-byte salt + SHA-256; delegates biometrics to Android `BiometricPrompt`. | Never stores plaintext PINs or accesses raw biometric data. |
+| **Neutral Tone** | Keeps every metric optional with calm, factual copy and non-medical disclaimers. | Never shows body-shaming labels, BMI verdicts, or diet restriction advice. |
+| **Honest Data** | Leaves unrecorded days blank (`nullSpot`) and calculates averages strictly over logged days. | Never fabricates missing entries or treats unlogged days as `0`. |
+
+Read the full plain-English [PRIVACY_POLICY.txt](PRIVACY_POLICY.txt).
 
 ---
 
-## Features
+## Architecture & Build From Source
 
-### 1. Home Overview
-- **Expressive Daily Header** with today's formatted date pill, context-aware greeting, and quick Daylog emblem access.
-- **Today's Journal Hero** featuring a Material 3 Expressive wavy progress indicator summarizing how many sections you've logged today.
-- **One-Tap Quick Logging** right from Home: **`+250 ml` / `+8 fl oz`**, **`+ Food`**, and **`+ Activity`** save directly to SQLite without extra navigation.
-- **2×2 Today Bento Grid** displaying Mood, Sleep, Hydration, and Energy estimates at a glance.
-- **Interactive 7-Day Rhythm Strip** showing logged days as tactile rounded pills (tap any day to jump directly into its entry), paired with 7-day sleep & activity averages.
-- **Historical Highlights & Recent Entries** with mood pills and compact icon metrics surfaced strictly from real local entries.
-
-### 2. Daily Journal
-- **Flexible Date Navigation** with tonal prev/next stepping, native Material date picker, and wavy completion progress.
-- **Focused Category Tabs** (`All`, `Check-in`, `Food`, `Activity`, `Habits & Notes`) plus a live horizontal summary strip so you can jump straight to logging a snack or workout with zero scrolling.
-- **Optional, Validated Fields**:
-  - **Mood** — 5-point neutral scale (`Very low`, `Low`, `Steady`, `Good`, `Great`) with spring tactile feedback.
-  - **Sleep** — 15-minute stepped duration slider/controls (`1m`–`24h`) + optional 5-point subjective sleep quality (`Restless` to `Restorative`).
-  - **Hydration** — Quick-add presets (`+250/500/750 ml` or `+8/16 fl oz`) plus validated custom entry.
-  - **Food & Snacks (Offline Catalog)** — Pick from 24 pre-seeded everyday foods & snacks or create your own custom items (name, serving size, category, approx. kcal), choose servings (`0.5×`, `1×`, `1.5×`, `2×`, `3×`, or custom), and track approximate daily intake.
-  - **Physical Activity & Burn Estimates** — Log zero, one, or multiple sessions per day across 10 activity types (`Walk`, `Run`, `Cycling`, `Strength`, `Yoga`, `Swimming`, `Mobility`, `Hike`, `Sport`, `Other`) with automatic rough calorie burn estimates based on type, duration, and optional effort level (`Light`, `Moderate`, `Vigorous`), plus optional custom kcal override and notes.
-  - **Daily Energy Estimate** — Neutral 3-tile overview (**Intake**, **Burned**, **Est. net**) displayed whenever food or activity is logged, paired everywhere with a clear **non-medical disclaimer** reminding users that calorie figures are rough estimates only and are never exact.
-  - **Daily Habits** — Toggle starter or custom habits, and add new habits inline without leaving the journal.
-  - **Body Measurements (Optional & Collapsible)** — Neutral weight and occasional height fields (with subtle last-recorded height context), stored canonically in metric and displayed in your chosen units.
-  - **Personal Notes** — Distraction-free freeform daily reflection.
-- **Live Sync** — External quick updates (such as logging water, food, or activity from Home) automatically sync into the editor without overwriting unsaved typing.
-
-### 3. Activity Ideas (Optional Tab)
-- **Smart Movement Suggestions** — Based on today's logged food & snacks, automatically subtracting physical activities you already logged today.
-- **Sport, Effort & Duration** — Displays achievable rough movement equivalents across Walk, Cycling, Run, Swimming, Strength, Sport, Hike, Yoga, and Mobility with effort filters (`Recommended pace`, `Light`, `Moderate`, `Vigorous`) and **one-tap `Log`**.
-- **Configurable Modes in Settings** — Choose **Balance** (`~0` net), **Extra active** (`-100`, `-200`, or `-300 kcal` margin), or **Off** (hides the `Ideas` tab completely).
-
-### 4. History
-- **Expressive Monthly Calendar** with animated squircle day selection, tonal highlights, and mood-accented markers.
-- **Structured Day Detail Report** displaying recorded metrics, Daily Energy Estimate card, structured Food & Snacks and Physical Activity rows with right-aligned `~kcal`, completed habits (including archived habits so history never breaks), and personal notes with direct **Edit** and **Delete** actions.
-- **Searchable All-Entries View** grouped chronologically by month — search across notes, moods, foods, activities, and dates.
-
-### 5. Analytics
-- **Four Time Ranges**: **Week (7D)**, **Month (30D)**, **90D**, and **Year (12-Month Overview)** with backward/forward period navigation.
-- **2×2 Tonal Bento Overview & Category Filter Chips** (`All`, `Sleep`, `Activity & Energy`, `Mood`, `Habits & Body`) for fast, focused exploration.
-- **Interactive `fl_chart` Visualizations** with touch tooltips and strict missing-data handling:
-  - **Sleep Duration & Quality** line chart with min/avg/max range and true missing-day breaks.
-  - **Physical Activity** bar chart showing active days only, plus activity-type time breakdown.
-  - **Energy Estimates (Approx.)** grouped bar chart comparing rough food intake vs. activity burn (leaving unrecorded days blank, with clear non-medical disclaimer).
-  - **Mood Trend & Distribution** timeline paired with proportional tonal frequency bars.
-  - **Hydration Trend** respecting `ml / L` and `fl oz` preferences.
-  - **Habit Consistency** completion rates with Material 3 Expressive wavy progress bars.
-  - **Weight Log** neutral measurement chart (shown only when weight records exist in the selected range).
-
-### 6. Settings, Units & Portability
-- **Branded App Status Card** showing current version, total entries, and local database size.
-- **First-Time Setup Guide & Multi-Language Support (`EN` / `SK` / `DE`)** — 4-step Material 3 Expressive onboarding wizard on first launch (with one-tap Skip and anytime replay from Settings) starting with live language selection (**English** default, **Slovenčina**, **Deutsch**), plus theme, Monet Dynamic Color, units, Activity Ideas mode, and starter/custom habits.
-- **Appearance & Language** — Live language switcher (**English**, **Slovenčina**, **Deutsch**), System/Light/Dark themes, and **Android Monet Dynamic Color** toggle.
-- **Units** — Instant unit conversion across the entire app (`kg`/`lb`, `cm`/`ft & in`, `ml / L`/`fl oz`).
-- **Journal Managers** — Manage **Daily Habits** and the offline **Food & Snack Database** (add custom items, edit approx. kcal/servings, archive/restore without altering past entries).
-- **Full Backup & Restore** — Versioned **JSON export/import** (`schemaVersion: 2`, backward-compatible with v1; Merge or Replace) + atomic **SQLite `.sqlite` backup/restore**.
-- **Privacy & About Screens** — Transparent local-storage overview, database stats, open-source licenses, and creator info.
-
-> **Disclaimer:** Daylog is a neutral personal journal and is **not** a medical or nutritional advice tool. All calorie intake and exercise burn numbers are rough estimates only and are never exact.
-
-<details>
-<summary><strong>Full Input Validation & Canonical Storage Rules</strong></summary>
-
-| Field | Stored Unit | Valid Range | Required? |
-| --- | --- | --- | --- |
-| Date | `YYYY-MM-DD` (local calendar day) | Any valid calendar date up to today | Yes (auto-filled) |
-| Mood | `INTEGER` (`1..5`) | `1` – `5` | Optional |
-| Sleep Duration | `INTEGER` (minutes) | `1` – `1440` min (`24h`) | Optional |
-| Sleep Quality | `INTEGER` (`1..5`) | `1` – `5` | Optional |
-| Hydration | `INTEGER` (milliliters) | `0` – `15000` ml | Optional |
-| Food Catalog Item | `INTEGER` (approx. kcal/serving) | `0` – `5000` kcal | Optional (customizable) |
-| Food Log Entry | `REAL` servings (`0.1`–`50`) | `0` – `50000` total kcal | Optional (0..N) |
-| Activity Session | `INTEGER` (minutes + est. kcal) | `1` – `1440` min · `0` – `10000` kcal | Optional (0..N) |
-| Weight | `REAL` (kilograms) | `10.0` – `500.0` kg | Optional |
-| Height | `REAL` (centimeters) | `50.0` – `280.0` cm | Optional |
-| Personal Notes | `TEXT` | Up to `5000` characters | Optional |
-
-</details>
-
----
-
-## Design System
-
-Daylog implements **Material 3 Expressive** principles inspired by modern Android 16:
-
-- **Dynamic Color (Android Monet)**: Automatically derives light and dark `ColorScheme`s from the user's wallpaper on Android 12+, with a calm botanical sage (`#2B6A58`) fallback palette when disabled or unavailable.
-- **Branded Startup Loading & Organic Motion**: Features an animated Material 3 Expressive launch screen (`DaylogLaunchOverlay`), morphing scalloped loading indicators (`ExpressiveLoadingIndicator`), wavy progress bars (`ExpressiveWavyProgress`), and spring press feedback (`ExpressiveTapScale`) with subtle haptics.
-- **Adaptive & Themed Launcher Icon**: Includes Android adaptive vector foreground/background layers, Android 13+ Material You `<monochrome>` themed icon support, and high-DPI PNG mipmaps (`mdpi` through `xxxhdpi`).
-- **Tonal Layering & Semantic Category Colors**: Uses Android 16 grouped-surface geometry (`22dp` outer radii, `6dp` inner radii), consistent `ExpressiveIconBadge`s, and distinct harmonious light/dark category colors (`SectionColors`: Water blue, Sport green, Food warm orange, Sleep indigo, Mood amber, Habits teal, Body slate, Notes rose).
-- **Tabular Typography**: Numeric metrics, durations, calorie estimates, calendar cells, and chart axes use `FontFeature.tabularFigures()` for crisp alignment.
-- **Floating Pill Navigation & Responsive Rail**: Uses a floating rounded pill navigation dock on phones and automatically adapts to a branded `NavigationRail` with centered content (`840dp` max width) on tablets and foldables.
-- **Edge-to-Edge & Predictive Back**: Transparent system bars and `android:enableOnBackInvokedCallback="true"`.
-
----
-
-## Architecture
-
-Daylog uses a clean, feature-first organization with strict separation between presentation widgets, pure domain logic, and persistence:
+Daylog uses a clean, feature-first Flutter + native Android architecture with **100% FOSS dependencies** and **SQLite `3.52.0` compiled directly from C source** (`third_party/sqlite3/sqlite3.c`) via Android NDK — zero prebuilt native SQLite binaries and zero Play Services.
 
 ```mermaid
 flowchart LR
-    UI["Material 3 Expressive UI<br/>(Home · Journal · History · Analytics · Settings)"]
-    Router["GoRouter<br/>(StatefulShellRoute + Deep Routes)"]
-    State["Riverpod Providers<br/>(Reactive Streams & Preferences)"]
-    Domain["Pure Domain Layer<br/>(AnalyticsCalculator · DashboardSummary · UnitConverter · Validators)"]
-    Data["Repositories & Services<br/>(JournalRepository · PreferencesRepository · BackupService)"]
-    Storage["Local Persistence<br/>(Drift SQLite + SharedPreferences)"]
+    Widgets["4 Native Android Widgets<br/>(Kotlin RemoteViews + SharedPrefs)"]
+    UI["Material 3 Expressive UI<br/>(Home · Journal · Ideas · History · Analytics · Settings)"]
+    State["Riverpod + GoRouter<br/>(AppLockGate · HomeWidgetSyncGate · EN/SK/DE)"]
+    Data["Repositories & Services<br/>(Journal · Preferences · Backup v2 · AppLock)"]
+    Storage["Local Storage<br/>(Drift SQLite 3.52.0 from C source)"]
 
-    Router --> UI
-    UI <--> State
-    State --> Domain
+    Widgets <-->|MethodChannel| State
+    State <--> UI
     State --> Data
     Data <--> Storage
 ```
 
+<details>
+<summary><strong>Project Structure, SQLite Schema &amp; Input Validation Rules</strong></summary>
+
 ```text
 lib/
-├── main.dart                          # Edge-to-edge init & ProviderScope bootstrap
-├── app/
-│   └── daylog_app.dart                # DynamicColorBuilder + ThemeMode + DaylogLaunchOverlay + GoRouter
+├── main.dart                     # Edge-to-edge init & ProviderScope bootstrap
+├── app/daylog_app.dart           # DynamicColorBuilder, Custom Themes, AMOLED, AppLockGate, WidgetSyncGate
 ├── core/
-│   ├── database/                      # Drift schema v2, migrations, VACUUM INTO backup, epoch reload
-│   ├── router/                        # GoRouter configuration & floating M3 Expressive AppShell
-│   ├── theme/                         # AppTheme, AppTypography, AppShapes tokens
-│   ├── utils/                         # DaylogDateUtils, UnitConverter, DaylogValidators
-│   └── version/                       # Runtime semantic version metadata via package_info_plus
+│   ├── database/                 # Drift schema v2, migrations, VACUUM INTO backup, epoch reload
+│   ├── l10n/                     # Offline EN / SK / DE dictionaries & localization engine
+│   ├── router/                   # GoRouter & floating Material 3 Expressive AppShell
+│   ├── theme/                    # AppTheme, AppTypography, AppShapes, SectionColors
+│   ├── utils/                    # DaylogDateUtils, UnitConverter, DaylogValidators
+│   └── version/                  # Runtime semantic version metadata
 ├── features/
-│   ├── dashboard/                     # DashboardSummary, Home bento grid, 7-day rhythm & quick-log actions
-│   ├── journal/                       # JournalRepository, focused Daily Journal, Food/Activity/Sleep pickers
-│   ├── history/                       # ExpressiveCalendarGrid, RecordDetailPanel, HistoryScreen
-│   ├── analytics/                     # Missing-data-safe AnalyticsCalculator, category filters & fl_chart widgets
-│   └── settings/                      # Preferences, BackupService v2, Habits & Food Catalog managers, Privacy & About
+│   ├── dashboard/                # Home overview, 1-tap quick actions & mood check-in
+│   ├── onboarding/               # 4-step First-Time Setup Guide (Language, Theme, Ideas, Habits)
+│   ├── journal/                  # Daily Journal editor, unsaved-change guard, Food & Activity sheets
+│   ├── suggestions/              # Activity Ideas engine & weight-adjusted MET scaling
+│   ├── history/                  # Monthly calendar, day detail report & local full-text search
+│   ├── analytics/                # Missing-data-safe AnalyticsCalculator & fl_chart visualizations
+│   ├── security/                 # Salted SHA-256 PIN & Biometric App Lock
+│   ├── widget/                   # Native Android 4-widget MethodChannel sync bridge
+│   └── settings/                 # Theme Studio, Quick-Jump Settings, JSON/SQLite Backup & About
 └── shared/
-    ├── models/                        # Immutable DailyRecord, ActivityItem, FoodCatalogItem, FoodLogItem, HabitDefinition
-    └── widgets/                       # ExpressiveGroup, ExpressiveSurface, ExpressiveLoadingScreen, WavyProgress, DaylogLogo
+    ├── models/                   # Immutable domain models & UserPreferences
+    └── widgets/                  # ExpressiveGroup, ExpressiveSurface, WavyProgress, DaylogLogo
+
+android/app/src/main/kotlin/com/daylog/daylog/
+├── MainActivity.kt               # FlutterFragmentActivity + MethodChannel widget bridge
+├── DaylogHomeWidgetStore.kt      # Unified offline store & pending water/mood queues
+├── DaylogHomeWidgetProvider.kt   # 4×2 Today Summary widget + pin helper
+├── DaylogWaterWidgetProvider.kt  # 2×2 Quick Hydration widget (+250/+500 ml)
+├── DaylogMoodWidgetProvider.kt   # 4×1 Quick Mood 1-tap widget
+└── DaylogEnergyWidgetProvider.kt # 4×2 Energy & Habits widget
+
+third_party/sqlite3/              # Unmodified Public Domain SQLite 3.52.0 C amalgamation
 ```
 
----
+**Canonical SQLite Storage (`schemaVersion = 2`, `PRAGMA foreign_keys = ON`):**
 
-## Database & Data Model
+| Field | Stored Unit | Valid Range | Required? |
+| --- | --- | --- | --- |
+| Date | `YYYY-MM-DD` (local day) | Any valid date up to today | Yes (auto-filled) |
+| Mood | `INTEGER` (`1..5`) | `1` – `5` | Optional |
+| Sleep Duration / Quality | `INTEGER` min / `1..5` | `1` – `1440` min · `1` – `5` | Optional |
+| Hydration | `INTEGER` (ml) | `0` – `15000` ml | Optional |
+| Food Catalog / Log | `INTEGER` kcal / `REAL` servings | `0`–`5000` kcal/serv · `0.1`–`50`× | Optional (0..N) |
+| Activity Session | `INTEGER` min + est. kcal | `1`–`1440` min · `0`–`10000` kcal | Optional (0..N) |
+| Weight / Height | `REAL` kg / cm | `10`–`500` kg · `50`–`280` cm | Optional |
+| Personal Notes | `TEXT` | Up to `5000` characters | Optional |
 
-Local persistence is powered by **SQLite through Drift** (`schemaVersion = 2`, with automatic `v1 → v2` migration) with `PRAGMA foreign_keys = ON`, transactional writes, cascade deletes, and structured `MigrationStrategy` versioning.
-
-```mermaid
-erDiagram
-    DAILY_ENTRIES ||--o{ ACTIVITY_LOGS : "has (CASCADE)"
-    DAILY_ENTRIES ||--o{ FOOD_LOGS : "logs (CASCADE)"
-    FOOD_ITEMS ||--o{ FOOD_LOGS : "referenced by (SET NULL)"
-    DAILY_ENTRIES ||--o{ HABIT_LOGS : "records (CASCADE)"
-    HABITS ||--o{ HABIT_LOGS : "tracked in (CASCADE)"
-
-    DAILY_ENTRIES {
-        int id PK
-        string date_key UK "YYYY-MM-DD"
-        real weight_kg "nullable"
-        real height_cm "nullable"
-        int sleep_minutes "nullable"
-        int sleep_quality "1..5 nullable"
-        int hydration_ml "nullable"
-        int mood_score "1..5 nullable"
-        string notes "nullable"
-        datetime created_at
-        datetime updated_at
-    }
-
-    ACTIVITY_LOGS {
-        int id PK
-        int entry_id FK
-        string activity_type
-        int duration_minutes
-        int intensity "1..3 nullable"
-        int estimated_calories "nullable"
-        string note "nullable"
-    }
-
-    FOOD_ITEMS {
-        int id PK
-        string name
-        string category
-        string serving_label
-        int calories_per_serving
-        bool is_custom
-        bool is_archived
-        datetime created_at
-    }
-
-    FOOD_LOGS {
-        int id PK
-        int entry_id FK
-        int food_item_id FK "nullable"
-        string food_name
-        string serving_label
-        real servings
-        int calories_per_serving
-        int total_calories
-        string note "nullable"
-    }
-
-    HABITS {
-        int id PK
-        string name
-        string icon_key
-        int sort_order
-        bool is_archived
-        datetime created_at
-    }
-
-    HABIT_LOGS {
-        int id PK
-        int entry_id FK
-        int habit_id FK
-        bool completed
-    }
-```
-
----
-
-## Backup & Data Portability
-
-Your data always belongs to you. Daylog supports two complementary offline backup formats:
-
-1. **Versioned JSON Export / Import** — Human-readable archive (`schemaVersion: 2`, fully backward-compatible with `v1` exports) validated before import, preserving habits, custom food items, food logs, and activity calorie estimates, with choice of **Merge** (keep untouched existing dates) or **Replace all**.
-2. **Complete SQLite Snapshot (`.sqlite`)** — Created atomically using SQLite `VACUUM INTO` (flushing WAL journals cleanly) and validated on restore (SQLite magic header + Daylog table verification) before live database reload.
+</details>
 
 <details>
-<summary><strong>Example JSON Export Format</strong></summary>
+<summary><strong>Build From Source &amp; Automated Testing (50 Tests)</strong></summary>
 
-```json
-{
-  "app": "daylog",
-  "schemaVersion": 2,
-  "exportedAt": "2026-12-12T10:30:00.000Z",
-  "habits": [
-    { "name": "Morning stretch", "iconKey": "stretch", "isArchived": false },
-    { "name": "Time outdoors", "iconKey": "walk", "isArchived": false }
-  ],
-  "foodItems": [
-    {
-      "name": "Dark chocolate",
-      "category": "sweet",
-      "servingLabel": "1 bar (40 g)",
-      "caloriesPerServing": 220,
-      "isCustom": false,
-      "isArchived": false
-    }
-  ],
-  "entries": [
-    {
-      "dateKey": "2026-12-12",
-      "sleepMinutes": 465,
-      "sleepQuality": 4,
-      "hydrationMl": 2100,
-      "moodScore": 4,
-      "notes": "Quiet morning walk and focused afternoon.",
-      "activities": [
-        {
-          "type": "walk",
-          "durationMinutes": 35,
-          "intensity": 2,
-          "estimatedCalories": 140,
-          "note": "Park loop"
-        }
-      ],
-      "foodLogs": [
-        {
-          "foodName": "Dark chocolate",
-          "servingLabel": "1 bar (40 g)",
-          "servings": 1.0,
-          "caloriesPerServing": 220,
-          "totalCalories": 220
-        }
-      ],
-      "completedHabits": ["Morning stretch", "Time outdoors"]
-    }
-  ]
-}
+### Prerequisites
+- **Flutter `3.47.7`** / **Dart `3.13.5`** (pinned in CI)
+- **Android SDK** (`compileSdk 36`, `targetSdk 35`, `minSdk 24`), **Android NDK `28.2.13676358`**, **JDK 21**
+- **Gradle `9.1.0` Wrapper** (`AGP 9.0.1`, `Kotlin 2.3.20`) committed under `android/`
+
+### Build & Validation Commands
+
+```bash
+# Install dependencies
+flutter pub get
+
+# Check formatting & static analysis (0 issues)
+dart format --output=none --set-exit-if-changed .
+flutter analyze
+
+# Run all 50 unit, database, backup, localization, lock, theme, widget & E2E tests
+flutter test
+
+# Build release APK (compiles SQLite 3.52.0 from third_party/sqlite3/sqlite3.c)
+flutter build apk --release
 ```
+
+*(When modifying Drift tables, run `dart run build_runner build --force-jit --build-filter="lib/core/database/**" --delete-conflicting-outputs`. For local release signing, create a gitignored `android/key.properties` with `storePassword`, `keyPassword`, `keyAlias`, and `storeFile`.)*
+
+### Test Suite Coverage (`50` passing tests under `test/`)
+- `test/unit_converter_and_validators_test.dart` — Unit conversions, input range validation & calendar grids
+- `test/database_and_backup_test.dart` & `test/backup_and_bugfixes_test.dart` — SQLite CRUD, JSON v2/v1 round-trips, atomic backup validation, `setMood`
+- `test/analytics_calculator_test.dart` — Missing-data guarantees across weekly & yearly buckets
+- `test/activity_suggestion_engine_test.dart` — Activity Ideas & weight-adjusted MET scaling
+- `test/app_lock_test.dart` — Salted SHA-256 PIN hashing, constant-time verification & lifecycle auto-lock
+- `test/custom_themes_test.dart` — All 6 Material 3 palettes, AMOLED `#000000` dark surfaces & persistence
+- `test/home_widget_test.dart` — 4-widget snapshot formatting, privacy masking & `MethodChannel` sync
+- `test/localization_test.dart` — 100% key parity across `EN`, `SK`, and `DE`
+- `test/widget_test.dart` — Full E2E navigation, Setup Guide, live language switching & PIN lock screen
 
 </details>
 
 ---
 
-## Tech Stack
+## Community & License
 
-| Category | Packages |
-| --- | --- |
-| **UI & Theme** | Flutter Material 3, `dynamic_color` |
-| **State Management** | `flutter_riverpod` |
-| **Navigation** | `go_router` |
-| **Database & Storage** | `drift`, `sqlite3` (compiled from C source), `shared_preferences`, `path_provider`, `path` |
-| **Charts** | `fl_chart` |
-| **Backup, Files & Links** | `file_picker`, `share_plus`, `url_launcher`, `intl` |
-| **Codegen & Testing** | `drift_dev`, `build_runner`, `flutter_test`, `sqlite3` |
-
----
-
-## Getting Started
-
-### Prerequisites
-
-- **Flutter SDK** `3.47.7` (pinned stable version used in CI)
-- **Dart SDK** `3.13.5` (bundled with Flutter `3.47.7`)
-- **Android SDK** (`compileSdk 36`, `targetSdk 35`, `minSdk 24`), **Android NDK** `28.2.13676358` (to compile SQLite from C source), and **JDK 21** (or 17)
-- **Linux/macOS C toolchain** (`clang` / `build-essential`) for running native SQLite unit tests
-
-### 1. Install Dependencies
-
-```bash
-flutter pub get
-```
-
-### 2. Run Code Generation (when modifying Drift tables)
-
-```bash
-dart run build_runner build --force-jit --build-filter="lib/core/database/**"
-```
-
-### 3. Run the App
-
-```bash
-flutter run
-```
-
-### 4. Verify Formatting, Analysis, Tests & Android Release Build
-
-```bash
-# Check formatting
-dart format --output=none --set-exit-if-changed .
-
-# Static analysis (zero issues)
-flutter analyze
-
-# Unit, database, analytics, backup & widget tests
-flutter test
-
-# Build unsigned Android release APK (compiles SQLite from third_party/sqlite3/sqlite3.c)
-flutter build apk --release
-
-# Or invoke the committed Gradle Wrapper directly
-cd android && ./gradlew assembleRelease
-```
-
-### Release Signing (Optional for Maintainers)
-
-Release builds intentionally omit debug signing and do **not** require private credentials so CI can build unsigned release APKs cleanly. To produce a signed release APK locally, create a gitignored `android/key.properties`:
-
-```properties
-storePassword=<store-password>
-keyPassword=<key-password>
-keyAlias=<key-alias>
-storeFile=/absolute/path/to/upload-keystore.jks
-```
-
----
-
-## Reproducible From-Source Builds
-
-Daylog is structured for clean, reproducible builds entirely from open source:
-
-- **100% FOSS dependencies** (MIT, BSD, Apache-2.0, Public Domain SQLite) — no proprietary SDKs, no Google Play Services, no Firebase, no telemetry, and no `INTERNET` permission.
-- **SQLite compiled from source** — `third_party/sqlite3/sqlite3.c` (unmodified SQLite 3.52.0 Public Domain amalgamation; checksums in [third_party/sqlite3/README.md](third_party/sqlite3/README.md)) is compiled via Android NDK by `sqlite3`'s Dart build hook (`hooks.user_defines.sqlite3` in `pubspec.yaml`), with zero prebuilt `.so` downloads.
-- **No Play dependency blob** — `android/app/build.gradle` sets `dependenciesInfo { includeInApk = false; includeInBundle = false }`.
-- **Committed Gradle Wrapper** — `android/gradlew`, `android/gradlew.bat`, `android/gradle/wrapper/gradle-wrapper.jar`, and `gradle-wrapper.properties` (Gradle `9.1.0`, AGP `9.0.1`, Kotlin `2.3.20`) are tracked in Git.
-- **Direct Distribution** — Signed release APKs are published exclusively on [GitHub Releases](https://github.com/DenisVargaeu/daylog/releases) (not on F-Droid or Google Play) and support automatic updates via **Obtainium**.
-
----
-
-## Testing Coverage
-
-Automated tests (`22` tests under `test/`) verify:
-
-- **Unit Conversions & Validation** (`test/unit_converter_and_validators_test.dart`) — `kg`/`lb`, `cm`/`ft-in`, `ml`/`fl oz`, optional blank handling, range rejection, calendar grid layout.
-- **SQLite CRUD & Backup Round-Trips** (`test/database_and_backup_test.dart`) — In-memory Drift SQLite starter habits & starter food catalog, custom food CRUD, entry/activity/food/habit persistence, energy net balance calculation, cascade deletes, validation errors, quick hydration increments, JSON `v2` export/import round-trips, and backward-compatible `v1` imports.
-- **Missing-Data Analytics Integrity** (`test/analytics_calculator_test.dart`) — Guarantees unrecorded days stay `null` in buckets (including food intake & activity burn) and averages divide strictly by recorded days across weekly and yearly windows.
-- **End-to-End Navigation & UI Flow** (`test/widget_test.dart`) — Boots `DaylogApp` (through the startup loading screen), navigates Home, Journal, History, Analytics, Settings, and About, saves an entry, and verifies live state persistence.
-
----
-
-## Community & Project Policies
-
-- **[CONTRIBUTING.md](CONTRIBUTING.md)** — Architecture guidelines, database migration workflow, and PR checklist.
-- **[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)** — Community standards (Contributor Covenant v2.1).
-- **[SECURITY.md](SECURITY.md)** — Privacy model and responsible disclosure instructions.
-- **[CHANGELOG.md](CHANGELOG.md)** — Release history and version notes.
-- **[LICENSE](LICENSE)** — MIT License.
+- **[CHANGELOG.md](CHANGELOG.md)** — Full version history from `v1.0.0` to `v2.1.0`
+- **[PRIVACY_POLICY.txt](PRIVACY_POLICY.txt)** — Plain-English zero-collection privacy policy
+- **[CONTRIBUTING.md](CONTRIBUTING.md)** — Architecture guidelines and PR workflow
+- **[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)** — Contributor Covenant v2.1
+- **[SECURITY.md](SECURITY.md)** — Local security model & disclosure policy
+- **[LICENSE](LICENSE)** — MIT License
 
 ---
 
 <div align="center">
 
-Made with care by **Denis Varga** · **[denisvarga.eu](https://denisvarga.eu)**
+Built with calm craft by **Denis Varga** · **[denisvarga.eu](https://denisvarga.eu)**
 
 </div>

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 260" width="1120" height="260" role="img" aria-label="Daylog 6 Custom Material 3 Themes and AMOLED Dark Mode (Light)">
+  <rect x="6" y="6" width="1108" height="248" rx="34" fill="#F4F9F6" stroke="#CFE3D9" stroke-width="1.5"/>
+
+  <text x="38" y="48" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="800" letter-spacing="1.4" fill="#2B6A58">MATERIAL 3 THEME STUDIO</text>
+  <text x="38" y="76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="800" fill="#15211C">6 Handcrafted Palettes · Monet Dynamic Color · AMOLED Pure Black</text>
+
+  <!-- Mode Pills Top Right -->
+  <g transform="translate(768, 34)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700">
+    <rect x="0" y="0" width="144" height="34" rx="17" fill="#D6EFE4"/>
+    <text x="72" y="22" text-anchor="middle" fill="#154A3B">Monet Dynamic</text>
+    <rect x="154" y="0" width="156" height="34" rx="17" fill="#111513"/>
+    <text x="232" y="22" text-anchor="middle" fill="#E8F3EE">AMOLED #000000</text>
+  </g>
+
+  <!-- 6 Two-Tone M3 Theme Cards -->
+  <g transform="translate(38, 102)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+    <!-- 1. Forest -->
+    <rect x="0" y="0" width="164" height="122" rx="24" fill="#FFFFFF" stroke="#2B6A58" stroke-width="2.2"/>
+    <circle cx="82" cy="46" r="24" fill="#2B6A58"/>
+    <path d="M 58 46 A 24 24 0 0 0 106 46 Z" fill="#52B788"/>
+    <circle cx="82" cy="46" r="9" fill="#FFFFFF"/>
+    <path d="M 78 46 L 81 49 L 86 43" fill="none" stroke="#2B6A58" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="82" y="92" text-anchor="middle" font-size="15" font-weight="700" fill="#15211C">Forest</text>
+    <text x="82" y="110" text-anchor="middle" font-size="11" font-weight="600" fill="#546B61">#2B6A58</text>
+
+    <!-- 2. Ocean -->
+    <g transform="translate(176, 0)">
+      <rect x="0" y="0" width="164" height="122" rx="24" fill="#FFFFFF" stroke="#D7E6DF" stroke-width="1.2"/>
+      <circle cx="82" cy="46" r="24" fill="#1B658E"/>
+      <path d="M 58 46 A 24 24 0 0 0 106 46 Z" fill="#56A8D8"/>
+      <text x="82" y="92" text-anchor="middle" font-size="15" font-weight="700" fill="#15211C">Ocean</text>
+      <text x="82" y="110" text-anchor="middle" font-size="11" font-weight="600" fill="#546B61">#1B658E</text>
+    </g>
+
+    <!-- 3. Clay -->
+    <g transform="translate(352, 0)">
+      <rect x="0" y="0" width="164" height="122" rx="24" fill="#FFFFFF" stroke="#D7E6DF" stroke-width="1.2"/>
+      <circle cx="82" cy="46" r="24" fill="#B5533C"/>
+      <path d="M 58 46 A 24 24 0 0 0 106 46 Z" fill="#E08B6D"/>
+      <text x="82" y="92" text-anchor="middle" font-size="15" font-weight="700" fill="#15211C">Clay</text>
+      <text x="82" y="110" text-anchor="middle" font-size="11" font-weight="600" fill="#546B61">#B5533C</text>
+    </g>
+
+    <!-- 4. Indigo -->
+    <g transform="translate(528, 0)">
+      <rect x="0" y="0" width="164" height="122" rx="24" fill="#FFFFFF" stroke="#D7E6DF" stroke-width="1.2"/>
+      <circle cx="82" cy="46" r="24" fill="#4355B9"/>
+      <path d="M 58 46 A 24 24 0 0 0 106 46 Z" fill="#8393E8"/>
+      <text x="82" y="92" text-anchor="middle" font-size="15" font-weight="700" fill="#15211C">Indigo</text>
+      <text x="82" y="110" text-anchor="middle" font-size="11" font-weight="600" fill="#546B61">#4355B9</text>
+    </g>
+
+    <!-- 5. Sage -->
+    <g transform="translate(704, 0)">
+      <rect x="0" y="0" width="164" height="122" rx="24" fill="#FFFFFF" stroke="#D7E6DF" stroke-width="1.2"/>
+      <circle cx="82" cy="46" r="24" fill="#4E7A51"/>
+      <path d="M 58 46 A 24 24 0 0 0 106 46 Z" fill="#8BB88E"/>
+      <text x="82" y="92" text-anchor="middle" font-size="15" font-weight="700" fill="#15211C">Sage</text>
+      <text x="82" y="110" text-anchor="middle" font-size="11" font-weight="600" fill="#546B61">#4E7A51</text>
+    </g>
+
+    <!-- 6. Amber -->
+    <g transform="translate(880, 0)">
+      <rect x="0" y="0" width="164" height="122" rx="24" fill="#FFFFFF" stroke="#D7E6DF" stroke-width="1.2"/>
+      <circle cx="82" cy="46" r="24" fill="#9C6514"/>
+      <path d="M 58 46 A 24 24 0 0 0 106 46 Z" fill="#DBA44B"/>
+      <text x="82" y="92" text-anchor="middle" font-size="15" font-weight="700" fill="#15211C">Amber</text>
+      <text x="82" y="110" text-anchor="middle" font-size="11" font-weight="600" fill="#546B61">#9C6514</text>
+    </g>
+  </g>
+</svg>
