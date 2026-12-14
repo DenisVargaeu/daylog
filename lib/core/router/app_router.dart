@@ -12,6 +12,7 @@ import '../../features/settings/presentation/about_screen.dart';
 import '../../features/settings/presentation/privacy_info_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
 import '../../features/suggestions/presentation/suggestions_screen.dart';
+import '../../shared/widgets/expressive_transitions.dart';
 import 'app_shell.dart';
 
 final _rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
@@ -25,14 +26,23 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         parentNavigatorKey: _rootNavigatorKey,
         path: '/setup',
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           final isReplay = state.uri.queryParameters['replay'] == 'true';
-          return SetupGuideScreen(isReplay: isReplay);
+          return buildExpressiveSlidePage(
+            key: state.pageKey,
+            child: SetupGuideScreen(isReplay: isReplay),
+          );
         },
       ),
-      StatefulShellRoute.indexedStack(
+      StatefulShellRoute(
         builder: (context, state, navigationShell) {
           return AppShell(navigationShell: navigationShell);
+        },
+        navigatorContainerBuilder: (context, navigationShell, children) {
+          return AnimatedBranchContainer(
+            currentIndex: navigationShell.currentIndex,
+            children: children,
+          );
         },
         branches: [
           StatefulShellBranch(
@@ -88,23 +98,32 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         parentNavigatorKey: _rootNavigatorKey,
         path: '/entry/:dateKey',
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           final dateKey = state.pathParameters['dateKey'];
-          return JournalScreen(
-            initialDateKey: dateKey,
-            isStandalonePage: true,
+          return buildExpressiveSlidePage(
+            key: state.pageKey,
+            child: JournalScreen(
+              initialDateKey: dateKey,
+              isStandalonePage: true,
+            ),
           );
         },
       ),
       GoRoute(
         parentNavigatorKey: _rootNavigatorKey,
         path: '/settings/privacy',
-        builder: (context, state) => const PrivacyInfoScreen(),
+        pageBuilder: (context, state) => buildExpressiveSlidePage(
+          key: state.pageKey,
+          child: const PrivacyInfoScreen(),
+        ),
       ),
       GoRoute(
         parentNavigatorKey: _rootNavigatorKey,
         path: '/settings/about',
-        builder: (context, state) => const AboutScreen(),
+        pageBuilder: (context, state) => buildExpressiveSlidePage(
+          key: state.pageKey,
+          child: const AboutScreen(),
+        ),
       ),
     ],
   );

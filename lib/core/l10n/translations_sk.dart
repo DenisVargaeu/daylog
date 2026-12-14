@@ -562,6 +562,53 @@ const Map<String, String> translationsSk = {
   'settings_widget_energy_sub':
       'Orientačný príjem, pohyb, zvyky a skratka na Nápady',
 
+  // Book Reading Tracker (v2.3.0)
+  'journal_tab_reading': 'Čítanie',
+  'analytics_cat_reading': 'Čítanie',
+  'reading_title': 'Čítanie kníh',
+  'reading_subtitle_empty': 'Pridajte knihy a zapisujte dnešnú stranu',
+  'reading_add_book': 'Nová kniha',
+  'reading_add_first_book': 'Pridať prvú knihu',
+  'reading_edit_book': 'Upraviť knihu',
+  'reading_delete_book': 'Odstrániť knihu',
+  'reading_delete_confirm_title': 'Odstrániť knihu?',
+  'reading_delete_confirm_body':
+      'Odstrániť „{title}“ a všetky jej záznamy čítania z Daylogu?',
+  'reading_archive_book': 'Archivovať knihu',
+  'reading_unarchive_book': 'Obnoviť knihu',
+  'reading_book_title_label': 'Názov knihy',
+  'reading_book_title_hint': 'napr. Atómové návyky',
+  'reading_total_pages_label': 'Počet strán',
+  'reading_total_pages_hint': 'napr. 320',
+  'reading_current_page_label': 'Aktuálna strana',
+  'reading_log_page': 'Zapísať stranu',
+  'reading_update_page': 'Upraviť stranu',
+  'reading_page_of_total': 'str. {page} / {total}',
+  'reading_pages_left': 'Zostáva {n} str.',
+  'reading_finished': 'Dočítané',
+  'reading_last_logged': 'Naposledy: str. {page}',
+  'reading_not_started': 'Zatiaľ nezačaté',
+  'reading_delta_pages': '+{n} str.',
+  'reading_clear_today_log': 'Zrušiť dnešný zápis',
+  'reading_empty_title': 'Zatiaľ žiadne knihy',
+  'reading_empty_body':
+      'Pridajte názov knihy a počet strán, potom každý deň zapíšte, na ktorej strane ste, a sledujte svoj pokrok.',
+  'reading_analytics_title': 'Pokrok v čítaní',
+  'reading_analytics_pages_read': 'Prečítané strany',
+  'reading_analytics_books_progress': 'Sledované knihy',
+  'reading_analytics_all_books': 'Všetky knihy',
+  'reading_analytics_daily_pages': 'Prečítané strany za deň',
+  'reading_analytics_book_curve': 'Postup po stranách',
+  'reading_analytics_no_books_title': 'Zatiaľ žiadne knihy',
+  'reading_analytics_no_books_body':
+      'Pridajte si knihu v Denníku a tu uvidíte progres čítania aj grafy po stranách.',
+  'reading_analytics_no_logs_period':
+      'V tomto období zatiaľ nie sú zapísané žiadne strany.',
+  'reading_analytics_in_period': '+{n} str. za obdobie',
+  'reading_analytics_finished_count': '{done}/{total} dočítané',
+  'reading_home_card_title': 'Práve čítam',
+  'reading_log_today_cta': 'Zapísať stranu',
+
   // Plural helpers
   'entry_one': '{n} záznam',
   'entry_many': '{n} záznamov',
@@ -571,4 +618,8 @@ const Map<String, String> translationsSk = {
   'section_many': 'sekcií',
   'day_one': '{n} deň',
   'day_many': '{n} dní',
+  'reading_book_one': '{n} kniha',
+  'reading_book_many': '{n} kníh',
+  'reading_page_one': '{n} strana',
+  'reading_page_many': '{n} strán',
 };

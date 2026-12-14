@@ -75,6 +75,12 @@ class AppLocalizations {
 
   String daysCount(int n) => tf(n == 1 ? 'day_one' : 'day_many', {'n': n});
 
+  String booksCount(int n) =>
+      tf(n == 1 ? 'reading_book_one' : 'reading_book_many', {'n': n});
+
+  String pagesCount(int n) =>
+      tf(n == 1 ? 'reading_page_one' : 'reading_page_many', {'n': n});
+
   String themeModeLabel(ThemeMode mode) => switch (mode) {
         ThemeMode.system => t('theme_system'),
         ThemeMode.light => t('theme_light'),

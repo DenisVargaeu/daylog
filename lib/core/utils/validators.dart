@@ -28,6 +28,10 @@ abstract final class DaylogValidators {
   static const double minServings = 0.1;
   static const double maxServings = 50.0;
 
+  static const int maxBookTitleLength = 100;
+  static const int minBookPages = 1;
+  static const int maxBookPages = 50000;
+
   static String? validateWeightInput(String? raw, WeightUnit unit) {
     if (raw == null || raw.trim().isEmpty) return null; // Optional field
     final normalized = raw.trim().replaceAll(',', '.');
@@ -208,4 +212,43 @@ abstract final class DaylogValidators {
 
   static bool isValidHydrationMl(int? ml) =>
       ml == null || (ml >= minHydrationMl && ml <= maxHydrationMl);
+
+  static String? validateBookTitle(String? raw) {
+    final trimmed = raw?.trim() ?? '';
+    if (trimmed.isEmpty) return 'Enter a book title';
+    if (trimmed.length > maxBookTitleLength) {
+      return 'Keep under $maxBookTitleLength characters';
+    }
+    return null;
+  }
+
+  static String? validateBookTotalPages(String? raw) {
+    if (raw == null || raw.trim().isEmpty) {
+      return 'Enter total pages';
+    }
+    final parsed = int.tryParse(raw.trim());
+    if (parsed == null) return 'Enter a whole number';
+    if (parsed < minBookPages || parsed > maxBookPages) {
+      return 'Enter between $minBookPages and $maxBookPages pages';
+    }
+    return null;
+  }
+
+  static String? validateBookPageNumber(String? raw, int totalPages) {
+    if (raw == null || raw.trim().isEmpty) {
+      return 'Enter current page';
+    }
+    final parsed = int.tryParse(raw.trim());
+    if (parsed == null) return 'Enter a whole number';
+    if (parsed < 0 || parsed > totalPages) {
+      return 'Enter between 0 and $totalPages';
+    }
+    return null;
+  }
+
+  static bool isValidBookTotalPages(int pages) =>
+      pages >= minBookPages && pages <= maxBookPages;
+
+  static bool isValidBookPageNumber(int page, int totalPages) =>
+      page >= 0 && page <= totalPages;
 }

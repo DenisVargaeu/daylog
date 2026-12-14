@@ -569,6 +569,53 @@ const Map<String, String> translationsDe = {
   'settings_widget_energy_sub':
       'Grobe Aufnahme, Verbrauch, Gewohnheiten & Ideen-Shortcut',
 
+  // Book Reading Tracker (v2.3.0)
+  'journal_tab_reading': 'Lesen',
+  'analytics_cat_reading': 'Lesen',
+  'reading_title': 'Bücher lesen',
+  'reading_subtitle_empty': 'Bücher hinzufügen & tägliche Seite erfassen',
+  'reading_add_book': 'Neues Buch',
+  'reading_add_first_book': 'Erstes Buch hinzufügen',
+  'reading_edit_book': 'Buch bearbeiten',
+  'reading_delete_book': 'Buch löschen',
+  'reading_delete_confirm_title': 'Buch löschen?',
+  'reading_delete_confirm_body':
+      '„{title}“ und alle zugehörigen Lesefortschritte aus Daylog entfernen?',
+  'reading_archive_book': 'Buch archivieren',
+  'reading_unarchive_book': 'Buch wiederherstellen',
+  'reading_book_title_label': 'Buchtitel',
+  'reading_book_title_hint': 'z. B. Die 1%-Methode',
+  'reading_total_pages_label': 'Seitenzahl gesamt',
+  'reading_total_pages_hint': 'z. B. 320',
+  'reading_current_page_label': 'Aktuelle Seite',
+  'reading_log_page': 'Seite eintragen',
+  'reading_update_page': 'Seite ändern',
+  'reading_page_of_total': 'S. {page} / {total}',
+  'reading_pages_left': 'Noch {n} Seiten',
+  'reading_finished': 'Fertig',
+  'reading_last_logged': 'Zuletzt: S. {page}',
+  'reading_not_started': 'Noch nicht begonnen',
+  'reading_delta_pages': '+{n} S.',
+  'reading_clear_today_log': 'Heutige Seite entfernen',
+  'reading_empty_title': 'Noch keine Bücher hinzugefügt',
+  'reading_empty_body':
+      'Füge ein Buch mit seiner Seitenzahl hinzu und trage täglich ein, auf welcher Seite du bist, um deinen Fortschritt zu verfolgen.',
+  'reading_analytics_title': 'Lesefortschritt',
+  'reading_analytics_pages_read': 'Gelesene Seiten',
+  'reading_analytics_books_progress': 'Verfolgte Bücher',
+  'reading_analytics_all_books': 'Alle Bücher',
+  'reading_analytics_daily_pages': 'Seiten pro Tag',
+  'reading_analytics_book_curve': 'Seitenverlauf',
+  'reading_analytics_no_books_title': 'Noch keine Bücher verfolgt',
+  'reading_analytics_no_books_body':
+      'Füge im Tagebuch ein Buch hinzu, um hier Fortschrittsbalken und Seitenverläufe zu sehen.',
+  'reading_analytics_no_logs_period':
+      'In diesem Zeitraum wurden noch keine Seiten erfasst.',
+  'reading_analytics_in_period': '+{n} S. im Zeitraum',
+  'reading_analytics_finished_count': '{done}/{total} fertig',
+  'reading_home_card_title': 'Aktuell am Lesen',
+  'reading_log_today_cta': 'Seite eintragen',
+
   // Plural helpers
   'entry_one': '{n} Eintrag',
   'entry_many': '{n} Einträge',
@@ -578,4 +625,8 @@ const Map<String, String> translationsDe = {
   'section_many': 'Bereiche',
   'day_one': '{n} Tag',
   'day_many': '{n} Tage',
+  'reading_book_one': '{n} Buch',
+  'reading_book_many': '{n} Bücher',
+  'reading_page_one': '{n} Seite',
+  'reading_page_many': '{n} Seiten',
 };

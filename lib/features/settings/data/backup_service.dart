@@ -11,6 +11,7 @@ import '../../../core/database/app_database.dart';
 import '../../../core/utils/date_utils.dart';
 import '../../../core/utils/validators.dart';
 import '../../../shared/models/activity_type.dart';
+import '../../../shared/models/book_item.dart';
 import '../../../shared/models/daily_record.dart';
 import '../../../shared/models/food_item.dart';
 import '../../../shared/models/mood_level.dart';
@@ -32,8 +33,10 @@ class ParsedDaylogImport {
     required this.exportedAt,
     required this.habits,
     this.foodItems = const [],
+    this.books = const [],
     required this.records,
     required this.habitKeyByRecordDate,
+    this.readingByRecordDate = const {},
   });
 
   final int schemaVersion;
@@ -48,10 +51,15 @@ class ParsedDaylogImport {
         bool isCustom,
         bool isArchived,
       })> foodItems;
+  final List<({String title, int totalPages, bool isArchived})> books;
   final List<DailyRecord> records;
 
   /// Maps `dateKey` -> completed habit names (matched case-insensitively on import).
   final Map<String, Set<String>> habitKeyByRecordDate;
+
+  /// Maps `dateKey` -> list of `(bookTitle, totalPages, pageNumber)` reading logs.
+  final Map<String, List<({String bookTitle, int totalPages, int pageNumber})>>
+      readingByRecordDate;
 }
 
 @immutable
@@ -82,7 +90,7 @@ class BackupService {
   final AppDatabase _db;
   final JournalRepository _repository;
 
-  static const int currentExportVersion = 2;
+  static const int currentExportVersion = 3;
   static const List<int> _sqliteMagicHeader = [
     0x53,
     0x51,
@@ -107,6 +115,7 @@ class BackupService {
   Future<String> buildJsonExport() async {
     final habits = await _repository.getAllHabits(includeArchived: true);
     final foodItems = await _repository.getAllFoodItems(includeArchived: true);
+    final books = await _repository.getAllBooks(includeArchived: true);
     final records = await _repository.getAllRecords();
     final habitNameById = {for (final h in habits) h.id: h.name};
 
@@ -131,6 +140,14 @@ class BackupService {
             'caloriesPerServing': f.caloriesPerServing,
             'isCustom': f.isCustom,
             'isArchived': f.isArchived,
+          },
+      ],
+      'books': [
+        for (final b in books)
+          {
+            'title': b.title,
+            'totalPages': b.totalPages,
+            'isArchived': b.isArchived,
           },
       ],
       'entries': [
@@ -169,6 +186,14 @@ class BackupService {
             'completedHabits': [
               for (final id in r.completedHabitIds)
                 if (habitNameById.containsKey(id)) habitNameById[id],
+            ],
+            'readingLogs': [
+              for (final rl in r.readingLogs)
+                {
+                  'bookTitle': rl.bookTitle,
+                  'totalPages': rl.totalPages,
+                  'pageNumber': rl.pageNumber,
+                },
             ],
           },
       ],
@@ -267,6 +292,27 @@ class BackupService {
       }
     }
 
+    final booksRaw = decoded['books'];
+    final parsedBooks = <({String title, int totalPages, bool isArchived})>[];
+    if (booksRaw is List) {
+      for (final item in booksRaw) {
+        if (item is! Map<String, dynamic>) continue;
+        final title = (item['title'] as String?)?.trim() ?? '';
+        final totalPages = (item['totalPages'] as num?)?.round();
+        if (title.isEmpty ||
+            title.length > DaylogValidators.maxBookTitleLength ||
+            totalPages == null ||
+            !DaylogValidators.isValidBookTotalPages(totalPages)) {
+          continue;
+        }
+        parsedBooks.add((
+          title: title,
+          totalPages: totalPages,
+          isArchived: item['isArchived'] == true,
+        ));
+      }
+    }
+
     final entriesRaw = decoded['entries'];
     if (entriesRaw is! List) {
       throw const BackupFormatException('Export is missing an entries list.');
@@ -274,6 +320,8 @@ class BackupService {
 
     final parsedRecords = <DailyRecord>[];
     final habitNamesByDate = <String, Set<String>>{};
+    final readingByDate =
+        <String, List<({String bookTitle, int totalPages, int pageNumber})>>{};
     final now = DateTime.now();
 
     for (final item in entriesRaw) {
@@ -380,6 +428,34 @@ class BackupService {
       }
       habitNamesByDate[dateKey] = completedHabitNames;
 
+      final readingLogsForDate =
+          <({String bookTitle, int totalPages, int pageNumber})>[];
+      final rawReadingLogs = item['readingLogs'];
+      if (rawReadingLogs is List) {
+        for (final rawReading in rawReadingLogs) {
+          if (rawReading is! Map<String, dynamic>) continue;
+          final bookTitle = (rawReading['bookTitle'] as String?)?.trim() ?? '';
+          final totalPages = (rawReading['totalPages'] as num?)?.round();
+          final pageNumber = (rawReading['pageNumber'] as num?)?.round();
+          if (bookTitle.isEmpty ||
+              bookTitle.length > DaylogValidators.maxBookTitleLength ||
+              totalPages == null ||
+              !DaylogValidators.isValidBookTotalPages(totalPages) ||
+              pageNumber == null ||
+              !DaylogValidators.isValidBookPageNumber(pageNumber, totalPages)) {
+            continue;
+          }
+          readingLogsForDate.add((
+            bookTitle: bookTitle,
+            totalPages: totalPages,
+            pageNumber: pageNumber,
+          ));
+        }
+      }
+      if (readingLogsForDate.isNotEmpty) {
+        readingByDate[dateKey] = readingLogsForDate;
+      }
+
       parsedRecords.add(
         DailyRecord(
           dateKey: dateKey,
@@ -403,8 +479,10 @@ class BackupService {
       exportedAt: exportedAt,
       habits: parsedHabits,
       foodItems: parsedFoodItems,
+      books: parsedBooks,
       records: parsedRecords,
       habitKeyByRecordDate: habitNamesByDate,
+      readingByRecordDate: readingByDate,
     );
   }
 
@@ -415,11 +493,13 @@ class BackupService {
   }) async {
     await _db.transaction(() async {
       if (replaceExisting) {
+        await _db.delete(_db.bookReadingLogs).go();
         await _db.delete(_db.habitLogs).go();
         await _db.delete(_db.foodLogs).go();
         await _db.delete(_db.activityLogs).go();
         await _db.delete(_db.dailyEntries).go();
         await _db.delete(_db.habits).go();
+        await _db.delete(_db.books).go();
         if (parsed.foodItems.isNotEmpty) {
           await _db.delete(_db.foodItems).go();
         }
@@ -476,6 +556,35 @@ class BackupService {
         }
       }
 
+      // Build lowercase title -> book record map, inserting missing books cleanly.
+      final currentBooks = await _db.select(_db.books).get();
+      final bookByLowerTitle =
+          <String, ({int id, String title, int totalPages})>{
+        for (final b in currentBooks)
+          b.title.toLowerCase(): (
+            id: b.id,
+            title: b.title,
+            totalPages: b.totalPages,
+          ),
+      };
+      for (final b in parsed.books) {
+        final key = b.title.toLowerCase();
+        if (!bookByLowerTitle.containsKey(key)) {
+          final id = await _db.into(_db.books).insert(
+                BooksCompanion.insert(
+                  title: b.title,
+                  totalPages: b.totalPages,
+                  isArchived: Value(b.isArchived),
+                ),
+              );
+          bookByLowerTitle[key] = (
+            id: id,
+            title: b.title,
+            totalPages: b.totalPages,
+          );
+        }
+      }
+
       for (final record in parsed.records) {
         final completedNames =
             parsed.habitKeyByRecordDate[record.dateKey] ?? const <String>{};
@@ -495,8 +604,41 @@ class BackupService {
           completedIds.add(id);
         }
 
+        final rawReadings =
+            parsed.readingByRecordDate[record.dateKey] ?? const [];
+        final resolvedReadings = <BookReadingLogItem>[];
+        for (final rl in rawReadings) {
+          final lower = rl.bookTitle.toLowerCase();
+          var book = bookByLowerTitle[lower];
+          if (book == null) {
+            final id = await _db.into(_db.books).insert(
+                  BooksCompanion.insert(
+                    title: rl.bookTitle,
+                    totalPages: rl.totalPages,
+                  ),
+                );
+            book = (
+              id: id,
+              title: rl.bookTitle,
+              totalPages: rl.totalPages,
+            );
+            bookByLowerTitle[lower] = book;
+          }
+          resolvedReadings.add(
+            BookReadingLogItem(
+              bookId: book.id,
+              bookTitle: book.title,
+              totalPages: book.totalPages,
+              pageNumber: rl.pageNumber.clamp(0, book.totalPages),
+            ),
+          );
+        }
+
         await _repository.saveRecord(
-          record.copyWith(completedHabitIds: completedIds),
+          record.copyWith(
+            completedHabitIds: completedIds,
+            readingLogs: resolvedReadings,
+          ),
         );
       }
     });

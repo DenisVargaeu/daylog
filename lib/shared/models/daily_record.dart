@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/utils/date_utils.dart';
 import 'activity_type.dart';
+import 'book_item.dart';
 import 'food_item.dart';
 import 'mood_level.dart';
 import 'sleep_quality.dart';
@@ -150,6 +151,7 @@ class DailyRecord {
     this.activities = const [],
     this.foodLogs = const [],
     this.completedHabitIds = const {},
+    this.readingLogs = const [],
     required this.createdAt,
     required this.updatedAt,
   });
@@ -166,6 +168,7 @@ class DailyRecord {
   final List<ActivityItem> activities;
   final List<FoodLogItem> foodLogs;
   final Set<int> completedHabitIds;
+  final List<BookReadingLogItem> readingLogs;
   final DateTime createdAt;
   final DateTime updatedAt;
 
@@ -200,7 +203,8 @@ class DailyRecord {
       (notes != null && notes!.trim().isNotEmpty) ||
       activities.isNotEmpty ||
       foodLogs.isNotEmpty ||
-      completedHabitIds.isNotEmpty;
+      completedHabitIds.isNotEmpty ||
+      readingLogs.isNotEmpty;
 
   /// Count of populated core dimensions for quick overview badges.
   int get recordedFieldCount {
@@ -211,6 +215,7 @@ class DailyRecord {
     if (foodLogs.isNotEmpty) count++;
     if (activities.isNotEmpty) count++;
     if (completedHabitIds.isNotEmpty) count++;
+    if (readingLogs.isNotEmpty) count++;
     if (weightKg != null || heightCm != null) count++;
     if (notes != null && notes!.trim().isNotEmpty) count++;
     return count;
@@ -236,6 +241,7 @@ class DailyRecord {
     List<ActivityItem>? activities,
     List<FoodLogItem>? foodLogs,
     Set<int>? completedHabitIds,
+    List<BookReadingLogItem>? readingLogs,
     DateTime? createdAt,
     DateTime? updatedAt,
   }) {
@@ -254,6 +260,7 @@ class DailyRecord {
       activities: activities ?? this.activities,
       foodLogs: foodLogs ?? this.foodLogs,
       completedHabitIds: completedHabitIds ?? this.completedHabitIds,
+      readingLogs: readingLogs ?? this.readingLogs,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
     );

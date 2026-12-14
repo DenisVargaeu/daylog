@@ -10,6 +10,7 @@ import '../../../core/theme/app_typography.dart';
 import '../../../core/theme/section_colors.dart';
 import '../../../core/utils/date_utils.dart';
 import '../../../core/utils/unit_converter.dart';
+import '../../../shared/models/book_item.dart';
 import '../../../shared/models/daily_record.dart';
 import '../../../shared/models/mood_level.dart';
 import '../../../shared/models/user_preferences.dart';
@@ -209,6 +210,27 @@ class DashboardScreen extends ConsumerWidget {
                           onOpenJournal: () => context.go('/journal'),
                         ),
                       ],
+
+                      // Compact Currently Reading progress card when user tracks books
+                      Builder(
+                        builder: (context) {
+                          final books =
+                              ref.watch(activeBooksProvider).valueOrNull ??
+                                  const <BookItem>[];
+                          if (books.isEmpty) return const SizedBox.shrink();
+                          final latestPages =
+                              ref.watch(latestBookPagesProvider);
+                          return Padding(
+                            padding: const EdgeInsets.only(top: 14),
+                            child: _CurrentlyReadingHomeCard(
+                              books: books,
+                              latestPageByBook: latestPages,
+                              onOpenJournal: () => context.go('/journal'),
+                              onOpenAnalytics: () => context.go('/analytics'),
+                            ),
+                          );
+                        },
+                      ),
 
                       // Interactive 7-day rhythm strip & highlights (when entries exist)
                       if (summary.totalEntriesCount > 0) ...[
@@ -1349,6 +1371,108 @@ class _RecentEntryRow extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _CurrentlyReadingHomeCard extends StatelessWidget {
+  const _CurrentlyReadingHomeCard({
+    required this.books,
+    required this.latestPageByBook,
+    required this.onOpenJournal,
+    required this.onOpenAnalytics,
+  });
+
+  final List<BookItem> books;
+  final Map<int, int> latestPageByBook;
+  final VoidCallback onOpenJournal;
+  final VoidCallback onOpenAnalytics;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final l10n = context.l10n;
+    final readingTone = SectionColors.reading(theme.brightness);
+    final previewBooks = books.take(2).toList();
+
+    return ExpressiveSurface(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              ExpressiveIconBadge(
+                icon: Icons.menu_book_rounded,
+                backgroundColor: readingTone.container,
+                foregroundColor: readingTone.onContainer,
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  l10n.t('reading_home_card_title'),
+                  style: theme.textTheme.titleMedium,
+                ),
+              ),
+              TextButton(
+                onPressed: onOpenAnalytics,
+                child: Text(l10n.t('nav_analytics')),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          for (var i = 0; i < previewBooks.length; i++) ...[
+            if (i > 0) const SizedBox(height: 12),
+            Builder(
+              builder: (context) {
+                final book = previewBooks[i];
+                final page = latestPageByBook[book.id] ?? 0;
+                final frac = book.totalPages <= 0
+                    ? 0.0
+                    : (page / book.totalPages).clamp(0.0, 1.0);
+                final pct = (frac * 100).round();
+                return InkWell(
+                  onTap: onOpenJournal,
+                  borderRadius: BorderRadius.circular(12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              book.title,
+                              style: theme.textTheme.titleSmall,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Text(
+                            'p. $page/${book.totalPages} · $pct%',
+                            style: AppTypography.tabular(
+                              theme.textTheme.labelMedium?.copyWith(
+                                color: readingTone.accent,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 6),
+                      ExpressiveWavyProgress(
+                        value: frac,
+                        height: 8,
+                        activeColor: readingTone.accent,
+                      ),
+                    ],
+                  ),
+                );
+              },
+            ),
+          ],
+        ],
       ),
     );
   }

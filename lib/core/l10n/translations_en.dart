@@ -558,6 +558,53 @@ const Map<String, String> translationsEn = {
   'settings_widget_energy_sub':
       'Rough intake, activity burn, habits & Activity Ideas shortcut',
 
+  // Book Reading Tracker (v2.3.0)
+  'journal_tab_reading': 'Reading',
+  'analytics_cat_reading': 'Reading',
+  'reading_title': 'Book reading',
+  'reading_subtitle_empty': 'Add books & log your daily page',
+  'reading_add_book': 'Add book',
+  'reading_add_first_book': 'Add your first book',
+  'reading_edit_book': 'Edit book',
+  'reading_delete_book': 'Delete book',
+  'reading_delete_confirm_title': 'Delete book?',
+  'reading_delete_confirm_body':
+      'Remove "{title}" and its reading progress logs from Daylog?',
+  'reading_archive_book': 'Archive book',
+  'reading_unarchive_book': 'Restore book',
+  'reading_book_title_label': 'Book title',
+  'reading_book_title_hint': 'e.g. Atomic Habits',
+  'reading_total_pages_label': 'Total pages',
+  'reading_total_pages_hint': 'e.g. 320',
+  'reading_current_page_label': 'Current page',
+  'reading_log_page': 'Log page',
+  'reading_update_page': 'Update page',
+  'reading_page_of_total': 'p. {page} / {total}',
+  'reading_pages_left': '{n} pages left',
+  'reading_finished': 'Finished',
+  'reading_last_logged': 'Last: p. {page}',
+  'reading_not_started': 'Not started yet',
+  'reading_delta_pages': '+{n} p.',
+  'reading_clear_today_log': 'Clear today\'s page',
+  'reading_empty_title': 'No books added yet',
+  'reading_empty_body':
+      'Add a book with its total page count, then log which page you reached each day to track your progress.',
+  'reading_analytics_title': 'Reading progress',
+  'reading_analytics_pages_read': 'Pages read',
+  'reading_analytics_books_progress': 'Books tracked',
+  'reading_analytics_all_books': 'All books',
+  'reading_analytics_daily_pages': 'Pages read per day',
+  'reading_analytics_book_curve': 'Page progression',
+  'reading_analytics_no_books_title': 'No books tracked yet',
+  'reading_analytics_no_books_body':
+      'Add a book in your Daily Journal to see reading progress bars and page charts here.',
+  'reading_analytics_no_logs_period':
+      'No reading pages logged in this period yet.',
+  'reading_analytics_in_period': '+{n} p. in period',
+  'reading_analytics_finished_count': '{done}/{total} finished',
+  'reading_home_card_title': 'Currently reading',
+  'reading_log_today_cta': 'Log page',
+
   // Plural helpers
   'entry_one': '{n} entry',
   'entry_many': '{n} entries',
@@ -567,4 +614,8 @@ const Map<String, String> translationsEn = {
   'section_many': 'sections',
   'day_one': '{n} day',
   'day_many': '{n} days',
+  'reading_book_one': '{n} book',
+  'reading_book_many': '{n} books',
+  'reading_page_one': '{n} page',
+  'reading_page_many': '{n} pages',
 };

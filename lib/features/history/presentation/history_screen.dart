@@ -13,6 +13,7 @@ import '../../../shared/models/user_preferences.dart';
 import '../../../shared/widgets/empty_state_view.dart';
 import '../../../shared/widgets/expressive_loading_screen.dart';
 import '../../../shared/widgets/expressive_section.dart';
+import '../../../shared/widgets/expressive_transitions.dart';
 import '../../journal/data/journal_repository.dart';
 import '../../settings/data/preferences_repository.dart';
 import 'widgets/calendar_grid.dart';
@@ -168,8 +169,9 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                 ),
               ),
               Expanded(
-                child: AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 220),
+                child: ExpressiveSlideSwitcher(
+                  transitionDirection:
+                      _viewMode == _HistoryViewMode.list ? 1 : -1,
                   child: _viewMode == _HistoryViewMode.calendar
                       ? _buildCalendarBody(
                           recordsByKey: recordsByKey,
@@ -265,6 +267,11 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
               (f) =>
                   f.foodName.toLowerCase().contains(query) ||
                   (f.note?.toLowerCase().contains(query) ?? false),
+            )) {
+              return true;
+            }
+            if (r.readingLogs.any(
+              (rl) => rl.bookTitle.toLowerCase().contains(query),
             )) {
               return true;
             }
@@ -399,6 +406,14 @@ class _HistoryListRow extends StatelessWidget {
           Icons.monitor_weight_outlined,
           UnitConverter.formatWeight(record.weightKg!, prefs.weightUnit),
           SectionColors.body(brightness).accent,
+        ),
+      if (record.readingLogs.isNotEmpty)
+        (
+          Icons.menu_book_rounded,
+          record.readingLogs.length == 1
+              ? 'p. ${record.readingLogs.first.pageNumber}/${record.readingLogs.first.totalPages}'
+              : context.l10n.booksCount(record.readingLogs.length),
+          SectionColors.reading(brightness).accent,
         ),
     ];
 

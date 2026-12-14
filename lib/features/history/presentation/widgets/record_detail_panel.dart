@@ -173,6 +173,16 @@ class RecordDetailPanel extends StatelessWidget {
                   backgroundColor: bodyTone.container,
                   foregroundColor: bodyTone.onContainer,
                 ),
+              for (final rl in r.readingLogs)
+                MetricPill(
+                  icon: Icons.menu_book_rounded,
+                  label:
+                      '${rl.bookTitle} · p. ${rl.pageNumber}/${rl.totalPages} (${rl.progressPercent}%)',
+                  backgroundColor:
+                      SectionColors.reading(theme.brightness).container,
+                  foregroundColor:
+                      SectionColors.reading(theme.brightness).onContainer,
+                ),
             ],
           ),
 

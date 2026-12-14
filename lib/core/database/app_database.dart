@@ -105,8 +105,48 @@ class HabitLogs extends Table {
       ];
 }
 
+/// User-created books tracked for daily reading progress.
+class Books extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get title => text().withLength(min: 1, max: 100)();
+  IntColumn get totalPages => integer()();
+  BoolColumn get isArchived => boolean().withDefault(const Constant(false))();
+  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
+}
+
+/// Daily reading progress log recording which page a user reached on a given day.
+class BookReadingLogs extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get entryId => integer().references(
+        DailyEntries,
+        #id,
+        onDelete: KeyAction.cascade,
+      )();
+  IntColumn get bookId => integer().references(
+        Books,
+        #id,
+        onDelete: KeyAction.cascade,
+      )();
+  IntColumn get pageNumber => integer()();
+  DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
+
+  @override
+  List<Set<Column>> get uniqueKeys => [
+        {entryId, bookId},
+      ];
+}
+
 @DriftDatabase(
-  tables: [DailyEntries, ActivityLogs, Habits, HabitLogs, FoodItems, FoodLogs],
+  tables: [
+    DailyEntries,
+    ActivityLogs,
+    Habits,
+    HabitLogs,
+    FoodItems,
+    FoodLogs,
+    Books,
+    BookReadingLogs,
+  ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
@@ -127,7 +167,7 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -142,6 +182,10 @@ class AppDatabase extends _$AppDatabase {
             await m.createTable(foodItems);
             await m.createTable(foodLogs);
             await _seedStarterFoods();
+          }
+          if (from < 3) {
+            await m.createTable(books);
+            await m.createTable(bookReadingLogs);
           }
         },
         beforeOpen: (OpeningDetails details) async {

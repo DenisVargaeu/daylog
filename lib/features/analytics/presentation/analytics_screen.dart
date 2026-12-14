@@ -7,20 +7,25 @@ import '../../../core/theme/app_shapes.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/theme/section_colors.dart';
 import '../../../core/utils/unit_converter.dart';
+import '../../../shared/models/book_item.dart';
 import '../../../shared/models/daily_record.dart';
 import '../../../shared/widgets/empty_state_view.dart';
 import '../../../shared/widgets/expressive_loading_screen.dart';
 import '../../../shared/widgets/expressive_section.dart';
+import '../../../shared/widgets/expressive_transitions.dart';
 import '../../journal/data/journal_repository.dart';
 import '../../settings/data/preferences_repository.dart';
 import '../domain/analytics_calculator.dart';
+import '../domain/reading_analytics.dart';
 import 'widgets/analytics_charts.dart';
+import 'widgets/reading_analytics_section.dart';
 
 enum _AnalyticsCategory {
   all('analytics_cat_all', Icons.dashboard_outlined),
   sleep('analytics_cat_sleep', Icons.bedtime_outlined),
   energy('analytics_cat_energy', Icons.directions_walk_rounded),
   mood('analytics_cat_mood', Icons.mood_outlined),
+  reading('analytics_cat_reading', Icons.menu_book_rounded),
   habits('analytics_cat_habits', Icons.task_alt_rounded);
 
   const _AnalyticsCategory(this.labelKey, this.icon);
@@ -39,9 +44,11 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
   AnalyticsRange _range = AnalyticsRange.month;
   _AnalyticsCategory _category = _AnalyticsCategory.all;
   int _periodOffset = 0;
+  int _slideDirection = 1;
 
   void _changeRange(AnalyticsRange next) {
     setState(() {
+      _slideDirection = next.index >= _range.index ? 1 : -1;
       _range = next;
       _periodOffset = 0;
     });
@@ -51,6 +58,7 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
   Widget build(BuildContext context) {
     final recordsAsync = ref.watch(allRecordsProvider);
     final habitsAsync = ref.watch(activeHabitsProvider);
+    final booksAsync = ref.watch(allBooksProvider);
     final prefs = ref.watch(userPreferencesProvider);
     final l10n = context.l10n;
     final theme = Theme.of(context);
@@ -77,11 +85,17 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
         ),
         data: (records) {
           final habits = habitsAsync.valueOrNull ?? const <HabitDefinition>[];
+          final books = booksAsync.valueOrNull ?? const <BookItem>[];
           final snapshot = AnalyticsCalculator.compute(
             allRecords: records,
             activeHabits: habits,
             range: _range,
             periodOffset: _periodOffset,
+          );
+          final readingSnapshot = ReadingAnalyticsCalculator.compute(
+            allRecords: records,
+            allBooks: books,
+            analyticsSnapshot: snapshot,
           );
 
           return ListView(
@@ -112,7 +126,10 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
                 child: Row(
                   children: [
                     IconButton.filledTonal(
-                      onPressed: () => setState(() => _periodOffset -= 1),
+                      onPressed: () => setState(() {
+                        _slideDirection = -1;
+                        _periodOffset -= 1;
+                      }),
                       tooltip: l10n.t('analytics_prev_period'),
                       icon: const Icon(Icons.chevron_left_rounded),
                     ),
@@ -141,7 +158,10 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
                     IconButton.filledTonal(
                       onPressed: _periodOffset >= 0
                           ? null
-                          : () => setState(() => _periodOffset += 1),
+                          : () => setState(() {
+                                _slideDirection = 1;
+                                _periodOffset += 1;
+                              }),
                       tooltip: l10n.t('analytics_next_period'),
                       icon: const Icon(Icons.chevron_right_rounded),
                     ),
@@ -150,7 +170,7 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
               ),
               const SizedBox(height: 16),
 
-              if (records.isEmpty)
+              if (records.isEmpty && !readingSnapshot.hasBooks)
                 EmptyStateView(
                   icon: Icons.insights_rounded,
                   title: l10n.t('analytics_no_trends_title'),
@@ -158,7 +178,8 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
                   actionLabel: l10n.t('home_create_first_entry'),
                   onAction: () => context.go('/journal'),
                 )
-              else if (snapshot.loggedDaysCount == 0)
+              else if (snapshot.loggedDaysCount == 0 &&
+                  !readingSnapshot.hasBooks)
                 EmptyStateView(
                   icon: Icons.calendar_today_outlined,
                   title: l10n.t('analytics_no_period_title'),
@@ -173,8 +194,10 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
                 )
               else ...[
                 // Summary grid
-                _AnalyticsSummaryStrip(snapshot: snapshot),
-                const SizedBox(height: 14),
+                if (snapshot.loggedDaysCount > 0) ...[
+                  _AnalyticsSummaryStrip(snapshot: snapshot),
+                  const SizedBox(height: 14),
+                ],
 
                 // Category focus filter chips for effortless scanning
                 SizedBox(
@@ -194,6 +217,8 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
                                 SectionColors.activity(brightness),
                               _AnalyticsCategory.mood =>
                                 SectionColors.mood(brightness),
+                              _AnalyticsCategory.reading =>
+                                SectionColors.reading(brightness),
                               _AnalyticsCategory.habits =>
                                 SectionColors.habits(brightness),
                             };
@@ -221,8 +246,11 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
                                       : scheme.onSurface,
                                 ),
                                 label: Text(l10n.t(cat.labelKey)),
-                                onSelected: (_) =>
-                                    setState(() => _category = cat),
+                                onSelected: (_) => setState(() {
+                                  _slideDirection =
+                                      cat.index >= _category.index ? 1 : -1;
+                                  _category = cat;
+                                }),
                               ),
                             );
                           },
@@ -232,52 +260,76 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
                 ),
                 const SizedBox(height: 14),
 
-                // Sleep chart
-                if (_category == _AnalyticsCategory.all ||
-                    _category == _AnalyticsCategory.sleep) ...[
-                  SleepTrendChart(snapshot: snapshot),
-                  const SizedBox(height: 14),
-                ],
+                ExpressiveSlideSwitcher(
+                  transitionDirection: _slideDirection,
+                  child: Column(
+                    key: ValueKey(
+                        '${_category.name}_${_range.name}_$_periodOffset'),
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      // Reading progress section (shown in Reading tab or All when books exist)
+                      if (_category == _AnalyticsCategory.reading ||
+                          (_category == _AnalyticsCategory.all &&
+                              readingSnapshot.hasBooks)) ...[
+                        ReadingAnalyticsSection(
+                          readingSnapshot: readingSnapshot,
+                        ),
+                        if (_category == _AnalyticsCategory.all &&
+                            snapshot.loggedDaysCount > 0)
+                          const SizedBox(height: 14),
+                      ],
 
-                // Activity & Energy charts
-                if (_category == _AnalyticsCategory.all ||
-                    _category == _AnalyticsCategory.energy) ...[
-                  ActivityTrendChart(snapshot: snapshot),
-                  const SizedBox(height: 14),
-                  if (snapshot.foodDaysCount > 0 ||
-                      snapshot.burnedDaysCount > 0 ||
-                      _category == _AnalyticsCategory.energy) ...[
-                    EnergyEstimateChart(snapshot: snapshot),
-                    const SizedBox(height: 14),
-                  ],
-                ],
+                      if (snapshot.loggedDaysCount > 0) ...[
+                        // Sleep chart
+                        if (_category == _AnalyticsCategory.all ||
+                            _category == _AnalyticsCategory.sleep) ...[
+                          SleepTrendChart(snapshot: snapshot),
+                          const SizedBox(height: 14),
+                        ],
 
-                // Mood chart & distribution
-                if (_category == _AnalyticsCategory.all ||
-                    _category == _AnalyticsCategory.mood) ...[
-                  MoodAnalyticsCard(snapshot: snapshot),
-                  const SizedBox(height: 14),
-                ],
+                        // Activity & Energy charts
+                        if (_category == _AnalyticsCategory.all ||
+                            _category == _AnalyticsCategory.energy) ...[
+                          ActivityTrendChart(snapshot: snapshot),
+                          const SizedBox(height: 14),
+                          if (snapshot.foodDaysCount > 0 ||
+                              snapshot.burnedDaysCount > 0 ||
+                              _category == _AnalyticsCategory.energy) ...[
+                            EnergyEstimateChart(snapshot: snapshot),
+                            const SizedBox(height: 14),
+                          ],
+                        ],
 
-                // Hydration, Weight & Habits
-                if (_category == _AnalyticsCategory.all ||
-                    _category == _AnalyticsCategory.habits) ...[
-                  HydrationTrendChart(
-                    snapshot: snapshot,
-                    unit: prefs.hydrationUnit,
+                        // Mood chart & distribution
+                        if (_category == _AnalyticsCategory.all ||
+                            _category == _AnalyticsCategory.mood) ...[
+                          MoodAnalyticsCard(snapshot: snapshot),
+                          const SizedBox(height: 14),
+                        ],
+
+                        // Hydration, Weight & Habits
+                        if (_category == _AnalyticsCategory.all ||
+                            _category == _AnalyticsCategory.habits) ...[
+                          HydrationTrendChart(
+                            snapshot: snapshot,
+                            unit: prefs.hydrationUnit,
+                          ),
+                          if (snapshot.weightDaysCount > 0) ...[
+                            const SizedBox(height: 14),
+                            WeightLogChart(
+                              snapshot: snapshot,
+                              unit: prefs.weightUnit,
+                            ),
+                          ],
+                          if (snapshot.habitStats.isNotEmpty) ...[
+                            const SizedBox(height: 14),
+                            _HabitConsistencyCard(snapshot: snapshot),
+                          ],
+                        ],
+                      ],
+                    ],
                   ),
-                  if (snapshot.weightDaysCount > 0) ...[
-                    const SizedBox(height: 14),
-                    WeightLogChart(
-                      snapshot: snapshot,
-                      unit: prefs.weightUnit,
-                    ),
-                  ],
-                  if (snapshot.habitStats.isNotEmpty) ...[
-                    const SizedBox(height: 14),
-                    _HabitConsistencyCard(snapshot: snapshot),
-                  ],
-                ],
+                ),
               ],
             ],
           );

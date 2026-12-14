@@ -8,6 +8,7 @@ import '../../../core/theme/section_colors.dart';
 import '../../../core/utils/date_utils.dart';
 import '../../../core/utils/unit_converter.dart';
 import '../../../core/utils/validators.dart';
+import '../../../shared/models/book_item.dart';
 import '../../../shared/models/daily_record.dart';
 import '../../../shared/models/food_item.dart';
 import '../../../shared/models/mood_level.dart';
@@ -16,11 +17,13 @@ import '../../../shared/models/user_preferences.dart';
 import '../../../shared/widgets/estimate_disclaimer_banner.dart';
 import '../../../shared/widgets/expressive_loading_screen.dart';
 import '../../../shared/widgets/expressive_section.dart';
+import '../../../shared/widgets/expressive_transitions.dart';
 import '../../../shared/widgets/metric_pill.dart';
 import '../data/journal_repository.dart';
 import '../../settings/data/preferences_repository.dart';
 import 'widgets/activity_editor_sheet.dart';
 import 'widgets/food_picker_sheet.dart';
+import 'widgets/reading_journal_section.dart';
 import 'widgets/sleep_picker_section.dart';
 
 enum _JournalFocusTab {
@@ -28,6 +31,7 @@ enum _JournalFocusTab {
   checkin('journal_tab_checkin', Icons.mood_outlined),
   food('journal_tab_food', Icons.restaurant_outlined),
   activity('journal_tab_activity', Icons.directions_walk_rounded),
+  reading('journal_tab_reading', Icons.menu_book_rounded),
   more('journal_tab_habits', Icons.task_alt_rounded);
 
   const _JournalFocusTab(this.labelKey, this.icon);
@@ -64,6 +68,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
   bool _saving = false;
   bool _showMeasurements = false;
   _JournalFocusTab _focusTab = _JournalFocusTab.all;
+  int _focusSlideDir = 1;
 
   MoodLevel? _mood;
   int? _sleepMinutes;
@@ -71,6 +76,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
   List<ActivityItem> _activities = [];
   List<FoodLogItem> _foodLogs = [];
   Set<int> _completedHabitIds = {};
+  List<BookReadingLogItem> _readingLogs = [];
 
   final _hydrationController = TextEditingController();
   final _weightController = TextEditingController();
@@ -147,6 +153,9 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
     _activities = List<ActivityItem>.from(record?.activities ?? const []);
     _foodLogs = List<FoodLogItem>.from(record?.foodLogs ?? const []);
     _completedHabitIds = Set<int>.from(record?.completedHabitIds ?? const {});
+    _readingLogs = List<BookReadingLogItem>.from(
+      record?.readingLogs ?? const [],
+    );
 
     if (record?.hydrationMl != null && record!.hydrationMl! > 0) {
       final display = UnitConverter.hydrationFromMl(
@@ -345,6 +354,103 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
     }
   }
 
+  Future<void> _addBook() async {
+    final result = await showBookEditorSheet(context);
+    if (result == null || !mounted) return;
+    await ref.read(journalRepositoryProvider).createBook(
+          title: result.title,
+          totalPages: result.totalPages,
+        );
+  }
+
+  Future<void> _editBook(BookItem book) async {
+    final result = await showBookEditorSheet(context, existing: book);
+    if (result == null || !mounted) return;
+    await ref.read(journalRepositoryProvider).updateBook(
+          id: book.id,
+          title: result.title,
+          totalPages: result.totalPages,
+        );
+    setState(() {
+      _readingLogs = [
+        for (final log in _readingLogs)
+          if (log.bookId == book.id)
+            log.copyWith(
+              bookTitle: result.title,
+              totalPages: result.totalPages,
+              pageNumber: log.pageNumber.clamp(0, result.totalPages),
+            )
+          else
+            log,
+      ];
+    });
+  }
+
+  Future<void> _archiveBook(BookItem book) async {
+    await ref
+        .read(journalRepositoryProvider)
+        .setBookArchived(book.id, archived: !book.isArchived);
+  }
+
+  Future<void> _deleteBook(BookItem book) async {
+    final l10n = context.l10n;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.t('reading_delete_confirm_title')),
+        content: Text(
+          l10n.tf('reading_delete_confirm_body', {'title': book.title}),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: Text(l10n.t('common_cancel')),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(ctx).colorScheme.error,
+              foregroundColor: Theme.of(ctx).colorScheme.onError,
+            ),
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: Text(l10n.t('common_delete')),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+    await ref.read(journalRepositoryProvider).deleteBook(book.id);
+    setState(() {
+      _readingLogs.removeWhere((l) => l.bookId == book.id);
+    });
+  }
+
+  void _logBookPage(BookItem book, int pageNumber) {
+    final clamped = pageNumber.clamp(0, book.totalPages);
+    setState(() {
+      _hasUnsavedChanges = true;
+      final idx = _readingLogs.indexWhere((l) => l.bookId == book.id);
+      final updated = BookReadingLogItem(
+        id: idx >= 0 ? _readingLogs[idx].id : null,
+        bookId: book.id,
+        bookTitle: book.title,
+        totalPages: book.totalPages,
+        pageNumber: clamped,
+      );
+      if (idx >= 0) {
+        _readingLogs[idx] = updated;
+      } else {
+        _readingLogs.add(updated);
+      }
+    });
+  }
+
+  void _clearBookTodayLog(int bookId) {
+    setState(() {
+      _hasUnsavedChanges = true;
+      _readingLogs.removeWhere((l) => l.bookId == bookId);
+    });
+  }
+
   Future<void> _save() async {
     if (!_formKey.currentState!.validate()) {
       ScaffoldMessenger.of(context)
@@ -416,6 +522,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
       activities: List.unmodifiable(_activities),
       foodLogs: List.unmodifiable(_foodLogs),
       completedHabitIds: Set.unmodifiable(_completedHabitIds),
+      readingLogs: List.unmodifiable(_readingLogs),
       createdAt: _existingRecord?.createdAt ?? now,
       updatedAt: now,
     );
@@ -548,6 +655,8 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
     });
 
     final habitsAsync = ref.watch(activeHabitsProvider);
+    final booksAsync = ref.watch(activeBooksProvider);
+    final latestBookPages = ref.watch(latestBookPagesProvider);
     final latestHeightAsync = ref.watch(latestHeightProvider);
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
@@ -557,6 +666,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
     final waterTone = SectionColors.hydration(brightness);
     final foodTone = SectionColors.food(brightness);
     final activityTone = SectionColors.activity(brightness);
+    final readingTone = SectionColors.reading(brightness);
     final habitsTone = SectionColors.habits(brightness);
     final bodyTone = SectionColors.body(brightness);
     final notesTone = SectionColors.notes(brightness);
@@ -573,6 +683,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
         hydrationText.isNotEmpty ||
         _foodLogs.isNotEmpty ||
         _activities.isNotEmpty ||
+        _readingLogs.isNotEmpty ||
         _completedHabitIds.isNotEmpty;
     final draftSectionsCount = [
       _mood != null,
@@ -580,6 +691,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
       hydrationText.isNotEmpty,
       _foodLogs.isNotEmpty,
       _activities.isNotEmpty,
+      _readingLogs.isNotEmpty,
       _completedHabitIds.isNotEmpty,
       _notesController.text.trim().isNotEmpty,
     ].where((filled) => filled).length;
@@ -589,6 +701,8 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
         _focusTab == _JournalFocusTab.all || _focusTab == _JournalFocusTab.food;
     final showActivity = _focusTab == _JournalFocusTab.all ||
         _focusTab == _JournalFocusTab.activity;
+    final showReading = _focusTab == _JournalFocusTab.all ||
+        _focusTab == _JournalFocusTab.reading;
     final showMore =
         _focusTab == _JournalFocusTab.all || _focusTab == _JournalFocusTab.more;
 
@@ -720,6 +834,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                   _JournalFocusTab.checkin => waterTone,
                                   _JournalFocusTab.food => foodTone,
                                   _JournalFocusTab.activity => activityTone,
+                                  _JournalFocusTab.reading => readingTone,
                                   _JournalFocusTab.more => habitsTone,
                                 };
                                 final selected = _focusTab == tab;
@@ -748,7 +863,13 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                     label: Text(l10n.t(tab.labelKey)),
                                     onSelected: (_) {
                                       HapticFeedback.selectionClick();
-                                      setState(() => _focusTab = tab);
+                                      setState(() {
+                                        _focusSlideDir =
+                                            tab.index >= _focusTab.index
+                                                ? 1
+                                                : -1;
+                                        _focusTab = tab;
+                                      });
                                     },
                                   ),
                                 );
@@ -814,7 +935,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                               ),
                               const SizedBox(width: 8),
                             ],
-                            if (_completedHabitIds.isNotEmpty)
+                            if (_completedHabitIds.isNotEmpty) ...[
                               MetricPill(
                                 icon: Icons.task_alt_rounded,
                                 label:
@@ -822,766 +943,869 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                 backgroundColor: habitsTone.container,
                                 foregroundColor: habitsTone.onContainer,
                               ),
-                          ],
-                        ),
-                      ),
-                    ],
-
-                    if (showCheckin) ...[
-                      SectionHeader(
-                        title: l10n.t('journal_chapter_checkin'),
-                        padding: const EdgeInsets.fromLTRB(4, 18, 4, 10),
-                      ),
-
-                      // Mood section
-                      ExpressiveSurface(
-                        padding: const EdgeInsets.all(18),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: [
-                                ExpressiveIconBadge(
-                                  icon: Icons.mood_rounded,
-                                  backgroundColor: moodTone.container,
-                                  foregroundColor: moodTone.onContainer,
-                                ),
-                                const SizedBox(width: 12),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        l10n.t('journal_section_mood'),
-                                        style: theme.textTheme.titleMedium,
-                                      ),
-                                      Text(
-                                        _mood != null
-                                            ? l10n.moodLabel(_mood!)
-                                            : l10n.t('common_optional'),
-                                        style:
-                                            theme.textTheme.bodySmall?.copyWith(
-                                          color: _mood != null
-                                              ? _mood!.accentColor(scheme)
-                                              : scheme.onSurfaceVariant,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                if (_mood != null)
-                                  TextButton(
-                                    onPressed: () => setState(() {
-                                      _hasUnsavedChanges = true;
-                                      _mood = null;
-                                    }),
-                                    child: Text(l10n.t('common_clear')),
-                                  ),
-                              ],
-                            ),
-                            const SizedBox(height: 14),
-                            Row(
-                              children: [
-                                for (var i = 0;
-                                    i < MoodLevel.values.length;
-                                    i++) ...[
-                                  Expanded(
-                                    child: _MoodButton(
-                                      level: MoodLevel.values[i],
-                                      selected: _mood == MoodLevel.values[i],
-                                      onTap: () {
-                                        final target = MoodLevel.values[i];
-                                        setState(() {
-                                          _hasUnsavedChanges = true;
-                                          _mood =
-                                              _mood == target ? null : target;
-                                        });
-                                      },
-                                    ),
-                                  ),
-                                  if (i < MoodLevel.values.length - 1)
-                                    const SizedBox(width: 6),
-                                ],
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(height: 14),
-
-                      // Sleep section
-                      SleepSectionEditor(
-                        sleepMinutes: _sleepMinutes,
-                        sleepQuality: _sleepQuality,
-                        onSleepMinutesChanged: (val) => setState(() {
-                          _hasUnsavedChanges = true;
-                          _sleepMinutes = val;
-                        }),
-                        onSleepQualityChanged: (val) => setState(() {
-                          _hasUnsavedChanges = true;
-                          _sleepQuality = val;
-                        }),
-                      ),
-                      const SizedBox(height: 14),
-
-                      // Hydration section
-                      ExpressiveSurface(
-                        padding: const EdgeInsets.all(18),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: [
-                                ExpressiveIconBadge(
-                                  icon: Icons.water_drop_rounded,
-                                  backgroundColor: waterTone.container,
-                                  foregroundColor: waterTone.onContainer,
-                                ),
-                                const SizedBox(width: 12),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        l10n.t('journal_section_hydration'),
-                                        style: theme.textTheme.titleMedium,
-                                      ),
-                                      Text(
-                                        hydrationText.isNotEmpty
-                                            ? '$hydrationText ${prefs.hydrationUnit.symbol}'
-                                            : l10n.t('common_optional'),
-                                        style: AppTypography.tabular(
-                                          theme.textTheme.bodySmall?.copyWith(
-                                            color: hydrationText.isNotEmpty
-                                                ? waterTone.accent
-                                                : scheme.onSurfaceVariant,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                if (_hydrationController.text.isNotEmpty)
-                                  TextButton(
-                                    onPressed: () => setState(() {
-                                      _hasUnsavedChanges = true;
-                                      _hydrationController.clear();
-                                    }),
-                                    child: Text(l10n.t('common_clear')),
-                                  ),
-                              ],
-                            ),
-                            const SizedBox(height: 14),
-                            TextFormField(
-                              controller: _hydrationController,
-                              keyboardType:
-                                  const TextInputType.numberWithOptions(
-                                decimal: true,
-                              ),
-                              decoration: InputDecoration(
-                                labelText:
-                                    '${l10n.t('journal_custom_water')} (${l10n.t('common_optional').toLowerCase()})',
-                                suffixText: prefs.hydrationUnit.symbol,
-                                hintText:
-                                    prefs.hydrationUnit == HydrationUnit.ml
-                                        ? 'e.g. 2000'
-                                        : 'e.g. 64',
-                              ),
-                              validator: (v) =>
-                                  DaylogValidators.validateHydrationInput(
-                                v,
-                                prefs.hydrationUnit,
-                              ),
-                              onChanged: (_) => setState(() {}),
-                            ),
-                            const SizedBox(height: 10),
-                            Wrap(
-                              spacing: 8,
-                              runSpacing: 8,
-                              children: prefs.hydrationUnit == HydrationUnit.ml
-                                  ? [
-                                      ActionChip(
-                                        backgroundColor: waterTone.container,
-                                        side: BorderSide.none,
-                                        avatar: Icon(
-                                          Icons.add_rounded,
-                                          size: 16,
-                                          color: waterTone.onContainer,
-                                        ),
-                                        labelStyle: theme.textTheme.labelLarge
-                                            ?.copyWith(
-                                          color: waterTone.onContainer,
-                                        ),
-                                        label: const Text('250 ml'),
-                                        onPressed: () => _incrementHydration(
-                                            250, prefs.hydrationUnit),
-                                      ),
-                                      ActionChip(
-                                        backgroundColor: waterTone.container,
-                                        side: BorderSide.none,
-                                        avatar: Icon(
-                                          Icons.add_rounded,
-                                          size: 16,
-                                          color: waterTone.onContainer,
-                                        ),
-                                        labelStyle: theme.textTheme.labelLarge
-                                            ?.copyWith(
-                                          color: waterTone.onContainer,
-                                        ),
-                                        label: const Text('500 ml'),
-                                        onPressed: () => _incrementHydration(
-                                            500, prefs.hydrationUnit),
-                                      ),
-                                      ActionChip(
-                                        backgroundColor: waterTone.container,
-                                        side: BorderSide.none,
-                                        avatar: Icon(
-                                          Icons.add_rounded,
-                                          size: 16,
-                                          color: waterTone.onContainer,
-                                        ),
-                                        labelStyle: theme.textTheme.labelLarge
-                                            ?.copyWith(
-                                          color: waterTone.onContainer,
-                                        ),
-                                        label: const Text('750 ml'),
-                                        onPressed: () => _incrementHydration(
-                                            750, prefs.hydrationUnit),
-                                      ),
-                                    ]
-                                  : [
-                                      ActionChip(
-                                        backgroundColor: waterTone.container,
-                                        side: BorderSide.none,
-                                        avatar: Icon(
-                                          Icons.add_rounded,
-                                          size: 16,
-                                          color: waterTone.onContainer,
-                                        ),
-                                        labelStyle: theme.textTheme.labelLarge
-                                            ?.copyWith(
-                                          color: waterTone.onContainer,
-                                        ),
-                                        label: const Text('8 fl oz'),
-                                        onPressed: () => _incrementHydration(
-                                          UnitConverter.flOzToMl(8),
-                                          prefs.hydrationUnit,
-                                        ),
-                                      ),
-                                      ActionChip(
-                                        backgroundColor: waterTone.container,
-                                        side: BorderSide.none,
-                                        avatar: Icon(
-                                          Icons.add_rounded,
-                                          size: 16,
-                                          color: waterTone.onContainer,
-                                        ),
-                                        labelStyle: theme.textTheme.labelLarge
-                                            ?.copyWith(
-                                          color: waterTone.onContainer,
-                                        ),
-                                        label: const Text('16 fl oz'),
-                                        onPressed: () => _incrementHydration(
-                                          UnitConverter.flOzToMl(16),
-                                          prefs.hydrationUnit,
-                                        ),
-                                      ),
-                                    ],
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-
-                    if (showFood || showActivity)
-                      SectionHeader(
-                        title: l10n.t('journal_chapter_food_move'),
-                        subtitle: l10n.t('energy_card_title'),
-                      ),
-
-                    if (showFood) ...[
-                      // Food & Snacks section
-                      ExpressiveSurface(
-                        padding: const EdgeInsets.all(18),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: [
-                                ExpressiveIconBadge(
-                                  icon: Icons.restaurant_rounded,
-                                  backgroundColor: foodTone.container,
-                                  foregroundColor: foodTone.onContainer,
-                                ),
-                                const SizedBox(width: 12),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        l10n.t('journal_section_food'),
-                                        style: theme.textTheme.titleMedium,
-                                      ),
-                                      Text(
-                                        _foodLogs.isEmpty
-                                            ? l10n.t('journal_no_food')
-                                            : '${_foodLogs.length} · ~$totalFoodKcal kcal',
-                                        style: AppTypography.tabular(
-                                          theme.textTheme.bodySmall?.copyWith(
-                                            color: _foodLogs.isNotEmpty
-                                                ? foodTone.accent
-                                                : scheme.onSurfaceVariant,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                FilledButton.tonalIcon(
-                                  style: FilledButton.styleFrom(
-                                    backgroundColor: foodTone.container,
-                                    foregroundColor: foodTone.onContainer,
-                                  ),
-                                  onPressed: () => _addOrEditFoodLog(),
-                                  icon: const Icon(Icons.add_rounded, size: 18),
-                                  label: Text(l10n.t('common_add')),
-                                ),
-                              ],
-                            ),
-                            if (_foodLogs.isNotEmpty) ...[
-                              const SizedBox(height: 12),
-                              for (var i = 0; i < _foodLogs.length; i++) ...[
-                                _FoodLogTile(
-                                  item: _foodLogs[i],
-                                  onEdit: () => _addOrEditFoodLog(
-                                    existing: _foodLogs[i],
-                                    index: i,
-                                  ),
-                                  onRemove: () => setState(() {
-                                    _hasUnsavedChanges = true;
-                                    _foodLogs.removeAt(i);
-                                  }),
-                                ),
-                                if (i < _foodLogs.length - 1)
-                                  const SizedBox(height: 8),
-                              ],
+                              const SizedBox(width: 8),
                             ],
+                            if (_readingLogs.isNotEmpty)
+                              MetricPill(
+                                icon: Icons.menu_book_rounded,
+                                label: _readingLogs.length == 1
+                                    ? l10n.tf('reading_page_of_total', {
+                                        'page': _readingLogs.first.pageNumber,
+                                        'total': _readingLogs.first.totalPages,
+                                      })
+                                    : l10n.booksCount(_readingLogs.length),
+                                backgroundColor: readingTone.container,
+                                foregroundColor: readingTone.onContainer,
+                              ),
                           ],
                         ),
                       ),
-                      const SizedBox(height: 12),
                     ],
 
-                    if (showActivity) ...[
-                      // Physical Activity section
-                      ExpressiveSurface(
-                        padding: const EdgeInsets.all(18),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: [
-                                ExpressiveIconBadge(
-                                  icon: Icons.directions_walk_rounded,
-                                  backgroundColor: activityTone.container,
-                                  foregroundColor: activityTone.onContainer,
-                                ),
-                                const SizedBox(width: 12),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        l10n.t('journal_section_activity'),
-                                        style: theme.textTheme.titleMedium,
-                                      ),
-                                      Text(
-                                        _activities.isEmpty
-                                            ? l10n.t('journal_no_activity')
-                                            : '${UnitConverter.formatActivityDuration(totalActivityMins)} · ~$totalBurnKcal kcal',
-                                        style: AppTypography.tabular(
-                                          theme.textTheme.bodySmall?.copyWith(
-                                            color: _activities.isNotEmpty
-                                                ? activityTone.accent
-                                                : scheme.onSurfaceVariant,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                FilledButton.tonalIcon(
-                                  style: FilledButton.styleFrom(
-                                    backgroundColor: activityTone.container,
-                                    foregroundColor: activityTone.onContainer,
-                                  ),
-                                  onPressed: () => _addOrEditActivity(),
-                                  icon: const Icon(Icons.add_rounded, size: 18),
-                                  label: Text(l10n.t('common_add')),
-                                ),
-                              ],
+                    ExpressiveSlideSwitcher(
+                      transitionDirection: _focusSlideDir,
+                      child: Column(
+                        key: ValueKey(_focusTab),
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          if (showCheckin) ...[
+                            SectionHeader(
+                              title: l10n.t('journal_chapter_checkin'),
+                              padding: const EdgeInsets.fromLTRB(4, 18, 4, 10),
                             ),
-                            if (_activities.isNotEmpty) ...[
-                              const SizedBox(height: 12),
-                              for (var i = 0; i < _activities.length; i++) ...[
-                                _ActivityTile(
-                                  item: _activities[i],
-                                  onEdit: () => _addOrEditActivity(
-                                    existing: _activities[i],
-                                    index: i,
-                                  ),
-                                  onRemove: () => setState(() {
-                                    _hasUnsavedChanges = true;
-                                    _activities.removeAt(i);
-                                  }),
-                                ),
-                                if (i < _activities.length - 1)
-                                  const SizedBox(height: 8),
-                              ],
-                            ],
-                          ],
-                        ),
-                      ),
-                    ],
 
-                    if ((showFood || showActivity) &&
-                        (_foodLogs.isNotEmpty || _activities.isNotEmpty)) ...[
-                      const SizedBox(height: 12),
-                      DailyEnergyEstimateCard(
-                        intakeKcal: totalFoodKcal,
-                        burnedKcal: totalBurnKcal,
-                      ),
-                    ],
-
-                    if (showMore) ...[
-                      SectionHeader(
-                        title: l10n.t('journal_chapter_habits_notes'),
-                      ),
-
-                      // Daily Habits section
-                      ExpressiveSurface(
-                        padding: const EdgeInsets.all(18),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: [
-                                ExpressiveIconBadge(
-                                  icon: Icons.task_alt_rounded,
-                                  backgroundColor: habitsTone.container,
-                                  foregroundColor: habitsTone.onContainer,
-                                ),
-                                const SizedBox(width: 12),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
+                            // Mood section
+                            ExpressiveSurface(
+                              padding: const EdgeInsets.all(18),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
                                     children: [
-                                      Text(
-                                        l10n.t('journal_section_habits'),
-                                        style: theme.textTheme.titleMedium,
+                                      ExpressiveIconBadge(
+                                        icon: Icons.mood_rounded,
+                                        backgroundColor: moodTone.container,
+                                        foregroundColor: moodTone.onContainer,
                                       ),
-                                      Text(
-                                        _completedHabitIds.isEmpty
-                                            ? l10n.t('common_optional')
-                                            : l10n.habitsCount(
-                                                _completedHabitIds.length,
+                                      const SizedBox(width: 12),
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              l10n.t('journal_section_mood'),
+                                              style:
+                                                  theme.textTheme.titleMedium,
+                                            ),
+                                            Text(
+                                              _mood != null
+                                                  ? l10n.moodLabel(_mood!)
+                                                  : l10n.t('common_optional'),
+                                              style: theme.textTheme.bodySmall
+                                                  ?.copyWith(
+                                                color: _mood != null
+                                                    ? _mood!.accentColor(scheme)
+                                                    : scheme.onSurfaceVariant,
                                               ),
-                                        style:
-                                            theme.textTheme.bodySmall?.copyWith(
-                                          color: _completedHabitIds.isNotEmpty
-                                              ? habitsTone.accent
-                                              : scheme.onSurfaceVariant,
+                                            ),
+                                          ],
                                         ),
+                                      ),
+                                      if (_mood != null)
+                                        TextButton(
+                                          onPressed: () => setState(() {
+                                            _hasUnsavedChanges = true;
+                                            _mood = null;
+                                          }),
+                                          child: Text(l10n.t('common_clear')),
+                                        ),
+                                    ],
+                                  ),
+                                  const SizedBox(height: 14),
+                                  Row(
+                                    children: [
+                                      for (var i = 0;
+                                          i < MoodLevel.values.length;
+                                          i++) ...[
+                                        Expanded(
+                                          child: _MoodButton(
+                                            level: MoodLevel.values[i],
+                                            selected:
+                                                _mood == MoodLevel.values[i],
+                                            onTap: () {
+                                              final target =
+                                                  MoodLevel.values[i];
+                                              setState(() {
+                                                _hasUnsavedChanges = true;
+                                                _mood = _mood == target
+                                                    ? null
+                                                    : target;
+                                              });
+                                            },
+                                          ),
+                                        ),
+                                        if (i < MoodLevel.values.length - 1)
+                                          const SizedBox(width: 6),
+                                      ],
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(height: 14),
+
+                            // Sleep section
+                            SleepSectionEditor(
+                              sleepMinutes: _sleepMinutes,
+                              sleepQuality: _sleepQuality,
+                              onSleepMinutesChanged: (val) => setState(() {
+                                _hasUnsavedChanges = true;
+                                _sleepMinutes = val;
+                              }),
+                              onSleepQualityChanged: (val) => setState(() {
+                                _hasUnsavedChanges = true;
+                                _sleepQuality = val;
+                              }),
+                            ),
+                            const SizedBox(height: 14),
+
+                            // Hydration section
+                            ExpressiveSurface(
+                              padding: const EdgeInsets.all(18),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    children: [
+                                      ExpressiveIconBadge(
+                                        icon: Icons.water_drop_rounded,
+                                        backgroundColor: waterTone.container,
+                                        foregroundColor: waterTone.onContainer,
+                                      ),
+                                      const SizedBox(width: 12),
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              l10n.t(
+                                                  'journal_section_hydration'),
+                                              style:
+                                                  theme.textTheme.titleMedium,
+                                            ),
+                                            Text(
+                                              hydrationText.isNotEmpty
+                                                  ? '$hydrationText ${prefs.hydrationUnit.symbol}'
+                                                  : l10n.t('common_optional'),
+                                              style: AppTypography.tabular(
+                                                theme.textTheme.bodySmall
+                                                    ?.copyWith(
+                                                  color: hydrationText
+                                                          .isNotEmpty
+                                                      ? waterTone.accent
+                                                      : scheme.onSurfaceVariant,
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      if (_hydrationController.text.isNotEmpty)
+                                        TextButton(
+                                          onPressed: () => setState(() {
+                                            _hasUnsavedChanges = true;
+                                            _hydrationController.clear();
+                                          }),
+                                          child: Text(l10n.t('common_clear')),
+                                        ),
+                                    ],
+                                  ),
+                                  const SizedBox(height: 14),
+                                  TextFormField(
+                                    controller: _hydrationController,
+                                    keyboardType:
+                                        const TextInputType.numberWithOptions(
+                                      decimal: true,
+                                    ),
+                                    decoration: InputDecoration(
+                                      labelText:
+                                          '${l10n.t('journal_custom_water')} (${l10n.t('common_optional').toLowerCase()})',
+                                      suffixText: prefs.hydrationUnit.symbol,
+                                      hintText: prefs.hydrationUnit ==
+                                              HydrationUnit.ml
+                                          ? 'e.g. 2000'
+                                          : 'e.g. 64',
+                                    ),
+                                    validator: (v) =>
+                                        DaylogValidators.validateHydrationInput(
+                                      v,
+                                      prefs.hydrationUnit,
+                                    ),
+                                    onChanged: (_) => setState(() {}),
+                                  ),
+                                  const SizedBox(height: 10),
+                                  Wrap(
+                                    spacing: 8,
+                                    runSpacing: 8,
+                                    children: prefs.hydrationUnit ==
+                                            HydrationUnit.ml
+                                        ? [
+                                            ActionChip(
+                                              backgroundColor:
+                                                  waterTone.container,
+                                              side: BorderSide.none,
+                                              avatar: Icon(
+                                                Icons.add_rounded,
+                                                size: 16,
+                                                color: waterTone.onContainer,
+                                              ),
+                                              labelStyle: theme
+                                                  .textTheme.labelLarge
+                                                  ?.copyWith(
+                                                color: waterTone.onContainer,
+                                              ),
+                                              label: const Text('250 ml'),
+                                              onPressed: () =>
+                                                  _incrementHydration(
+                                                      250, prefs.hydrationUnit),
+                                            ),
+                                            ActionChip(
+                                              backgroundColor:
+                                                  waterTone.container,
+                                              side: BorderSide.none,
+                                              avatar: Icon(
+                                                Icons.add_rounded,
+                                                size: 16,
+                                                color: waterTone.onContainer,
+                                              ),
+                                              labelStyle: theme
+                                                  .textTheme.labelLarge
+                                                  ?.copyWith(
+                                                color: waterTone.onContainer,
+                                              ),
+                                              label: const Text('500 ml'),
+                                              onPressed: () =>
+                                                  _incrementHydration(
+                                                      500, prefs.hydrationUnit),
+                                            ),
+                                            ActionChip(
+                                              backgroundColor:
+                                                  waterTone.container,
+                                              side: BorderSide.none,
+                                              avatar: Icon(
+                                                Icons.add_rounded,
+                                                size: 16,
+                                                color: waterTone.onContainer,
+                                              ),
+                                              labelStyle: theme
+                                                  .textTheme.labelLarge
+                                                  ?.copyWith(
+                                                color: waterTone.onContainer,
+                                              ),
+                                              label: const Text('750 ml'),
+                                              onPressed: () =>
+                                                  _incrementHydration(
+                                                      750, prefs.hydrationUnit),
+                                            ),
+                                          ]
+                                        : [
+                                            ActionChip(
+                                              backgroundColor:
+                                                  waterTone.container,
+                                              side: BorderSide.none,
+                                              avatar: Icon(
+                                                Icons.add_rounded,
+                                                size: 16,
+                                                color: waterTone.onContainer,
+                                              ),
+                                              labelStyle: theme
+                                                  .textTheme.labelLarge
+                                                  ?.copyWith(
+                                                color: waterTone.onContainer,
+                                              ),
+                                              label: const Text('8 fl oz'),
+                                              onPressed: () =>
+                                                  _incrementHydration(
+                                                UnitConverter.flOzToMl(8),
+                                                prefs.hydrationUnit,
+                                              ),
+                                            ),
+                                            ActionChip(
+                                              backgroundColor:
+                                                  waterTone.container,
+                                              side: BorderSide.none,
+                                              avatar: Icon(
+                                                Icons.add_rounded,
+                                                size: 16,
+                                                color: waterTone.onContainer,
+                                              ),
+                                              labelStyle: theme
+                                                  .textTheme.labelLarge
+                                                  ?.copyWith(
+                                                color: waterTone.onContainer,
+                                              ),
+                                              label: const Text('16 fl oz'),
+                                              onPressed: () =>
+                                                  _incrementHydration(
+                                                UnitConverter.flOzToMl(16),
+                                                prefs.hydrationUnit,
+                                              ),
+                                            ),
+                                          ],
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                          if (showFood || showActivity)
+                            SectionHeader(
+                              title: l10n.t('journal_chapter_food_move'),
+                              subtitle: l10n.t('energy_card_title'),
+                            ),
+                          if (showFood) ...[
+                            // Food & Snacks section
+                            ExpressiveSurface(
+                              padding: const EdgeInsets.all(18),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    children: [
+                                      ExpressiveIconBadge(
+                                        icon: Icons.restaurant_rounded,
+                                        backgroundColor: foodTone.container,
+                                        foregroundColor: foodTone.onContainer,
+                                      ),
+                                      const SizedBox(width: 12),
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              l10n.t('journal_section_food'),
+                                              style:
+                                                  theme.textTheme.titleMedium,
+                                            ),
+                                            Text(
+                                              _foodLogs.isEmpty
+                                                  ? l10n.t('journal_no_food')
+                                                  : '${_foodLogs.length} · ~$totalFoodKcal kcal',
+                                              style: AppTypography.tabular(
+                                                theme.textTheme.bodySmall
+                                                    ?.copyWith(
+                                                  color: _foodLogs.isNotEmpty
+                                                      ? foodTone.accent
+                                                      : scheme.onSurfaceVariant,
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      FilledButton.tonalIcon(
+                                        style: FilledButton.styleFrom(
+                                          backgroundColor: foodTone.container,
+                                          foregroundColor: foodTone.onContainer,
+                                        ),
+                                        onPressed: () => _addOrEditFoodLog(),
+                                        icon: const Icon(Icons.add_rounded,
+                                            size: 18),
+                                        label: Text(l10n.t('common_add')),
                                       ),
                                     ],
                                   ),
-                                ),
-                                TextButton.icon(
-                                  onPressed: _promptNewHabit,
-                                  icon: const Icon(Icons.add_rounded, size: 18),
-                                  label: Text(l10n.t('common_add')),
-                                ),
-                              ],
+                                  if (_foodLogs.isNotEmpty) ...[
+                                    const SizedBox(height: 12),
+                                    for (var i = 0;
+                                        i < _foodLogs.length;
+                                        i++) ...[
+                                      _FoodLogTile(
+                                        item: _foodLogs[i],
+                                        onEdit: () => _addOrEditFoodLog(
+                                          existing: _foodLogs[i],
+                                          index: i,
+                                        ),
+                                        onRemove: () => setState(() {
+                                          _hasUnsavedChanges = true;
+                                          _foodLogs.removeAt(i);
+                                        }),
+                                      ),
+                                      if (i < _foodLogs.length - 1)
+                                        const SizedBox(height: 8),
+                                    ],
+                                  ],
+                                ],
+                              ),
                             ),
                             const SizedBox(height: 12),
-                            habitsAsync.when(
-                              loading: () => const LinearProgressIndicator(),
-                              error: (e, _) =>
-                                  Text(l10n.t('setup_habits_error')),
-                              data: (habits) {
-                                if (habits.isEmpty) {
-                                  return Text(
-                                    l10n.t('journal_no_habits'),
-                                    style: theme.textTheme.bodySmall,
-                                  );
-                                }
-                                return Wrap(
-                                  spacing: 8,
-                                  runSpacing: 8,
-                                  children: [
-                                    for (final habit in habits)
-                                      FilterChip(
-                                        selected: _completedHabitIds
-                                            .contains(habit.id),
-                                        selectedColor: habitsTone.container,
-                                        checkmarkColor: habitsTone.onContainer,
-                                        avatar: Icon(
-                                          habit.icon,
-                                          size: 18,
-                                          color: _completedHabitIds
-                                                  .contains(habit.id)
-                                              ? habitsTone.onContainer
-                                              : habitsTone.accent,
-                                        ),
-                                        labelStyle: theme.textTheme.labelLarge
-                                            ?.copyWith(
-                                          color: _completedHabitIds
-                                                  .contains(habit.id)
-                                              ? habitsTone.onContainer
-                                              : scheme.onSurface,
-                                        ),
-                                        label: Text(habit.name),
-                                        onSelected: (selected) {
-                                          HapticFeedback.selectionClick();
-                                          setState(() {
-                                            _hasUnsavedChanges = true;
-                                            if (selected) {
-                                              _completedHabitIds.add(habit.id);
-                                            } else {
-                                              _completedHabitIds
-                                                  .remove(habit.id);
-                                            }
-                                          });
-                                        },
+                          ],
+                          if (showActivity) ...[
+                            // Physical Activity section
+                            ExpressiveSurface(
+                              padding: const EdgeInsets.all(18),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    children: [
+                                      ExpressiveIconBadge(
+                                        icon: Icons.directions_walk_rounded,
+                                        backgroundColor: activityTone.container,
+                                        foregroundColor:
+                                            activityTone.onContainer,
                                       ),
+                                      const SizedBox(width: 12),
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              l10n.t(
+                                                  'journal_section_activity'),
+                                              style:
+                                                  theme.textTheme.titleMedium,
+                                            ),
+                                            Text(
+                                              _activities.isEmpty
+                                                  ? l10n
+                                                      .t('journal_no_activity')
+                                                  : '${UnitConverter.formatActivityDuration(totalActivityMins)} · ~$totalBurnKcal kcal',
+                                              style: AppTypography.tabular(
+                                                theme.textTheme.bodySmall
+                                                    ?.copyWith(
+                                                  color: _activities.isNotEmpty
+                                                      ? activityTone.accent
+                                                      : scheme.onSurfaceVariant,
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      FilledButton.tonalIcon(
+                                        style: FilledButton.styleFrom(
+                                          backgroundColor:
+                                              activityTone.container,
+                                          foregroundColor:
+                                              activityTone.onContainer,
+                                        ),
+                                        onPressed: () => _addOrEditActivity(),
+                                        icon: const Icon(Icons.add_rounded,
+                                            size: 18),
+                                        label: Text(l10n.t('common_add')),
+                                      ),
+                                    ],
+                                  ),
+                                  if (_activities.isNotEmpty) ...[
+                                    const SizedBox(height: 12),
+                                    for (var i = 0;
+                                        i < _activities.length;
+                                        i++) ...[
+                                      _ActivityTile(
+                                        item: _activities[i],
+                                        onEdit: () => _addOrEditActivity(
+                                          existing: _activities[i],
+                                          index: i,
+                                        ),
+                                        onRemove: () => setState(() {
+                                          _hasUnsavedChanges = true;
+                                          _activities.removeAt(i);
+                                        }),
+                                      ),
+                                      if (i < _activities.length - 1)
+                                        const SizedBox(height: 8),
+                                    ],
                                   ],
-                                );
-                              },
+                                ],
+                              ),
                             ),
                           ],
-                        ),
-                      ),
-                      const SizedBox(height: 14),
+                          if ((showFood || showActivity) &&
+                              (_foodLogs.isNotEmpty ||
+                                  _activities.isNotEmpty)) ...[
+                            const SizedBox(height: 12),
+                            DailyEnergyEstimateCard(
+                              intakeKcal: totalFoodKcal,
+                              burnedKcal: totalBurnKcal,
+                            ),
+                          ],
+                          if (showReading) ...[
+                            SectionHeader(
+                              title: l10n.t('reading_title'),
+                              padding: const EdgeInsets.fromLTRB(4, 18, 4, 10),
+                            ),
+                            ReadingJournalSection(
+                              books: booksAsync.valueOrNull ?? const [],
+                              todayLogs: _readingLogs,
+                              latestPageByBook: latestBookPages,
+                              onAddBook: _addBook,
+                              onEditBook: _editBook,
+                              onArchiveBook: _archiveBook,
+                              onDeleteBook: _deleteBook,
+                              onLogPage: _logBookPage,
+                              onClearTodayLog: _clearBookTodayLog,
+                            ),
+                          ],
+                          if (showMore) ...[
+                            SectionHeader(
+                              title: l10n.t('journal_chapter_habits_notes'),
+                            ),
 
-                      // Body Measurements (Optional, neutral, collapsible)
-                      ExpressiveSurface(
-                        padding: const EdgeInsets.all(18),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            InkWell(
-                              onTap: () => setState(
-                                () => _showMeasurements = !_showMeasurements,
+                            // Daily Habits section
+                            ExpressiveSurface(
+                              padding: const EdgeInsets.all(18),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    children: [
+                                      ExpressiveIconBadge(
+                                        icon: Icons.task_alt_rounded,
+                                        backgroundColor: habitsTone.container,
+                                        foregroundColor: habitsTone.onContainer,
+                                      ),
+                                      const SizedBox(width: 12),
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              l10n.t('journal_section_habits'),
+                                              style:
+                                                  theme.textTheme.titleMedium,
+                                            ),
+                                            Text(
+                                              _completedHabitIds.isEmpty
+                                                  ? l10n.t('common_optional')
+                                                  : l10n.habitsCount(
+                                                      _completedHabitIds.length,
+                                                    ),
+                                              style: theme.textTheme.bodySmall
+                                                  ?.copyWith(
+                                                color: _completedHabitIds
+                                                        .isNotEmpty
+                                                    ? habitsTone.accent
+                                                    : scheme.onSurfaceVariant,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      TextButton.icon(
+                                        onPressed: _promptNewHabit,
+                                        icon: const Icon(Icons.add_rounded,
+                                            size: 18),
+                                        label: Text(l10n.t('common_add')),
+                                      ),
+                                    ],
+                                  ),
+                                  const SizedBox(height: 12),
+                                  habitsAsync.when(
+                                    loading: () =>
+                                        const LinearProgressIndicator(),
+                                    error: (e, _) =>
+                                        Text(l10n.t('setup_habits_error')),
+                                    data: (habits) {
+                                      if (habits.isEmpty) {
+                                        return Text(
+                                          l10n.t('journal_no_habits'),
+                                          style: theme.textTheme.bodySmall,
+                                        );
+                                      }
+                                      return Wrap(
+                                        spacing: 8,
+                                        runSpacing: 8,
+                                        children: [
+                                          for (final habit in habits)
+                                            FilterChip(
+                                              selected: _completedHabitIds
+                                                  .contains(habit.id),
+                                              selectedColor:
+                                                  habitsTone.container,
+                                              checkmarkColor:
+                                                  habitsTone.onContainer,
+                                              avatar: Icon(
+                                                habit.icon,
+                                                size: 18,
+                                                color: _completedHabitIds
+                                                        .contains(habit.id)
+                                                    ? habitsTone.onContainer
+                                                    : habitsTone.accent,
+                                              ),
+                                              labelStyle: theme
+                                                  .textTheme.labelLarge
+                                                  ?.copyWith(
+                                                color: _completedHabitIds
+                                                        .contains(habit.id)
+                                                    ? habitsTone.onContainer
+                                                    : scheme.onSurface,
+                                              ),
+                                              label: Text(habit.name),
+                                              onSelected: (selected) {
+                                                HapticFeedback.selectionClick();
+                                                setState(() {
+                                                  _hasUnsavedChanges = true;
+                                                  if (selected) {
+                                                    _completedHabitIds
+                                                        .add(habit.id);
+                                                  } else {
+                                                    _completedHabitIds
+                                                        .remove(habit.id);
+                                                  }
+                                                });
+                                              },
+                                            ),
+                                        ],
+                                      );
+                                    },
+                                  ),
+                                ],
                               ),
-                              borderRadius: BorderRadius.circular(12),
-                              child: Padding(
-                                padding:
-                                    const EdgeInsets.symmetric(vertical: 2),
-                                child: Row(
-                                  children: [
-                                    ExpressiveIconBadge(
-                                      icon: Icons.straighten_rounded,
-                                      backgroundColor: bodyTone.container,
-                                      foregroundColor: bodyTone.onContainer,
+                            ),
+                            const SizedBox(height: 14),
+
+                            // Body Measurements (Optional, neutral, collapsible)
+                            ExpressiveSurface(
+                              padding: const EdgeInsets.all(18),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  InkWell(
+                                    onTap: () => setState(
+                                      () => _showMeasurements =
+                                          !_showMeasurements,
                                     ),
-                                    const SizedBox(width: 12),
-                                    Expanded(
+                                    borderRadius: BorderRadius.circular(12),
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 2),
+                                      child: Row(
+                                        children: [
+                                          ExpressiveIconBadge(
+                                            icon: Icons.straighten_rounded,
+                                            backgroundColor: bodyTone.container,
+                                            foregroundColor:
+                                                bodyTone.onContainer,
+                                          ),
+                                          const SizedBox(width: 12),
+                                          Expanded(
+                                            child: Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                Text(
+                                                  l10n.t(
+                                                      'journal_section_body'),
+                                                  style: theme
+                                                      .textTheme.titleMedium,
+                                                ),
+                                                Text(
+                                                  l10n.t(
+                                                      'journal_body_optional'),
+                                                  style:
+                                                      theme.textTheme.bodySmall,
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                          Icon(
+                                            _showMeasurements
+                                                ? Icons.expand_less_rounded
+                                                : Icons.expand_more_rounded,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                  AnimatedCrossFade(
+                                    duration: const Duration(milliseconds: 220),
+                                    crossFadeState: _showMeasurements
+                                        ? CrossFadeState.showSecond
+                                        : CrossFadeState.showFirst,
+                                    firstChild: const SizedBox.shrink(),
+                                    secondChild: Padding(
+                                      padding: const EdgeInsets.only(top: 16),
                                       child: Column(
                                         crossAxisAlignment:
                                             CrossAxisAlignment.start,
                                         children: [
-                                          Text(
-                                            l10n.t('journal_section_body'),
-                                            style: theme.textTheme.titleMedium,
-                                          ),
-                                          Text(
-                                            l10n.t('journal_body_optional'),
-                                            style: theme.textTheme.bodySmall,
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                    Icon(
-                                      _showMeasurements
-                                          ? Icons.expand_less_rounded
-                                          : Icons.expand_more_rounded,
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                            AnimatedCrossFade(
-                              duration: const Duration(milliseconds: 220),
-                              crossFadeState: _showMeasurements
-                                  ? CrossFadeState.showSecond
-                                  : CrossFadeState.showFirst,
-                              firstChild: const SizedBox.shrink(),
-                              secondChild: Padding(
-                                padding: const EdgeInsets.only(top: 16),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    TextFormField(
-                                      controller: _weightController,
-                                      keyboardType:
-                                          const TextInputType.numberWithOptions(
-                                        decimal: true,
-                                      ),
-                                      decoration: InputDecoration(
-                                        labelText:
-                                            '${l10n.t('unit_weight')} (${prefs.weightUnit.symbol})',
-                                        suffixText: prefs.weightUnit.symbol,
-                                      ),
-                                      validator: (v) =>
-                                          DaylogValidators.validateWeightInput(
-                                        v,
-                                        prefs.weightUnit,
-                                      ),
-                                    ),
-                                    const SizedBox(height: 14),
-                                    if (prefs.heightUnit == HeightUnit.cm)
-                                      TextFormField(
-                                        controller: _heightCmController,
-                                        keyboardType: const TextInputType
-                                            .numberWithOptions(
-                                          decimal: true,
-                                        ),
-                                        decoration: InputDecoration(
-                                          labelText:
-                                              '${l10n.t('unit_height')} (cm)',
-                                          suffixText: 'cm',
-                                          helperText: _latestHeightHelper(
-                                            latestHeightAsync.valueOrNull,
-                                            prefs.heightUnit,
-                                          ),
-                                        ),
-                                        validator: DaylogValidators
-                                            .validateHeightCmInput,
-                                      )
-                                    else ...[
-                                      Row(
-                                        children: [
-                                          Expanded(
-                                            child: TextFormField(
-                                              controller: _heightFeetController,
-                                              keyboardType:
-                                                  TextInputType.number,
-                                              inputFormatters: [
-                                                FilteringTextInputFormatter
-                                                    .digitsOnly,
-                                              ],
-                                              decoration: const InputDecoration(
-                                                labelText: 'Height (ft)',
-                                                suffixText: 'ft',
-                                              ),
-                                              validator: (v) => DaylogValidators
-                                                  .validateHeightFeetInchesInput(
-                                                v,
-                                                _heightInchesController.text,
-                                              ),
+                                          TextFormField(
+                                            controller: _weightController,
+                                            keyboardType: const TextInputType
+                                                .numberWithOptions(
+                                              decimal: true,
+                                            ),
+                                            decoration: InputDecoration(
+                                              labelText:
+                                                  '${l10n.t('unit_weight')} (${prefs.weightUnit.symbol})',
+                                              suffixText:
+                                                  prefs.weightUnit.symbol,
+                                            ),
+                                            validator: (v) => DaylogValidators
+                                                .validateWeightInput(
+                                              v,
+                                              prefs.weightUnit,
                                             ),
                                           ),
-                                          const SizedBox(width: 10),
-                                          Expanded(
-                                            child: TextFormField(
-                                              controller:
-                                                  _heightInchesController,
+                                          const SizedBox(height: 14),
+                                          if (prefs.heightUnit == HeightUnit.cm)
+                                            TextFormField(
+                                              controller: _heightCmController,
                                               keyboardType: const TextInputType
                                                   .numberWithOptions(
-                                                  decimal: true),
-                                              decoration: const InputDecoration(
-                                                labelText: 'Inches',
-                                                suffixText: 'in',
+                                                decimal: true,
                                               ),
-                                              validator: (v) => DaylogValidators
-                                                  .validateHeightFeetInchesInput(
-                                                _heightFeetController.text,
-                                                v,
+                                              decoration: InputDecoration(
+                                                labelText:
+                                                    '${l10n.t('unit_height')} (cm)',
+                                                suffixText: 'cm',
+                                                helperText: _latestHeightHelper(
+                                                  latestHeightAsync.valueOrNull,
+                                                  prefs.heightUnit,
+                                                ),
                                               ),
+                                              validator: DaylogValidators
+                                                  .validateHeightCmInput,
+                                            )
+                                          else ...[
+                                            Row(
+                                              children: [
+                                                Expanded(
+                                                  child: TextFormField(
+                                                    controller:
+                                                        _heightFeetController,
+                                                    keyboardType:
+                                                        TextInputType.number,
+                                                    inputFormatters: [
+                                                      FilteringTextInputFormatter
+                                                          .digitsOnly,
+                                                    ],
+                                                    decoration:
+                                                        const InputDecoration(
+                                                      labelText: 'Height (ft)',
+                                                      suffixText: 'ft',
+                                                    ),
+                                                    validator: (v) =>
+                                                        DaylogValidators
+                                                            .validateHeightFeetInchesInput(
+                                                      v,
+                                                      _heightInchesController
+                                                          .text,
+                                                    ),
+                                                  ),
+                                                ),
+                                                const SizedBox(width: 10),
+                                                Expanded(
+                                                  child: TextFormField(
+                                                    controller:
+                                                        _heightInchesController,
+                                                    keyboardType:
+                                                        const TextInputType
+                                                            .numberWithOptions(
+                                                            decimal: true),
+                                                    decoration:
+                                                        const InputDecoration(
+                                                      labelText: 'Inches',
+                                                      suffixText: 'in',
+                                                    ),
+                                                    validator: (v) =>
+                                                        DaylogValidators
+                                                            .validateHeightFeetInchesInput(
+                                                      _heightFeetController
+                                                          .text,
+                                                      v,
+                                                    ),
+                                                  ),
+                                                ),
+                                              ],
                                             ),
-                                          ),
+                                            if (_latestHeightHelper(
+                                                  latestHeightAsync.valueOrNull,
+                                                  prefs.heightUnit,
+                                                ) !=
+                                                null)
+                                              Padding(
+                                                padding: const EdgeInsets.only(
+                                                  top: 6,
+                                                  left: 12,
+                                                ),
+                                                child: Text(
+                                                  _latestHeightHelper(
+                                                    latestHeightAsync
+                                                        .valueOrNull,
+                                                    prefs.heightUnit,
+                                                  )!,
+                                                  style:
+                                                      theme.textTheme.bodySmall,
+                                                ),
+                                              ),
+                                          ],
                                         ],
                                       ),
-                                      if (_latestHeightHelper(
-                                            latestHeightAsync.valueOrNull,
-                                            prefs.heightUnit,
-                                          ) !=
-                                          null)
-                                        Padding(
-                                          padding: const EdgeInsets.only(
-                                            top: 6,
-                                            left: 12,
-                                          ),
-                                          child: Text(
-                                            _latestHeightHelper(
-                                              latestHeightAsync.valueOrNull,
-                                              prefs.heightUnit,
-                                            )!,
-                                            style: theme.textTheme.bodySmall,
-                                          ),
-                                        ),
-                                    ],
-                                  ],
-                                ),
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(height: 14),
+                            const SizedBox(height: 14),
 
-                      // Personal notes
-                      ExpressiveSurface(
-                        padding: const EdgeInsets.all(18),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: [
-                                ExpressiveIconBadge(
-                                  icon: Icons.notes_rounded,
-                                  backgroundColor: notesTone.container,
-                                  foregroundColor: notesTone.onContainer,
-                                ),
-                                const SizedBox(width: 12),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
+                            // Personal notes
+                            ExpressiveSurface(
+                              padding: const EdgeInsets.all(18),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
                                     children: [
-                                      Text(
-                                        l10n.t('journal_section_notes'),
-                                        style: theme.textTheme.titleMedium,
+                                      ExpressiveIconBadge(
+                                        icon: Icons.notes_rounded,
+                                        backgroundColor: notesTone.container,
+                                        foregroundColor: notesTone.onContainer,
                                       ),
-                                      Text(
-                                        l10n.t('common_optional'),
-                                        style: theme.textTheme.bodySmall,
+                                      const SizedBox(width: 12),
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              l10n.t('journal_section_notes'),
+                                              style:
+                                                  theme.textTheme.titleMedium,
+                                            ),
+                                            Text(
+                                              l10n.t('common_optional'),
+                                              style: theme.textTheme.bodySmall,
+                                            ),
+                                          ],
+                                        ),
                                       ),
                                     ],
                                   ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 14),
-                            TextFormField(
-                              controller: _notesController,
-                              maxLines: 5,
-                              minLines: 3,
-                              textCapitalization: TextCapitalization.sentences,
-                              decoration: InputDecoration(
-                                hintText: l10n.t('journal_notes_hint'),
+                                  const SizedBox(height: 14),
+                                  TextFormField(
+                                    controller: _notesController,
+                                    maxLines: 5,
+                                    minLines: 3,
+                                    textCapitalization:
+                                        TextCapitalization.sentences,
+                                    decoration: InputDecoration(
+                                      hintText: l10n.t('journal_notes_hint'),
+                                    ),
+                                    validator: DaylogValidators.validateNotes,
+                                  ),
+                                ],
                               ),
-                              validator: DaylogValidators.validateNotes,
                             ),
                           ],
-                        ),
+                        ],
                       ),
-                    ],
+                    ),
                   ],
                 ),
               ),

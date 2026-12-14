@@ -4,6 +4,18 @@ All notable changes to **Daylog** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.3.0] - 2026-12-14
+
+### Added
+- **Book Reading Tracker (SQLite Schema v3, Journal, Analytics, History & Home):**
+  - Add any book with its title and total page count directly inside the Daily Journal (new **Reading** focus chip and dedicated book section)
+  - Log which page you reached each day via an interactive page picker with live `%` wavy progress preview, quick `+10` / `+25` bumps, or instant **Finished** shortcut
+  - Track reading progress in **Analytics** (new **Reading** filter chip + section in **All**): per-book progress bars, completion `%`, pages remaining, total pages read in the selected period, a **Pages read per day** bar chart, and per-book **Page progression** line charts with honest missing-data gaps
+  - Includes a compact **Currently reading** card on Home, book-title search & reading badges in History, full **EN / SK / DE** localization, and full **JSON v3 Backup/Import** round-trip support
+
+### Changed
+- **Smooth Material 3 Expressive Sliding Animations:** Replaced instant tab swaps in `AppRouter` / `AppShell` with directional horizontal slide + subtle scale & fade transitions (`AnimatedBranchContainer`), added horizontal Shared-Axis slide transitions (`buildExpressiveSlidePage`) for pushed detail & settings pages, and added smooth directional `ExpressiveSlideSwitcher` card transitions across Journal focus tabs, Analytics categories/periods, and History views
+
 ## [2.2.0] - 2026-12-14
 
 ### Changed

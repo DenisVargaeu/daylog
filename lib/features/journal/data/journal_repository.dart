@@ -8,6 +8,7 @@ import '../../../core/database/database_provider.dart';
 import '../../../core/utils/date_utils.dart';
 import '../../../core/utils/validators.dart';
 import '../../../shared/models/activity_type.dart';
+import '../../../shared/models/book_item.dart';
 import '../../../shared/models/daily_record.dart';
 import '../../../shared/models/food_item.dart';
 import '../../../shared/models/mood_level.dart';
@@ -64,6 +65,12 @@ class JournalRepository {
       subscriptions.add(
         _db.select(_db.habitLogs).watch().listen((_) => emitLatest()),
       );
+      subscriptions.add(
+        _db.select(_db.bookReadingLogs).watch().listen((_) => emitLatest()),
+      );
+      subscriptions.add(
+        _db.select(_db.books).watch().listen((_) => emitLatest()),
+      );
     };
 
     controller.onCancel = () async {
@@ -99,6 +106,10 @@ class JournalRepository {
     final allHabitLogs = await (_db.select(_db.habitLogs)
           ..where((t) => t.completed.equals(true)))
         .get();
+    final allBooks = await _db.select(_db.books).get();
+    final allReadingLogs = await _db.select(_db.bookReadingLogs).get();
+
+    final booksById = {for (final b in allBooks) b.id: b};
 
     final activitiesByEntry = <int, List<ActivityItem>>{};
     for (final row in allActivities) {
@@ -135,6 +146,21 @@ class JournalRepository {
       habitsByEntry.putIfAbsent(row.entryId, () => {}).add(row.habitId);
     }
 
+    final readingLogsByEntry = <int, List<BookReadingLogItem>>{};
+    for (final row in allReadingLogs) {
+      final book = booksById[row.bookId];
+      if (book == null) continue;
+      readingLogsByEntry.putIfAbsent(row.entryId, () => []).add(
+            BookReadingLogItem(
+              id: row.id,
+              bookId: row.bookId,
+              bookTitle: book.title,
+              totalPages: book.totalPages,
+              pageNumber: row.pageNumber,
+            ),
+          );
+    }
+
     return [
       for (final entry in entries)
         DailyRecord(
@@ -152,6 +178,8 @@ class JournalRepository {
           foodLogs: List.unmodifiable(foodLogsByEntry[entry.id] ?? const []),
           completedHabitIds:
               Set.unmodifiable(habitsByEntry[entry.id] ?? const <int>{}),
+          readingLogs:
+              List.unmodifiable(readingLogsByEntry[entry.id] ?? const []),
           createdAt: entry.createdAt,
           updatedAt: entry.updatedAt,
         ),
@@ -178,6 +206,13 @@ class JournalRepository {
             (t) => t.entryId.equals(entry.id) & t.completed.equals(true),
           ))
         .get();
+
+    final readingLogsRows = await (_db.select(_db.bookReadingLogs)
+          ..where((t) => t.entryId.equals(entry.id)))
+        .get();
+    final booksById = {
+      for (final b in await _db.select(_db.books).get()) b.id: b,
+    };
 
     return DailyRecord(
       id: entry.id,
@@ -214,6 +249,17 @@ class JournalRepository {
           ),
       ],
       completedHabitIds: {for (final h in habitLogs) h.habitId},
+      readingLogs: [
+        for (final row in readingLogsRows)
+          if (booksById.containsKey(row.bookId))
+            BookReadingLogItem(
+              id: row.id,
+              bookId: row.bookId,
+              bookTitle: booksById[row.bookId]!.title,
+              totalPages: booksById[row.bookId]!.totalPages,
+              pageNumber: row.pageNumber,
+            ),
+      ],
       createdAt: entry.createdAt,
       updatedAt: entry.updatedAt,
     );
@@ -358,6 +404,42 @@ class JournalRepository {
                     entryId: entryId,
                     habitId: habitId,
                     completed: const Value(true),
+                  ),
+              ],
+            );
+          });
+        }
+      }
+
+      // Replace book reading progress logs for this entry cleanly.
+      await (_db.delete(_db.bookReadingLogs)
+            ..where((t) => t.entryId.equals(entryId)))
+          .go();
+
+      if (record.readingLogs.isNotEmpty) {
+        final booksById = {
+          for (final b in await _db.select(_db.books).get()) b.id: b,
+        };
+        final dedupedByBook = <int, BookReadingLogItem>{};
+        for (final log in record.readingLogs) {
+          if (booksById.containsKey(log.bookId)) {
+            dedupedByBook[log.bookId] = log;
+          }
+        }
+        if (dedupedByBook.isNotEmpty) {
+          await _db.batch((b) {
+            b.insertAll(
+              _db.bookReadingLogs,
+              [
+                for (final log in dedupedByBook.values)
+                  BookReadingLogsCompanion.insert(
+                    entryId: entryId,
+                    bookId: log.bookId,
+                    pageNumber: log.pageNumber.clamp(
+                      0,
+                      booksById[log.bookId]!.totalPages,
+                    ),
+                    updatedAt: Value(now),
                   ),
               ],
             );
@@ -701,6 +783,104 @@ class JournalRepository {
     await (_db.delete(_db.foodItems)..where((t) => t.id.equals(id))).go();
   }
 
+  // ── Books & Daily Reading Progress ────────────────────────────────────────
+
+  Stream<List<BookItem>> watchBooks({bool includeArchived = false}) {
+    final query = _db.select(_db.books)
+      ..orderBy([
+        (t) => OrderingTerm.asc(t.isArchived),
+        (t) => OrderingTerm.desc(t.createdAt),
+        (t) => OrderingTerm.desc(t.id),
+      ]);
+    if (!includeArchived) {
+      query.where((t) => t.isArchived.equals(false));
+    }
+    return query.watch().map(
+          (rows) => [
+            for (final row in rows)
+              BookItem(
+                id: row.id,
+                title: row.title,
+                totalPages: row.totalPages,
+                isArchived: row.isArchived,
+                createdAt: row.createdAt,
+              ),
+          ],
+        );
+  }
+
+  Future<List<BookItem>> getAllBooks({bool includeArchived = true}) async {
+    final query = _db.select(_db.books)
+      ..orderBy([
+        (t) => OrderingTerm.asc(t.isArchived),
+        (t) => OrderingTerm.desc(t.createdAt),
+        (t) => OrderingTerm.desc(t.id),
+      ]);
+    if (!includeArchived) {
+      query.where((t) => t.isArchived.equals(false));
+    }
+    final rows = await query.get();
+    return [
+      for (final row in rows)
+        BookItem(
+          id: row.id,
+          title: row.title,
+          totalPages: row.totalPages,
+          isArchived: row.isArchived,
+          createdAt: row.createdAt,
+        ),
+    ];
+  }
+
+  Future<int> createBook({
+    required String title,
+    required int totalPages,
+  }) async {
+    final titleErr = DaylogValidators.validateBookTitle(title);
+    if (titleErr != null) throw JournalValidationException(titleErr);
+    if (!DaylogValidators.isValidBookTotalPages(totalPages)) {
+      throw const JournalValidationException(
+        'Total pages must be between 1 and 50,000.',
+      );
+    }
+    return _db.into(_db.books).insert(
+          BooksCompanion.insert(
+            title: title.trim(),
+            totalPages: totalPages,
+          ),
+        );
+  }
+
+  Future<void> updateBook({
+    required int id,
+    required String title,
+    required int totalPages,
+  }) async {
+    final titleErr = DaylogValidators.validateBookTitle(title);
+    if (titleErr != null) throw JournalValidationException(titleErr);
+    if (!DaylogValidators.isValidBookTotalPages(totalPages)) {
+      throw const JournalValidationException(
+        'Total pages must be between 1 and 50,000.',
+      );
+    }
+    await (_db.update(_db.books)..where((t) => t.id.equals(id))).write(
+      BooksCompanion(
+        title: Value(title.trim()),
+        totalPages: Value(totalPages),
+      ),
+    );
+  }
+
+  Future<void> setBookArchived(int id, {required bool archived}) async {
+    await (_db.update(_db.books)..where((t) => t.id.equals(id))).write(
+      BooksCompanion(isArchived: Value(archived)),
+    );
+  }
+
+  Future<void> deleteBook(int id) async {
+    await (_db.delete(_db.books)..where((t) => t.id.equals(id))).go();
+  }
+
   void _validateRecord(DailyRecord record) {
     if (DaylogDateUtils.tryParseDateKey(record.dateKey) == null) {
       throw const JournalValidationException('Invalid entry date.');
@@ -772,6 +952,14 @@ class JournalRepository {
         );
       }
     }
+    for (final reading in record.readingLogs) {
+      if (reading.pageNumber < 0 ||
+          reading.pageNumber > DaylogValidators.maxBookPages) {
+        throw const JournalValidationException(
+          'Reading page number is out of range.',
+        );
+      }
+    }
   }
 }
 
@@ -811,6 +999,30 @@ final allFoodItemsProvider = StreamProvider<List<FoodCatalogItem>>((ref) {
   return ref
       .watch(journalRepositoryProvider)
       .watchFoodItems(includeArchived: true);
+});
+
+final activeBooksProvider = StreamProvider<List<BookItem>>((ref) {
+  return ref
+      .watch(journalRepositoryProvider)
+      .watchBooks(includeArchived: false);
+});
+
+final allBooksProvider = StreamProvider<List<BookItem>>((ref) {
+  return ref.watch(journalRepositoryProvider).watchBooks(includeArchived: true);
+});
+
+/// Reactive map of each book's latest logged page number across all recorded days.
+final latestBookPagesProvider = Provider<Map<int, int>>((ref) {
+  final records = ref.watch(allRecordsProvider).valueOrNull;
+  if (records == null) return const {};
+  // `records` is ordered newest-first, so the first seen entry per bookId is latest.
+  final latest = <int, int>{};
+  for (final record in records) {
+    for (final log in record.readingLogs) {
+      latest.putIfAbsent(log.bookId, () => log.pageNumber);
+    }
+  }
+  return latest;
 });
 
 final latestHeightProvider =

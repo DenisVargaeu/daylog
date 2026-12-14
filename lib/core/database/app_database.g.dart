@@ -2484,6 +2484,622 @@ class FoodLogsCompanion extends UpdateCompanion<FoodLog> {
   }
 }
 
+class $BooksTable extends Books with TableInfo<$BooksTable, Book> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $BooksTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+      'id', aliasedName, false,
+      hasAutoIncrement: true,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'));
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+      'title', aliasedName, false,
+      additionalChecks:
+          GeneratedColumn.checkTextLength(minTextLength: 1, maxTextLength: 100),
+      type: DriftSqlType.string,
+      requiredDuringInsert: true);
+  static const VerificationMeta _totalPagesMeta =
+      const VerificationMeta('totalPages');
+  @override
+  late final GeneratedColumn<int> totalPages = GeneratedColumn<int>(
+      'total_pages', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _isArchivedMeta =
+      const VerificationMeta('isArchived');
+  @override
+  late final GeneratedColumn<bool> isArchived = GeneratedColumn<bool>(
+      'is_archived', aliasedName, false,
+      type: DriftSqlType.bool,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('CHECK ("is_archived" IN (0, 1))'),
+      defaultValue: const Constant(false));
+  static const VerificationMeta _createdAtMeta =
+      const VerificationMeta('createdAt');
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+      'created_at', aliasedName, false,
+      type: DriftSqlType.dateTime,
+      requiredDuringInsert: false,
+      defaultValue: currentDateAndTime);
+  @override
+  List<GeneratedColumn> get $columns =>
+      [id, title, totalPages, isArchived, createdAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'books';
+  @override
+  VerificationContext validateIntegrity(Insertable<Book> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+          _titleMeta, title.isAcceptableOrUnknown(data['title']!, _titleMeta));
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('total_pages')) {
+      context.handle(
+          _totalPagesMeta,
+          totalPages.isAcceptableOrUnknown(
+              data['total_pages']!, _totalPagesMeta));
+    } else if (isInserting) {
+      context.missing(_totalPagesMeta);
+    }
+    if (data.containsKey('is_archived')) {
+      context.handle(
+          _isArchivedMeta,
+          isArchived.isAcceptableOrUnknown(
+              data['is_archived']!, _isArchivedMeta));
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(_createdAtMeta,
+          createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  Book map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return Book(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      title: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}title'])!,
+      totalPages: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}total_pages'])!,
+      isArchived: attachedDatabase.typeMapping
+          .read(DriftSqlType.bool, data['${effectivePrefix}is_archived'])!,
+      createdAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
+    );
+  }
+
+  @override
+  $BooksTable createAlias(String alias) {
+    return $BooksTable(attachedDatabase, alias);
+  }
+}
+
+class Book extends DataClass implements Insertable<Book> {
+  final int id;
+  final String title;
+  final int totalPages;
+  final bool isArchived;
+  final DateTime createdAt;
+  const Book(
+      {required this.id,
+      required this.title,
+      required this.totalPages,
+      required this.isArchived,
+      required this.createdAt});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['title'] = Variable<String>(title);
+    map['total_pages'] = Variable<int>(totalPages);
+    map['is_archived'] = Variable<bool>(isArchived);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  BooksCompanion toCompanion(bool nullToAbsent) {
+    return BooksCompanion(
+      id: Value(id),
+      title: Value(title),
+      totalPages: Value(totalPages),
+      isArchived: Value(isArchived),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory Book.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return Book(
+      id: serializer.fromJson<int>(json['id']),
+      title: serializer.fromJson<String>(json['title']),
+      totalPages: serializer.fromJson<int>(json['totalPages']),
+      isArchived: serializer.fromJson<bool>(json['isArchived']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'title': serializer.toJson<String>(title),
+      'totalPages': serializer.toJson<int>(totalPages),
+      'isArchived': serializer.toJson<bool>(isArchived),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  Book copyWith(
+          {int? id,
+          String? title,
+          int? totalPages,
+          bool? isArchived,
+          DateTime? createdAt}) =>
+      Book(
+        id: id ?? this.id,
+        title: title ?? this.title,
+        totalPages: totalPages ?? this.totalPages,
+        isArchived: isArchived ?? this.isArchived,
+        createdAt: createdAt ?? this.createdAt,
+      );
+  Book copyWithCompanion(BooksCompanion data) {
+    return Book(
+      id: data.id.present ? data.id.value : this.id,
+      title: data.title.present ? data.title.value : this.title,
+      totalPages:
+          data.totalPages.present ? data.totalPages.value : this.totalPages,
+      isArchived:
+          data.isArchived.present ? data.isArchived.value : this.isArchived,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('Book(')
+          ..write('id: $id, ')
+          ..write('title: $title, ')
+          ..write('totalPages: $totalPages, ')
+          ..write('isArchived: $isArchived, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, title, totalPages, isArchived, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is Book &&
+          other.id == this.id &&
+          other.title == this.title &&
+          other.totalPages == this.totalPages &&
+          other.isArchived == this.isArchived &&
+          other.createdAt == this.createdAt);
+}
+
+class BooksCompanion extends UpdateCompanion<Book> {
+  final Value<int> id;
+  final Value<String> title;
+  final Value<int> totalPages;
+  final Value<bool> isArchived;
+  final Value<DateTime> createdAt;
+  const BooksCompanion({
+    this.id = const Value.absent(),
+    this.title = const Value.absent(),
+    this.totalPages = const Value.absent(),
+    this.isArchived = const Value.absent(),
+    this.createdAt = const Value.absent(),
+  });
+  BooksCompanion.insert({
+    this.id = const Value.absent(),
+    required String title,
+    required int totalPages,
+    this.isArchived = const Value.absent(),
+    this.createdAt = const Value.absent(),
+  })  : title = Value(title),
+        totalPages = Value(totalPages);
+  static Insertable<Book> custom({
+    Expression<int>? id,
+    Expression<String>? title,
+    Expression<int>? totalPages,
+    Expression<bool>? isArchived,
+    Expression<DateTime>? createdAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (title != null) 'title': title,
+      if (totalPages != null) 'total_pages': totalPages,
+      if (isArchived != null) 'is_archived': isArchived,
+      if (createdAt != null) 'created_at': createdAt,
+    });
+  }
+
+  BooksCompanion copyWith(
+      {Value<int>? id,
+      Value<String>? title,
+      Value<int>? totalPages,
+      Value<bool>? isArchived,
+      Value<DateTime>? createdAt}) {
+    return BooksCompanion(
+      id: id ?? this.id,
+      title: title ?? this.title,
+      totalPages: totalPages ?? this.totalPages,
+      isArchived: isArchived ?? this.isArchived,
+      createdAt: createdAt ?? this.createdAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (totalPages.present) {
+      map['total_pages'] = Variable<int>(totalPages.value);
+    }
+    if (isArchived.present) {
+      map['is_archived'] = Variable<bool>(isArchived.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BooksCompanion(')
+          ..write('id: $id, ')
+          ..write('title: $title, ')
+          ..write('totalPages: $totalPages, ')
+          ..write('isArchived: $isArchived, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $BookReadingLogsTable extends BookReadingLogs
+    with TableInfo<$BookReadingLogsTable, BookReadingLog> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $BookReadingLogsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+      'id', aliasedName, false,
+      hasAutoIncrement: true,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'));
+  static const VerificationMeta _entryIdMeta =
+      const VerificationMeta('entryId');
+  @override
+  late final GeneratedColumn<int> entryId = GeneratedColumn<int>(
+      'entry_id', aliasedName, false,
+      type: DriftSqlType.int,
+      requiredDuringInsert: true,
+      defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'REFERENCES daily_entries (id) ON DELETE CASCADE'));
+  static const VerificationMeta _bookIdMeta = const VerificationMeta('bookId');
+  @override
+  late final GeneratedColumn<int> bookId = GeneratedColumn<int>(
+      'book_id', aliasedName, false,
+      type: DriftSqlType.int,
+      requiredDuringInsert: true,
+      defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'REFERENCES books (id) ON DELETE CASCADE'));
+  static const VerificationMeta _pageNumberMeta =
+      const VerificationMeta('pageNumber');
+  @override
+  late final GeneratedColumn<int> pageNumber = GeneratedColumn<int>(
+      'page_number', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _updatedAtMeta =
+      const VerificationMeta('updatedAt');
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+      'updated_at', aliasedName, false,
+      type: DriftSqlType.dateTime,
+      requiredDuringInsert: false,
+      defaultValue: currentDateAndTime);
+  @override
+  List<GeneratedColumn> get $columns =>
+      [id, entryId, bookId, pageNumber, updatedAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'book_reading_logs';
+  @override
+  VerificationContext validateIntegrity(Insertable<BookReadingLog> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('entry_id')) {
+      context.handle(_entryIdMeta,
+          entryId.isAcceptableOrUnknown(data['entry_id']!, _entryIdMeta));
+    } else if (isInserting) {
+      context.missing(_entryIdMeta);
+    }
+    if (data.containsKey('book_id')) {
+      context.handle(_bookIdMeta,
+          bookId.isAcceptableOrUnknown(data['book_id']!, _bookIdMeta));
+    } else if (isInserting) {
+      context.missing(_bookIdMeta);
+    }
+    if (data.containsKey('page_number')) {
+      context.handle(
+          _pageNumberMeta,
+          pageNumber.isAcceptableOrUnknown(
+              data['page_number']!, _pageNumberMeta));
+    } else if (isInserting) {
+      context.missing(_pageNumberMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(_updatedAtMeta,
+          updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+        {entryId, bookId},
+      ];
+  @override
+  BookReadingLog map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return BookReadingLog(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      entryId: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}entry_id'])!,
+      bookId: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}book_id'])!,
+      pageNumber: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}page_number'])!,
+      updatedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}updated_at'])!,
+    );
+  }
+
+  @override
+  $BookReadingLogsTable createAlias(String alias) {
+    return $BookReadingLogsTable(attachedDatabase, alias);
+  }
+}
+
+class BookReadingLog extends DataClass implements Insertable<BookReadingLog> {
+  final int id;
+  final int entryId;
+  final int bookId;
+  final int pageNumber;
+  final DateTime updatedAt;
+  const BookReadingLog(
+      {required this.id,
+      required this.entryId,
+      required this.bookId,
+      required this.pageNumber,
+      required this.updatedAt});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['entry_id'] = Variable<int>(entryId);
+    map['book_id'] = Variable<int>(bookId);
+    map['page_number'] = Variable<int>(pageNumber);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  BookReadingLogsCompanion toCompanion(bool nullToAbsent) {
+    return BookReadingLogsCompanion(
+      id: Value(id),
+      entryId: Value(entryId),
+      bookId: Value(bookId),
+      pageNumber: Value(pageNumber),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory BookReadingLog.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return BookReadingLog(
+      id: serializer.fromJson<int>(json['id']),
+      entryId: serializer.fromJson<int>(json['entryId']),
+      bookId: serializer.fromJson<int>(json['bookId']),
+      pageNumber: serializer.fromJson<int>(json['pageNumber']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'entryId': serializer.toJson<int>(entryId),
+      'bookId': serializer.toJson<int>(bookId),
+      'pageNumber': serializer.toJson<int>(pageNumber),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  BookReadingLog copyWith(
+          {int? id,
+          int? entryId,
+          int? bookId,
+          int? pageNumber,
+          DateTime? updatedAt}) =>
+      BookReadingLog(
+        id: id ?? this.id,
+        entryId: entryId ?? this.entryId,
+        bookId: bookId ?? this.bookId,
+        pageNumber: pageNumber ?? this.pageNumber,
+        updatedAt: updatedAt ?? this.updatedAt,
+      );
+  BookReadingLog copyWithCompanion(BookReadingLogsCompanion data) {
+    return BookReadingLog(
+      id: data.id.present ? data.id.value : this.id,
+      entryId: data.entryId.present ? data.entryId.value : this.entryId,
+      bookId: data.bookId.present ? data.bookId.value : this.bookId,
+      pageNumber:
+          data.pageNumber.present ? data.pageNumber.value : this.pageNumber,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BookReadingLog(')
+          ..write('id: $id, ')
+          ..write('entryId: $entryId, ')
+          ..write('bookId: $bookId, ')
+          ..write('pageNumber: $pageNumber, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, entryId, bookId, pageNumber, updatedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is BookReadingLog &&
+          other.id == this.id &&
+          other.entryId == this.entryId &&
+          other.bookId == this.bookId &&
+          other.pageNumber == this.pageNumber &&
+          other.updatedAt == this.updatedAt);
+}
+
+class BookReadingLogsCompanion extends UpdateCompanion<BookReadingLog> {
+  final Value<int> id;
+  final Value<int> entryId;
+  final Value<int> bookId;
+  final Value<int> pageNumber;
+  final Value<DateTime> updatedAt;
+  const BookReadingLogsCompanion({
+    this.id = const Value.absent(),
+    this.entryId = const Value.absent(),
+    this.bookId = const Value.absent(),
+    this.pageNumber = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+  });
+  BookReadingLogsCompanion.insert({
+    this.id = const Value.absent(),
+    required int entryId,
+    required int bookId,
+    required int pageNumber,
+    this.updatedAt = const Value.absent(),
+  })  : entryId = Value(entryId),
+        bookId = Value(bookId),
+        pageNumber = Value(pageNumber);
+  static Insertable<BookReadingLog> custom({
+    Expression<int>? id,
+    Expression<int>? entryId,
+    Expression<int>? bookId,
+    Expression<int>? pageNumber,
+    Expression<DateTime>? updatedAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (entryId != null) 'entry_id': entryId,
+      if (bookId != null) 'book_id': bookId,
+      if (pageNumber != null) 'page_number': pageNumber,
+      if (updatedAt != null) 'updated_at': updatedAt,
+    });
+  }
+
+  BookReadingLogsCompanion copyWith(
+      {Value<int>? id,
+      Value<int>? entryId,
+      Value<int>? bookId,
+      Value<int>? pageNumber,
+      Value<DateTime>? updatedAt}) {
+    return BookReadingLogsCompanion(
+      id: id ?? this.id,
+      entryId: entryId ?? this.entryId,
+      bookId: bookId ?? this.bookId,
+      pageNumber: pageNumber ?? this.pageNumber,
+      updatedAt: updatedAt ?? this.updatedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (entryId.present) {
+      map['entry_id'] = Variable<int>(entryId.value);
+    }
+    if (bookId.present) {
+      map['book_id'] = Variable<int>(bookId.value);
+    }
+    if (pageNumber.present) {
+      map['page_number'] = Variable<int>(pageNumber.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BookReadingLogsCompanion(')
+          ..write('id: $id, ')
+          ..write('entryId: $entryId, ')
+          ..write('bookId: $bookId, ')
+          ..write('pageNumber: $pageNumber, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -2493,12 +3109,23 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $HabitLogsTable habitLogs = $HabitLogsTable(this);
   late final $FoodItemsTable foodItems = $FoodItemsTable(this);
   late final $FoodLogsTable foodLogs = $FoodLogsTable(this);
+  late final $BooksTable books = $BooksTable(this);
+  late final $BookReadingLogsTable bookReadingLogs =
+      $BookReadingLogsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
-  List<DatabaseSchemaEntity> get allSchemaEntities =>
-      [dailyEntries, activityLogs, habits, habitLogs, foodItems, foodLogs];
+  List<DatabaseSchemaEntity> get allSchemaEntities => [
+        dailyEntries,
+        activityLogs,
+        habits,
+        habitLogs,
+        foodItems,
+        foodLogs,
+        books,
+        bookReadingLogs
+      ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules(
         [
@@ -2535,6 +3162,20 @@ abstract class _$AppDatabase extends GeneratedDatabase {
                 limitUpdateKind: UpdateKind.delete),
             result: [
               TableUpdate('food_logs', kind: UpdateKind.update),
+            ],
+          ),
+          WritePropagation(
+            on: TableUpdateQuery.onTableName('daily_entries',
+                limitUpdateKind: UpdateKind.delete),
+            result: [
+              TableUpdate('book_reading_logs', kind: UpdateKind.delete),
+            ],
+          ),
+          WritePropagation(
+            on: TableUpdateQuery.onTableName('books',
+                limitUpdateKind: UpdateKind.delete),
+            result: [
+              TableUpdate('book_reading_logs', kind: UpdateKind.delete),
             ],
           ),
         ],
@@ -2612,6 +3253,22 @@ final class $$DailyEntriesTableReferences
         .filter((f) => f.entryId.id.sqlEquals($_itemColumn<int>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_foodLogsRefsTable($_db));
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: cache));
+  }
+
+  static MultiTypedResultKey<$BookReadingLogsTable, List<BookReadingLog>>
+      _bookReadingLogsRefsTable(_$AppDatabase db) =>
+          MultiTypedResultKey.fromTable(db.bookReadingLogs,
+              aliasName: 'daily_entries__id__book_reading_logs__entry_id');
+
+  $$BookReadingLogsTableProcessedTableManager get bookReadingLogsRefs {
+    final manager =
+        $$BookReadingLogsTableTableManager($_db, $_db.bookReadingLogs)
+            .filter((f) => f.entryId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache =
+        $_typedResult.readTableOrNull(_bookReadingLogsRefsTable($_db));
     return ProcessedTableManager(
         manager.$state.copyWith(prefetchedData: cache));
   }
@@ -2714,6 +3371,27 @@ class $$DailyEntriesTableFilterComposer
             $$FoodLogsTableFilterComposer(
               $db: $db,
               $table: $db.foodLogs,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+
+  Expression<bool> bookReadingLogsRefs(
+      Expression<bool> Function($$BookReadingLogsTableFilterComposer f) f) {
+    final $$BookReadingLogsTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.bookReadingLogs,
+        getReferencedColumn: (t) => t.entryId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$BookReadingLogsTableFilterComposer(
+              $db: $db,
+              $table: $db.bookReadingLogs,
               $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
               joinBuilder: joinBuilder,
               $removeJoinBuilderFromRootComposer:
@@ -2872,6 +3550,27 @@ class $$DailyEntriesTableAnnotationComposer
             ));
     return f(composer);
   }
+
+  Expression<T> bookReadingLogsRefs<T extends Object>(
+      Expression<T> Function($$BookReadingLogsTableAnnotationComposer a) f) {
+    final $$BookReadingLogsTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.bookReadingLogs,
+        getReferencedColumn: (t) => t.entryId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$BookReadingLogsTableAnnotationComposer(
+              $db: $db,
+              $table: $db.bookReadingLogs,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
 }
 
 class $$DailyEntriesTableTableManager extends RootTableManager<
@@ -2886,7 +3585,10 @@ class $$DailyEntriesTableTableManager extends RootTableManager<
     (DailyEntry, $$DailyEntriesTableReferences),
     DailyEntry,
     PrefetchHooks Function(
-        {bool activityLogsRefs, bool habitLogsRefs, bool foodLogsRefs})> {
+        {bool activityLogsRefs,
+        bool habitLogsRefs,
+        bool foodLogsRefs,
+        bool bookReadingLogsRefs})> {
   $$DailyEntriesTableTableManager(_$AppDatabase db, $DailyEntriesTable table)
       : super(TableManagerState(
           db: db,
@@ -2958,13 +3660,15 @@ class $$DailyEntriesTableTableManager extends RootTableManager<
           prefetchHooksCallback: (
               {activityLogsRefs = false,
               habitLogsRefs = false,
-              foodLogsRefs = false}) {
+              foodLogsRefs = false,
+              bookReadingLogsRefs = false}) {
             return PrefetchHooks(
               db: db,
               explicitlyWatchedTables: [
                 if (activityLogsRefs) db.activityLogs,
                 if (habitLogsRefs) db.habitLogs,
-                if (foodLogsRefs) db.foodLogs
+                if (foodLogsRefs) db.foodLogs,
+                if (bookReadingLogsRefs) db.bookReadingLogs
               ],
               addJoins: null,
               getPrefetchedDataCallback: (items) async {
@@ -3007,6 +3711,21 @@ class $$DailyEntriesTableTableManager extends RootTableManager<
                                 .foodLogsRefs,
                         currentColumn: 'id',
                         referencedColumn: 'entry_id',
+                        typedResults: items),
+                  if (bookReadingLogsRefs)
+                    await $_getPrefetchedDataByColumns<
+                            DailyEntry,
+                            $DailyEntriesTable,
+                            BookReadingLog,
+                            $BookReadingLogsTable>(
+                        currentTable: table,
+                        referencedTable: $$DailyEntriesTableReferences
+                            ._bookReadingLogsRefsTable(db),
+                        managerFromTypedResult: (p0) =>
+                            $$DailyEntriesTableReferences(db, table, p0)
+                                .bookReadingLogsRefs,
+                        currentColumn: 'id',
+                        referencedColumn: 'entry_id',
                         typedResults: items)
                 ];
               },
@@ -3027,7 +3746,10 @@ typedef $$DailyEntriesTableProcessedTableManager = ProcessedTableManager<
     (DailyEntry, $$DailyEntriesTableReferences),
     DailyEntry,
     PrefetchHooks Function(
-        {bool activityLogsRefs, bool habitLogsRefs, bool foodLogsRefs})>;
+        {bool activityLogsRefs,
+        bool habitLogsRefs,
+        bool foodLogsRefs,
+        bool bookReadingLogsRefs})>;
 typedef $$ActivityLogsTableCreateCompanionBuilder = ActivityLogsCompanion
     Function({
   Value<int> id,
@@ -4615,6 +5337,599 @@ typedef $$FoodLogsTableProcessedTableManager = ProcessedTableManager<
     (FoodLog, $$FoodLogsTableReferences),
     FoodLog,
     PrefetchHooks Function({bool entryId, bool foodItemId})>;
+typedef $$BooksTableCreateCompanionBuilder = BooksCompanion Function({
+  Value<int> id,
+  required String title,
+  required int totalPages,
+  Value<bool> isArchived,
+  Value<DateTime> createdAt,
+});
+typedef $$BooksTableUpdateCompanionBuilder = BooksCompanion Function({
+  Value<int> id,
+  Value<String> title,
+  Value<int> totalPages,
+  Value<bool> isArchived,
+  Value<DateTime> createdAt,
+});
+
+final class $$BooksTableReferences
+    extends BaseReferences<_$AppDatabase, $BooksTable, Book> {
+  $$BooksTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static MultiTypedResultKey<$BookReadingLogsTable, List<BookReadingLog>>
+      _bookReadingLogsRefsTable(_$AppDatabase db) =>
+          MultiTypedResultKey.fromTable(db.bookReadingLogs,
+              aliasName: 'books__id__book_reading_logs__book_id');
+
+  $$BookReadingLogsTableProcessedTableManager get bookReadingLogsRefs {
+    final manager =
+        $$BookReadingLogsTableTableManager($_db, $_db.bookReadingLogs)
+            .filter((f) => f.bookId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache =
+        $_typedResult.readTableOrNull(_bookReadingLogsRefsTable($_db));
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: cache));
+  }
+}
+
+class $$BooksTableFilterComposer extends Composer<_$AppDatabase, $BooksTable> {
+  $$BooksTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get title => $composableBuilder(
+      column: $table.title, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get totalPages => $composableBuilder(
+      column: $table.totalPages, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get isArchived => $composableBuilder(
+      column: $table.isArchived, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnFilters(column));
+
+  Expression<bool> bookReadingLogsRefs(
+      Expression<bool> Function($$BookReadingLogsTableFilterComposer f) f) {
+    final $$BookReadingLogsTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.bookReadingLogs,
+        getReferencedColumn: (t) => t.bookId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$BookReadingLogsTableFilterComposer(
+              $db: $db,
+              $table: $db.bookReadingLogs,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+}
+
+class $$BooksTableOrderingComposer
+    extends Composer<_$AppDatabase, $BooksTable> {
+  $$BooksTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get title => $composableBuilder(
+      column: $table.title, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get totalPages => $composableBuilder(
+      column: $table.totalPages, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get isArchived => $composableBuilder(
+      column: $table.isArchived, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnOrderings(column));
+}
+
+class $$BooksTableAnnotationComposer
+    extends Composer<_$AppDatabase, $BooksTable> {
+  $$BooksTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<int> get totalPages => $composableBuilder(
+      column: $table.totalPages, builder: (column) => column);
+
+  GeneratedColumn<bool> get isArchived => $composableBuilder(
+      column: $table.isArchived, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  Expression<T> bookReadingLogsRefs<T extends Object>(
+      Expression<T> Function($$BookReadingLogsTableAnnotationComposer a) f) {
+    final $$BookReadingLogsTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.bookReadingLogs,
+        getReferencedColumn: (t) => t.bookId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$BookReadingLogsTableAnnotationComposer(
+              $db: $db,
+              $table: $db.bookReadingLogs,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+}
+
+class $$BooksTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $BooksTable,
+    Book,
+    $$BooksTableFilterComposer,
+    $$BooksTableOrderingComposer,
+    $$BooksTableAnnotationComposer,
+    $$BooksTableCreateCompanionBuilder,
+    $$BooksTableUpdateCompanionBuilder,
+    (Book, $$BooksTableReferences),
+    Book,
+    PrefetchHooks Function({bool bookReadingLogsRefs})> {
+  $$BooksTableTableManager(_$AppDatabase db, $BooksTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$BooksTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$BooksTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$BooksTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            Value<String> title = const Value.absent(),
+            Value<int> totalPages = const Value.absent(),
+            Value<bool> isArchived = const Value.absent(),
+            Value<DateTime> createdAt = const Value.absent(),
+          }) =>
+              BooksCompanion(
+            id: id,
+            title: title,
+            totalPages: totalPages,
+            isArchived: isArchived,
+            createdAt: createdAt,
+          ),
+          createCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            required String title,
+            required int totalPages,
+            Value<bool> isArchived = const Value.absent(),
+            Value<DateTime> createdAt = const Value.absent(),
+          }) =>
+              BooksCompanion.insert(
+            id: id,
+            title: title,
+            totalPages: totalPages,
+            isArchived: isArchived,
+            createdAt: createdAt,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (
+                    e.readTable<$BooksTable, Book>(table),
+                    $$BooksTableReferences(db, table, e)
+                  ))
+              .toList(),
+          prefetchHooksCallback: ({bookReadingLogsRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [
+                if (bookReadingLogsRefs) db.bookReadingLogs
+              ],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (bookReadingLogsRefs)
+                    await $_getPrefetchedDataByColumns<Book, $BooksTable,
+                            BookReadingLog, $BookReadingLogsTable>(
+                        currentTable: table,
+                        referencedTable: $$BooksTableReferences
+                            ._bookReadingLogsRefsTable(db),
+                        managerFromTypedResult: (p0) =>
+                            $$BooksTableReferences(db, table, p0)
+                                .bookReadingLogsRefs,
+                        currentColumn: 'id',
+                        referencedColumn: 'book_id',
+                        typedResults: items)
+                ];
+              },
+            );
+          },
+        ));
+}
+
+typedef $$BooksTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $BooksTable,
+    Book,
+    $$BooksTableFilterComposer,
+    $$BooksTableOrderingComposer,
+    $$BooksTableAnnotationComposer,
+    $$BooksTableCreateCompanionBuilder,
+    $$BooksTableUpdateCompanionBuilder,
+    (Book, $$BooksTableReferences),
+    Book,
+    PrefetchHooks Function({bool bookReadingLogsRefs})>;
+typedef $$BookReadingLogsTableCreateCompanionBuilder = BookReadingLogsCompanion
+    Function({
+  Value<int> id,
+  required int entryId,
+  required int bookId,
+  required int pageNumber,
+  Value<DateTime> updatedAt,
+});
+typedef $$BookReadingLogsTableUpdateCompanionBuilder = BookReadingLogsCompanion
+    Function({
+  Value<int> id,
+  Value<int> entryId,
+  Value<int> bookId,
+  Value<int> pageNumber,
+  Value<DateTime> updatedAt,
+});
+
+final class $$BookReadingLogsTableReferences extends BaseReferences<
+    _$AppDatabase, $BookReadingLogsTable, BookReadingLog> {
+  $$BookReadingLogsTableReferences(
+      super.$_db, super.$_table, super.$_typedResult);
+
+  static $DailyEntriesTable _entryIdTable(_$AppDatabase db) => db.dailyEntries
+      .createAlias('book_reading_logs__entry_id__daily_entries__id');
+
+  $$DailyEntriesTableProcessedTableManager get entryId {
+    final $_column = $_itemColumn<int>('entry_id')!;
+
+    final manager = $$DailyEntriesTableTableManager($_db, $_db.dailyEntries)
+        .filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_entryIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: [item]));
+  }
+
+  static $BooksTable _bookIdTable(_$AppDatabase db) =>
+      db.books.createAlias('book_reading_logs__book_id__books__id');
+
+  $$BooksTableProcessedTableManager get bookId {
+    final $_column = $_itemColumn<int>('book_id')!;
+
+    final manager = $$BooksTableTableManager($_db, $_db.books)
+        .filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_bookIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: [item]));
+  }
+}
+
+class $$BookReadingLogsTableFilterComposer
+    extends Composer<_$AppDatabase, $BookReadingLogsTable> {
+  $$BookReadingLogsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get pageNumber => $composableBuilder(
+      column: $table.pageNumber, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+      column: $table.updatedAt, builder: (column) => ColumnFilters(column));
+
+  $$DailyEntriesTableFilterComposer get entryId {
+    final $$DailyEntriesTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.entryId,
+        referencedTable: $db.dailyEntries,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$DailyEntriesTableFilterComposer(
+              $db: $db,
+              $table: $db.dailyEntries,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  $$BooksTableFilterComposer get bookId {
+    final $$BooksTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.bookId,
+        referencedTable: $db.books,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$BooksTableFilterComposer(
+              $db: $db,
+              $table: $db.books,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$BookReadingLogsTableOrderingComposer
+    extends Composer<_$AppDatabase, $BookReadingLogsTable> {
+  $$BookReadingLogsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get pageNumber => $composableBuilder(
+      column: $table.pageNumber, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+      column: $table.updatedAt, builder: (column) => ColumnOrderings(column));
+
+  $$DailyEntriesTableOrderingComposer get entryId {
+    final $$DailyEntriesTableOrderingComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.entryId,
+        referencedTable: $db.dailyEntries,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$DailyEntriesTableOrderingComposer(
+              $db: $db,
+              $table: $db.dailyEntries,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  $$BooksTableOrderingComposer get bookId {
+    final $$BooksTableOrderingComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.bookId,
+        referencedTable: $db.books,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$BooksTableOrderingComposer(
+              $db: $db,
+              $table: $db.books,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$BookReadingLogsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $BookReadingLogsTable> {
+  $$BookReadingLogsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get pageNumber => $composableBuilder(
+      column: $table.pageNumber, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  $$DailyEntriesTableAnnotationComposer get entryId {
+    final $$DailyEntriesTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.entryId,
+        referencedTable: $db.dailyEntries,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$DailyEntriesTableAnnotationComposer(
+              $db: $db,
+              $table: $db.dailyEntries,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  $$BooksTableAnnotationComposer get bookId {
+    final $$BooksTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.bookId,
+        referencedTable: $db.books,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$BooksTableAnnotationComposer(
+              $db: $db,
+              $table: $db.books,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$BookReadingLogsTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $BookReadingLogsTable,
+    BookReadingLog,
+    $$BookReadingLogsTableFilterComposer,
+    $$BookReadingLogsTableOrderingComposer,
+    $$BookReadingLogsTableAnnotationComposer,
+    $$BookReadingLogsTableCreateCompanionBuilder,
+    $$BookReadingLogsTableUpdateCompanionBuilder,
+    (BookReadingLog, $$BookReadingLogsTableReferences),
+    BookReadingLog,
+    PrefetchHooks Function({bool entryId, bool bookId})> {
+  $$BookReadingLogsTableTableManager(
+      _$AppDatabase db, $BookReadingLogsTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$BookReadingLogsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$BookReadingLogsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$BookReadingLogsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            Value<int> entryId = const Value.absent(),
+            Value<int> bookId = const Value.absent(),
+            Value<int> pageNumber = const Value.absent(),
+            Value<DateTime> updatedAt = const Value.absent(),
+          }) =>
+              BookReadingLogsCompanion(
+            id: id,
+            entryId: entryId,
+            bookId: bookId,
+            pageNumber: pageNumber,
+            updatedAt: updatedAt,
+          ),
+          createCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            required int entryId,
+            required int bookId,
+            required int pageNumber,
+            Value<DateTime> updatedAt = const Value.absent(),
+          }) =>
+              BookReadingLogsCompanion.insert(
+            id: id,
+            entryId: entryId,
+            bookId: bookId,
+            pageNumber: pageNumber,
+            updatedAt: updatedAt,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (
+                    e.readTable<$BookReadingLogsTable, BookReadingLog>(table),
+                    $$BookReadingLogsTableReferences(db, table, e)
+                  ))
+              .toList(),
+          prefetchHooksCallback: ({entryId = false, bookId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins: <
+                  T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic>>(state) {
+                if (entryId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.entryId,
+                    referencedTable:
+                        $$BookReadingLogsTableReferences._entryIdTable(db),
+                    referencedColumn:
+                        $$BookReadingLogsTableReferences._entryIdTable(db).id,
+                  ) as T;
+                }
+                if (bookId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.bookId,
+                    referencedTable:
+                        $$BookReadingLogsTableReferences._bookIdTable(db),
+                    referencedColumn:
+                        $$BookReadingLogsTableReferences._bookIdTable(db).id,
+                  ) as T;
+                }
+
+                return state;
+              },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ));
+}
+
+typedef $$BookReadingLogsTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $BookReadingLogsTable,
+    BookReadingLog,
+    $$BookReadingLogsTableFilterComposer,
+    $$BookReadingLogsTableOrderingComposer,
+    $$BookReadingLogsTableAnnotationComposer,
+    $$BookReadingLogsTableCreateCompanionBuilder,
+    $$BookReadingLogsTableUpdateCompanionBuilder,
+    (BookReadingLog, $$BookReadingLogsTableReferences),
+    BookReadingLog,
+    PrefetchHooks Function({bool entryId, bool bookId})>;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -4631,4 +5946,8 @@ class $AppDatabaseManager {
       $$FoodItemsTableTableManager(_db, _db.foodItems);
   $$FoodLogsTableTableManager get foodLogs =>
       $$FoodLogsTableTableManager(_db, _db.foodLogs);
+  $$BooksTableTableManager get books =>
+      $$BooksTableTableManager(_db, _db.books);
+  $$BookReadingLogsTableTableManager get bookReadingLogs =>
+      $$BookReadingLogsTableTableManager(_db, _db.bookReadingLogs);
 }
