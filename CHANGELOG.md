@@ -4,6 +4,23 @@ All notable changes to **Daylog** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.4.2] - 2026-12-16
+
+### Improved
+- **Material 3 Expressive Wavy Sliders (`ExpressiveWavySlider`):** Upgraded all 4 Daily Journal sliders (Sleep, Hydration, Weight, Height) with Android 16-inspired Material 3 Expressive wavy active tracks, crisp vertical pill handle thumbs, clean breathing gaps, and straight inactive tracks with end-stop indicator dots
+
+## [2.4.1] - 2026-12-16
+
+### Fixed
+- **Exact-Value Dialog Controller Lifecycle (`HydrationSectionEditor`, `BodyMeasurementsSectionEditor`):** Moved `TextEditingController` ownership inside dedicated `StatefulWidget` dialogs so closing an exact hydration, weight, or height input dialog never throws `A TextEditingController was used after being disposed` during the exit animation
+
+## [2.4.0] - 2026-12-16
+
+### Added & Improved
+- **Sleep-Style Expressive Sliders for Hydration, Weight & Height in Daily Journal:**
+  - Replaced raw text fields for **Hydration**, **Weight**, and **Height** with the same tactile Material 3 Expressive slider design used for Sleep — featuring large tabular value displays, fine `-` / `+` tonal buttons, quick preset/increment chips, and tap-to-type exact value entry across metric (`ml`, `kg`, `cm`) and imperial (`fl oz`, `lb`, `ft/in`) units
+  - **Smart Previous-Day Slider Default for Weight & Height:** When you record your weight or height on a previous day, the slider on the next day automatically rests at that exact previous value with a 1-tap confirmation pill — making daily logging effortless while strictly keeping unlogged days blank until you interact
+
 ## [2.3.0] - 2026-12-14
 
 ### Added

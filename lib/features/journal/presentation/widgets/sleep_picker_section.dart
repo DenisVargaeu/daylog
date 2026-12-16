@@ -7,6 +7,7 @@ import '../../../../core/theme/section_colors.dart';
 import '../../../../core/utils/unit_converter.dart';
 import '../../../../shared/models/sleep_quality.dart';
 import '../../../../shared/widgets/expressive_section.dart';
+import '../../../../shared/widgets/expressive_wavy_slider.dart';
 
 /// Expressive optional sleep duration and sleep quality editor.
 class SleepSectionEditor extends StatelessWidget {
@@ -148,23 +149,14 @@ class SleepSectionEditor extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 8),
-            SliderTheme(
-              data: SliderTheme.of(context).copyWith(
-                trackHeight: 8,
-                activeTrackColor: sleepTone.accent,
-                thumbColor: sleepTone.accent,
-                overlayColor: sleepTone.accent.withValues(alpha: 0.14),
-                valueIndicatorColor: sleepTone.accent,
-                thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 11),
-              ),
-              child: Slider(
-                value: sleepMinutes!.clamp(60, 14 * 60).toDouble(),
-                min: 60,
-                max: 14 * 60,
-                divisions: (13 * 60) ~/ 15,
-                label: UnitConverter.formatSleepDuration(sleepMinutes!),
-                onChanged: (v) => onSleepMinutesChanged(v.round()),
-              ),
+            ExpressiveWavySlider(
+              value: sleepMinutes!.clamp(60, 14 * 60).toDouble(),
+              min: 60,
+              max: 14 * 60,
+              divisions: (13 * 60) ~/ 15,
+              activeColor: sleepTone.accent,
+              label: UnitConverter.formatSleepDuration(sleepMinutes!),
+              onChanged: (v) => onSleepMinutesChanged(v.round()),
             ),
             Wrap(
               spacing: 8,

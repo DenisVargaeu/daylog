@@ -616,6 +616,15 @@ const Map<String, String> translationsDe = {
   'reading_home_card_title': 'Aktuell am Lesen',
   'reading_log_today_cta': 'Seite eintragen',
 
+  // Expressive Sliders for Hydration & Body Measurements (v2.4.0)
+  'journal_water_not_logged': 'Noch kein Wasser erfasst',
+  'journal_log_water': 'Wasser erfassen',
+  'journal_tap_exact_value': 'Tippen für genauen Wert',
+  'journal_body_last_summary': 'Zuletzt: {summary}',
+  'journal_body_previous_value': 'Vom {date} ({value}) · ziehen zum Speichern',
+  'journal_slider_hint_optional': 'Ziehen oder tippen zum Erfassen',
+  'journal_use_value': '{value} erfassen',
+
   // Plural helpers
   'entry_one': '{n} Eintrag',
   'entry_many': '{n} Einträge',

@@ -1046,3 +1046,64 @@ final latestWeightProvider = Provider<({double weightKg, String dateKey})?>((
   }
   return null;
 });
+
+/// Finds the most recent recorded weight and height prior to [currentDateKey]
+/// (falling back to any other logged day if none exists earlier) so body
+/// measurement sliders start cleanly at the user's previous logged values.
+({
+  ({double weightKg, String dateKey})? previousWeight,
+  ({double heightCm, String dateKey})? previousHeight,
+}) previousBodyMeasurementsForDate(
+  List<DailyRecord> records,
+  String currentDateKey,
+) {
+  ({double weightKg, String dateKey})? priorWeight;
+  ({double weightKg, String dateKey})? fallbackWeight;
+  ({double heightCm, String dateKey})? priorHeight;
+  ({double heightCm, String dateKey})? fallbackHeight;
+
+  // `records` is ordered newest-first; ensure chronological fallback safely.
+  final sortedDesc = List<DailyRecord>.from(records)
+    ..sort((a, b) => b.dateKey.compareTo(a.dateKey));
+
+  for (final record in sortedDesc) {
+    if (record.dateKey == currentDateKey) continue;
+    final isEarlier = record.dateKey.compareTo(currentDateKey) < 0;
+
+    if (record.weightKg != null) {
+      if (isEarlier && priorWeight == null) {
+        priorWeight = (weightKg: record.weightKg!, dateKey: record.dateKey);
+      }
+      fallbackWeight ??= (weightKg: record.weightKg!, dateKey: record.dateKey);
+    }
+
+    if (record.heightCm != null) {
+      if (isEarlier && priorHeight == null) {
+        priorHeight = (heightCm: record.heightCm!, dateKey: record.dateKey);
+      }
+      fallbackHeight ??= (heightCm: record.heightCm!, dateKey: record.dateKey);
+    }
+
+    if (priorWeight != null && priorHeight != null) break;
+  }
+
+  return (
+    previousWeight: priorWeight ?? fallbackWeight,
+    previousHeight: priorHeight ?? fallbackHeight,
+  );
+}
+
+/// Reactive provider returning the previous logged weight & height relative to
+/// a given canonical `YYYY-MM-DD` date key.
+final previousBodyMeasurementsProvider = Provider.family<
+    ({
+      ({double weightKg, String dateKey})? previousWeight,
+      ({double heightCm, String dateKey})? previousHeight,
+    }),
+    String>((ref, currentDateKey) {
+  final records = ref.watch(allRecordsProvider).valueOrNull;
+  if (records == null || records.isEmpty) {
+    return (previousWeight: null, previousHeight: null);
+  }
+  return previousBodyMeasurementsForDate(records, currentDateKey);
+});

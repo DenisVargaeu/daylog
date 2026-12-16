@@ -13,7 +13,6 @@ import '../../../shared/models/daily_record.dart';
 import '../../../shared/models/food_item.dart';
 import '../../../shared/models/mood_level.dart';
 import '../../../shared/models/sleep_quality.dart';
-import '../../../shared/models/user_preferences.dart';
 import '../../../shared/widgets/estimate_disclaimer_banner.dart';
 import '../../../shared/widgets/expressive_loading_screen.dart';
 import '../../../shared/widgets/expressive_section.dart';
@@ -22,7 +21,9 @@ import '../../../shared/widgets/metric_pill.dart';
 import '../data/journal_repository.dart';
 import '../../settings/data/preferences_repository.dart';
 import 'widgets/activity_editor_sheet.dart';
+import 'widgets/body_measurements_section.dart';
 import 'widgets/food_picker_sheet.dart';
+import 'widgets/hydration_picker_section.dart';
 import 'widgets/reading_journal_section.dart';
 import 'widgets/sleep_picker_section.dart';
 
@@ -73,22 +74,15 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
   MoodLevel? _mood;
   int? _sleepMinutes;
   SleepQuality? _sleepQuality;
+  int? _hydrationMl;
+  double? _weightKg;
+  double? _heightCm;
   List<ActivityItem> _activities = [];
   List<FoodLogItem> _foodLogs = [];
   Set<int> _completedHabitIds = {};
   List<BookReadingLogItem> _readingLogs = [];
 
-  final _hydrationController = TextEditingController();
-  final _weightController = TextEditingController();
-  final _heightCmController = TextEditingController();
-  final _heightFeetController = TextEditingController();
-  final _heightInchesController = TextEditingController();
   final _notesController = TextEditingController();
-
-  // Keep track of the units currently reflected inside text fields so changing
-  // units in Settings converts any unsaved input cleanly.
-  late UserPreferences _loadedPrefs;
-  bool _prefsInitialized = false;
 
   @override
   void initState() {
@@ -104,11 +98,6 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
 
   @override
   void dispose() {
-    _hydrationController.dispose();
-    _weightController.dispose();
-    _heightCmController.dispose();
-    _heightFeetController.dispose();
-    _heightInchesController.dispose();
     _notesController.dispose();
     super.dispose();
   }
@@ -120,16 +109,12 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
       _loading = true;
     });
 
-    final prefs = ref.read(userPreferencesProvider);
-    _loadedPrefs = prefs;
-    _prefsInitialized = true;
-
     try {
       final dateKey = DaylogDateUtils.toDateKey(normalized);
       final record =
           await ref.read(journalRepositoryProvider).getRecordByDateKey(dateKey);
       if (!mounted) return;
-      _applyRecordToForm(record, prefs);
+      _applyRecordToForm(record);
     } catch (error) {
       if (!mounted) return;
       setState(() => _loading = false);
@@ -143,13 +128,18 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
     }
   }
 
-  void _applyRecordToForm(DailyRecord? record, UserPreferences prefs) {
+  void _applyRecordToForm(DailyRecord? record) {
     _existingRecord = record;
     _loadedUpdatedAt = record?.updatedAt;
     _hasUnsavedChanges = false;
     _mood = record?.mood;
     _sleepMinutes = record?.sleepMinutes;
     _sleepQuality = record?.sleepQuality;
+    _hydrationMl = (record?.hydrationMl != null && record!.hydrationMl! > 0)
+        ? record.hydrationMl
+        : null;
+    _weightKg = record?.weightKg;
+    _heightCm = record?.heightCm;
     _activities = List<ActivityItem>.from(record?.activities ?? const []);
     _foodLogs = List<FoodLogItem>.from(record?.foodLogs ?? const []);
     _completedHabitIds = Set<int>.from(record?.completedHabitIds ?? const {});
@@ -157,97 +147,12 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
       record?.readingLogs ?? const [],
     );
 
-    if (record?.hydrationMl != null && record!.hydrationMl! > 0) {
-      final display = UnitConverter.hydrationFromMl(
-        record.hydrationMl!,
-        prefs.hydrationUnit,
-      );
-      _hydrationController.text = prefs.hydrationUnit == HydrationUnit.ml
-          ? display.round().toString()
-          : display.toStringAsFixed(1);
-    } else {
-      _hydrationController.clear();
-    }
-
-    if (record?.weightKg != null) {
-      final display =
-          UnitConverter.weightFromKg(record!.weightKg!, prefs.weightUnit);
-      _weightController.text = display.toStringAsFixed(1);
-    } else {
-      _weightController.clear();
-    }
-
-    if (record?.heightCm != null) {
-      _heightCmController.text = record!.heightCm!.toStringAsFixed(
-        record.heightCm! % 1 == 0 ? 0 : 1,
-      );
-      final fi = UnitConverter.cmToFeetInches(record.heightCm!);
-      _heightFeetController.text = fi.feet.toString();
-      _heightInchesController.text = fi.inches % 1 == 0
-          ? fi.inches.toInt().toString()
-          : fi.inches.toStringAsFixed(1);
-    } else {
-      _heightCmController.clear();
-      _heightFeetController.clear();
-      _heightInchesController.clear();
-    }
-
     _notesController.text = record?.notes ?? '';
     _showMeasurements = record?.weightKg != null || record?.heightCm != null;
 
     setState(() {
       _loading = false;
     });
-  }
-
-  void _syncUnitPreferenceChanges(UserPreferences nextPrefs) {
-    if (!_prefsInitialized || _loading) return;
-    if (_loadedPrefs.weightUnit != nextPrefs.weightUnit) {
-      final raw = _weightController.text.trim().replaceAll(',', '.');
-      final val = double.tryParse(raw);
-      if (val != null) {
-        final kg = UnitConverter.weightToKg(val, _loadedPrefs.weightUnit);
-        _weightController.text =
-            UnitConverter.weightFromKg(kg, nextPrefs.weightUnit)
-                .toStringAsFixed(1);
-      }
-    }
-    if (_loadedPrefs.hydrationUnit != nextPrefs.hydrationUnit) {
-      final raw = _hydrationController.text.trim().replaceAll(',', '.');
-      final val = double.tryParse(raw);
-      if (val != null) {
-        final ml = UnitConverter.hydrationToMl(val, _loadedPrefs.hydrationUnit);
-        final next = UnitConverter.hydrationFromMl(ml, nextPrefs.hydrationUnit);
-        _hydrationController.text = nextPrefs.hydrationUnit == HydrationUnit.ml
-            ? next.round().toString()
-            : next.toStringAsFixed(1);
-      }
-    }
-    if (_loadedPrefs.heightUnit != nextPrefs.heightUnit) {
-      if (_loadedPrefs.heightUnit == HeightUnit.cm) {
-        final cm = double.tryParse(
-          _heightCmController.text.trim().replaceAll(',', '.'),
-        );
-        if (cm != null) {
-          final fi = UnitConverter.cmToFeetInches(cm);
-          _heightFeetController.text = fi.feet.toString();
-          _heightInchesController.text = fi.inches % 1 == 0
-              ? fi.inches.toInt().toString()
-              : fi.inches.toStringAsFixed(1);
-        }
-      } else {
-        final feet = int.tryParse(_heightFeetController.text.trim());
-        final inches = double.tryParse(
-              _heightInchesController.text.trim().replaceAll(',', '.'),
-            ) ??
-            0;
-        if (feet != null) {
-          final cm = UnitConverter.feetInchesToCm(feet, inches);
-          _heightCmController.text = cm.toStringAsFixed(1);
-        }
-      }
-    }
-    _loadedPrefs = nextPrefs;
   }
 
   Future<bool> _confirmDiscardUnsavedChanges() async {
@@ -297,21 +202,6 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
     if (!await _confirmDiscardUnsavedChanges()) return;
     if (!mounted) return;
     await _loadDate(target);
-  }
-
-  void _incrementHydration(int deltaMl, HydrationUnit unit) {
-    final raw = _hydrationController.text.trim().replaceAll(',', '.');
-    final currentDisplay = double.tryParse(raw) ?? 0;
-    final currentMl = UnitConverter.hydrationToMl(currentDisplay, unit);
-    final nextMl =
-        (currentMl + deltaMl).clamp(0, DaylogValidators.maxHydrationMl);
-    final nextDisplay = UnitConverter.hydrationFromMl(nextMl, unit);
-    setState(() {
-      _hasUnsavedChanges = true;
-      _hydrationController.text = unit == HydrationUnit.ml
-          ? nextDisplay.round().toString()
-          : nextDisplay.toStringAsFixed(1);
-    });
   }
 
   Future<void> _addOrEditActivity({ActivityItem? existing, int? index}) async {
@@ -463,58 +353,17 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
       return;
     }
 
-    final prefs = ref.read(userPreferencesProvider);
-
-    // Parse optional hydration
-    int? hydrationMl;
-    final hydrationRaw = _hydrationController.text.trim().replaceAll(',', '.');
-    if (hydrationRaw.isNotEmpty) {
-      final parsed = double.parse(hydrationRaw);
-      final converted =
-          UnitConverter.hydrationToMl(parsed, prefs.hydrationUnit);
-      hydrationMl = converted > 0 ? converted : null;
-    }
-
-    // Parse optional weight
-    double? weightKg;
-    final weightRaw = _weightController.text.trim().replaceAll(',', '.');
-    if (weightRaw.isNotEmpty) {
-      final parsed = double.parse(weightRaw);
-      weightKg = double.parse(
-        UnitConverter.weightToKg(parsed, prefs.weightUnit).toStringAsFixed(2),
-      );
-    }
-
-    // Parse optional height
-    double? heightCm;
-    if (prefs.heightUnit == HeightUnit.cm) {
-      final raw = _heightCmController.text.trim().replaceAll(',', '.');
-      if (raw.isNotEmpty) {
-        heightCm = double.parse(double.parse(raw).toStringAsFixed(1));
-      }
-    } else {
-      final feetRaw = _heightFeetController.text.trim();
-      final inchesRaw =
-          _heightInchesController.text.trim().replaceAll(',', '.');
-      if (feetRaw.isNotEmpty || inchesRaw.isNotEmpty) {
-        final feet = int.parse(feetRaw);
-        final inches = inchesRaw.isEmpty ? 0.0 : double.parse(inchesRaw);
-        heightCm = double.parse(
-          UnitConverter.feetInchesToCm(feet, inches).toStringAsFixed(1),
-        );
-      }
-    }
-
     final now = DateTime.now();
     final dateKey = DaylogDateUtils.toDateKey(_selectedDate);
     final record = DailyRecord(
       id: _existingRecord?.id,
       dateKey: dateKey,
-      weightKg: weightKg,
-      heightCm: heightCm,
+      weightKg: _weightKg,
+      heightCm: _heightCm,
       sleepMinutes: _sleepMinutes,
       sleepQuality: _sleepQuality,
-      hydrationMl: hydrationMl,
+      hydrationMl:
+          (_hydrationMl != null && _hydrationMl! > 0) ? _hydrationMl : null,
       mood: _mood,
       notes: _notesController.text.trim().isEmpty
           ? null
@@ -631,7 +480,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
   @override
   Widget build(BuildContext context) {
     final prefs = ref.watch(userPreferencesProvider);
-    _syncUnitPreferenceChanges(prefs);
+    final currentDateKey = DaylogDateUtils.toDateKey(_selectedDate);
 
     ref.listen<AsyncValue<List<DailyRecord>>>(allRecordsProvider, (_, next) {
       if (_loading || _saving || _hasUnsavedChanges) return;
@@ -650,14 +499,16 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
               (_existingRecord == null ||
                   latest.updatedAt != _loadedUpdatedAt));
       if (changed) {
-        _applyRecordToForm(latest, ref.read(userPreferencesProvider));
+        _applyRecordToForm(latest);
       }
     });
 
     final habitsAsync = ref.watch(activeHabitsProvider);
     final booksAsync = ref.watch(activeBooksProvider);
     final latestBookPages = ref.watch(latestBookPagesProvider);
-    final latestHeightAsync = ref.watch(latestHeightProvider);
+    final previousBody = ref.watch(
+      previousBodyMeasurementsProvider(currentDateKey),
+    );
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final brightness = theme.brightness;
@@ -668,7 +519,6 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
     final activityTone = SectionColors.activity(brightness);
     final readingTone = SectionColors.reading(brightness);
     final habitsTone = SectionColors.habits(brightness);
-    final bodyTone = SectionColors.body(brightness);
     final notesTone = SectionColors.notes(brightness);
     final isToday = DaylogDateUtils.isToday(_selectedDate);
     final totalFoodKcal =
@@ -677,22 +527,25 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
         _activities.fold(0, (sum, item) => sum + item.durationMinutes);
     final totalBurnKcal =
         _activities.fold(0, (sum, item) => sum + item.effectiveCaloriesBurned);
-    final hydrationText = _hydrationController.text.trim();
+    final hasHydration = _hydrationMl != null && _hydrationMl! > 0;
     final hasAnyDraftMetric = _mood != null ||
         _sleepMinutes != null ||
-        hydrationText.isNotEmpty ||
+        hasHydration ||
         _foodLogs.isNotEmpty ||
         _activities.isNotEmpty ||
         _readingLogs.isNotEmpty ||
-        _completedHabitIds.isNotEmpty;
+        _completedHabitIds.isNotEmpty ||
+        _weightKg != null ||
+        _heightCm != null;
     final draftSectionsCount = [
       _mood != null,
       _sleepMinutes != null || _sleepQuality != null,
-      hydrationText.isNotEmpty,
+      hasHydration,
       _foodLogs.isNotEmpty,
       _activities.isNotEmpty,
       _readingLogs.isNotEmpty,
       _completedHabitIds.isNotEmpty,
+      _weightKg != null || _heightCm != null,
       _notesController.text.trim().isNotEmpty,
     ].where((filled) => filled).length;
     final showCheckin = _focusTab == _JournalFocusTab.all ||
@@ -906,11 +759,13 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                               ),
                               const SizedBox(width: 8),
                             ],
-                            if (hydrationText.isNotEmpty) ...[
+                            if (hasHydration) ...[
                               MetricPill(
                                 icon: Icons.water_drop_rounded,
-                                label:
-                                    '$hydrationText ${prefs.hydrationUnit.symbol}',
+                                label: UnitConverter.formatHydration(
+                                  _hydrationMl!,
+                                  prefs.hydrationUnit,
+                                ),
                                 backgroundColor: waterTone.container,
                                 foregroundColor: waterTone.onContainer,
                               ),
@@ -1070,193 +925,14 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                             ),
                             const SizedBox(height: 14),
 
-                            // Hydration section
-                            ExpressiveSurface(
-                              padding: const EdgeInsets.all(18),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    children: [
-                                      ExpressiveIconBadge(
-                                        icon: Icons.water_drop_rounded,
-                                        backgroundColor: waterTone.container,
-                                        foregroundColor: waterTone.onContainer,
-                                      ),
-                                      const SizedBox(width: 12),
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Text(
-                                              l10n.t(
-                                                  'journal_section_hydration'),
-                                              style:
-                                                  theme.textTheme.titleMedium,
-                                            ),
-                                            Text(
-                                              hydrationText.isNotEmpty
-                                                  ? '$hydrationText ${prefs.hydrationUnit.symbol}'
-                                                  : l10n.t('common_optional'),
-                                              style: AppTypography.tabular(
-                                                theme.textTheme.bodySmall
-                                                    ?.copyWith(
-                                                  color: hydrationText
-                                                          .isNotEmpty
-                                                      ? waterTone.accent
-                                                      : scheme.onSurfaceVariant,
-                                                ),
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                      if (_hydrationController.text.isNotEmpty)
-                                        TextButton(
-                                          onPressed: () => setState(() {
-                                            _hasUnsavedChanges = true;
-                                            _hydrationController.clear();
-                                          }),
-                                          child: Text(l10n.t('common_clear')),
-                                        ),
-                                    ],
-                                  ),
-                                  const SizedBox(height: 14),
-                                  TextFormField(
-                                    controller: _hydrationController,
-                                    keyboardType:
-                                        const TextInputType.numberWithOptions(
-                                      decimal: true,
-                                    ),
-                                    decoration: InputDecoration(
-                                      labelText:
-                                          '${l10n.t('journal_custom_water')} (${l10n.t('common_optional').toLowerCase()})',
-                                      suffixText: prefs.hydrationUnit.symbol,
-                                      hintText: prefs.hydrationUnit ==
-                                              HydrationUnit.ml
-                                          ? 'e.g. 2000'
-                                          : 'e.g. 64',
-                                    ),
-                                    validator: (v) =>
-                                        DaylogValidators.validateHydrationInput(
-                                      v,
-                                      prefs.hydrationUnit,
-                                    ),
-                                    onChanged: (_) => setState(() {}),
-                                  ),
-                                  const SizedBox(height: 10),
-                                  Wrap(
-                                    spacing: 8,
-                                    runSpacing: 8,
-                                    children: prefs.hydrationUnit ==
-                                            HydrationUnit.ml
-                                        ? [
-                                            ActionChip(
-                                              backgroundColor:
-                                                  waterTone.container,
-                                              side: BorderSide.none,
-                                              avatar: Icon(
-                                                Icons.add_rounded,
-                                                size: 16,
-                                                color: waterTone.onContainer,
-                                              ),
-                                              labelStyle: theme
-                                                  .textTheme.labelLarge
-                                                  ?.copyWith(
-                                                color: waterTone.onContainer,
-                                              ),
-                                              label: const Text('250 ml'),
-                                              onPressed: () =>
-                                                  _incrementHydration(
-                                                      250, prefs.hydrationUnit),
-                                            ),
-                                            ActionChip(
-                                              backgroundColor:
-                                                  waterTone.container,
-                                              side: BorderSide.none,
-                                              avatar: Icon(
-                                                Icons.add_rounded,
-                                                size: 16,
-                                                color: waterTone.onContainer,
-                                              ),
-                                              labelStyle: theme
-                                                  .textTheme.labelLarge
-                                                  ?.copyWith(
-                                                color: waterTone.onContainer,
-                                              ),
-                                              label: const Text('500 ml'),
-                                              onPressed: () =>
-                                                  _incrementHydration(
-                                                      500, prefs.hydrationUnit),
-                                            ),
-                                            ActionChip(
-                                              backgroundColor:
-                                                  waterTone.container,
-                                              side: BorderSide.none,
-                                              avatar: Icon(
-                                                Icons.add_rounded,
-                                                size: 16,
-                                                color: waterTone.onContainer,
-                                              ),
-                                              labelStyle: theme
-                                                  .textTheme.labelLarge
-                                                  ?.copyWith(
-                                                color: waterTone.onContainer,
-                                              ),
-                                              label: const Text('750 ml'),
-                                              onPressed: () =>
-                                                  _incrementHydration(
-                                                      750, prefs.hydrationUnit),
-                                            ),
-                                          ]
-                                        : [
-                                            ActionChip(
-                                              backgroundColor:
-                                                  waterTone.container,
-                                              side: BorderSide.none,
-                                              avatar: Icon(
-                                                Icons.add_rounded,
-                                                size: 16,
-                                                color: waterTone.onContainer,
-                                              ),
-                                              labelStyle: theme
-                                                  .textTheme.labelLarge
-                                                  ?.copyWith(
-                                                color: waterTone.onContainer,
-                                              ),
-                                              label: const Text('8 fl oz'),
-                                              onPressed: () =>
-                                                  _incrementHydration(
-                                                UnitConverter.flOzToMl(8),
-                                                prefs.hydrationUnit,
-                                              ),
-                                            ),
-                                            ActionChip(
-                                              backgroundColor:
-                                                  waterTone.container,
-                                              side: BorderSide.none,
-                                              avatar: Icon(
-                                                Icons.add_rounded,
-                                                size: 16,
-                                                color: waterTone.onContainer,
-                                              ),
-                                              labelStyle: theme
-                                                  .textTheme.labelLarge
-                                                  ?.copyWith(
-                                                color: waterTone.onContainer,
-                                              ),
-                                              label: const Text('16 fl oz'),
-                                              onPressed: () =>
-                                                  _incrementHydration(
-                                                UnitConverter.flOzToMl(16),
-                                                prefs.hydrationUnit,
-                                              ),
-                                            ),
-                                          ],
-                                  ),
-                                ],
-                              ),
+                            // Hydration section (Sleep-style expressive slider)
+                            HydrationSectionEditor(
+                              hydrationMl: _hydrationMl,
+                              unit: prefs.hydrationUnit,
+                              onHydrationChanged: (val) => setState(() {
+                                _hasUnsavedChanges = true;
+                                _hydrationMl = val;
+                              }),
                             ),
                           ],
                           if (showFood || showActivity)
@@ -1569,188 +1245,26 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                             ),
                             const SizedBox(height: 14),
 
-                            // Body Measurements (Optional, neutral, collapsible)
-                            ExpressiveSurface(
-                              padding: const EdgeInsets.all(18),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  InkWell(
-                                    onTap: () => setState(
-                                      () => _showMeasurements =
-                                          !_showMeasurements,
-                                    ),
-                                    borderRadius: BorderRadius.circular(12),
-                                    child: Padding(
-                                      padding: const EdgeInsets.symmetric(
-                                          vertical: 2),
-                                      child: Row(
-                                        children: [
-                                          ExpressiveIconBadge(
-                                            icon: Icons.straighten_rounded,
-                                            backgroundColor: bodyTone.container,
-                                            foregroundColor:
-                                                bodyTone.onContainer,
-                                          ),
-                                          const SizedBox(width: 12),
-                                          Expanded(
-                                            child: Column(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                                Text(
-                                                  l10n.t(
-                                                      'journal_section_body'),
-                                                  style: theme
-                                                      .textTheme.titleMedium,
-                                                ),
-                                                Text(
-                                                  l10n.t(
-                                                      'journal_body_optional'),
-                                                  style:
-                                                      theme.textTheme.bodySmall,
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                          Icon(
-                                            _showMeasurements
-                                                ? Icons.expand_less_rounded
-                                                : Icons.expand_more_rounded,
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                  AnimatedCrossFade(
-                                    duration: const Duration(milliseconds: 220),
-                                    crossFadeState: _showMeasurements
-                                        ? CrossFadeState.showSecond
-                                        : CrossFadeState.showFirst,
-                                    firstChild: const SizedBox.shrink(),
-                                    secondChild: Padding(
-                                      padding: const EdgeInsets.only(top: 16),
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          TextFormField(
-                                            controller: _weightController,
-                                            keyboardType: const TextInputType
-                                                .numberWithOptions(
-                                              decimal: true,
-                                            ),
-                                            decoration: InputDecoration(
-                                              labelText:
-                                                  '${l10n.t('unit_weight')} (${prefs.weightUnit.symbol})',
-                                              suffixText:
-                                                  prefs.weightUnit.symbol,
-                                            ),
-                                            validator: (v) => DaylogValidators
-                                                .validateWeightInput(
-                                              v,
-                                              prefs.weightUnit,
-                                            ),
-                                          ),
-                                          const SizedBox(height: 14),
-                                          if (prefs.heightUnit == HeightUnit.cm)
-                                            TextFormField(
-                                              controller: _heightCmController,
-                                              keyboardType: const TextInputType
-                                                  .numberWithOptions(
-                                                decimal: true,
-                                              ),
-                                              decoration: InputDecoration(
-                                                labelText:
-                                                    '${l10n.t('unit_height')} (cm)',
-                                                suffixText: 'cm',
-                                                helperText: _latestHeightHelper(
-                                                  latestHeightAsync.valueOrNull,
-                                                  prefs.heightUnit,
-                                                ),
-                                              ),
-                                              validator: DaylogValidators
-                                                  .validateHeightCmInput,
-                                            )
-                                          else ...[
-                                            Row(
-                                              children: [
-                                                Expanded(
-                                                  child: TextFormField(
-                                                    controller:
-                                                        _heightFeetController,
-                                                    keyboardType:
-                                                        TextInputType.number,
-                                                    inputFormatters: [
-                                                      FilteringTextInputFormatter
-                                                          .digitsOnly,
-                                                    ],
-                                                    decoration:
-                                                        const InputDecoration(
-                                                      labelText: 'Height (ft)',
-                                                      suffixText: 'ft',
-                                                    ),
-                                                    validator: (v) =>
-                                                        DaylogValidators
-                                                            .validateHeightFeetInchesInput(
-                                                      v,
-                                                      _heightInchesController
-                                                          .text,
-                                                    ),
-                                                  ),
-                                                ),
-                                                const SizedBox(width: 10),
-                                                Expanded(
-                                                  child: TextFormField(
-                                                    controller:
-                                                        _heightInchesController,
-                                                    keyboardType:
-                                                        const TextInputType
-                                                            .numberWithOptions(
-                                                            decimal: true),
-                                                    decoration:
-                                                        const InputDecoration(
-                                                      labelText: 'Inches',
-                                                      suffixText: 'in',
-                                                    ),
-                                                    validator: (v) =>
-                                                        DaylogValidators
-                                                            .validateHeightFeetInchesInput(
-                                                      _heightFeetController
-                                                          .text,
-                                                      v,
-                                                    ),
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                            if (_latestHeightHelper(
-                                                  latestHeightAsync.valueOrNull,
-                                                  prefs.heightUnit,
-                                                ) !=
-                                                null)
-                                              Padding(
-                                                padding: const EdgeInsets.only(
-                                                  top: 6,
-                                                  left: 12,
-                                                ),
-                                                child: Text(
-                                                  _latestHeightHelper(
-                                                    latestHeightAsync
-                                                        .valueOrNull,
-                                                    prefs.heightUnit,
-                                                  )!,
-                                                  style:
-                                                      theme.textTheme.bodySmall,
-                                                ),
-                                              ),
-                                          ],
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                ],
+                            // Body Measurements (Optional, neutral, Sleep-style sliders)
+                            BodyMeasurementsSectionEditor(
+                              expanded: _showMeasurements,
+                              onToggleExpanded: () => setState(
+                                () => _showMeasurements = !_showMeasurements,
                               ),
+                              weightKg: _weightKg,
+                              heightCm: _heightCm,
+                              previousWeight: previousBody.previousWeight,
+                              previousHeight: previousBody.previousHeight,
+                              weightUnit: prefs.weightUnit,
+                              heightUnit: prefs.heightUnit,
+                              onWeightChanged: (val) => setState(() {
+                                _hasUnsavedChanges = true;
+                                _weightKg = val;
+                              }),
+                              onHeightChanged: (val) => setState(() {
+                                _hasUnsavedChanges = true;
+                                _heightCm = val;
+                              }),
                             ),
                             const SizedBox(height: 14),
 
@@ -1841,22 +1355,6 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
               ),
       ),
     );
-  }
-
-  String? _latestHeightHelper(
-    ({double heightCm, String dateKey})? latest,
-    HeightUnit unit,
-  ) {
-    if (latest == null) return null;
-    final formatted = UnitConverter.formatHeight(latest.heightCm, unit);
-    final date = DaylogDateUtils.formatShortDate(
-      DaylogDateUtils.parseDateKey(latest.dateKey),
-      locale: context.l10n.languageCode,
-    );
-    return context.l10n.tf('journal_last_recorded', {
-      'value': formatted,
-      'date': date,
-    });
   }
 }
 

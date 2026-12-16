@@ -609,6 +609,15 @@ const Map<String, String> translationsSk = {
   'reading_home_card_title': 'Práve čítam',
   'reading_log_today_cta': 'Zapísať stranu',
 
+  // Expressive Sliders for Hydration & Body Measurements (v2.4.0)
+  'journal_water_not_logged': 'Voda ešte nie je zapísaná',
+  'journal_log_water': 'Zapísať vodu',
+  'journal_tap_exact_value': 'Ťuknite na číslo pre presný zápis',
+  'journal_body_last_summary': 'Naposledy: {summary}',
+  'journal_body_previous_value': 'Z {date} ({value}) · potiahnite pre zápis',
+  'journal_slider_hint_optional': 'Potiahnite alebo ťuknite pre zápis',
+  'journal_use_value': 'Zapísať {value}',
+
   // Plural helpers
   'entry_one': '{n} záznam',
   'entry_many': '{n} záznamov',

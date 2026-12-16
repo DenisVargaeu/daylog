@@ -11,7 +11,7 @@
 <br /><br />
 
 <p>
-  <a href="https://github.com/DenisVargaeu/daylog/releases/download/v2.3.0/daylog-v2.3.0-android.apk"><img src="https://img.shields.io/badge/Download_APK-v2.3.0-2B6A58?style=for-the-badge&logo=android&logoColor=white" alt="Download Daylog v2.3.0 APK" /></a>
+  <a href="https://github.com/DenisVargaeu/daylog/releases/download/v2.4.2/daylog-v2.4.2-android.apk"><img src="https://img.shields.io/badge/Download_APK-v2.4.2-2B6A58?style=for-the-badge&logo=android&logoColor=white" alt="Download Daylog v2.4.2 APK" /></a>
   <a href="https://denisvargaeu.github.io/daylog/"><img src="https://img.shields.io/badge/Website-Docs_%26_Gallery-357F6A?style=for-the-badge&logo=githubpages&logoColor=white" alt="Daylog Website" /></a>
   <a href="https://github.com/DenisVargaeu/daylog/releases"><img src="https://img.shields.io/badge/Releases-GitHub_%2B_Obtainium-215546?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Releases" /></a>
   <a href="PRIVACY_POLICY.txt"><img src="https://img.shields.io/badge/Internet_Permission-Zero-0D4E73?style=for-the-badge&logo=shield&logoColor=white" alt="Zero Internet Permission" /></a>
@@ -68,9 +68,9 @@ Most health apps turn everyday life into a noisy leaderboard — demanding accou
 
 | Detail | Value |
 | --- | --- |
-| **Latest Release** | [**`v2.3.0`** (`versionCode 17`)](https://github.com/DenisVargaeu/daylog/releases/tag/v2.3.0) |
-| **Direct Signed APK** | [`daylog-v2.3.0-android.apk`](https://github.com/DenisVargaeu/daylog/releases/download/v2.3.0/daylog-v2.3.0-android.apk) *(Android 7.0+ · API 24–35)* |
-| **APK SHA-256** | `d6e8565a1d34c0e37f70c1dbee37279ae9df04a1cab94f77e92e2de43bcafc8d` |
+| **Latest Release** | [**`v2.4.2`** (`versionCode 20`)](https://github.com/DenisVargaeu/daylog/releases/tag/v2.4.2) |
+| **Direct Signed APK** | [`daylog-v2.4.2-android.apk`](https://github.com/DenisVargaeu/daylog/releases/download/v2.4.2/daylog-v2.4.2-android.apk) *(Android 7.0+ · API 24–35)* |
+| **APK SHA-256** | `283b3af8b66446c52540c1bb8c2464c645a619ef7647fb565de261bbfe06ed4e` |
 | **Signing Cert SHA-256** | `0a6257a0a0381b150e848353bdc3fd534c636304036d190bad98fe3737d9f1db` |
 | **Website & Full Docs** | [denisvargaeu.github.io/daylog](https://denisvargaeu.github.io/daylog/) |
 | **Distribution** | Signed **GitHub Releases**, **Obtainium**, and open-source self-builds *(not on F-Droid or Google Play)* |
@@ -352,10 +352,11 @@ flutter build apk --release
 
 *(When modifying Drift tables, run `dart run build_runner build --force-jit --build-filter="lib/core/database/**" --delete-conflicting-outputs`. For local release signing, create a gitignored `android/key.properties` with `storePassword`, `keyPassword`, `keyAlias`, and `storeFile`.)*
 
-### Test Suite Coverage (`54` passing tests under `test/`)
+### Test Suite Coverage (`57` passing tests under `test/`)
 - `test/unit_converter_and_validators_test.dart` — Unit conversions, input range validation & calendar grids
 - `test/database_and_backup_test.dart` & `test/backup_and_bugfixes_test.dart` — SQLite CRUD, JSON v1/v2/v3 round-trips, atomic backup validation, `setMood`
 - `test/book_reading_tracker_test.dart` — Book CRUD, daily page logging, reading progress deltas, missing-day gaps & JSON v3 round-trip
+- `test/journal_sliders_test.dart` — Wavy sliders for hydration/weight/height, previous-day measurement defaults & exact-value dialog lifecycle
 - `test/analytics_calculator_test.dart` — Missing-data guarantees across weekly & yearly buckets
 - `test/activity_suggestion_engine_test.dart` — Activity Ideas & weight-adjusted MET scaling
 - `test/app_lock_test.dart` — Salted SHA-256 PIN hashing, constant-time verification & lifecycle auto-lock
@@ -370,7 +371,7 @@ flutter build apk --release
 
 ## Community & License
 
-- **[CHANGELOG.md](CHANGELOG.md)** — Full version history from `v1.0.0` to `v2.3.0`
+- **[CHANGELOG.md](CHANGELOG.md)** — Full version history from `v1.0.0` to `v2.4.2`
 - **[PRIVACY_POLICY.txt](PRIVACY_POLICY.txt)** — Plain-English zero-collection privacy policy
 - **[CONTRIBUTING.md](CONTRIBUTING.md)** — Architecture guidelines and PR workflow
 - **[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)** — Contributor Covenant v2.1
