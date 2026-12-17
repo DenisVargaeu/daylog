@@ -594,10 +594,10 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                 child: ListView(
                   padding: const EdgeInsets.fromLTRB(16, 4, 16, 116),
                   children: [
-                    // Date selector bar with expressive progress
+                    // Date selector bar with flat expressive progress
                     ExpressiveSurface(
-                      padding: const EdgeInsets.fromLTRB(8, 8, 8, 12),
-                      color: scheme.surfaceContainerHigh,
+                      padding: const EdgeInsets.fromLTRB(6, 6, 6, 10),
+                      color: scheme.surfaceContainerLow,
                       child: Column(
                         children: [
                           Row(
@@ -1328,12 +1328,12 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
             : SafeArea(
                 top: false,
                 child: Container(
-                  padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
+                  padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
                   decoration: BoxDecoration(
                     color: scheme.surface,
                     border: Border(
                       top: BorderSide(
-                        color: scheme.outlineVariant.withValues(alpha: 0.4),
+                        color: scheme.outlineVariant.withValues(alpha: 0.25),
                       ),
                     ),
                   ),
@@ -1378,17 +1378,16 @@ class _MoodButton extends StatelessWidget {
     return ExpressiveTapScale(
       onTap: onTap,
       child: AnimatedContainer(
-        duration: const Duration(milliseconds: 220),
-        curve: Curves.easeOutBack,
+        duration: const Duration(milliseconds: 200),
+        curve: Curves.easeOutCubic,
         decoration: BoxDecoration(
           color: selected
               ? accent.withValues(alpha: 0.2)
-              : scheme.surfaceContainerHigh,
-          borderRadius: BorderRadius.circular(18),
-          border: selected ? Border.all(color: accent, width: 1.8) : null,
+              : scheme.surfaceContainer,
+          borderRadius: BorderRadius.circular(14),
         ),
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 4),
+          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -1440,13 +1439,13 @@ class _ActivityTile extends StatelessWidget {
     ];
 
     return Material(
-      color: scheme.surfaceContainerHigh,
-      borderRadius: BorderRadius.circular(16),
+      color: scheme.surfaceContainer,
+      borderRadius: BorderRadius.circular(12),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onEdit,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
           child: Row(
             children: [
               Container(
@@ -1516,13 +1515,13 @@ class _FoodLogTile extends StatelessWidget {
     ];
 
     return Material(
-      color: scheme.surfaceContainerHigh,
-      borderRadius: BorderRadius.circular(16),
+      color: scheme.surfaceContainer,
+      borderRadius: BorderRadius.circular(12),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onEdit,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
           child: Row(
             children: [
               Container(

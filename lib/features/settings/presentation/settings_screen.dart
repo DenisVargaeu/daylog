@@ -1105,12 +1105,8 @@ class _SettingsJumpChip extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     return Material(
-      color: scheme.surfaceContainerHigh.withValues(alpha: 0.75),
-      shape: StadiumBorder(
-        side: BorderSide(
-          color: scheme.outlineVariant.withValues(alpha: 0.35),
-        ),
-      ),
+      color: scheme.surfaceContainerLow,
+      shape: const StadiumBorder(),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,

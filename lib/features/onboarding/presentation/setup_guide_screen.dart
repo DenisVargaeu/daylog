@@ -193,18 +193,14 @@ class _SetupGuideScreenState extends ConsumerState<SetupGuideScreen> {
                   ),
                 ),
 
-                // Floating Material 3 Expressive bottom action dock
+                // Flat Material 3 Expressive bottom action bar
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 14),
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
                   child: Material(
-                    color: scheme.surfaceContainerHigh,
-                    elevation: 2,
-                    shadowColor: scheme.shadow.withValues(alpha: 0.14),
+                    color: scheme.surfaceContainerLow,
+                    elevation: 0,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(28),
-                      side: BorderSide(
-                        color: scheme.outlineVariant.withValues(alpha: 0.32),
-                      ),
+                      borderRadius: BorderRadius.circular(22),
                     ),
                     child: Padding(
                       padding: const EdgeInsets.all(10),

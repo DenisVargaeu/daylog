@@ -47,7 +47,7 @@ class SleepSectionEditor extends StatelessWidget {
             : l10n.t('common_optional'));
 
     return ExpressiveSurface(
-      padding: const EdgeInsets.all(18),
+      padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -229,10 +229,8 @@ class _QualityOption extends StatelessWidget {
       duration: const Duration(milliseconds: 180),
       curve: Curves.easeOutCubic,
       decoration: BoxDecoration(
-        color: selected ? sleepTone.container : scheme.surfaceContainerHigh,
+        color: selected ? sleepTone.container : scheme.surfaceContainer,
         borderRadius: BorderRadius.circular(AppShapes.chipRadius),
-        border:
-            selected ? Border.all(color: sleepTone.accent, width: 1.5) : null,
       ),
       child: InkWell(
         onTap: onTap,

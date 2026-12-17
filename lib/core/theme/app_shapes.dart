@@ -1,13 +1,13 @@
 import 'package:flutter/painting.dart';
 
-/// Material 3 Expressive shape and spacing tokens inspired by Android 16.
+/// Material 3 Expressive flat shape and spacing tokens inspired by Android 16.
 abstract final class AppShapes {
-  static const double heroRadius = 28.0;
-  static const double containerRadius = 22.0;
-  static const double itemInnerRadius = 6.0;
-  static const double inputRadius = 16.0;
-  static const double chipRadius = 14.0;
-  static const double fabRadius = 20.0;
+  static const double heroRadius = 22.0;
+  static const double containerRadius = 16.0;
+  static const double itemInnerRadius = 4.0;
+  static const double inputRadius = 14.0;
+  static const double chipRadius = 12.0;
+  static const double fabRadius = 18.0;
 
   static const BorderRadius heroBorderRadius =
       BorderRadius.all(Radius.circular(heroRadius));

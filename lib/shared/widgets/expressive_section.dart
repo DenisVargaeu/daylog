@@ -2,14 +2,15 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_shapes.dart';
 
-/// Section header styled with clean Material 3 Expressive hierarchy.
+/// Clean flat Material 3 Expressive section header with crisp typographic
+/// hierarchy and generous breathing room.
 class SectionHeader extends StatelessWidget {
   const SectionHeader({
     super.key,
     required this.title,
     this.subtitle,
     this.trailing,
-    this.padding = const EdgeInsets.fromLTRB(4, 22, 4, 10),
+    this.padding = const EdgeInsets.fromLTRB(4, 20, 4, 8),
   });
 
   final String title;
@@ -32,10 +33,10 @@ class SectionHeader extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: theme.textTheme.titleSmall?.copyWith(
+                  style: theme.textTheme.labelLarge?.copyWith(
                     color: scheme.primary,
                     fontWeight: FontWeight.w700,
-                    letterSpacing: 0.2,
+                    letterSpacing: 0.25,
                   ),
                 ),
                 if (subtitle != null) ...[
@@ -57,16 +58,16 @@ class SectionHeader extends StatelessWidget {
   }
 }
 
-/// Consistent tinted icon badge used across section headers and list rows.
+/// Sleek flat tinted icon badge used across section headers and list rows.
 class ExpressiveIconBadge extends StatelessWidget {
   const ExpressiveIconBadge({
     super.key,
     required this.icon,
     this.backgroundColor,
     this.foregroundColor,
-    this.size = 38,
-    this.iconSize = 20,
-    this.radius = 12,
+    this.size = 34,
+    this.iconSize = 18,
+    this.radius = 10,
   });
 
   final IconData icon;
@@ -84,7 +85,7 @@ class ExpressiveIconBadge extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         color:
-            backgroundColor ?? scheme.primaryContainer.withValues(alpha: 0.7),
+            backgroundColor ?? scheme.primaryContainer.withValues(alpha: 0.65),
         borderRadius: BorderRadius.circular(radius),
       ),
       child: Icon(
@@ -96,8 +97,8 @@ class ExpressiveIconBadge extends StatelessWidget {
   }
 }
 
-/// Android 16 expressive grouped surface list: outer rows have rounded 22dp
-/// outer corners, while adjacent inner rows use tight 6dp corners with a 3dp gap.
+/// Flat unified Material 3 Expressive grouped container: one calm borderless
+/// tonal surface with crisp inset hairline dividers between rows.
 class ExpressiveGroup extends StatelessWidget {
   const ExpressiveGroup({
     super.key,
@@ -113,39 +114,44 @@ class ExpressiveGroup extends StatelessWidget {
     if (children.isEmpty) return const SizedBox.shrink();
     final scheme = Theme.of(context).colorScheme;
     final fill = surfaceColor ?? scheme.surfaceContainerLow;
-    final borderColor = scheme.outlineVariant.withValues(alpha: 0.28);
+    final dividerColor = scheme.outlineVariant.withValues(alpha: 0.28);
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        for (var i = 0; i < children.length; i++) ...[
-          Material(
-            color: fill,
-            shape: RoundedRectangleBorder(
-              borderRadius: AppShapes.groupedItemRadius(i, children.length),
-              side: BorderSide(color: borderColor, width: 1),
-            ),
-            clipBehavior: Clip.antiAlias,
-            child: children[i],
-          ),
-          if (i < children.length - 1) const SizedBox(height: 4),
+    return Material(
+      color: fill,
+      elevation: 0,
+      borderRadius: AppShapes.containerBorderRadius,
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (var i = 0; i < children.length; i++) ...[
+            children[i],
+            if (i < children.length - 1)
+              Divider(
+                height: 1,
+                thickness: 1,
+                indent: 16,
+                endIndent: 16,
+                color: dividerColor,
+              ),
+          ],
         ],
-      ],
+      ),
     );
   }
 }
 
-/// Single clean surface container with expressive rounded corners and subtle
-/// hairline definition for effortless visual separation in light & dark themes.
+/// Flat borderless tonal container with zero elevation for calm, uncluttered
+/// Material 3 Expressive layouts across Light, Dark, and AMOLED themes.
 class ExpressiveSurface extends StatelessWidget {
   const ExpressiveSurface({
     super.key,
     required this.child,
     this.color,
-    this.padding = const EdgeInsets.all(18),
+    this.padding = const EdgeInsets.all(16),
     this.radius = AppShapes.containerRadius,
     this.onTap,
-    this.showBorder = true,
+    this.showBorder = false,
   });
 
   final Widget child;
@@ -162,11 +168,12 @@ class ExpressiveSurface extends StatelessWidget {
 
     return Material(
       color: color ?? scheme.surfaceContainerLow,
+      elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: borderRadius,
         side: showBorder
             ? BorderSide(
-                color: scheme.outlineVariant.withValues(alpha: 0.28),
+                color: scheme.outlineVariant.withValues(alpha: 0.26),
                 width: 1,
               )
             : BorderSide.none,

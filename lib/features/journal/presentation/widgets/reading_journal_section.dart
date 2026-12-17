@@ -489,13 +489,10 @@ class ReadingJournalSection extends StatelessWidget {
           if (books.isEmpty)
             Container(
               width: double.infinity,
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
                 color: readingTone.container.withValues(alpha: 0.42),
-                borderRadius: BorderRadius.circular(18),
-                border: Border.all(
-                  color: readingTone.accent.withValues(alpha: 0.25),
-                ),
+                borderRadius: BorderRadius.circular(14),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -614,19 +611,14 @@ class _BookProgressCard extends StatelessWidget {
     final loggedToday = todayLog != null;
 
     return AnimatedContainer(
-      duration: const Duration(milliseconds: 220),
+      duration: const Duration(milliseconds: 200),
       curve: Curves.easeOutCubic,
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: loggedToday
-            ? tone.container.withValues(alpha: 0.45)
-            : scheme.surfaceContainerHigh,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(
-          color: loggedToday
-              ? tone.accent.withValues(alpha: 0.5)
-              : scheme.outlineVariant.withValues(alpha: 0.3),
-        ),
+            ? tone.container.withValues(alpha: 0.42)
+            : scheme.surfaceContainer,
+        borderRadius: BorderRadius.circular(14),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

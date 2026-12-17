@@ -169,39 +169,34 @@ class _ExpressiveFloatingNavBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
 
-    return SafeArea(
-      top: false,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(10, 4, 10, 10),
-        child: Material(
-          color: scheme.surfaceContainerHigh,
-          elevation: 3,
-          shadowColor: scheme.shadow.withValues(alpha: 0.16),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(28),
-            side: BorderSide(
-              color: scheme.outlineVariant.withValues(alpha: 0.35),
-              width: 1,
-            ),
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: scheme.surfaceContainerLow,
+        border: Border(
+          top: BorderSide(
+            color: scheme.outlineVariant.withValues(alpha: 0.25),
+            width: 1,
           ),
-          clipBehavior: Clip.antiAlias,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
-            child: Row(
-              children: [
-                for (var i = 0; i < destinations.length; i++)
-                  Expanded(
-                    child: _NavDockItem(
-                      label: context.l10n.t(destinations[i].labelKey),
-                      icon: destinations[i].icon,
-                      selectedIcon: destinations[i].selectedIcon,
-                      selected: i == selectedIndex,
-                      compact: destinations.length > 5,
-                      onTap: () => onSelect(i),
-                    ),
+        ),
+      ),
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+          child: Row(
+            children: [
+              for (var i = 0; i < destinations.length; i++)
+                Expanded(
+                  child: _NavDockItem(
+                    label: context.l10n.t(destinations[i].labelKey),
+                    icon: destinations[i].icon,
+                    selectedIcon: destinations[i].selectedIcon,
+                    selected: i == selectedIndex,
+                    compact: destinations.length > 5,
+                    onTap: () => onSelect(i),
                   ),
-              ],
-            ),
+                ),
+            ],
           ),
         ),
       ),

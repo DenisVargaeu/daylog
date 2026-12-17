@@ -4,6 +4,14 @@ All notable changes to **Daylog** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.5.0] - 2026-12-17
+
+### Changed
+- **App-Wide Flat Material 3 Expressive Layout Overhaul:**
+  - Removed card borders, drop shadows, and nested inner boxes across the entire app (`ExpressiveSurface` now borderless & flat with `elevation: 0`, `ExpressiveGroup` redesigned into a single unified flat tonal surface with crisp inset hairline dividers, borderless tonal chips & zero-elevation buttons/dialogs/sheets)
+  - Replaced the raised floating bottom dock in `AppShell` with a sleek, edge-to-edge flat Material 3 bottom navigation bar with a subtle top hairline and pill active indicator — giving more breathing room to content across Light, Dark, and AMOLED Pure Black themes
+  - Streamlined **Home** (`DashboardScreen`), **Daily Journal** (`JournalScreen`), **Activity Ideas**, **History**, **Analytics**, **Settings**, and **First-Time Setup** with tighter vertical rhythm, cleaner editorial headers, borderless 2×2 bento tiles, and zero visual clutter
+
 ## [2.4.2] - 2026-12-16
 
 ### Improved

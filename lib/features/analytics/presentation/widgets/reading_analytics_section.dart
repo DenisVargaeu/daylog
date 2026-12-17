@@ -96,7 +96,7 @@ class _ReadingAnalyticsSectionState extends State<ReadingAnalyticsSection> {
 
         // 2. Book Progress Bars Card
         ExpressiveSurface(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -145,7 +145,7 @@ class _ReadingAnalyticsSectionState extends State<ReadingAnalyticsSection> {
 
         // 3. Reading Chart Card (Pages read per day OR per-book page progression)
         ExpressiveSurface(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -272,10 +272,10 @@ class _ReadingSummaryTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Container(
-      padding: const EdgeInsets.all(15),
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: surfaceColor,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

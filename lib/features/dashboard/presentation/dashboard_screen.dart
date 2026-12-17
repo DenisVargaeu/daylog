@@ -320,24 +320,17 @@ class _ExpressiveHomeHeader extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: scheme.secondaryContainer.withValues(alpha: 0.7),
-                    borderRadius: BorderRadius.circular(999),
+                Text(
+                  DaylogDateUtils.formatHeaderDate(
+                    now,
+                    locale: context.l10n.languageCode,
                   ),
-                  child: Text(
-                    DaylogDateUtils.formatHeaderDate(
-                      now,
-                      locale: context.l10n.languageCode,
-                    ),
-                    style: theme.textTheme.labelMedium?.copyWith(
-                      color: scheme.onSecondaryContainer,
-                    ),
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                    letterSpacing: 0.2,
                   ),
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 2),
                 Text(
                   context.l10n.greetingForHour(now.hour),
                   style: theme.textTheme.headlineMedium?.copyWith(
@@ -348,15 +341,19 @@ class _ExpressiveHomeHeader extends StatelessWidget {
               ],
             ),
           ),
-          IconButton.filledTonal(
+          IconButton(
             tooltip: context.l10n.t('theme_quick_title'),
             onPressed: onTapTheme,
-            icon: const Icon(Icons.palette_outlined, size: 20),
+            icon: Icon(
+              Icons.palette_outlined,
+              size: 22,
+              color: scheme.onSurfaceVariant,
+            ),
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: 4),
           ExpressiveTapScale(
             onTap: onTapLogo,
-            child: const DaylogLogo(size: 46, useThemeColors: true),
+            child: const DaylogLogo(size: 38, useThemeColors: true),
           ),
         ],
       ),
@@ -379,34 +376,27 @@ class _QuickMoodCheckInCard extends StatelessWidget {
     final moodTone = SectionColors.mood(theme.brightness);
 
     return ExpressiveSurface(
-      radius: 22,
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
+      radius: AppShapes.containerRadius,
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              ExpressiveIconBadge(
-                icon: Icons.mood_rounded,
-                backgroundColor: moodTone.container,
-                foregroundColor: moodTone.onContainer,
-                size: 30,
-                iconSize: 17,
-                radius: 10,
-              ),
-              const SizedBox(width: 10),
+              Icon(Icons.mood_rounded, size: 17, color: moodTone.accent),
+              const SizedBox(width: 8),
               Expanded(
                 child: Text(
                   l10n.t('home_quick_mood_prompt'),
                   style: theme.textTheme.labelLarge?.copyWith(
                     color: scheme.onSurface,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 10),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -414,17 +404,17 @@ class _QuickMoodCheckInCard extends StatelessWidget {
                 Tooltip(
                   message: l10n.moodLabel(mood),
                   child: Material(
-                    color: mood.accentColor(scheme).withValues(alpha: 0.14),
+                    color: mood.accentColor(scheme).withValues(alpha: 0.13),
                     shape: const CircleBorder(),
                     clipBehavior: Clip.antiAlias,
                     child: InkWell(
                       onTap: () => onSelectMood(mood),
                       child: SizedBox(
-                        width: 48,
-                        height: 48,
+                        width: 44,
+                        height: 44,
                         child: Icon(
                           mood.icon,
-                          size: 26,
+                          size: 24,
                           color: mood.accentColor(scheme),
                         ),
                       ),
@@ -459,77 +449,54 @@ class _TodayHeroCard extends StatelessWidget {
     final progress = (filledCount / 6).clamp(0.0, 1.0);
 
     return ExpressiveSurface(
-      radius: AppShapes.heroRadius + 2,
-      color: hasEntry ? scheme.primaryContainer : scheme.surfaceContainerHigh,
+      radius: AppShapes.heroRadius,
+      color: hasEntry ? scheme.primaryContainer : scheme.surfaceContainerLow,
       showBorder: false,
-      padding: const EdgeInsets.all(22),
+      padding: const EdgeInsets.all(18),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                decoration: BoxDecoration(
+              Icon(
+                hasEntry
+                    ? Icons.check_circle_rounded
+                    : Icons.edit_calendar_rounded,
+                size: 16,
+                color: hasEntry ? scheme.onPrimaryContainer : scheme.primary,
+              ),
+              const SizedBox(width: 6),
+              Text(
+                hasEntry
+                    ? context.l10n.t('home_logged_today')
+                    : context.l10n.t('home_no_entry_today'),
+                style: theme.textTheme.labelMedium?.copyWith(
                   color: hasEntry
-                      ? scheme.onPrimaryContainer.withValues(alpha: 0.12)
-                      : scheme.surfaceContainerHighest,
-                  borderRadius: BorderRadius.circular(999),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      hasEntry
-                          ? Icons.check_circle_rounded
-                          : Icons.edit_calendar_rounded,
-                      size: 16,
-                      color:
-                          hasEntry ? scheme.onPrimaryContainer : scheme.primary,
-                    ),
-                    const SizedBox(width: 6),
-                    Text(
-                      hasEntry
-                          ? context.l10n.t('home_logged_today')
-                          : context.l10n.t('home_no_entry_today'),
-                      style: theme.textTheme.labelMedium?.copyWith(
-                        color: hasEntry
-                            ? scheme.onPrimaryContainer
-                            : scheme.onSurface,
-                      ),
-                    ),
-                  ],
+                      ? scheme.onPrimaryContainer
+                      : scheme.onSurfaceVariant,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
               const Spacer(),
               if (todayRecord?.mood != null)
-                Container(
-                  width: 40,
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color: scheme.surface.withValues(alpha: 0.72),
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                  child: Icon(
-                    todayRecord!.mood!.icon,
-                    size: 24,
-                    color: todayRecord!.mood!.accentColor(scheme),
-                  ),
+                Icon(
+                  todayRecord!.mood!.icon,
+                  size: 22,
+                  color: todayRecord!.mood!.accentColor(scheme),
                 ),
             ],
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: 10),
           Text(
             hasEntry
                 ? context.l10n.t('home_hero_underway')
                 : context.l10n.t('home_hero_check_in'),
-            style: theme.textTheme.headlineSmall?.copyWith(
+            style: theme.textTheme.titleLarge?.copyWith(
               fontWeight: FontWeight.w700,
               color: hasEntry ? scheme.onPrimaryContainer : scheme.onSurface,
             ),
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: 4),
           Text(
             hasEntry
                 ? '${context.l10n.tf('home_hero_sections_logged', {
@@ -542,20 +509,20 @@ class _TodayHeroCard extends StatelessWidget {
                 : context.l10n.t('home_hero_empty_body'),
             style: theme.textTheme.bodyMedium?.copyWith(
               color: hasEntry
-                  ? scheme.onPrimaryContainer.withValues(alpha: 0.86)
+                  ? scheme.onPrimaryContainer.withValues(alpha: 0.84)
                   : scheme.onSurfaceVariant,
             ),
           ),
           if (hasEntry) ...[
-            const SizedBox(height: 14),
+            const SizedBox(height: 12),
             ExpressiveWavyProgress(
               value: progress,
-              height: 10,
+              height: 8,
               activeColor: scheme.onPrimaryContainer,
               trackColor: scheme.onPrimaryContainer.withValues(alpha: 0.18),
             ),
           ],
-          const SizedBox(height: 18),
+          const SizedBox(height: 14),
           SizedBox(
             width: double.infinity,
             child: FilledButton.icon(
@@ -564,10 +531,14 @@ class _TodayHeroCard extends StatelessWidget {
                   ? FilledButton.styleFrom(
                       backgroundColor: scheme.onPrimaryContainer,
                       foregroundColor: scheme.primaryContainer,
+                      minimumSize: const Size(64, 44),
                     )
-                  : null,
+                  : FilledButton.styleFrom(
+                      minimumSize: const Size(64, 44),
+                    ),
               icon: Icon(
                 hasEntry ? Icons.edit_rounded : Icons.add_rounded,
+                size: 18,
               ),
               label: Text(
                 hasEntry
@@ -659,10 +630,10 @@ class _QuickActionChipTile extends StatelessWidget {
       onTap: onTap,
       child: Material(
         color: tint,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(14),
         clipBehavior: Clip.antiAlias,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 13),
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 11),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -830,22 +801,15 @@ class _BentoTile extends StatelessWidget {
 
     return ExpressiveSurface(
       padding: const EdgeInsets.all(14),
-      radius: 20,
+      radius: AppShapes.containerRadius,
       onTap: onTap,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              ExpressiveIconBadge(
-                icon: icon,
-                size: 32,
-                iconSize: 17,
-                radius: 10,
-                backgroundColor: badgeBg,
-                foregroundColor: badgeFg,
-              ),
-              const SizedBox(width: 8),
+              Icon(icon, size: 17, color: badgeFg),
+              const SizedBox(width: 6),
               Expanded(
                 child: Text(
                   label,
@@ -858,11 +822,14 @@ class _BentoTile extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 8),
           Text(
             value,
             style: AppTypography.tabular(
-              theme.textTheme.titleMedium?.copyWith(color: scheme.onSurface),
+              theme.textTheme.titleMedium?.copyWith(
+                color: scheme.onSurface,
+                fontWeight: FontWeight.w700,
+              ),
             ),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
@@ -904,41 +871,35 @@ class _WeeklyRhythmCard extends StatelessWidget {
     ];
 
     return ExpressiveSurface(
-      padding: const EdgeInsets.all(18),
+      padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              const ExpressiveIconBadge(
-                icon: Icons.date_range_rounded,
-                size: 34,
-                iconSize: 18,
-                radius: 10,
-              ),
-              const SizedBox(width: 10),
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      l10n.t('home_7day_rhythm'),
-                      style: theme.textTheme.titleSmall?.copyWith(
-                        color: scheme.onSurface,
-                      ),
-                    ),
-                    Text(
-                      l10n.tf('home_7day_logged', {
-                        'logged': summary.last7DaysLoggedCount,
-                      }),
-                      style: theme.textTheme.bodySmall,
-                    ),
-                  ],
+                child: Text(
+                  l10n.t('home_7day_rhythm'),
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    color: scheme.onSurface,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              Text(
+                l10n.tf('home_7day_logged', {
+                  'logged': summary.last7DaysLoggedCount,
+                }),
+                style: AppTypography.tabular(
+                  theme.textTheme.labelMedium?.copyWith(
+                    color: scheme.primary,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: 12),
           Row(
             children: [
               for (var i = 0; i < days.length; i++) ...[

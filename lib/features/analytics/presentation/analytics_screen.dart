@@ -121,8 +121,8 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
 
               // Window navigation bar
               ExpressiveSurface(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-                color: scheme.surfaceContainerHigh,
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                color: scheme.surfaceContainerLow,
                 child: Row(
                   children: [
                     IconButton.filledTonal(
@@ -453,10 +453,10 @@ class _SummaryTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Container(
-      padding: const EdgeInsets.all(15),
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: surfaceColor,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(AppShapes.containerRadius),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -516,7 +516,7 @@ class _HabitConsistencyCard extends StatelessWidget {
     final habitsTone = SectionColors.habits(theme.brightness);
 
     return ExpressiveSurface(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

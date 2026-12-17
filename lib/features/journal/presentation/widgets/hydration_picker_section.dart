@@ -111,7 +111,7 @@ class HydrationSectionEditor extends StatelessWidget {
         hasValue ? UnitConverter.formatHydration(currentMl, unit) : null;
 
     return ExpressiveSurface(
-      padding: const EdgeInsets.all(18),
+      padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

@@ -362,8 +362,8 @@ class _SuggestionHeroCard extends StatelessWidget {
       color: plan.isTargetMet
           ? activityTone.container
           : scheme.surfaceContainerLow,
-      showBorder: !plan.isTargetMet,
-      padding: const EdgeInsets.all(20),
+      showBorder: false,
+      padding: const EdgeInsets.all(18),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -597,9 +597,9 @@ class _ActivitySuggestionCard extends StatelessWidget {
             children: [
               ExpressiveIconBadge(
                 icon: suggestion.type.icon,
-                size: 42,
-                iconSize: 22,
-                radius: 14,
+                size: 38,
+                iconSize: 20,
+                radius: 12,
                 backgroundColor: activityTone.container,
                 foregroundColor: activityTone.onContainer,
               ),
