@@ -4,6 +4,18 @@ All notable changes to **Daylog** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.7.0] - 2026-12-19
+
+### Changed
+- **Streamlined 4-Tab Bottom Navigation Bar & Dedicated `More` Hub:**
+  - Simplified the bottom navigation bar from 6 crowded tabs down to **4 clean, spacious destinations**: **Home**, **Journal**, **Analytics**, and **More**
+  - Added a flat Material 3 Expressive **More** screen (`MoreScreen`) organizing all secondary tools into three hairline-divided groups:
+    - **Explore:** History & Calendar (with live entry count) and Activity Ideas (with today's live balance summary)
+    - **Customize & catalogs:** Manage Daily Habits, Food & Snack Database, and Quick Theme & Colors switcher
+    - **App & preferences:** Full Settings, Privacy & Data, and About Daylog
+  - Nested `/more/history`, `/more/ideas`, and `/more/settings` inside the `More` branch with automatic smooth slide transitions, Back navigation, and legacy route redirects (`/history`, `/ideas`, `/settings`) so Home shortcuts and Android Home Widgets keep working seamlessly
+  - Added full English, Slovak, and German translations for the new `More` tab and menu sections
+
 ## [2.6.0] - 2026-12-17
 
 ### Changed

@@ -11,7 +11,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
-  testWidgets('navigates all 5 Daylog sections and saves a journal entry',
+  testWidgets(
+      'navigates all 4 bottom tabs, More hub screens, and saves a journal entry',
       (WidgetTester tester) async {
     SharedPreferences.setMockInitialValues({'daylog_setup_completed': true});
     final prefs = await SharedPreferences.getInstance();
@@ -27,6 +28,12 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+
+    // Bottom navigation bar has exactly 4 top-level tabs: Home, Journal, Analytics, More
+    expect(find.text('Home'), findsOneWidget);
+    expect(find.text('Journal'), findsOneWidget);
+    expect(find.text('Analytics'), findsOneWidget);
+    expect(find.text('More'), findsOneWidget);
 
     // Home renders empty state cleanly
     expect(find.text('Your journal starts here'), findsOneWidget);
@@ -48,17 +55,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Logged today'), findsAtLeastNWidgets(1));
 
-    // Navigate to Ideas tab and verify activity suggestions screen renders
-    await tester.tap(find.text('Ideas'));
-    await tester.pumpAndSettle();
-    expect(find.text('Activity ideas'), findsOneWidget);
-
-    // Navigate to History tab
-    await tester.tap(find.text('History'));
-    await tester.pumpAndSettle();
-    expect(find.text('Calendar'), findsOneWidget);
-
-    // Navigate to Analytics tab and scroll to Mood overview
+    // Navigate to Analytics tab directly from the bottom bar and scroll to Mood overview
     await tester.tap(find.text('Analytics'));
     await tester.pumpAndSettle();
     final verticalScrollable = find.byWidgetPredicate(
@@ -71,7 +68,25 @@ void main() {
     );
     expect(find.text('Mood overview'), findsOneWidget);
 
-    // Navigate to Settings tab
+    // Open More hub -> Activity ideas
+    await tester.tap(find.text('More'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Activity ideas'));
+    await tester.pumpAndSettle();
+    expect(find.text('Activity ideas'), findsOneWidget);
+
+    // Return to More root by tapping More tab -> open History
+    await tester.tap(find.text('More'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('History'));
+    await tester.pumpAndSettle();
+    expect(find.text('Calendar'), findsOneWidget);
+
+    // Return to More root -> open Settings
+    await tester.tap(find.text('More'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Settings'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Settings'));
     await tester.pumpAndSettle();
     expect(find.text('Dynamic color'), findsOneWidget);
@@ -202,13 +217,17 @@ void main() {
     expect(find.text('Krok 1 z 4'), findsOneWidget);
     expect(prefs.getString('daylog_language'), 'sk');
 
-    // Skip to Home -> verify Slovak navigation labels
+    // Skip to Home -> verify Slovak 4-tab navigation labels
     await tester.tap(find.text('Preskočiť'));
     await tester.pumpAndSettle();
     expect(find.text('Domov'), findsOneWidget);
-    expect(find.text('Nastavenia'), findsOneWidget);
+    expect(find.text('Viac'), findsOneWidget);
 
-    // Open Settings and switch to German
+    // Open More -> Settings and switch to German
+    await tester.tap(find.text('Viac'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Nastavenia'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Nastavenia'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Deutsch'));
@@ -216,6 +235,7 @@ void main() {
 
     expect(find.text('Einstellungen'), findsAtLeastNWidgets(1));
     expect(find.text('Start'), findsOneWidget);
+    expect(find.text('Mehr'), findsOneWidget);
     expect(prefs.getString('daylog_language'), 'de');
 
     await tester.pumpWidget(const SizedBox.shrink());

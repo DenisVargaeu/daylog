@@ -614,6 +614,15 @@ const Map<String, String> translationsEn = {
   'journal_slider_hint_optional': 'Slide or tap to log today',
   'journal_use_value': 'Log {value}',
 
+  // Simplified 4-tab Navigation & More Menu (v2.7.0)
+  'nav_more': 'More',
+  'more_section_explore': 'Explore',
+  'more_section_manage': 'Customize & catalogs',
+  'more_section_app': 'App & preferences',
+  'more_history_sub': 'Calendar & search past entries',
+  'more_ideas_sub': 'Neutral movement ideas for today',
+  'more_settings_sub': 'Language, units, App Lock, widgets & backup',
+
   // Plural helpers
   'entry_one': '{n} entry',
   'entry_many': '{n} entries',

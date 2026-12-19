@@ -6,6 +6,7 @@ import '../../features/analytics/presentation/analytics_screen.dart';
 import '../../features/dashboard/presentation/dashboard_screen.dart';
 import '../../features/history/presentation/history_screen.dart';
 import '../../features/journal/presentation/journal_screen.dart';
+import '../../features/more/presentation/more_screen.dart';
 import '../../features/onboarding/presentation/setup_guide_screen.dart';
 import '../../features/settings/data/preferences_repository.dart';
 import '../../features/settings/presentation/about_screen.dart';
@@ -64,22 +65,6 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: '/ideas',
-                builder: (context, state) => const SuggestionsScreen(),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: '/history',
-                builder: (context, state) => const HistoryScreen(),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
                 path: '/analytics',
                 builder: (context, state) => const AnalyticsScreen(),
               ),
@@ -88,12 +73,48 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: '/settings',
-                builder: (context, state) => const SettingsScreen(),
+                path: '/more',
+                builder: (context, state) => const MoreScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'history',
+                    pageBuilder: (context, state) => buildExpressiveSlidePage(
+                      key: state.pageKey,
+                      child: const HistoryScreen(),
+                    ),
+                  ),
+                  GoRoute(
+                    path: 'ideas',
+                    pageBuilder: (context, state) => buildExpressiveSlidePage(
+                      key: state.pageKey,
+                      child: const SuggestionsScreen(),
+                    ),
+                  ),
+                  GoRoute(
+                    path: 'settings',
+                    pageBuilder: (context, state) => buildExpressiveSlidePage(
+                      key: state.pageKey,
+                      child: const SettingsScreen(),
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
         ],
+      ),
+      // Legacy / deep-link redirects (e.g. Home "See all", Android Home Widget)
+      GoRoute(
+        path: '/history',
+        redirect: (context, state) => '/more/history',
+      ),
+      GoRoute(
+        path: '/ideas',
+        redirect: (context, state) => '/more/ideas',
+      ),
+      GoRoute(
+        path: '/settings',
+        redirect: (context, state) => '/more/settings',
       ),
       GoRoute(
         parentNavigatorKey: _rootNavigatorKey,

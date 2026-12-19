@@ -625,6 +625,15 @@ const Map<String, String> translationsDe = {
   'journal_slider_hint_optional': 'Ziehen oder tippen zum Erfassen',
   'journal_use_value': '{value} erfassen',
 
+  // Simplified 4-tab Navigation & More Menu (v2.7.0)
+  'nav_more': 'Mehr',
+  'more_section_explore': 'Entdecken',
+  'more_section_manage': 'Kataloge & Design',
+  'more_section_app': 'App & Einstellungen',
+  'more_history_sub': 'Kalender & frühere Einträge suchen',
+  'more_ideas_sub': 'Neutrale Bewegungsideen für heute',
+  'more_settings_sub': 'Sprache, Einheiten, App-Sperre, Widgets & Backup',
+
   // Plural helpers
   'entry_one': '{n} Eintrag',
   'entry_many': '{n} Einträge',

@@ -618,6 +618,15 @@ const Map<String, String> translationsSk = {
   'journal_slider_hint_optional': 'Potiahnite alebo ťuknite pre zápis',
   'journal_use_value': 'Zapísať {value}',
 
+  // Simplified 4-tab Navigation & More Menu (v2.7.0)
+  'nav_more': 'Viac',
+  'more_section_explore': 'Prehľad a návrhy',
+  'more_section_manage': 'Katalógy a vzhľad',
+  'more_section_app': 'Aplikácia a nastavenia',
+  'more_history_sub': 'Kalendár a vyhľadávanie záznamov',
+  'more_ideas_sub': 'Neutrálne nápady na pohyb dnes',
+  'more_settings_sub': 'Jazyk, jednotky, zámok, widgety a záloha',
+
   // Plural helpers
   'entry_one': '{n} záznam',
   'entry_many': '{n} záznamov',
