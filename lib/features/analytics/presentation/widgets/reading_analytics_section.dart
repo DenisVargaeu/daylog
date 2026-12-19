@@ -59,44 +59,51 @@ class _ReadingAnalyticsSectionState extends State<ReadingAnalyticsSection> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // 1. Summary Strip (Pages read in period + Books tracked/finished)
-        Row(
-          children: [
-            Expanded(
-              child: _ReadingSummaryTile(
-                icon: Icons.auto_stories_rounded,
-                value: snap.totalPagesReadInRange > 0
-                    ? '+${snap.totalPagesReadInRange}'
-                    : '—',
-                label: l10n.t('reading_analytics_pages_read'),
-                caption: snap.readingDaysInRange > 0
-                    ? l10n.daysCount(snap.readingDaysInRange)
-                    : l10n.t('common_not_logged'),
-                surfaceColor: readingTone.container,
-                foregroundColor: readingTone.onContainer,
+        // 1. Flat 2-column summary strip separated by vertical hairline
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                child: _ReadingSummaryTile(
+                  icon: Icons.auto_stories_rounded,
+                  value: snap.totalPagesReadInRange > 0
+                      ? '+${snap.totalPagesReadInRange}'
+                      : '—',
+                  label: l10n.t('reading_analytics_pages_read'),
+                  caption: snap.readingDaysInRange > 0
+                      ? l10n.daysCount(snap.readingDaysInRange)
+                      : l10n.t('common_not_logged'),
+                  accentColor: readingTone.accent,
+                  padding: const EdgeInsets.fromLTRB(0, 4, 14, 4),
+                ),
               ),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: _ReadingSummaryTile(
-                icon: Icons.menu_book_rounded,
-                value: '${snap.totalBooksCount}',
-                label: l10n.t('reading_analytics_books_progress'),
-                caption: l10n.tf('reading_analytics_finished_count', {
-                  'done': snap.completedBooksCount,
-                  'total': snap.totalBooksCount,
-                }),
-                surfaceColor: scheme.secondaryContainer,
-                foregroundColor: scheme.onSecondaryContainer,
+              VerticalDivider(
+                width: 1,
+                thickness: 1,
+                color: scheme.outlineVariant.withValues(alpha: 0.26),
               ),
-            ),
-          ],
+              Expanded(
+                child: _ReadingSummaryTile(
+                  icon: Icons.menu_book_rounded,
+                  value: '${snap.totalBooksCount}',
+                  label: l10n.t('reading_analytics_books_progress'),
+                  caption: l10n.tf('reading_analytics_finished_count', {
+                    'done': snap.completedBooksCount,
+                    'total': snap.totalBooksCount,
+                  }),
+                  accentColor: scheme.primary,
+                  padding: const EdgeInsets.fromLTRB(14, 4, 0, 4),
+                ),
+              ),
+            ],
+          ),
         ),
-        const SizedBox(height: 14),
+        const FlatSectionDivider(height: 28),
 
-        // 2. Book Progress Bars Card
+        // 2. Book Progress Bars Section (flat on canvas)
         ExpressiveSurface(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.symmetric(vertical: 4),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -141,11 +148,11 @@ class _ReadingAnalyticsSectionState extends State<ReadingAnalyticsSection> {
             ],
           ),
         ),
-        const SizedBox(height: 14),
+        const FlatSectionDivider(height: 28),
 
-        // 3. Reading Chart Card (Pages read per day OR per-book page progression)
+        // 3. Reading Chart Section (flat on canvas)
         ExpressiveSurface(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.symmetric(vertical: 4),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -257,38 +264,35 @@ class _ReadingSummaryTile extends StatelessWidget {
     required this.value,
     required this.label,
     required this.caption,
-    required this.surfaceColor,
-    required this.foregroundColor,
+    required this.accentColor,
+    required this.padding,
   });
 
   final IconData icon;
   final String value;
   final String label;
   final String caption;
-  final Color surfaceColor;
-  final Color foregroundColor;
+  final Color accentColor;
+  final EdgeInsetsGeometry padding;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: surfaceColor,
-        borderRadius: BorderRadius.circular(16),
-      ),
+    final scheme = theme.colorScheme;
+    return Padding(
+      padding: padding,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Icon(icon, size: 17, color: foregroundColor),
+              Icon(icon, size: 16, color: accentColor),
               const SizedBox(width: 6),
               Expanded(
                 child: Text(
                   label,
                   style: theme.textTheme.labelMedium?.copyWith(
-                    color: foregroundColor.withValues(alpha: 0.85),
+                    color: scheme.onSurfaceVariant,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -296,12 +300,12 @@ class _ReadingSummaryTile extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 6),
           Text(
             value,
             style: AppTypography.tabular(
               theme.textTheme.headlineSmall?.copyWith(
-                color: foregroundColor,
+                color: scheme.onSurface,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -312,7 +316,7 @@ class _ReadingSummaryTile extends StatelessWidget {
           Text(
             caption,
             style: theme.textTheme.bodySmall?.copyWith(
-              color: foregroundColor.withValues(alpha: 0.78),
+              color: scheme.onSurfaceVariant,
             ),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,

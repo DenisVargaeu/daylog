@@ -55,12 +55,12 @@ class ExpressiveCalendarGrid extends StatelessWidget {
         .length;
 
     return ExpressiveSurface(
-      padding: const EdgeInsets.fromLTRB(14, 14, 14, 16),
+      padding: const EdgeInsets.symmetric(vertical: 4),
       child: Column(
         children: [
           Row(
             children: [
-              IconButton.filledTonal(
+              IconButton(
                 onPressed: onPreviousMonth,
                 tooltip: l10n.t('history_prev_month'),
                 icon: const Icon(Icons.chevron_left_rounded),

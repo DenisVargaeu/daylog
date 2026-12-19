@@ -42,7 +42,7 @@
 
   <!-- Version Pill next to Title -->
   <rect x="436" y="72" width="104" height="36" rx="18" fill="#7FD6B8"/>
-  <text x="488" y="95" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="800" fill="#00382B">v2.5.0</text>
+  <text x="488" y="95" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="800" fill="#00382B">v2.6.0</text>
 
   <text x="234" y="156" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="500" fill="#C4D7CE">
     Calm, privacy-first daily health &amp; lifestyle journal for Android.

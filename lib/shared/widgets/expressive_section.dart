@@ -2,15 +2,43 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_shapes.dart';
 
-/// Clean flat Material 3 Expressive section header with crisp typographic
-/// hierarchy and generous breathing room.
+/// Clean flat hairline divider used to separate canvas-level sections instead
+/// of wrapping every block inside a boxed card.
+class FlatSectionDivider extends StatelessWidget {
+  const FlatSectionDivider({
+    super.key,
+    this.height = 24,
+    this.indent = 0,
+    this.endIndent = 0,
+  });
+
+  final double height;
+  final double indent;
+  final double endIndent;
+
+  @override
+  Widget build(BuildContext context) {
+    return Divider(
+      height: height,
+      thickness: 1,
+      indent: indent,
+      endIndent: endIndent,
+      color: Theme.of(context).colorScheme.outlineVariant.withValues(
+            alpha: 0.28,
+          ),
+    );
+  }
+}
+
+/// Editorial flat section header with crisp uppercase-feel typography and
+/// zero boxed clutter.
 class SectionHeader extends StatelessWidget {
   const SectionHeader({
     super.key,
     required this.title,
     this.subtitle,
     this.trailing,
-    this.padding = const EdgeInsets.fromLTRB(4, 20, 4, 8),
+    this.padding = const EdgeInsets.fromLTRB(0, 22, 0, 8),
   });
 
   final String title;
@@ -36,7 +64,7 @@ class SectionHeader extends StatelessWidget {
                   style: theme.textTheme.labelLarge?.copyWith(
                     color: scheme.primary,
                     fontWeight: FontWeight.w700,
-                    letterSpacing: 0.25,
+                    letterSpacing: 0.35,
                   ),
                 ),
                 if (subtitle != null) ...[
@@ -58,16 +86,17 @@ class SectionHeader extends StatelessWidget {
   }
 }
 
-/// Sleek flat tinted icon badge used across section headers and list rows.
+/// Minimal flat icon accent (light tonal circle or crisp icon without heavy
+/// square box chrome).
 class ExpressiveIconBadge extends StatelessWidget {
   const ExpressiveIconBadge({
     super.key,
     required this.icon,
     this.backgroundColor,
     this.foregroundColor,
-    this.size = 34,
+    this.size = 32,
     this.iconSize = 18,
-    this.radius = 10,
+    this.radius = 999,
   });
 
   final IconData icon;
@@ -85,7 +114,7 @@ class ExpressiveIconBadge extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         color:
-            backgroundColor ?? scheme.primaryContainer.withValues(alpha: 0.65),
+            backgroundColor ?? scheme.primaryContainer.withValues(alpha: 0.55),
         borderRadius: BorderRadius.circular(radius),
       ),
       child: Icon(
@@ -97,8 +126,8 @@ class ExpressiveIconBadge extends StatelessWidget {
   }
 }
 
-/// Flat unified Material 3 Expressive grouped container: one calm borderless
-/// tonal surface with crisp inset hairline dividers between rows.
+/// True flat list group rendered directly on the canvas with crisp hairline
+/// separators between rows — zero outer box, zero shadows, zero card clutter.
 class ExpressiveGroup extends StatelessWidget {
   const ExpressiveGroup({
     super.key,
@@ -113,42 +142,46 @@ class ExpressiveGroup extends StatelessWidget {
   Widget build(BuildContext context) {
     if (children.isEmpty) return const SizedBox.shrink();
     final scheme = Theme.of(context).colorScheme;
-    final fill = surfaceColor ?? scheme.surfaceContainerLow;
-    final dividerColor = scheme.outlineVariant.withValues(alpha: 0.28);
+    final dividerColor = scheme.outlineVariant.withValues(alpha: 0.25);
+
+    final content = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (var i = 0; i < children.length; i++) ...[
+          children[i],
+          if (i < children.length - 1)
+            Divider(
+              height: 1,
+              thickness: 1,
+              color: dividerColor,
+            ),
+        ],
+      ],
+    );
+
+    if (surfaceColor == null) {
+      return content;
+    }
 
     return Material(
-      color: fill,
+      color: surfaceColor,
       elevation: 0,
       borderRadius: AppShapes.containerBorderRadius,
       clipBehavior: Clip.antiAlias,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          for (var i = 0; i < children.length; i++) ...[
-            children[i],
-            if (i < children.length - 1)
-              Divider(
-                height: 1,
-                thickness: 1,
-                indent: 16,
-                endIndent: 16,
-                color: dividerColor,
-              ),
-          ],
-        ],
-      ),
+      child: content,
     );
   }
 }
 
-/// Flat borderless tonal container with zero elevation for calm, uncluttered
-/// Material 3 Expressive layouts across Light, Dark, and AMOLED themes.
+/// Flat canvas section block. When [color] is omitted, renders transparently on
+/// the scaffold surface with clean vertical rhythm and zero card boxing.
+/// Pass an explicit [color] only for intentional tonal accent bands.
 class ExpressiveSurface extends StatelessWidget {
   const ExpressiveSurface({
     super.key,
     required this.child,
     this.color,
-    this.padding = const EdgeInsets.all(16),
+    this.padding = const EdgeInsets.symmetric(vertical: 8),
     this.radius = AppShapes.containerRadius,
     this.onTap,
     this.showBorder = false,
@@ -166,8 +199,18 @@ class ExpressiveSurface extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final borderRadius = BorderRadius.circular(radius);
 
+    if (color == null && !showBorder) {
+      return onTap != null
+          ? InkWell(
+              onTap: onTap,
+              borderRadius: borderRadius,
+              child: Padding(padding: padding, child: child),
+            )
+          : Padding(padding: padding, child: child);
+    }
+
     return Material(
-      color: color ?? scheme.surfaceContainerLow,
+      color: color ?? Colors.transparent,
       elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: borderRadius,
@@ -186,6 +229,55 @@ class ExpressiveSurface extends StatelessWidget {
               child: Padding(padding: padding, child: child),
             )
           : Padding(padding: padding, child: child),
+    );
+  }
+}
+
+/// Clean flat 2×2 metric grid divided by subtle 1px hairlines directly on the
+/// canvas (no 4 floating boxes).
+class FlatCrossGrid extends StatelessWidget {
+  const FlatCrossGrid({
+    super.key,
+    required this.topLeft,
+    required this.topRight,
+    required this.bottomLeft,
+    required this.bottomRight,
+  });
+
+  final Widget topLeft;
+  final Widget topRight;
+  final Widget bottomLeft;
+  final Widget bottomRight;
+
+  @override
+  Widget build(BuildContext context) {
+    final lineColor =
+        Theme.of(context).colorScheme.outlineVariant.withValues(alpha: 0.26);
+
+    return Column(
+      children: [
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(child: topLeft),
+              VerticalDivider(width: 1, thickness: 1, color: lineColor),
+              Expanded(child: topRight),
+            ],
+          ),
+        ),
+        Divider(height: 1, thickness: 1, color: lineColor),
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(child: bottomLeft),
+              VerticalDivider(width: 1, thickness: 1, color: lineColor),
+              Expanded(child: bottomRight),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }

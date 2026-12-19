@@ -160,7 +160,7 @@ class DashboardScreen extends ConsumerWidget {
             return CustomScrollView(
               slivers: [
                 SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(16, 14, 16, 36),
+                  padding: const EdgeInsets.fromLTRB(20, 14, 20, 36),
                   sliver: SliverList.list(
                     children: [
                       _ExpressiveHomeHeader(
@@ -168,15 +168,15 @@ class DashboardScreen extends ConsumerWidget {
                         onTapLogo: () => context.push('/settings/about'),
                         onTapTheme: () => ThemeQuickPickerSheet.show(context),
                       ),
-                      const SizedBox(height: 16),
+                      const FlatSectionDivider(height: 24),
 
-                      // Expressive Today Hero Card
+                      // Compact flat Today status strip (directly on canvas)
                       _TodayHeroCard(
                         todayRecord: summary.todayRecord,
                         activeHabitCount: activeHabitCount,
                         onOpenTodayJournal: () => context.go('/journal'),
                       ),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 16),
 
                       // One-tap quick logging bar
                       _QuickActionsRow(
@@ -191,19 +191,19 @@ class DashboardScreen extends ConsumerWidget {
                             _quickAddActivity(context, ref, todayKey),
                       ),
 
-                      // 1-tap mood check-in when mood hasn't been logged yet today
+                      // Inline 1-tap mood check-in directly on canvas
                       if (summary.todayRecord?.mood == null) ...[
-                        const SizedBox(height: 12),
+                        const FlatSectionDivider(height: 28),
                         _QuickMoodCheckInCard(
                           onSelectMood: (mood) =>
                               _quickSetMood(context, ref, todayKey, mood),
                         ),
                       ],
 
-                      // Today's 2x2 Bento Grid when logged
+                      // Today's flat cross-divided 2x2 metric grid
                       if (summary.todayRecord != null &&
                           summary.todayRecord!.hasAnyContent) ...[
-                        const SizedBox(height: 14),
+                        const FlatSectionDivider(height: 28),
                         _TodayBentoGrid(
                           record: summary.todayRecord!,
                           prefs: prefs,
@@ -211,7 +211,7 @@ class DashboardScreen extends ConsumerWidget {
                         ),
                       ],
 
-                      // Compact Currently Reading progress card when user tracks books
+                      // Compact Currently Reading section directly on canvas
                       Builder(
                         builder: (context) {
                           final books =
@@ -220,21 +220,23 @@ class DashboardScreen extends ConsumerWidget {
                           if (books.isEmpty) return const SizedBox.shrink();
                           final latestPages =
                               ref.watch(latestBookPagesProvider);
-                          return Padding(
-                            padding: const EdgeInsets.only(top: 14),
-                            child: _CurrentlyReadingHomeCard(
-                              books: books,
-                              latestPageByBook: latestPages,
-                              onOpenJournal: () => context.go('/journal'),
-                              onOpenAnalytics: () => context.go('/analytics'),
-                            ),
+                          return Column(
+                            children: [
+                              const FlatSectionDivider(height: 28),
+                              _CurrentlyReadingHomeCard(
+                                books: books,
+                                latestPageByBook: latestPages,
+                                onOpenJournal: () => context.go('/journal'),
+                                onOpenAnalytics: () => context.go('/analytics'),
+                              ),
+                            ],
                           );
                         },
                       ),
 
-                      // Interactive 7-day rhythm strip & highlights (when entries exist)
+                      // Flat 7-day rhythm strip & highlights
                       if (summary.totalEntriesCount > 0) ...[
-                        const SizedBox(height: 16),
+                        const FlatSectionDivider(height: 28),
                         _WeeklyRhythmCard(
                           today: DaylogDateUtils.dateOnly(now),
                           recordsByKey: recordsByKey,
@@ -242,9 +244,11 @@ class DashboardScreen extends ConsumerWidget {
                           onOpenDate: (dateKey) =>
                               context.push('/entry/$dateKey'),
                         ),
+                        const FlatSectionDivider(height: 28),
                         SectionHeader(
                           title: l10n.t('home_highlights'),
                           subtitle: l10n.t('home_highlights_sub'),
+                          padding: const EdgeInsets.only(bottom: 6),
                         ),
                         _HighlightsGroup(
                           summary: summary,
@@ -253,8 +257,10 @@ class DashboardScreen extends ConsumerWidget {
                         ),
                       ],
 
+                      const FlatSectionDivider(height: 28),
                       SectionHeader(
                         title: l10n.t('home_recent_entries'),
+                        padding: const EdgeInsets.only(bottom: 8),
                         trailing: summary.recentRecords.isNotEmpty
                             ? TextButton(
                                 onPressed: () => context.go('/history'),
@@ -375,56 +381,52 @@ class _QuickMoodCheckInCard extends StatelessWidget {
     final l10n = context.l10n;
     final moodTone = SectionColors.mood(theme.brightness);
 
-    return ExpressiveSurface(
-      radius: AppShapes.containerRadius,
-      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Icon(Icons.mood_rounded, size: 17, color: moodTone.accent),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  l10n.t('home_quick_mood_prompt'),
-                  style: theme.textTheme.labelLarge?.copyWith(
-                    color: scheme.onSurface,
-                    fontWeight: FontWeight.w600,
-                  ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Icon(Icons.mood_rounded, size: 17, color: moodTone.accent),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                l10n.t('home_quick_mood_prompt'),
+                style: theme.textTheme.labelLarge?.copyWith(
+                  color: scheme.onSurface,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              for (final mood in MoodLevel.values)
-                Tooltip(
-                  message: l10n.moodLabel(mood),
-                  child: Material(
-                    color: mood.accentColor(scheme).withValues(alpha: 0.13),
-                    shape: const CircleBorder(),
-                    clipBehavior: Clip.antiAlias,
-                    child: InkWell(
-                      onTap: () => onSelectMood(mood),
-                      child: SizedBox(
-                        width: 44,
-                        height: 44,
-                        child: Icon(
-                          mood.icon,
-                          size: 24,
-                          color: mood.accentColor(scheme),
-                        ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            for (final mood in MoodLevel.values)
+              Tooltip(
+                message: l10n.moodLabel(mood),
+                child: Material(
+                  color: mood.accentColor(scheme).withValues(alpha: 0.13),
+                  shape: const CircleBorder(),
+                  clipBehavior: Clip.antiAlias,
+                  child: InkWell(
+                    onTap: () => onSelectMood(mood),
+                    child: SizedBox(
+                      width: 48,
+                      height: 48,
+                      child: Icon(
+                        mood.icon,
+                        size: 26,
+                        color: mood.accentColor(scheme),
                       ),
                     ),
                   ),
                 ),
-            ],
-          ),
-        ],
-      ),
+              ),
+          ],
+        ),
+      ],
     );
   }
 }
@@ -448,107 +450,103 @@ class _TodayHeroCard extends StatelessWidget {
     final filledCount = todayRecord?.recordedFieldCount ?? 0;
     final progress = (filledCount / 6).clamp(0.0, 1.0);
 
-    return ExpressiveSurface(
-      radius: AppShapes.heroRadius,
-      color: hasEntry ? scheme.primaryContainer : scheme.surfaceContainerLow,
-      showBorder: false,
-      padding: const EdgeInsets.all(18),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Icon(
-                hasEntry
-                    ? Icons.check_circle_rounded
-                    : Icons.edit_calendar_rounded,
-                size: 16,
-                color: hasEntry ? scheme.onPrimaryContainer : scheme.primary,
-              ),
-              const SizedBox(width: 6),
-              Text(
-                hasEntry
-                    ? context.l10n.t('home_logged_today')
-                    : context.l10n.t('home_no_entry_today'),
-                style: theme.textTheme.labelMedium?.copyWith(
-                  color: hasEntry
-                      ? scheme.onPrimaryContainer
-                      : scheme.onSurfaceVariant,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              const Spacer(),
-              if (todayRecord?.mood != null)
-                Icon(
-                  todayRecord!.mood!.icon,
-                  size: 22,
-                  color: todayRecord!.mood!.accentColor(scheme),
-                ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          Text(
-            hasEntry
-                ? context.l10n.t('home_hero_underway')
-                : context.l10n.t('home_hero_check_in'),
-            style: theme.textTheme.titleLarge?.copyWith(
-              fontWeight: FontWeight.w700,
-              color: hasEntry ? scheme.onPrimaryContainer : scheme.onSurface,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            hasEntry
-                ? '${context.l10n.tf('home_hero_sections_logged', {
-                        'count': filledCount,
-                        'label': context.l10n.sectionsWord(filledCount),
-                      })}${activeHabitCount > 0 && todayRecord!.completedHabitIds.isNotEmpty ? context.l10n.tf('home_hero_habits_progress', {
-                        'done': todayRecord!.completedHabitIds.length,
-                        'total': activeHabitCount,
-                      }) : ''}.'
-                : context.l10n.t('home_hero_empty_body'),
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: hasEntry
-                  ? scheme.onPrimaryContainer.withValues(alpha: 0.84)
-                  : scheme.onSurfaceVariant,
-            ),
-          ),
-          if (hasEntry) ...[
-            const SizedBox(height: 12),
-            ExpressiveWavyProgress(
-              value: progress,
-              height: 8,
-              activeColor: scheme.onPrimaryContainer,
-              trackColor: scheme.onPrimaryContainer.withValues(alpha: 0.18),
-            ),
-          ],
-          const SizedBox(height: 14),
-          SizedBox(
-            width: double.infinity,
-            child: FilledButton.icon(
-              onPressed: onOpenTodayJournal,
-              style: hasEntry
-                  ? FilledButton.styleFrom(
-                      backgroundColor: scheme.onPrimaryContainer,
-                      foregroundColor: scheme.primaryContainer,
-                      minimumSize: const Size(64, 44),
-                    )
-                  : FilledButton.styleFrom(
-                      minimumSize: const Size(64, 44),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Icon(
+                        hasEntry
+                            ? Icons.check_circle_rounded
+                            : Icons.edit_calendar_rounded,
+                        size: 15,
+                        color:
+                            hasEntry ? scheme.primary : scheme.onSurfaceVariant,
+                      ),
+                      const SizedBox(width: 6),
+                      Text(
+                        hasEntry
+                            ? context.l10n.t('home_logged_today')
+                            : context.l10n.t('home_no_entry_today'),
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          color: hasEntry
+                              ? scheme.primary
+                              : scheme.onSurfaceVariant,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    hasEntry
+                        ? context.l10n.t('home_hero_underway')
+                        : context.l10n.t('home_hero_check_in'),
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      color: scheme.onSurface,
                     ),
-              icon: Icon(
-                hasEntry ? Icons.edit_rounded : Icons.add_rounded,
-                size: 18,
-              ),
-              label: Text(
-                hasEntry
-                    ? context.l10n.t('home_open_today_journal')
-                    : context.l10n.t('home_start_today_log'),
+                  ),
+                ],
               ),
             ),
+            if (todayRecord?.mood != null) ...[
+              const SizedBox(width: 12),
+              Icon(
+                todayRecord!.mood!.icon,
+                size: 28,
+                color: todayRecord!.mood!.accentColor(scheme),
+              ),
+            ],
+          ],
+        ),
+        const SizedBox(height: 4),
+        Text(
+          hasEntry
+              ? '${context.l10n.tf('home_hero_sections_logged', {
+                      'count': filledCount,
+                      'label': context.l10n.sectionsWord(filledCount),
+                    })}${activeHabitCount > 0 && todayRecord!.completedHabitIds.isNotEmpty ? context.l10n.tf('home_hero_habits_progress', {
+                      'done': todayRecord!.completedHabitIds.length,
+                      'total': activeHabitCount,
+                    }) : ''}.'
+              : context.l10n.t('home_hero_empty_body'),
+          style: theme.textTheme.bodyMedium?.copyWith(
+            color: scheme.onSurfaceVariant,
+          ),
+        ),
+        if (hasEntry) ...[
+          const SizedBox(height: 12),
+          ExpressiveWavyProgress(
+            value: progress,
+            height: 8,
+            activeColor: scheme.primary,
           ),
         ],
-      ),
+        const SizedBox(height: 14),
+        SizedBox(
+          width: double.infinity,
+          child: FilledButton.icon(
+            onPressed: onOpenTodayJournal,
+            icon: Icon(
+              hasEntry ? Icons.edit_rounded : Icons.add_rounded,
+              size: 18,
+            ),
+            label: Text(
+              hasEntry
+                  ? context.l10n.t('home_open_today_journal')
+                  : context.l10n.t('home_start_today_log'),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
@@ -691,86 +689,67 @@ class _TodayBentoGrid extends StatelessWidget {
             ? UnitConverter.formatActivityDuration(record.totalActivityMinutes)
             : l10n.t('journal_chapter_food_move'));
 
-    return Column(
-      children: [
-        Row(
-          children: [
-            Expanded(
-              child: _BentoTile(
-                icon: record.mood?.icon ?? Icons.mood_outlined,
-                label: l10n.t('home_bento_mood'),
-                value: record.mood != null
-                    ? l10n.moodLabel(record.mood!)
-                    : l10n.t('common_not_logged'),
-                subtitle: record.mood != null
-                    ? l10n.t('home_logged_today')
-                    : l10n.t('common_optional'),
-                badgeBg: record.mood != null
-                    ? record.mood!.accentColor(scheme).withValues(alpha: 0.16)
-                    : moodTone.container,
-                badgeFg:
-                    record.mood?.accentColor(scheme) ?? moodTone.onContainer,
-                onTap: onOpenJournal,
-              ),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: _BentoTile(
-                icon: Icons.bedtime_rounded,
-                label: l10n.t('home_bento_sleep'),
-                value: record.sleepMinutes != null
-                    ? UnitConverter.formatSleepDuration(record.sleepMinutes!)
-                    : l10n.t('common_not_logged'),
-                subtitle: record.sleepQuality != null
-                    ? l10n.sleepQualityLabel(record.sleepQuality!)
-                    : l10n.t('journal_sleep_duration'),
-                badgeBg: sleepTone.container,
-                badgeFg: sleepTone.onContainer,
-                onTap: onOpenJournal,
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 10),
-        Row(
-          children: [
-            Expanded(
-              child: _BentoTile(
-                icon: Icons.water_drop_rounded,
-                label: l10n.t('home_bento_water'),
-                value: (record.hydrationMl != null && record.hydrationMl! > 0)
-                    ? UnitConverter.formatHydration(
-                        record.hydrationMl!,
-                        prefs.hydrationUnit,
-                      )
-                    : l10n.t('common_not_logged'),
-                subtitle: l10n.t('journal_section_hydration'),
-                badgeBg: waterTone.container,
-                badgeFg: waterTone.onContainer,
-                onTap: onOpenJournal,
-              ),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: _BentoTile(
-                icon: record.foodLogs.isNotEmpty
-                    ? Icons.restaurant_rounded
-                    : Icons.directions_walk_rounded,
-                label: l10n.t('home_bento_energy'),
-                value: energyText,
-                subtitle: energySub,
-                badgeBg: record.foodLogs.isNotEmpty
-                    ? foodTone.container
-                    : activityTone.container,
-                badgeFg: record.foodLogs.isNotEmpty
-                    ? foodTone.onContainer
-                    : activityTone.onContainer,
-                onTap: onOpenJournal,
-              ),
-            ),
-          ],
-        ),
-      ],
+    return FlatCrossGrid(
+      topLeft: _BentoTile(
+        icon: record.mood?.icon ?? Icons.mood_outlined,
+        label: l10n.t('home_bento_mood'),
+        value: record.mood != null
+            ? l10n.moodLabel(record.mood!)
+            : l10n.t('common_not_logged'),
+        subtitle: record.mood != null
+            ? l10n.t('home_logged_today')
+            : l10n.t('common_optional'),
+        badgeBg: record.mood != null
+            ? record.mood!.accentColor(scheme).withValues(alpha: 0.16)
+            : moodTone.container,
+        badgeFg: record.mood?.accentColor(scheme) ?? moodTone.accent,
+        onTap: onOpenJournal,
+        padding: const EdgeInsets.fromLTRB(0, 4, 14, 14),
+      ),
+      topRight: _BentoTile(
+        icon: Icons.bedtime_rounded,
+        label: l10n.t('home_bento_sleep'),
+        value: record.sleepMinutes != null
+            ? UnitConverter.formatSleepDuration(record.sleepMinutes!)
+            : l10n.t('common_not_logged'),
+        subtitle: record.sleepQuality != null
+            ? l10n.sleepQualityLabel(record.sleepQuality!)
+            : l10n.t('journal_sleep_duration'),
+        badgeBg: sleepTone.container,
+        badgeFg: sleepTone.accent,
+        onTap: onOpenJournal,
+        padding: const EdgeInsets.fromLTRB(14, 4, 0, 14),
+      ),
+      bottomLeft: _BentoTile(
+        icon: Icons.water_drop_rounded,
+        label: l10n.t('home_bento_water'),
+        value: (record.hydrationMl != null && record.hydrationMl! > 0)
+            ? UnitConverter.formatHydration(
+                record.hydrationMl!,
+                prefs.hydrationUnit,
+              )
+            : l10n.t('common_not_logged'),
+        subtitle: l10n.t('journal_section_hydration'),
+        badgeBg: waterTone.container,
+        badgeFg: waterTone.accent,
+        onTap: onOpenJournal,
+        padding: const EdgeInsets.fromLTRB(0, 14, 14, 4),
+      ),
+      bottomRight: _BentoTile(
+        icon: record.foodLogs.isNotEmpty
+            ? Icons.restaurant_rounded
+            : Icons.directions_walk_rounded,
+        label: l10n.t('home_bento_energy'),
+        value: energyText,
+        subtitle: energySub,
+        badgeBg: record.foodLogs.isNotEmpty
+            ? foodTone.container
+            : activityTone.container,
+        badgeFg:
+            record.foodLogs.isNotEmpty ? foodTone.accent : activityTone.accent,
+        onTap: onOpenJournal,
+        padding: const EdgeInsets.fromLTRB(14, 14, 0, 4),
+      ),
     );
   }
 }
@@ -784,6 +763,7 @@ class _BentoTile extends StatelessWidget {
     required this.onTap,
     required this.badgeBg,
     required this.badgeFg,
+    this.padding = const EdgeInsets.all(12),
   });
 
   final IconData icon;
@@ -793,55 +773,60 @@ class _BentoTile extends StatelessWidget {
   final VoidCallback onTap;
   final Color badgeBg;
   final Color badgeFg;
+  final EdgeInsetsGeometry padding;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
 
-    return ExpressiveSurface(
-      padding: const EdgeInsets.all(14),
-      radius: AppShapes.containerRadius,
+    return InkWell(
       onTap: onTap,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Icon(icon, size: 17, color: badgeFg),
-              const SizedBox(width: 6),
-              Expanded(
-                child: Text(
-                  label,
-                  style: theme.textTheme.labelMedium?.copyWith(
-                    color: scheme.onSurfaceVariant,
+      borderRadius: BorderRadius.circular(12),
+      child: Padding(
+        padding: padding,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(icon, size: 16, color: badgeFg),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    label,
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            Text(
+              value,
+              style: AppTypography.tabular(
+                theme.textTheme.titleLarge?.copyWith(
+                  color: scheme.onSurface,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Text(
-            value,
-            style: AppTypography.tabular(
-              theme.textTheme.titleMedium?.copyWith(
-                color: scheme.onSurface,
-                fontWeight: FontWeight.w700,
-              ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
             ),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
-          const SizedBox(height: 2),
-          Text(
-            subtitle,
-            style: theme.textTheme.bodySmall,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
-        ],
+            const SizedBox(height: 2),
+            Text(
+              subtitle,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: scheme.onSurfaceVariant,
+              ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -870,89 +855,87 @@ class _WeeklyRhythmCard extends StatelessWidget {
       for (var i = 6; i >= 0; i--) today.subtract(Duration(days: i)),
     ];
 
-    return ExpressiveSurface(
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                l10n.t('home_7day_rhythm'),
+                style: theme.textTheme.labelLarge?.copyWith(
+                  color: scheme.primary,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 0.35,
+                ),
+              ),
+            ),
+            Text(
+              l10n.tf('home_7day_logged', {
+                'logged': summary.last7DaysLoggedCount,
+              }),
+              style: AppTypography.tabular(
+                theme.textTheme.labelMedium?.copyWith(
+                  color: scheme.onSurfaceVariant,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            for (var i = 0; i < days.length; i++) ...[
               Expanded(
-                child: Text(
-                  l10n.t('home_7day_rhythm'),
-                  style: theme.textTheme.titleSmall?.copyWith(
-                    color: scheme.onSurface,
-                    fontWeight: FontWeight.w700,
-                  ),
+                child: _DayPill(
+                  date: days[i],
+                  label:
+                      dayLetter.format(days[i]).substring(0, 1).toUpperCase(),
+                  record: recordsByKey[DaylogDateUtils.toDateKey(days[i])],
+                  isToday: i == days.length - 1,
+                  onTap: () => onOpenDate(DaylogDateUtils.toDateKey(days[i])),
                 ),
               ),
-              Text(
-                l10n.tf('home_7day_logged', {
-                  'logged': summary.last7DaysLoggedCount,
-                }),
-                style: AppTypography.tabular(
-                  theme.textTheme.labelMedium?.copyWith(
-                    color: scheme.primary,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
+              if (i < days.length - 1) const SizedBox(width: 6),
             ],
-          ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              for (var i = 0; i < days.length; i++) ...[
-                Expanded(
-                  child: _DayPill(
-                    date: days[i],
-                    label:
-                        dayLetter.format(days[i]).substring(0, 1).toUpperCase(),
-                    record: recordsByKey[DaylogDateUtils.toDateKey(days[i])],
-                    isToday: i == days.length - 1,
-                    onTap: () => onOpenDate(DaylogDateUtils.toDateKey(days[i])),
-                  ),
-                ),
-                if (i < days.length - 1) const SizedBox(width: 6),
-              ],
-            ],
-          ),
-          const SizedBox(height: 14),
-          Row(
-            children: [
-              Expanded(
-                child: _OverviewMetric(
-                  icon: Icons.bedtime_rounded,
-                  iconColor: SectionColors.sleep(theme.brightness).accent,
-                  value: summary.last7DaysAvgSleepMinutes != null
-                      ? UnitConverter.formatSleepDuration(
-                          summary.last7DaysAvgSleepMinutes!,
-                        )
-                      : '—',
-                  label: summary.last7DaysSleepSampleCount > 0
-                      ? '${l10n.t('home_avg_sleep')} (${summary.last7DaysSleepSampleCount}d)'
-                      : l10n.t('home_avg_sleep'),
-                ),
+          ],
+        ),
+        const SizedBox(height: 14),
+        Row(
+          children: [
+            Expanded(
+              child: _OverviewMetric(
+                icon: Icons.bedtime_rounded,
+                iconColor: SectionColors.sleep(theme.brightness).accent,
+                value: summary.last7DaysAvgSleepMinutes != null
+                    ? UnitConverter.formatSleepDuration(
+                        summary.last7DaysAvgSleepMinutes!,
+                      )
+                    : '—',
+                label: summary.last7DaysSleepSampleCount > 0
+                    ? '${l10n.t('home_avg_sleep')} (${summary.last7DaysSleepSampleCount}d)'
+                    : l10n.t('home_avg_sleep'),
               ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: _OverviewMetric(
-                  icon: Icons.directions_walk_rounded,
-                  iconColor: SectionColors.activity(theme.brightness).accent,
-                  value: summary.last7DaysTotalActivityMinutes > 0
-                      ? UnitConverter.formatActivityDuration(
-                          summary.last7DaysTotalActivityMinutes,
-                        )
-                      : '—',
-                  label: summary.last7DaysActiveDaysCount > 0
-                      ? '${l10n.t('home_active_time')} (${summary.last7DaysActiveDaysCount}d)'
-                      : l10n.t('home_active_time'),
-                ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: _OverviewMetric(
+                icon: Icons.directions_walk_rounded,
+                iconColor: SectionColors.activity(theme.brightness).accent,
+                value: summary.last7DaysTotalActivityMinutes > 0
+                    ? UnitConverter.formatActivityDuration(
+                        summary.last7DaysTotalActivityMinutes,
+                      )
+                    : '—',
+                label: summary.last7DaysActiveDaysCount > 0
+                    ? '${l10n.t('home_active_time')} (${summary.last7DaysActiveDaysCount}d)'
+                    : l10n.t('home_active_time'),
               ),
-            ],
-          ),
-        ],
-      ),
+            ),
+          ],
+        ),
+      ],
     );
   }
 }
@@ -978,56 +961,61 @@ class _DayPill extends StatelessWidget {
     final scheme = theme.colorScheme;
     final logged = record != null;
 
-    return Material(
-      color: logged
-          ? scheme.primaryContainer
-          : (isToday
-              ? scheme.surfaceContainerHighest
-              : scheme.surfaceContainerHigh),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(14),
-        side: isToday
-            ? BorderSide(color: scheme.primary, width: 1.5)
-            : BorderSide.none,
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8),
-          child: Column(
-            children: [
-              Text(
-                label,
-                style: theme.textTheme.labelSmall?.copyWith(
-                  color: logged
-                      ? scheme.onPrimaryContainer
-                      : scheme.onSurfaceVariant,
-                ),
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(14),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 6),
+        child: Column(
+          children: [
+            Text(
+              label,
+              style: theme.textTheme.labelSmall?.copyWith(
+                color: isToday ? scheme.primary : scheme.onSurfaceVariant,
+                fontWeight: isToday ? FontWeight.w700 : FontWeight.w500,
               ),
-              const SizedBox(height: 4),
-              Text(
+            ),
+            const SizedBox(height: 6),
+            Container(
+              width: 34,
+              height: 34,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: logged
+                    ? scheme.primaryContainer
+                    : (isToday
+                        ? scheme.surfaceContainerHigh
+                        : Colors.transparent),
+                border: isToday && !logged
+                    ? Border.all(color: scheme.primary, width: 1.5)
+                    : null,
+              ),
+              child: Text(
                 '${date.day}',
                 style: AppTypography.tabular(
                   theme.textTheme.labelLarge?.copyWith(
-                    color:
-                        logged ? scheme.onPrimaryContainer : scheme.onSurface,
+                    color: logged
+                        ? scheme.onPrimaryContainer
+                        : (isToday ? scheme.primary : scheme.onSurface),
+                    fontWeight:
+                        logged || isToday ? FontWeight.w700 : FontWeight.w500,
                   ),
                 ),
               ),
-              const SizedBox(height: 4),
-              Container(
-                width: 6,
-                height: 6,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: logged
-                      ? (record!.mood?.accentColor(scheme) ?? scheme.primary)
-                      : Colors.transparent,
-                ),
+            ),
+            const SizedBox(height: 4),
+            Container(
+              width: 5,
+              height: 5,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: logged
+                    ? (record!.mood?.accentColor(scheme) ?? scheme.primary)
+                    : Colors.transparent,
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
@@ -1051,16 +1039,12 @@ class _OverviewMetric extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-      decoration: BoxDecoration(
-        color: scheme.surfaceContainerHigh,
-        borderRadius: BorderRadius.circular(14),
-      ),
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
         children: [
           Icon(icon, size: 18, color: iconColor),
-          const SizedBox(width: 10),
+          const SizedBox(width: 8),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1070,6 +1054,7 @@ class _OverviewMetric extends StatelessWidget {
                   style: AppTypography.tabular(
                     theme.textTheme.titleSmall?.copyWith(
                       color: scheme.onSurface,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                   maxLines: 1,
@@ -1111,7 +1096,7 @@ class _HighlightsGroup extends StatelessWidget {
       items.add(
         ListTile(
           contentPadding:
-              const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+              const EdgeInsets.symmetric(horizontal: 2, vertical: 4),
           leading: const ExpressiveIconBadge(icon: Icons.bedtime_rounded),
           title: Text(
             '${l10n.t('home_longest_sleep')}: ${UnitConverter.formatSleepDuration(longest.minutes)}',
@@ -1135,7 +1120,7 @@ class _HighlightsGroup extends StatelessWidget {
       items.add(
         ListTile(
           contentPadding:
-              const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+              const EdgeInsets.symmetric(horizontal: 2, vertical: 4),
           leading: ExpressiveIconBadge(icon: mood.icon),
           title: Text(
               '${l10n.t('home_recent_mood')} (30d): ${l10n.moodLabel(mood)}'),
@@ -1146,7 +1131,7 @@ class _HighlightsGroup extends StatelessWidget {
 
     items.add(
       ListTile(
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 2, vertical: 4),
         leading: const ExpressiveIconBadge(icon: Icons.calendar_month_rounded),
         title: Text(
           '${l10n.t('home_total_entries')}: ${l10n.entriesCount(summary.totalEntriesCount)}',
@@ -1219,7 +1204,7 @@ class _RecentEntryRow extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 12),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
@@ -1357,84 +1342,81 @@ class _CurrentlyReadingHomeCard extends StatelessWidget {
     final readingTone = SectionColors.reading(theme.brightness);
     final previewBooks = books.take(2).toList();
 
-    return ExpressiveSurface(
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              ExpressiveIconBadge(
-                icon: Icons.menu_book_rounded,
-                backgroundColor: readingTone.container,
-                foregroundColor: readingTone.onContainer,
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  l10n.t('reading_home_card_title'),
-                  style: theme.textTheme.titleMedium,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Icon(Icons.menu_book_rounded, size: 18, color: readingTone.accent),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                l10n.t('reading_home_card_title'),
+                style: theme.textTheme.labelLarge?.copyWith(
+                  color: readingTone.accent,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 0.35,
                 ),
               ),
-              TextButton(
-                onPressed: onOpenAnalytics,
-                child: Text(l10n.t('nav_analytics')),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          for (var i = 0; i < previewBooks.length; i++) ...[
-            if (i > 0) const SizedBox(height: 12),
-            Builder(
-              builder: (context) {
-                final book = previewBooks[i];
-                final page = latestPageByBook[book.id] ?? 0;
-                final frac = book.totalPages <= 0
-                    ? 0.0
-                    : (page / book.totalPages).clamp(0.0, 1.0);
-                final pct = (frac * 100).round();
-                return InkWell(
-                  onTap: onOpenJournal,
-                  borderRadius: BorderRadius.circular(12),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              book.title,
-                              style: theme.textTheme.titleSmall,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          Text(
-                            'p. $page/${book.totalPages} · $pct%',
-                            style: AppTypography.tabular(
-                              theme.textTheme.labelMedium?.copyWith(
-                                color: readingTone.accent,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 6),
-                      ExpressiveWavyProgress(
-                        value: frac,
-                        height: 8,
-                        activeColor: readingTone.accent,
-                      ),
-                    ],
-                  ),
-                );
-              },
+            ),
+            TextButton(
+              onPressed: onOpenAnalytics,
+              child: Text(l10n.t('nav_analytics')),
             ),
           ],
+        ),
+        const SizedBox(height: 8),
+        for (var i = 0; i < previewBooks.length; i++) ...[
+          if (i > 0) const SizedBox(height: 12),
+          Builder(
+            builder: (context) {
+              final book = previewBooks[i];
+              final page = latestPageByBook[book.id] ?? 0;
+              final frac = book.totalPages <= 0
+                  ? 0.0
+                  : (page / book.totalPages).clamp(0.0, 1.0);
+              final pct = (frac * 100).round();
+              return InkWell(
+                onTap: onOpenJournal,
+                borderRadius: BorderRadius.circular(12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            book.title,
+                            style: theme.textTheme.titleSmall,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Text(
+                          'p. $page/${book.totalPages} · $pct%',
+                          style: AppTypography.tabular(
+                            theme.textTheme.labelMedium?.copyWith(
+                              color: readingTone.accent,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    ExpressiveWavyProgress(
+                      value: frac,
+                      height: 8,
+                      activeColor: readingTone.accent,
+                    ),
+                  ],
+                ),
+              );
+            },
+          ),
         ],
-      ),
+      ],
     );
   }
 }

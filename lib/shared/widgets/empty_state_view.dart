@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../core/theme/app_shapes.dart';
-
 /// Neutral, calm empty state for screens and chart sections without data yet.
 class EmptyStateView extends StatelessWidget {
   const EmptyStateView({
@@ -26,59 +24,57 @@ class EmptyStateView extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
 
-    return Container(
-      width: double.infinity,
+    return Padding(
       padding: EdgeInsets.symmetric(
-        horizontal: compact ? 20 : 28,
-        vertical: compact ? 24 : 40,
+        horizontal: compact ? 12 : 24,
+        vertical: compact ? 20 : 36,
       ),
-      decoration: BoxDecoration(
-        color: scheme.surfaceContainerLow,
-        borderRadius: AppShapes.containerBorderRadius,
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            width: compact ? 48 : 60,
-            height: compact ? 48 : 60,
-            decoration: BoxDecoration(
-              color: scheme.secondaryContainer.withValues(alpha: 0.75),
-              borderRadius: BorderRadius.circular(compact ? 16 : 20),
-            ),
-            child: Icon(
-              icon,
-              size: compact ? 24 : 28,
-              color: scheme.onSecondaryContainer,
-            ),
-          ),
-          SizedBox(height: compact ? 12 : 16),
-          Text(
-            title,
-            style: compact
-                ? theme.textTheme.titleMedium
-                : theme.textTheme.titleLarge,
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 6),
-          ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 320),
-            child: Text(
-              message,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: scheme.onSurfaceVariant,
+      child: SizedBox(
+        width: double.infinity,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: compact ? 44 : 56,
+              height: compact ? 44 : 56,
+              decoration: BoxDecoration(
+                color: scheme.secondaryContainer.withValues(alpha: 0.65),
+                shape: BoxShape.circle,
               ),
+              child: Icon(
+                icon,
+                size: compact ? 22 : 26,
+                color: scheme.onSecondaryContainer,
+              ),
+            ),
+            SizedBox(height: compact ? 10 : 14),
+            Text(
+              title,
+              style: compact
+                  ? theme.textTheme.titleMedium
+                  : theme.textTheme.titleLarge,
               textAlign: TextAlign.center,
             ),
-          ),
-          if (actionLabel != null && onAction != null) ...[
-            SizedBox(height: compact ? 16 : 20),
-            FilledButton.tonal(
-              onPressed: onAction,
-              child: Text(actionLabel!),
+            const SizedBox(height: 6),
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 320),
+              child: Text(
+                message,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: scheme.onSurfaceVariant,
+                ),
+                textAlign: TextAlign.center,
+              ),
             ),
+            if (actionLabel != null && onAction != null) ...[
+              SizedBox(height: compact ? 14 : 18),
+              FilledButton.tonal(
+                onPressed: onAction,
+                child: Text(actionLabel!),
+              ),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }

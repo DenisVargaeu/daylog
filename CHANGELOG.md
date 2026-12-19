@@ -4,6 +4,15 @@ All notable changes to **Daylog** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.6.0] - 2026-12-17
+
+### Changed
+- **Complete True-Flat Canvas Redesign Across Every Screen:**
+  - Eliminated card-on-card boxing across the entire app: `ExpressiveSurface` and `ExpressiveGroup` now render directly on the clean flat canvas separated by crisp `1px` hairline dividers (`FlatSectionDivider`) with zero drop shadows or gray card stacks
+  - **Home (`DashboardScreen`):** Rebuilt into an editorial flat dashboard featuring a streamlined Today status bar directly on canvas, a cross-divided 2×2 hairline metrics grid (`FlatCrossGrid` — Mood, Sleep, Water, Energy), circular 7-day timeline dots, inline weekly stats, and full-width flat entry rows
+  - **Daily Journal (`JournalScreen`):** Rebuilt into a distraction-free, full-width flat notebook with hairline-separated sections and edge-to-edge Android 16 wavy sliders for Sleep, Hydration, Weight, and Height
+  - **Ideas, History, Analytics & Settings:** Replaced boxed KPI cards and chart frames with hairline-divided `FlatCrossGrid` summaries, full-width canvas charts, borderless calendar/detail views, and flush-aligned flat Settings rows
+
 ## [2.5.0] - 2026-12-17
 
 ### Changed

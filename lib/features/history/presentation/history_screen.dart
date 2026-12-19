@@ -201,7 +201,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
 
     return ListView(
       key: const ValueKey('calendar_view'),
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+      padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
       children: [
         ExpressiveCalendarGrid(
           focusedMonth: _focusedMonth,
@@ -212,7 +212,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
           onNextMonth: () => _shiftMonth(1),
           onJumpToday: _jumpToToday,
         ),
-        const SizedBox(height: 16),
+        const FlatSectionDivider(height: 24),
         AnimatedSwitcher(
           duration: const Duration(milliseconds: 200),
           child: KeyedSubtree(
@@ -296,7 +296,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
 
     return ListView(
       key: const ValueKey('list_view'),
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+      padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
       children: [
         TextField(
           controller: _searchController,
@@ -420,7 +420,7 @@ class _HistoryListRow extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 12),
         child: Row(
           children: [
             Container(

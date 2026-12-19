@@ -68,7 +68,7 @@ class RecordDetailPanel extends StatelessWidget {
         .toList();
 
     return ExpressiveSurface(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.symmetric(vertical: 4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

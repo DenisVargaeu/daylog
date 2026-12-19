@@ -157,9 +157,9 @@ class _SuggestionsScreenState extends ConsumerState<SuggestionsScreen> {
           }
 
           return ListView(
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 36),
+            padding: const EdgeInsets.fromLTRB(20, 4, 20, 36),
             children: [
-              // Live energy & balance hero card
+              // Live energy & balance flat summary directly on canvas
               _SuggestionHeroCard(
                 plan: plan,
                 weightUnit: prefs.weightUnit,
@@ -172,7 +172,7 @@ class _SuggestionsScreenState extends ConsumerState<SuggestionsScreen> {
               EstimateDisclaimerBanner(
                 text: l10n.t('disclaimer_ideas'),
               ),
-              const SizedBox(height: 14),
+              const FlatSectionDivider(height: 24),
 
               if (!plan.hasFoodLogged)
                 EmptyStateView(
@@ -243,30 +243,33 @@ class _SuggestionsScreenState extends ConsumerState<SuggestionsScreen> {
                 ),
                 const SizedBox(height: 12),
 
-                // Suggested activity cards
-                for (var i = 0; i < plan.suggestions.length; i++) ...[
-                  _ActivitySuggestionCard(
-                    suggestion: plan.suggestions[i],
-                    onLog: () => _logSuggestedActivity(
-                      todayKey,
-                      plan.suggestions[i],
-                    ),
-                  ),
-                  if (i < plan.suggestions.length - 1)
-                    const SizedBox(height: 10),
-                ],
+                // Suggested activity flat hairline-divided list
+                ExpressiveGroup(
+                  children: [
+                    for (final suggestion in plan.suggestions)
+                      _ActivitySuggestionCard(
+                        suggestion: suggestion,
+                        onLog: () => _logSuggestedActivity(
+                          todayKey,
+                          suggestion,
+                        ),
+                      ),
+                  ],
+                ),
               ],
 
               // Transparent summary of today's food & logged activities
               if (todayRecord != null &&
                   (todayRecord.foodLogs.isNotEmpty ||
                       todayRecord.activities.isNotEmpty)) ...[
+                const FlatSectionDivider(height: 28),
                 SectionHeader(
                   title: l10n.t('ideas_todays_inputs'),
                   subtitle: l10n.t('ideas_todays_inputs_sub'),
+                  padding: const EdgeInsets.only(bottom: 8),
                 ),
                 ExpressiveSurface(
-                  padding: const EdgeInsets.all(16),
+                  padding: const EdgeInsets.symmetric(vertical: 4),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -359,11 +362,11 @@ class _SuggestionHeroCard extends StatelessWidget {
 
     return ExpressiveSurface(
       radius: AppShapes.heroRadius,
-      color: plan.isTargetMet
-          ? activityTone.container
-          : scheme.surfaceContainerLow,
+      color: plan.isTargetMet ? activityTone.container : null,
       showBorder: false,
-      padding: const EdgeInsets.all(18),
+      padding: plan.isTargetMet
+          ? const EdgeInsets.all(18)
+          : const EdgeInsets.symmetric(vertical: 4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -588,8 +591,8 @@ class _ActivitySuggestionCard extends StatelessWidget {
     final scheme = theme.colorScheme;
     final activityTone = SectionColors.activity(theme.brightness);
 
-    return ExpressiveSurface(
-      padding: const EdgeInsets.all(16),
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

@@ -592,86 +592,80 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                 key: _formKey,
                 onChanged: () => _hasUnsavedChanges = true,
                 child: ListView(
-                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 116),
+                  padding: const EdgeInsets.fromLTRB(20, 4, 20, 112),
                   children: [
-                    // Date selector bar with flat expressive progress
-                    ExpressiveSurface(
-                      padding: const EdgeInsets.fromLTRB(6, 6, 6, 10),
-                      color: scheme.surfaceContainerLow,
-                      child: Column(
-                        children: [
-                          Row(
-                            children: [
-                              IconButton.filledTonal(
-                                onPressed: () => _stepDate(-1),
-                                tooltip: l10n.t('journal_prev_day'),
-                                icon: const Icon(Icons.chevron_left_rounded),
-                              ),
-                              Expanded(
-                                child: InkWell(
-                                  onTap: _pickDate,
-                                  borderRadius: BorderRadius.circular(14),
-                                  child: Padding(
-                                    padding:
-                                        const EdgeInsets.symmetric(vertical: 6),
-                                    child: Column(
-                                      children: [
-                                        Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          children: [
-                                            Icon(
-                                              Icons.calendar_today_rounded,
-                                              size: 15,
-                                              color: scheme.primary,
+                    // Flat date navigation strip directly on canvas
+                    Column(
+                      children: [
+                        Row(
+                          children: [
+                            IconButton(
+                              onPressed: () => _stepDate(-1),
+                              tooltip: l10n.t('journal_prev_day'),
+                              icon: const Icon(Icons.chevron_left_rounded),
+                            ),
+                            Expanded(
+                              child: InkWell(
+                                onTap: _pickDate,
+                                borderRadius: BorderRadius.circular(12),
+                                child: Padding(
+                                  padding:
+                                      const EdgeInsets.symmetric(vertical: 4),
+                                  child: Column(
+                                    children: [
+                                      Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          Icon(
+                                            Icons.calendar_today_rounded,
+                                            size: 14,
+                                            color: scheme.primary,
+                                          ),
+                                          const SizedBox(width: 6),
+                                          Text(
+                                            DaylogDateUtils.formatFriendlyDate(
+                                              _selectedDate,
+                                              todayLabel:
+                                                  l10n.t('common_today'),
+                                              yesterdayLabel:
+                                                  l10n.t('common_yesterday'),
+                                              locale: l10n.languageCode,
                                             ),
-                                            const SizedBox(width: 7),
-                                            Text(
-                                              DaylogDateUtils
-                                                  .formatFriendlyDate(
-                                                _selectedDate,
-                                                todayLabel:
-                                                    l10n.t('common_today'),
-                                                yesterdayLabel:
-                                                    l10n.t('common_yesterday'),
-                                                locale: l10n.languageCode,
-                                              ),
-                                              style:
-                                                  theme.textTheme.titleMedium,
+                                            style: theme.textTheme.titleMedium
+                                                ?.copyWith(
+                                              fontWeight: FontWeight.w700,
                                             ),
-                                          ],
-                                        ),
-                                        const SizedBox(height: 2),
-                                        Text(
-                                          l10n.tf('journal_sections_progress', {
-                                            'filled': draftSectionsCount,
-                                          }),
-                                          style: theme.textTheme.bodySmall,
-                                        ),
-                                      ],
-                                    ),
+                                          ),
+                                        ],
+                                      ),
+                                      const SizedBox(height: 2),
+                                      Text(
+                                        l10n.tf('journal_sections_progress', {
+                                          'filled': draftSectionsCount,
+                                        }),
+                                        style: theme.textTheme.bodySmall,
+                                      ),
+                                    ],
                                   ),
                                 ),
                               ),
-                              IconButton.filledTonal(
-                                onPressed: isToday ? null : () => _stepDate(1),
-                                tooltip: l10n.t('journal_next_day'),
-                                icon: const Icon(Icons.chevron_right_rounded),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 10),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 10),
-                            child: ExpressiveWavyProgress(
-                              value: (draftSectionsCount / 6).clamp(0.0, 1.0),
-                              height: 8,
                             ),
-                          ),
-                        ],
-                      ),
+                            IconButton(
+                              onPressed: isToday ? null : () => _stepDate(1),
+                              tooltip: l10n.t('journal_next_day'),
+                              icon: const Icon(Icons.chevron_right_rounded),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 8),
+                        ExpressiveWavyProgress(
+                          value: (draftSectionsCount / 6).clamp(0.0, 1.0),
+                          height: 6,
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 14),
 
                     // Focused category tabs for easy, zero-scroll entry
                     SizedBox(
@@ -824,14 +818,11 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           if (showCheckin) ...[
-                            SectionHeader(
-                              title: l10n.t('journal_chapter_checkin'),
-                              padding: const EdgeInsets.fromLTRB(4, 18, 4, 10),
-                            ),
+                            const FlatSectionDivider(height: 24),
 
-                            // Mood section
+                            // Mood section (flat on canvas)
                             ExpressiveSurface(
-                              padding: const EdgeInsets.all(18),
+                              padding: const EdgeInsets.symmetric(vertical: 4),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -908,9 +899,9 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                 ],
                               ),
                             ),
-                            const SizedBox(height: 14),
+                            const FlatSectionDivider(height: 28),
 
-                            // Sleep section
+                            // Sleep section (flat on canvas)
                             SleepSectionEditor(
                               sleepMinutes: _sleepMinutes,
                               sleepQuality: _sleepQuality,
@@ -923,9 +914,9 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                 _sleepQuality = val;
                               }),
                             ),
-                            const SizedBox(height: 14),
+                            const FlatSectionDivider(height: 28),
 
-                            // Hydration section (Sleep-style expressive slider)
+                            // Hydration section (flat on canvas)
                             HydrationSectionEditor(
                               hydrationMl: _hydrationMl,
                               unit: prefs.hydrationUnit,
@@ -935,15 +926,11 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                               }),
                             ),
                           ],
-                          if (showFood || showActivity)
-                            SectionHeader(
-                              title: l10n.t('journal_chapter_food_move'),
-                              subtitle: l10n.t('energy_card_title'),
-                            ),
                           if (showFood) ...[
-                            // Food & Snacks section
+                            const FlatSectionDivider(height: 28),
+                            // Food & Snacks section (flat on canvas)
                             ExpressiveSurface(
-                              padding: const EdgeInsets.all(18),
+                              padding: const EdgeInsets.symmetric(vertical: 4),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -1016,12 +1003,12 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                 ],
                               ),
                             ),
-                            const SizedBox(height: 12),
                           ],
                           if (showActivity) ...[
-                            // Physical Activity section
+                            const FlatSectionDivider(height: 28),
+                            // Physical Activity section (flat on canvas)
                             ExpressiveSurface(
-                              padding: const EdgeInsets.all(18),
+                              padding: const EdgeInsets.symmetric(vertical: 4),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -1110,10 +1097,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                             ),
                           ],
                           if (showReading) ...[
-                            SectionHeader(
-                              title: l10n.t('reading_title'),
-                              padding: const EdgeInsets.fromLTRB(4, 18, 4, 10),
-                            ),
+                            const FlatSectionDivider(height: 28),
                             ReadingJournalSection(
                               books: booksAsync.valueOrNull ?? const [],
                               todayLogs: _readingLogs,
@@ -1127,13 +1111,11 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                             ),
                           ],
                           if (showMore) ...[
-                            SectionHeader(
-                              title: l10n.t('journal_chapter_habits_notes'),
-                            ),
+                            const FlatSectionDivider(height: 28),
 
-                            // Daily Habits section
+                            // Daily Habits section (flat on canvas)
                             ExpressiveSurface(
-                              padding: const EdgeInsets.all(18),
+                              padding: const EdgeInsets.symmetric(vertical: 4),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -1243,9 +1225,9 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                 ],
                               ),
                             ),
-                            const SizedBox(height: 14),
+                            const FlatSectionDivider(height: 28),
 
-                            // Body Measurements (Optional, neutral, Sleep-style sliders)
+                            // Body Measurements (flat on canvas)
                             BodyMeasurementsSectionEditor(
                               expanded: _showMeasurements,
                               onToggleExpanded: () => setState(
@@ -1266,11 +1248,11 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                 _heightCm = val;
                               }),
                             ),
-                            const SizedBox(height: 14),
+                            const FlatSectionDivider(height: 28),
 
-                            // Personal notes
+                            // Personal notes (flat on canvas)
                             ExpressiveSurface(
-                              padding: const EdgeInsets.all(18),
+                              padding: const EdgeInsets.symmetric(vertical: 4),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [

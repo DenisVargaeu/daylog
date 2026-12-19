@@ -386,693 +386,699 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       ),
       body: Stack(
         children: [
-          ListView(
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 36),
-            children: [
-              ExpressiveSurface(
-                radius: 26,
-                color: scheme.primaryContainer.withValues(alpha: 0.65),
-                showBorder: false,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 14,
+          ListTileTheme(
+            data: const ListTileThemeData(
+              contentPadding: EdgeInsets.symmetric(horizontal: 2, vertical: 2),
+            ),
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(20, 4, 20, 36),
+              children: [
+                InkWell(
+                  onTap: () => context.push('/settings/about'),
+                  borderRadius: BorderRadius.circular(14),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    child: Row(
+                      children: [
+                        const DaylogLogo(size: 40, useThemeColors: true),
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  Text(
+                                    'Daylog',
+                                    style: theme.textTheme.titleLarge?.copyWith(
+                                      color: scheme.onSurface,
+                                      fontWeight: FontWeight.w800,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 8,
+                                      vertical: 2,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: scheme.secondaryContainer,
+                                      borderRadius: BorderRadius.circular(999),
+                                    ),
+                                    child: Text(
+                                      'v${versionInfo.displayVersion}',
+                                      style:
+                                          theme.textTheme.labelSmall?.copyWith(
+                                        color: scheme.onSecondaryContainer,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 2),
+                              statsAsync.when(
+                                loading: () => Text(
+                                  l10n.t('settings_offline_banner'),
+                                  style: theme.textTheme.bodySmall?.copyWith(
+                                    color: scheme.onSurfaceVariant,
+                                  ),
+                                ),
+                                error: (_, __) => Text(
+                                  l10n.t('settings_offline_banner'),
+                                  style: theme.textTheme.bodySmall?.copyWith(
+                                    color: scheme.onSurfaceVariant,
+                                  ),
+                                ),
+                                data: (stats) => Text(
+                                  l10n.tf('settings_stats_banner', {
+                                    'entries':
+                                        l10n.entriesCount(stats.entryCount),
+                                    'size': stats.formattedSize,
+                                  }),
+                                  style: theme.textTheme.bodySmall?.copyWith(
+                                    color: scheme.onSurfaceVariant,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Icon(
+                          Icons.chevron_right_rounded,
+                          color: scheme.onSurfaceVariant,
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
-                onTap: () => context.push('/settings/about'),
-                child: Row(
+                const FlatSectionDivider(height: 18),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
                   children: [
-                    const DaylogLogo(size: 46, useThemeColors: true),
-                    const SizedBox(width: 14),
-                    Expanded(
+                    _SettingsJumpChip(
+                      icon: Icons.straighten_rounded,
+                      label: l10n.t('settings_section_units'),
+                      onTap: () => _jumpTo(_unitsKey),
+                    ),
+                    _SettingsJumpChip(
+                      icon: Icons.book_outlined,
+                      label: l10n.t('settings_section_journal'),
+                      onTap: () => _jumpTo(_journalKey),
+                    ),
+                    _SettingsJumpChip(
+                      icon: Icons.lock_outline_rounded,
+                      label: l10n.t('settings_section_security'),
+                      onTap: () => _jumpTo(_securityKey),
+                    ),
+                    _SettingsJumpChip(
+                      icon: Icons.widgets_outlined,
+                      label: l10n.t('settings_section_widget'),
+                      onTap: () => _jumpTo(_widgetKey),
+                    ),
+                    _SettingsJumpChip(
+                      icon: Icons.backup_outlined,
+                      label: l10n.t('settings_section_backup'),
+                      onTap: () => _jumpTo(_backupKey),
+                    ),
+                  ],
+                ),
+                SectionHeader(
+                  title: l10n.t('settings_section_appearance'),
+                  padding: const EdgeInsets.fromLTRB(4, 16, 4, 8),
+                ),
+                ExpressiveGroup(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 14),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Row(
                             children: [
-                              Text(
-                                'Daylog',
-                                style: theme.textTheme.titleLarge?.copyWith(
-                                  color: scheme.onPrimaryContainer,
-                                  fontWeight: FontWeight.w800,
-                                ),
+                              const ExpressiveIconBadge(
+                                icon: Icons.translate_rounded,
+                                size: 34,
+                                iconSize: 18,
                               ),
-                              const SizedBox(width: 8),
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 8,
-                                  vertical: 2,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: scheme.onPrimaryContainer
-                                      .withValues(alpha: 0.12),
-                                  borderRadius: BorderRadius.circular(999),
-                                ),
+                              const SizedBox(width: 12),
+                              Expanded(
                                 child: Text(
-                                  'v${versionInfo.displayVersion}',
-                                  style: theme.textTheme.labelSmall?.copyWith(
-                                    color: scheme.onPrimaryContainer,
-                                    fontWeight: FontWeight.w700,
-                                  ),
+                                  l10n.t('settings_language'),
+                                  style: theme.textTheme.titleSmall
+                                      ?.copyWith(color: scheme.onSurface),
                                 ),
                               ),
                             ],
                           ),
-                          const SizedBox(height: 3),
-                          statsAsync.when(
-                            loading: () => Text(
-                              l10n.t('settings_offline_banner'),
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                color: scheme.onPrimaryContainer
-                                    .withValues(alpha: 0.85),
-                              ),
-                            ),
-                            error: (_, __) => Text(
-                              l10n.t('settings_offline_banner'),
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                color: scheme.onPrimaryContainer
-                                    .withValues(alpha: 0.85),
-                              ),
-                            ),
-                            data: (stats) => Text(
-                              l10n.tf('settings_stats_banner', {
-                                'entries': l10n.entriesCount(stats.entryCount),
-                                'size': stats.formattedSize,
-                              }),
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                color: scheme.onPrimaryContainer
-                                    .withValues(alpha: 0.85),
-                              ),
+                          const SizedBox(height: 10),
+                          SizedBox(
+                            width: double.infinity,
+                            child: SegmentedButton<AppLanguage>(
+                              showSelectedIcon: false,
+                              segments: [
+                                for (final lang in AppLanguage.values)
+                                  ButtonSegment(
+                                    value: lang,
+                                    label: Text(lang.nativeName),
+                                  ),
+                              ],
+                              selected: {prefs.language},
+                              onSelectionChanged: (s) =>
+                                  prefsNotifier.setLanguage(s.first),
                             ),
                           ),
                         ],
                       ),
                     ),
-                    Icon(
-                      Icons.chevron_right_rounded,
-                      color: scheme.onPrimaryContainer,
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              const ExpressiveIconBadge(
+                                icon: Icons.contrast_rounded,
+                                size: 34,
+                                iconSize: 18,
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Text(
+                                  l10n.t('settings_theme'),
+                                  style: theme.textTheme.titleSmall
+                                      ?.copyWith(color: scheme.onSurface),
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 10),
+                          SizedBox(
+                            width: double.infinity,
+                            child: SegmentedButton<ThemeMode>(
+                              showSelectedIcon: false,
+                              segments: [
+                                ButtonSegment(
+                                  value: ThemeMode.system,
+                                  icon: const Icon(
+                                      Icons.brightness_auto_rounded,
+                                      size: 18),
+                                  label: Text(l10n.t('theme_system')),
+                                ),
+                                ButtonSegment(
+                                  value: ThemeMode.light,
+                                  icon: const Icon(Icons.light_mode_outlined,
+                                      size: 18),
+                                  label: Text(l10n.t('theme_light')),
+                                ),
+                                ButtonSegment(
+                                  value: ThemeMode.dark,
+                                  icon: const Icon(Icons.dark_mode_outlined,
+                                      size: 18),
+                                  label: Text(l10n.t('theme_dark')),
+                                ),
+                              ],
+                              selected: {prefs.themeMode},
+                              onSelectionChanged: (s) =>
+                                  prefsNotifier.setThemeMode(s.first),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              const ExpressiveIconBadge(
+                                icon: Icons.palette_rounded,
+                                size: 34,
+                                iconSize: 18,
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      l10n.t('settings_color_palette'),
+                                      style: theme.textTheme.titleSmall
+                                          ?.copyWith(color: scheme.onSurface),
+                                    ),
+                                    Text(
+                                      prefs.useDynamicColor
+                                          ? l10n.t(
+                                              'settings_color_palette_monet_hint',
+                                            )
+                                          : l10n
+                                              .t('settings_color_palette_sub'),
+                                      style: theme.textTheme.bodySmall,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 12),
+                          ThemePalettePicker(
+                            selectedTheme: prefs.colorTheme,
+                            isDynamicColorActive: prefs.useDynamicColor,
+                            onSelectTheme: prefsNotifier.selectColorTheme,
+                          ),
+                        ],
+                      ),
+                    ),
+                    SwitchListTile(
+                      secondary: const ExpressiveIconBadge(
+                        icon: Icons.auto_awesome_rounded,
+                      ),
+                      title: Text(l10n.t('settings_dynamic_color')),
+                      subtitle: Text(l10n.t('settings_dynamic_color_sub')),
+                      value: prefs.useDynamicColor,
+                      onChanged: prefsNotifier.setUseDynamicColor,
+                    ),
+                    SwitchListTile(
+                      secondary: const ExpressiveIconBadge(
+                        icon: Icons.dark_mode_rounded,
+                      ),
+                      title: Text(l10n.t('settings_amoled_dark')),
+                      subtitle: Text(l10n.t('settings_amoled_dark_sub')),
+                      value: prefs.amoledDark,
+                      onChanged: prefsNotifier.setAmoledDark,
                     ),
                   ],
                 ),
-              ),
-              const SizedBox(height: 12),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  _SettingsJumpChip(
-                    icon: Icons.straighten_rounded,
-                    label: l10n.t('settings_section_units'),
-                    onTap: () => _jumpTo(_unitsKey),
-                  ),
-                  _SettingsJumpChip(
-                    icon: Icons.book_outlined,
-                    label: l10n.t('settings_section_journal'),
-                    onTap: () => _jumpTo(_journalKey),
-                  ),
-                  _SettingsJumpChip(
-                    icon: Icons.lock_outline_rounded,
-                    label: l10n.t('settings_section_security'),
-                    onTap: () => _jumpTo(_securityKey),
-                  ),
-                  _SettingsJumpChip(
-                    icon: Icons.widgets_outlined,
-                    label: l10n.t('settings_section_widget'),
-                    onTap: () => _jumpTo(_widgetKey),
-                  ),
-                  _SettingsJumpChip(
-                    icon: Icons.backup_outlined,
-                    label: l10n.t('settings_section_backup'),
-                    onTap: () => _jumpTo(_backupKey),
-                  ),
-                ],
-              ),
-              SectionHeader(
-                title: l10n.t('settings_section_appearance'),
-                padding: const EdgeInsets.fromLTRB(4, 16, 4, 8),
-              ),
-              ExpressiveGroup(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            const ExpressiveIconBadge(
-                              icon: Icons.translate_rounded,
-                              size: 34,
-                              iconSize: 18,
-                            ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Text(
-                                l10n.t('settings_language'),
-                                style: theme.textTheme.titleSmall
-                                    ?.copyWith(color: scheme.onSurface),
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 10),
-                        SizedBox(
-                          width: double.infinity,
-                          child: SegmentedButton<AppLanguage>(
-                            showSelectedIcon: false,
-                            segments: [
-                              for (final lang in AppLanguage.values)
-                                ButtonSegment(
-                                  value: lang,
-                                  label: Text(lang.nativeName),
-                                ),
-                            ],
-                            selected: {prefs.language},
-                            onSelectionChanged: (s) =>
-                                prefsNotifier.setLanguage(s.first),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            const ExpressiveIconBadge(
-                              icon: Icons.contrast_rounded,
-                              size: 34,
-                              iconSize: 18,
-                            ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Text(
-                                l10n.t('settings_theme'),
-                                style: theme.textTheme.titleSmall
-                                    ?.copyWith(color: scheme.onSurface),
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 10),
-                        SizedBox(
-                          width: double.infinity,
-                          child: SegmentedButton<ThemeMode>(
-                            showSelectedIcon: false,
-                            segments: [
-                              ButtonSegment(
-                                value: ThemeMode.system,
-                                icon: const Icon(Icons.brightness_auto_rounded,
-                                    size: 18),
-                                label: Text(l10n.t('theme_system')),
-                              ),
-                              ButtonSegment(
-                                value: ThemeMode.light,
-                                icon: const Icon(Icons.light_mode_outlined,
-                                    size: 18),
-                                label: Text(l10n.t('theme_light')),
-                              ),
-                              ButtonSegment(
-                                value: ThemeMode.dark,
-                                icon: const Icon(Icons.dark_mode_outlined,
-                                    size: 18),
-                                label: Text(l10n.t('theme_dark')),
-                              ),
-                            ],
-                            selected: {prefs.themeMode},
-                            onSelectionChanged: (s) =>
-                                prefsNotifier.setThemeMode(s.first),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            const ExpressiveIconBadge(
-                              icon: Icons.palette_rounded,
-                              size: 34,
-                              iconSize: 18,
-                            ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    l10n.t('settings_color_palette'),
-                                    style: theme.textTheme.titleSmall
-                                        ?.copyWith(color: scheme.onSurface),
-                                  ),
-                                  Text(
-                                    prefs.useDynamicColor
-                                        ? l10n.t(
-                                            'settings_color_palette_monet_hint',
-                                          )
-                                        : l10n.t('settings_color_palette_sub'),
-                                    style: theme.textTheme.bodySmall,
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 12),
-                        ThemePalettePicker(
-                          selectedTheme: prefs.colorTheme,
-                          isDynamicColorActive: prefs.useDynamicColor,
-                          onSelectTheme: prefsNotifier.selectColorTheme,
-                        ),
-                      ],
-                    ),
-                  ),
-                  SwitchListTile(
-                    secondary: const ExpressiveIconBadge(
-                      icon: Icons.auto_awesome_rounded,
-                    ),
-                    title: Text(l10n.t('settings_dynamic_color')),
-                    subtitle: Text(l10n.t('settings_dynamic_color_sub')),
-                    value: prefs.useDynamicColor,
-                    onChanged: prefsNotifier.setUseDynamicColor,
-                  ),
-                  SwitchListTile(
-                    secondary: const ExpressiveIconBadge(
-                      icon: Icons.dark_mode_rounded,
-                    ),
-                    title: Text(l10n.t('settings_amoled_dark')),
-                    subtitle: Text(l10n.t('settings_amoled_dark_sub')),
-                    value: prefs.amoledDark,
-                    onChanged: prefsNotifier.setAmoledDark,
-                  ),
-                ],
-              ),
-              SectionHeader(
-                key: _unitsKey,
-                title: l10n.t('settings_section_units'),
-              ),
-              ExpressiveGroup(
-                children: [
-                  _UnitPreferenceTile<WeightUnit>(
-                    icon: Icons.monitor_weight_outlined,
-                    badgeColors: SectionColors.body(theme.brightness),
-                    title: l10n.t('unit_weight'),
-                    value: prefs.weightUnit,
-                    options: const [
-                      (WeightUnit.kg, 'kg'),
-                      (WeightUnit.lb, 'lb'),
-                    ],
-                    onChanged: prefsNotifier.setWeightUnit,
-                  ),
-                  _UnitPreferenceTile<HeightUnit>(
-                    icon: Icons.straighten_rounded,
-                    badgeColors: SectionColors.sleep(theme.brightness),
-                    title: l10n.t('unit_height'),
-                    value: prefs.heightUnit,
-                    options: const [
-                      (HeightUnit.cm, 'cm'),
-                      (HeightUnit.ftIn, 'ft/in'),
-                    ],
-                    onChanged: prefsNotifier.setHeightUnit,
-                  ),
-                  _UnitPreferenceTile<HydrationUnit>(
-                    icon: Icons.water_drop_outlined,
-                    badgeColors: SectionColors.hydration(theme.brightness),
-                    title: l10n.t('unit_hydration'),
-                    value: prefs.hydrationUnit,
-                    options: const [
-                      (HydrationUnit.ml, 'ml / L'),
-                      (HydrationUnit.flOz, 'fl oz'),
-                    ],
-                    onChanged: prefsNotifier.setHydrationUnit,
-                  ),
-                ],
-              ),
-              SectionHeader(
-                key: _journalKey,
-                title: l10n.t('settings_section_journal'),
-              ),
-              ExpressiveGroup(
-                children: [
-                  ListTile(
-                    leading: ExpressiveIconBadge(
-                      icon: Icons.task_alt_rounded,
-                      backgroundColor:
-                          SectionColors.habits(theme.brightness).container,
-                      foregroundColor:
-                          SectionColors.habits(theme.brightness).onContainer,
-                    ),
-                    title: Text(l10n.t('settings_manage_habits')),
-                    subtitle: Text(l10n.t('settings_manage_habits_sub')),
-                    trailing: const Icon(Icons.chevron_right_rounded),
-                    onTap: () => HabitsManagementSheet.show(context),
-                  ),
-                  ListTile(
-                    leading: ExpressiveIconBadge(
-                      icon: Icons.restaurant_rounded,
-                      backgroundColor:
-                          SectionColors.food(theme.brightness).container,
-                      foregroundColor:
-                          SectionColors.food(theme.brightness).onContainer,
-                    ),
-                    title: Text(l10n.t('settings_food_db')),
-                    subtitle: Text(l10n.t('settings_food_db_sub')),
-                    trailing: const Icon(Icons.chevron_right_rounded),
-                    onTap: () => FoodCatalogSheet.show(context),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            ExpressiveIconBadge(
-                              icon: Icons.bolt_rounded,
-                              backgroundColor:
-                                  SectionColors.activity(theme.brightness)
-                                      .container,
-                              foregroundColor:
-                                  SectionColors.activity(theme.brightness)
-                                      .onContainer,
-                            ),
-                            const SizedBox(width: 14),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    l10n.t('ideas_title'),
-                                    style: theme.textTheme.bodyLarge,
-                                  ),
-                                  Text(
-                                    l10n.suggestionModeDescription(
-                                      prefs.suggestionMode,
-                                    ),
-                                    style: theme.textTheme.bodySmall,
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 12),
-                        SizedBox(
-                          width: double.infinity,
-                          child: SegmentedButton<ActivitySuggestionMode>(
-                            showSelectedIcon: false,
-                            segments: [
-                              ButtonSegment(
-                                value: ActivitySuggestionMode.balance,
-                                label: Text(l10n.suggestionModeLabel(
-                                    ActivitySuggestionMode.balance)),
-                              ),
-                              ButtonSegment(
-                                value: ActivitySuggestionMode.extra,
-                                label: Text(l10n.suggestionModeLabel(
-                                    ActivitySuggestionMode.extra)),
-                              ),
-                              ButtonSegment(
-                                value: ActivitySuggestionMode.off,
-                                label: Text(l10n.suggestionModeLabel(
-                                    ActivitySuggestionMode.off)),
-                              ),
-                            ],
-                            selected: {prefs.suggestionMode},
-                            onSelectionChanged: (s) =>
-                                prefsNotifier.setSuggestionMode(s.first),
-                          ),
-                        ),
-                        if (prefs.suggestionMode ==
-                            ActivitySuggestionMode.extra) ...[
-                          const SizedBox(height: 12),
-                          Text(
-                            l10n.t('mode_extra_margin_label'),
-                            style: theme.textTheme.labelMedium?.copyWith(
-                              color: scheme.onSurfaceVariant,
-                            ),
-                          ),
-                          const SizedBox(height: 8),
-                          Wrap(
-                            spacing: 8,
-                            children: [
-                              for (final margin in const [100, 200, 300])
-                                ChoiceChip(
-                                  selected:
-                                      prefs.extraActivityMarginKcal == margin,
-                                  showCheckmark: false,
-                                  selectedColor:
-                                      SectionColors.activity(theme.brightness)
-                                          .container,
-                                  labelStyle:
-                                      theme.textTheme.labelLarge?.copyWith(
-                                    color:
-                                        prefs.extraActivityMarginKcal == margin
-                                            ? SectionColors.activity(
-                                                theme.brightness,
-                                              ).onContainer
-                                            : scheme.onSurface,
-                                  ),
-                                  label: Text('-$margin kcal'),
-                                  onSelected: (_) => prefsNotifier
-                                      .setExtraActivityMarginKcal(margin),
-                                ),
-                            ],
-                          ),
-                        ],
-                      ],
-                    ),
-                  ),
-                  SwitchListTile(
-                    secondary: ExpressiveIconBadge(
+                SectionHeader(
+                  key: _unitsKey,
+                  title: l10n.t('settings_section_units'),
+                ),
+                ExpressiveGroup(
+                  children: [
+                    _UnitPreferenceTile<WeightUnit>(
                       icon: Icons.monitor_weight_outlined,
-                      backgroundColor:
-                          SectionColors.body(theme.brightness).container,
-                      foregroundColor:
-                          SectionColors.body(theme.brightness).onContainer,
+                      badgeColors: SectionColors.body(theme.brightness),
+                      title: l10n.t('unit_weight'),
+                      value: prefs.weightUnit,
+                      options: const [
+                        (WeightUnit.kg, 'kg'),
+                        (WeightUnit.lb, 'lb'),
+                      ],
+                      onChanged: prefsNotifier.setWeightUnit,
                     ),
-                    title: Text(l10n.t('settings_weight_estimates')),
-                    subtitle: Text(l10n.t('settings_weight_estimates_sub')),
-                    value: prefs.useWeightForEstimates,
-                    onChanged: prefsNotifier.setUseWeightForEstimates,
-                  ),
-                ],
-              ),
-              SectionHeader(
-                key: _securityKey,
-                title: l10n.t('settings_section_security'),
-                subtitle: l10n.t('settings_section_security_sub'),
-              ),
-              ExpressiveGroup(
-                children: [
-                  SwitchListTile(
-                    secondary: const ExpressiveIconBadge(
-                      icon: Icons.lock_outline_rounded,
+                    _UnitPreferenceTile<HeightUnit>(
+                      icon: Icons.straighten_rounded,
+                      badgeColors: SectionColors.sleep(theme.brightness),
+                      title: l10n.t('unit_height'),
+                      value: prefs.heightUnit,
+                      options: const [
+                        (HeightUnit.cm, 'cm'),
+                        (HeightUnit.ftIn, 'ft/in'),
+                      ],
+                      onChanged: prefsNotifier.setHeightUnit,
                     ),
-                    title: Text(l10n.t('settings_app_lock')),
-                    subtitle: Text(l10n.t('settings_app_lock_sub')),
-                    value: lockState.isEnabled,
-                    onChanged: _toggleAppLock,
-                  ),
-                  if (lockState.isEnabled) ...[
+                    _UnitPreferenceTile<HydrationUnit>(
+                      icon: Icons.water_drop_outlined,
+                      badgeColors: SectionColors.hydration(theme.brightness),
+                      title: l10n.t('unit_hydration'),
+                      value: prefs.hydrationUnit,
+                      options: const [
+                        (HydrationUnit.ml, 'ml / L'),
+                        (HydrationUnit.flOz, 'fl oz'),
+                      ],
+                      onChanged: prefsNotifier.setHydrationUnit,
+                    ),
+                  ],
+                ),
+                SectionHeader(
+                  key: _journalKey,
+                  title: l10n.t('settings_section_journal'),
+                ),
+                ExpressiveGroup(
+                  children: [
+                    ListTile(
+                      leading: ExpressiveIconBadge(
+                        icon: Icons.task_alt_rounded,
+                        backgroundColor:
+                            SectionColors.habits(theme.brightness).container,
+                        foregroundColor:
+                            SectionColors.habits(theme.brightness).onContainer,
+                      ),
+                      title: Text(l10n.t('settings_manage_habits')),
+                      subtitle: Text(l10n.t('settings_manage_habits_sub')),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: () => HabitsManagementSheet.show(context),
+                    ),
+                    ListTile(
+                      leading: ExpressiveIconBadge(
+                        icon: Icons.restaurant_rounded,
+                        backgroundColor:
+                            SectionColors.food(theme.brightness).container,
+                        foregroundColor:
+                            SectionColors.food(theme.brightness).onContainer,
+                      ),
+                      title: Text(l10n.t('settings_food_db')),
+                      subtitle: Text(l10n.t('settings_food_db_sub')),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: () => FoodCatalogSheet.show(context),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              ExpressiveIconBadge(
+                                icon: Icons.bolt_rounded,
+                                backgroundColor:
+                                    SectionColors.activity(theme.brightness)
+                                        .container,
+                                foregroundColor:
+                                    SectionColors.activity(theme.brightness)
+                                        .onContainer,
+                              ),
+                              const SizedBox(width: 14),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      l10n.t('ideas_title'),
+                                      style: theme.textTheme.bodyLarge,
+                                    ),
+                                    Text(
+                                      l10n.suggestionModeDescription(
+                                        prefs.suggestionMode,
+                                      ),
+                                      style: theme.textTheme.bodySmall,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 12),
+                          SizedBox(
+                            width: double.infinity,
+                            child: SegmentedButton<ActivitySuggestionMode>(
+                              showSelectedIcon: false,
+                              segments: [
+                                ButtonSegment(
+                                  value: ActivitySuggestionMode.balance,
+                                  label: Text(l10n.suggestionModeLabel(
+                                      ActivitySuggestionMode.balance)),
+                                ),
+                                ButtonSegment(
+                                  value: ActivitySuggestionMode.extra,
+                                  label: Text(l10n.suggestionModeLabel(
+                                      ActivitySuggestionMode.extra)),
+                                ),
+                                ButtonSegment(
+                                  value: ActivitySuggestionMode.off,
+                                  label: Text(l10n.suggestionModeLabel(
+                                      ActivitySuggestionMode.off)),
+                                ),
+                              ],
+                              selected: {prefs.suggestionMode},
+                              onSelectionChanged: (s) =>
+                                  prefsNotifier.setSuggestionMode(s.first),
+                            ),
+                          ),
+                          if (prefs.suggestionMode ==
+                              ActivitySuggestionMode.extra) ...[
+                            const SizedBox(height: 12),
+                            Text(
+                              l10n.t('mode_extra_margin_label'),
+                              style: theme.textTheme.labelMedium?.copyWith(
+                                color: scheme.onSurfaceVariant,
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            Wrap(
+                              spacing: 8,
+                              children: [
+                                for (final margin in const [100, 200, 300])
+                                  ChoiceChip(
+                                    selected:
+                                        prefs.extraActivityMarginKcal == margin,
+                                    showCheckmark: false,
+                                    selectedColor:
+                                        SectionColors.activity(theme.brightness)
+                                            .container,
+                                    labelStyle:
+                                        theme.textTheme.labelLarge?.copyWith(
+                                      color: prefs.extraActivityMarginKcal ==
+                                              margin
+                                          ? SectionColors.activity(
+                                              theme.brightness,
+                                            ).onContainer
+                                          : scheme.onSurface,
+                                    ),
+                                    label: Text('-$margin kcal'),
+                                    onSelected: (_) => prefsNotifier
+                                        .setExtraActivityMarginKcal(margin),
+                                  ),
+                              ],
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                    SwitchListTile(
+                      secondary: ExpressiveIconBadge(
+                        icon: Icons.monitor_weight_outlined,
+                        backgroundColor:
+                            SectionColors.body(theme.brightness).container,
+                        foregroundColor:
+                            SectionColors.body(theme.brightness).onContainer,
+                      ),
+                      title: Text(l10n.t('settings_weight_estimates')),
+                      subtitle: Text(l10n.t('settings_weight_estimates_sub')),
+                      value: prefs.useWeightForEstimates,
+                      onChanged: prefsNotifier.setUseWeightForEstimates,
+                    ),
+                  ],
+                ),
+                SectionHeader(
+                  key: _securityKey,
+                  title: l10n.t('settings_section_security'),
+                  subtitle: l10n.t('settings_section_security_sub'),
+                ),
+                ExpressiveGroup(
+                  children: [
                     SwitchListTile(
                       secondary: const ExpressiveIconBadge(
-                        icon: Icons.fingerprint_rounded,
+                        icon: Icons.lock_outline_rounded,
                       ),
-                      title: Text(l10n.t('settings_biometric_lock')),
-                      subtitle: Text(
-                        biometricAvailableAsync.valueOrNull == true
-                            ? l10n.t('settings_biometric_lock_sub')
-                            : l10n.t('settings_biometric_unavailable'),
+                      title: Text(l10n.t('settings_app_lock')),
+                      subtitle: Text(l10n.t('settings_app_lock_sub')),
+                      value: lockState.isEnabled,
+                      onChanged: _toggleAppLock,
+                    ),
+                    if (lockState.isEnabled) ...[
+                      SwitchListTile(
+                        secondary: const ExpressiveIconBadge(
+                          icon: Icons.fingerprint_rounded,
+                        ),
+                        title: Text(l10n.t('settings_biometric_lock')),
+                        subtitle: Text(
+                          biometricAvailableAsync.valueOrNull == true
+                              ? l10n.t('settings_biometric_lock_sub')
+                              : l10n.t('settings_biometric_unavailable'),
+                        ),
+                        value: lockState.biometricEnabled,
+                        onChanged: biometricAvailableAsync.valueOrNull == true
+                            ? (v) => ref
+                                .read(appLockProvider.notifier)
+                                .setBiometricEnabled(v)
+                            : null,
                       ),
-                      value: lockState.biometricEnabled,
-                      onChanged: biometricAvailableAsync.valueOrNull == true
-                          ? (v) => ref
-                              .read(appLockProvider.notifier)
-                              .setBiometricEnabled(v)
-                          : null,
+                      ListTile(
+                        leading: const ExpressiveIconBadge(
+                          icon: Icons.pin_outlined,
+                        ),
+                        title: Text(l10n.t('settings_change_pin')),
+                        subtitle: Text(l10n.t('settings_change_pin_sub')),
+                        trailing: const Icon(Icons.chevron_right_rounded),
+                        onTap: _changePin,
+                      ),
+                    ],
+                  ],
+                ),
+                SectionHeader(
+                  key: _widgetKey,
+                  title: l10n.t('settings_section_widget'),
+                  subtitle: l10n.t('settings_section_widget_sub'),
+                ),
+                ExpressiveGroup(
+                  children: [
+                    ListTile(
+                      leading: const ExpressiveIconBadge(
+                        icon: Icons.widgets_outlined,
+                      ),
+                      title: Text(l10n.t('settings_widget_pin')),
+                      subtitle: Text(l10n.t('settings_widget_pin_sub')),
+                      trailing: const Icon(Icons.add_circle_outline_rounded),
+                      onTap: () => _pinHomeWidget(DaylogWidgetType.summary),
+                    ),
+                    ListTile(
+                      leading: ExpressiveIconBadge(
+                        icon: Icons.water_drop_rounded,
+                        backgroundColor:
+                            SectionColors.hydration(theme.brightness).container,
+                        foregroundColor:
+                            SectionColors.hydration(theme.brightness)
+                                .onContainer,
+                      ),
+                      title: Text(l10n.t('settings_widget_water_title')),
+                      subtitle: Text(l10n.t('settings_widget_water_sub')),
+                      trailing: const Icon(Icons.add_circle_outline_rounded),
+                      onTap: () => _pinHomeWidget(DaylogWidgetType.water),
+                    ),
+                    ListTile(
+                      leading: ExpressiveIconBadge(
+                        icon: Icons.mood_rounded,
+                        backgroundColor:
+                            SectionColors.mood(theme.brightness).container,
+                        foregroundColor:
+                            SectionColors.mood(theme.brightness).onContainer,
+                      ),
+                      title: Text(l10n.t('settings_widget_mood_title')),
+                      subtitle: Text(l10n.t('settings_widget_mood_sub')),
+                      trailing: const Icon(Icons.add_circle_outline_rounded),
+                      onTap: () => _pinHomeWidget(DaylogWidgetType.mood),
+                    ),
+                    ListTile(
+                      leading: ExpressiveIconBadge(
+                        icon: Icons.bolt_rounded,
+                        backgroundColor:
+                            SectionColors.activity(theme.brightness).container,
+                        foregroundColor:
+                            SectionColors.activity(theme.brightness)
+                                .onContainer,
+                      ),
+                      title: Text(l10n.t('settings_widget_energy_title')),
+                      subtitle: Text(l10n.t('settings_widget_energy_sub')),
+                      trailing: const Icon(Icons.add_circle_outline_rounded),
+                      onTap: () => _pinHomeWidget(DaylogWidgetType.energy),
+                    ),
+                    SwitchListTile(
+                      secondary: const ExpressiveIconBadge(
+                        icon: Icons.visibility_off_outlined,
+                      ),
+                      title: Text(l10n.t('settings_widget_hide_details')),
+                      subtitle:
+                          Text(l10n.t('settings_widget_hide_details_sub')),
+                      value: prefs.hideWidgetDetailsWhenLocked,
+                      onChanged: prefsNotifier.setHideWidgetDetailsWhenLocked,
+                    ),
+                  ],
+                ),
+                SectionHeader(
+                  key: _backupKey,
+                  title: l10n.t('settings_section_backup'),
+                  subtitle: l10n.t('settings_section_backup_sub'),
+                ),
+                ExpressiveGroup(
+                  children: [
+                    ListTile(
+                      leading: const ExpressiveIconBadge(
+                        icon: Icons.file_upload_outlined,
+                      ),
+                      title: Text(l10n.t('settings_export_json')),
+                      subtitle: Text(l10n.t('settings_export_json_sub')),
+                      trailing: IconButton(
+                        tooltip: l10n.t('settings_share_json'),
+                        onPressed: _busy ? null : _shareJsonExport,
+                        icon: const Icon(Icons.share_outlined),
+                      ),
+                      onTap: _busy ? null : _exportJson,
                     ),
                     ListTile(
                       leading: const ExpressiveIconBadge(
-                        icon: Icons.pin_outlined,
+                        icon: Icons.file_download_outlined,
                       ),
-                      title: Text(l10n.t('settings_change_pin')),
-                      subtitle: Text(l10n.t('settings_change_pin_sub')),
+                      title: Text(l10n.t('settings_import_json')),
+                      subtitle: Text(l10n.t('settings_import_json_sub')),
                       trailing: const Icon(Icons.chevron_right_rounded),
-                      onTap: _changePin,
+                      onTap: _busy ? null : _importJson,
+                    ),
+                    ListTile(
+                      leading: const ExpressiveIconBadge(
+                        icon: Icons.storage_rounded,
+                      ),
+                      title: Text(l10n.t('settings_backup_sqlite')),
+                      subtitle: Text(l10n.t('settings_backup_sqlite_sub')),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: _busy ? null : _backupSqlite,
+                    ),
+                    ListTile(
+                      leading: const ExpressiveIconBadge(
+                        icon: Icons.restore_rounded,
+                      ),
+                      title: Text(l10n.t('settings_restore_sqlite')),
+                      subtitle: Text(l10n.t('settings_restore_sqlite_sub')),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: _busy ? null : _restoreSqlite,
                     ),
                   ],
-                ],
-              ),
-              SectionHeader(
-                key: _widgetKey,
-                title: l10n.t('settings_section_widget'),
-                subtitle: l10n.t('settings_section_widget_sub'),
-              ),
-              ExpressiveGroup(
-                children: [
-                  ListTile(
-                    leading: const ExpressiveIconBadge(
-                      icon: Icons.widgets_outlined,
-                    ),
-                    title: Text(l10n.t('settings_widget_pin')),
-                    subtitle: Text(l10n.t('settings_widget_pin_sub')),
-                    trailing: const Icon(Icons.add_circle_outline_rounded),
-                    onTap: () => _pinHomeWidget(DaylogWidgetType.summary),
-                  ),
-                  ListTile(
-                    leading: ExpressiveIconBadge(
-                      icon: Icons.water_drop_rounded,
-                      backgroundColor:
-                          SectionColors.hydration(theme.brightness).container,
-                      foregroundColor:
-                          SectionColors.hydration(theme.brightness).onContainer,
-                    ),
-                    title: Text(l10n.t('settings_widget_water_title')),
-                    subtitle: Text(l10n.t('settings_widget_water_sub')),
-                    trailing: const Icon(Icons.add_circle_outline_rounded),
-                    onTap: () => _pinHomeWidget(DaylogWidgetType.water),
-                  ),
-                  ListTile(
-                    leading: ExpressiveIconBadge(
-                      icon: Icons.mood_rounded,
-                      backgroundColor:
-                          SectionColors.mood(theme.brightness).container,
-                      foregroundColor:
-                          SectionColors.mood(theme.brightness).onContainer,
-                    ),
-                    title: Text(l10n.t('settings_widget_mood_title')),
-                    subtitle: Text(l10n.t('settings_widget_mood_sub')),
-                    trailing: const Icon(Icons.add_circle_outline_rounded),
-                    onTap: () => _pinHomeWidget(DaylogWidgetType.mood),
-                  ),
-                  ListTile(
-                    leading: ExpressiveIconBadge(
-                      icon: Icons.bolt_rounded,
-                      backgroundColor:
-                          SectionColors.activity(theme.brightness).container,
-                      foregroundColor:
-                          SectionColors.activity(theme.brightness).onContainer,
-                    ),
-                    title: Text(l10n.t('settings_widget_energy_title')),
-                    subtitle: Text(l10n.t('settings_widget_energy_sub')),
-                    trailing: const Icon(Icons.add_circle_outline_rounded),
-                    onTap: () => _pinHomeWidget(DaylogWidgetType.energy),
-                  ),
-                  SwitchListTile(
-                    secondary: const ExpressiveIconBadge(
-                      icon: Icons.visibility_off_outlined,
-                    ),
-                    title: Text(l10n.t('settings_widget_hide_details')),
-                    subtitle: Text(l10n.t('settings_widget_hide_details_sub')),
-                    value: prefs.hideWidgetDetailsWhenLocked,
-                    onChanged: prefsNotifier.setHideWidgetDetailsWhenLocked,
-                  ),
-                ],
-              ),
-              SectionHeader(
-                key: _backupKey,
-                title: l10n.t('settings_section_backup'),
-                subtitle: l10n.t('settings_section_backup_sub'),
-              ),
-              ExpressiveGroup(
-                children: [
-                  ListTile(
-                    leading: const ExpressiveIconBadge(
-                      icon: Icons.file_upload_outlined,
-                    ),
-                    title: Text(l10n.t('settings_export_json')),
-                    subtitle: Text(l10n.t('settings_export_json_sub')),
-                    trailing: IconButton(
-                      tooltip: l10n.t('settings_share_json'),
-                      onPressed: _busy ? null : _shareJsonExport,
-                      icon: const Icon(Icons.share_outlined),
-                    ),
-                    onTap: _busy ? null : _exportJson,
-                  ),
-                  ListTile(
-                    leading: const ExpressiveIconBadge(
-                      icon: Icons.file_download_outlined,
-                    ),
-                    title: Text(l10n.t('settings_import_json')),
-                    subtitle: Text(l10n.t('settings_import_json_sub')),
-                    trailing: const Icon(Icons.chevron_right_rounded),
-                    onTap: _busy ? null : _importJson,
-                  ),
-                  ListTile(
-                    leading: const ExpressiveIconBadge(
-                      icon: Icons.storage_rounded,
-                    ),
-                    title: Text(l10n.t('settings_backup_sqlite')),
-                    subtitle: Text(l10n.t('settings_backup_sqlite_sub')),
-                    trailing: const Icon(Icons.chevron_right_rounded),
-                    onTap: _busy ? null : _backupSqlite,
-                  ),
-                  ListTile(
-                    leading: const ExpressiveIconBadge(
-                      icon: Icons.restore_rounded,
-                    ),
-                    title: Text(l10n.t('settings_restore_sqlite')),
-                    subtitle: Text(l10n.t('settings_restore_sqlite_sub')),
-                    trailing: const Icon(Icons.chevron_right_rounded),
-                    onTap: _busy ? null : _restoreSqlite,
-                  ),
-                ],
-              ),
-              SectionHeader(title: l10n.t('settings_section_privacy_info')),
-              ExpressiveGroup(
-                children: [
-                  ListTile(
-                    leading: const ExpressiveIconBadge(
-                      icon: Icons.auto_awesome_outlined,
-                    ),
-                    title: Text(l10n.t('settings_setup_guide')),
-                    subtitle: Text(l10n.t('settings_setup_guide_sub')),
-                    trailing: const Icon(Icons.chevron_right_rounded),
-                    onTap: () => context.push('/setup?replay=true'),
-                  ),
-                  ListTile(
-                    leading: const ExpressiveIconBadge(
-                      icon: Icons.shield_outlined,
-                    ),
-                    title: Text(l10n.t('settings_privacy_info')),
-                    subtitle: Text(l10n.t('settings_privacy_info_sub')),
-                    trailing: const Icon(Icons.chevron_right_rounded),
-                    onTap: () => context.push('/settings/privacy'),
-                  ),
-                  ListTile(
-                    leading: const DaylogLogo(size: 36, useThemeColors: false),
-                    title: Text(l10n.t('settings_about')),
-                    subtitle: statsAsync.when(
-                      loading: () => Text(
-                        l10n.tf('settings_about_sub_fallback', {
-                          'version': versionInfo.displayVersion,
-                        }),
+                ),
+                SectionHeader(title: l10n.t('settings_section_privacy_info')),
+                ExpressiveGroup(
+                  children: [
+                    ListTile(
+                      leading: const ExpressiveIconBadge(
+                        icon: Icons.auto_awesome_outlined,
                       ),
-                      error: (_, __) => Text(
-                        l10n.tf('settings_about_sub_fallback', {
-                          'version': versionInfo.displayVersion,
-                        }),
-                      ),
-                      data: (stats) => Text(
-                        l10n.tf('settings_about_sub_stats', {
-                          'version': versionInfo.displayVersion,
-                          'entries': l10n.entriesCount(stats.entryCount),
-                          'size': stats.formattedSize,
-                        }),
-                      ),
+                      title: Text(l10n.t('settings_setup_guide')),
+                      subtitle: Text(l10n.t('settings_setup_guide_sub')),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: () => context.push('/setup?replay=true'),
                     ),
-                    trailing: const Icon(Icons.chevron_right_rounded),
-                    onTap: () => context.push('/settings/about'),
-                  ),
-                ],
-              ),
-            ],
+                    ListTile(
+                      leading: const ExpressiveIconBadge(
+                        icon: Icons.shield_outlined,
+                      ),
+                      title: Text(l10n.t('settings_privacy_info')),
+                      subtitle: Text(l10n.t('settings_privacy_info_sub')),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: () => context.push('/settings/privacy'),
+                    ),
+                    ListTile(
+                      leading:
+                          const DaylogLogo(size: 36, useThemeColors: false),
+                      title: Text(l10n.t('settings_about')),
+                      subtitle: statsAsync.when(
+                        loading: () => Text(
+                          l10n.tf('settings_about_sub_fallback', {
+                            'version': versionInfo.displayVersion,
+                          }),
+                        ),
+                        error: (_, __) => Text(
+                          l10n.tf('settings_about_sub_fallback', {
+                            'version': versionInfo.displayVersion,
+                          }),
+                        ),
+                        data: (stats) => Text(
+                          l10n.tf('settings_about_sub_stats', {
+                            'version': versionInfo.displayVersion,
+                            'entries': l10n.entriesCount(stats.entryCount),
+                            'size': stats.formattedSize,
+                          }),
+                        ),
+                      ),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: () => context.push('/settings/about'),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
           if (_busy)
             Positioned.fill(
@@ -1153,7 +1159,7 @@ class _UnitPreferenceTile<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 10),
       child: Row(
         children: [
           ExpressiveIconBadge(

@@ -57,7 +57,7 @@ class SleepTrendChart extends StatelessWidget {
     final maxY = (maxHours.ceil() + 1).clamp(8, 24).toDouble();
 
     return ExpressiveSurface(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.symmetric(vertical: 4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -252,7 +252,7 @@ class ActivityTrendChart extends StatelessWidget {
             : 3.0;
 
     return ExpressiveSurface(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.symmetric(vertical: 4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -440,7 +440,7 @@ class MoodAnalyticsCard extends StatelessWidget {
     ];
 
     return ExpressiveSurface(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.symmetric(vertical: 4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -666,7 +666,7 @@ class HydrationTrendChart extends StatelessWidget {
     final maxY = ((maxDisplay / step).ceil() * step) + step;
 
     return ExpressiveSurface(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.symmetric(vertical: 4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -838,7 +838,7 @@ class WeightLogChart extends StatelessWidget {
     final maxY = (maxVal + padding).ceilToDouble();
 
     return ExpressiveSurface(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.symmetric(vertical: 4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -988,7 +988,7 @@ class EnergyEstimateChart extends StatelessWidget {
     final rodWidth = isDense ? 3.5 : 8.0;
 
     return ExpressiveSurface(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.symmetric(vertical: 4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

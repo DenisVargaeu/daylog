@@ -441,7 +441,7 @@ class ReadingJournalSection extends StatelessWidget {
             : l10n.booksCount(books.length);
 
     return ExpressiveSurface(
-      padding: const EdgeInsets.all(18),
+      padding: const EdgeInsets.symmetric(vertical: 4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

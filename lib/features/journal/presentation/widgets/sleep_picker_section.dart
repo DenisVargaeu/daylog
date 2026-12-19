@@ -47,7 +47,7 @@ class SleepSectionEditor extends StatelessWidget {
             : l10n.t('common_optional'));
 
     return ExpressiveSurface(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.symmetric(vertical: 4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

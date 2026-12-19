@@ -171,10 +171,10 @@ class _ExpressiveFloatingNavBar extends StatelessWidget {
 
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: scheme.surfaceContainerLow,
+        color: scheme.surface,
         border: Border(
           top: BorderSide(
-            color: scheme.outlineVariant.withValues(alpha: 0.25),
+            color: scheme.outlineVariant.withValues(alpha: 0.22),
             width: 1,
           ),
         ),
@@ -182,7 +182,7 @@ class _ExpressiveFloatingNavBar extends StatelessWidget {
       child: SafeArea(
         top: false,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
           child: Row(
             children: [
               for (var i = 0; i < destinations.length; i++)

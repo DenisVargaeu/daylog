@@ -76,7 +76,7 @@ class BodyMeasurementsSectionEditor extends StatelessWidget {
             : l10n.t('journal_body_optional');
 
     return ExpressiveSurface(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.symmetric(vertical: 4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
