@@ -627,6 +627,19 @@ const Map<String, String> translationsSk = {
   'more_ideas_sub': 'Neutrálne nápady na pohyb dnes',
   'more_settings_sub': 'Jazyk, jednotky, zámok, widgety a záloha',
 
+  // Optional Profile (Name & Gender) (v2.8.0)
+  'setup_profile_title': 'O vás (voliteľné)',
+  'setup_profile_sub':
+      'Uložené iba vo vašom zariadení · kedykoľvek upraviteľné',
+  'profile_name_label': 'Vaše meno',
+  'profile_name_hint': 'Voliteľné · pre osobný pozdrav na Domove',
+  'profile_gender_label': 'Pohlavie',
+  'gender_prefer_not_to_say': 'Nechcem uviesť',
+  'gender_female': 'Žena',
+  'gender_male': 'Muž',
+  'gender_other': 'Iné',
+  'settings_profile': 'Profil (meno a pohlavie)',
+
   // Plural helpers
   'entry_one': '{n} záznam',
   'entry_many': '{n} záznamov',

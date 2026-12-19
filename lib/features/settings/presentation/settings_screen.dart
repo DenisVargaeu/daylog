@@ -746,6 +746,25 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       trailing: const Icon(Icons.chevron_right_rounded),
                       onTap: () => FoodCatalogSheet.show(context),
                     ),
+                    ListTile(
+                      leading: ExpressiveIconBadge(
+                        icon: Icons.person_outline_rounded,
+                        backgroundColor:
+                            SectionColors.mood(theme.brightness).container,
+                        foregroundColor:
+                            SectionColors.mood(theme.brightness).onContainer,
+                      ),
+                      title: Text(l10n.t('settings_profile')),
+                      subtitle: Text(
+                        prefs.trimmedUserName != null
+                            ? '${prefs.trimmedUserName} · ${l10n.genderLabel(prefs.gender)}'
+                            : l10n.genderLabel(prefs.gender),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: () => _ProfileEditorSheet.show(context),
+                    ),
                     Padding(
                       padding: const EdgeInsets.all(16),
                       child: Column(
@@ -1179,6 +1198,127 @@ class _UnitPreferenceTile<T> extends StatelessWidget {
             ],
             selected: {value},
             onSelectionChanged: (s) => onChanged(s.first),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ProfileEditorSheet extends ConsumerStatefulWidget {
+  const _ProfileEditorSheet();
+
+  static Future<void> show(BuildContext context) {
+    return showModalBottomSheet<void>(
+      context: context,
+      useSafeArea: true,
+      isScrollControlled: true,
+      builder: (_) => const _ProfileEditorSheet(),
+    );
+  }
+
+  @override
+  ConsumerState<_ProfileEditorSheet> createState() =>
+      _ProfileEditorSheetState();
+}
+
+class _ProfileEditorSheetState extends ConsumerState<_ProfileEditorSheet> {
+  late final TextEditingController _nameController;
+  late UserGender _gender;
+
+  @override
+  void initState() {
+    super.initState();
+    final prefs = ref.read(userPreferencesProvider);
+    _nameController = TextEditingController(text: prefs.trimmedUserName ?? '');
+    _gender = prefs.gender;
+  }
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    final notifier = ref.read(userPreferencesProvider.notifier);
+    await notifier.setUserName(_nameController.text);
+    await notifier.setGender(_gender);
+    if (mounted) Navigator.of(context).pop();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
+
+    return Padding(
+      padding: EdgeInsets.fromLTRB(20, 8, 20, 24 + bottomInset),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            l10n.t('settings_profile'),
+            style: theme.textTheme.titleLarge?.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            l10n.t('setup_profile_sub'),
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: scheme.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(height: 16),
+          TextField(
+            controller: _nameController,
+            textCapitalization: TextCapitalization.words,
+            maxLength: 40,
+            decoration: InputDecoration(
+              labelText: l10n.t('profile_name_label'),
+              hintText: l10n.t('profile_name_hint'),
+              counterText: '',
+              prefixIcon: const Icon(Icons.person_outline_rounded),
+              filled: true,
+              fillColor: scheme.surfaceContainerLow,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(16),
+                borderSide: BorderSide.none,
+              ),
+            ),
+          ),
+          const SizedBox(height: 14),
+          Text(
+            l10n.t('profile_gender_label'),
+            style: theme.textTheme.labelMedium?.copyWith(
+              color: scheme.onSurfaceVariant,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final g in UserGender.values)
+                ChoiceChip(
+                  label: Text(l10n.genderLabel(g)),
+                  selected: _gender == g,
+                  showCheckmark: false,
+                  selectedColor: scheme.primaryContainer,
+                  backgroundColor: scheme.surfaceContainerLow,
+                  onSelected: (_) => setState(() => _gender = g),
+                ),
+            ],
+          ),
+          const SizedBox(height: 20),
+          FilledButton(
+            onPressed: _save,
+            child: Text(l10n.t('common_save')),
           ),
         ],
       ),

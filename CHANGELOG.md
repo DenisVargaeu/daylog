@@ -4,6 +4,13 @@ All notable changes to **Daylog** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.8.0] - 2026-12-19
+
+### Added
+- **Optional Profile Setup (Name & Gender):**
+  - First-time onboarding (dedicated Step 2) and **Settings → Profile** now let users optionally enter their name (used for a personal greeting on Home) and gender (`Prefer not to say`, `Female`, `Male`, `Other`) — stored 100% locally on device
+  - Complete English, Slovak, and German translations for the profile fields and editor
+
 ## [2.7.0] - 2026-12-19
 
 ### Changed

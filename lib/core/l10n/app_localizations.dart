@@ -160,6 +160,13 @@ class AppLocalizations {
         AnalyticsRange.quarter => t('analytics_range_90d'),
         AnalyticsRange.year => t('analytics_range_year'),
       };
+
+  String genderLabel(UserGender gender) => switch (gender) {
+        UserGender.preferNotToSay => t('gender_prefer_not_to_say'),
+        UserGender.female => t('gender_female'),
+        UserGender.male => t('gender_male'),
+        UserGender.other => t('gender_other'),
+      };
 }
 
 class _AppLocalizationsDelegate

@@ -34,7 +34,7 @@ class SetupGuideScreen extends ConsumerStatefulWidget {
 }
 
 class _SetupGuideScreenState extends ConsumerState<SetupGuideScreen> {
-  static const int _totalSteps = 4;
+  static const int _totalSteps = 5;
 
   late final PageController _pageController;
   int _currentStep = 0;
@@ -186,6 +186,7 @@ class _SetupGuideScreenState extends ConsumerState<SetupGuideScreen> {
                     },
                     children: [
                       _WelcomeAndLanguageStep(prefs: prefs),
+                      _ProfileStep(prefs: prefs),
                       _LookAndUnitsStep(prefs: prefs),
                       _ActivityIdeasStep(prefs: prefs),
                       _StarterHabitsStep(onAddHabit: _promptAddHabit),
@@ -412,6 +413,229 @@ class _WelcomeAndLanguageStep extends ConsumerWidget {
           ],
         ),
       ],
+    );
+  }
+}
+
+class _ProfileStep extends ConsumerStatefulWidget {
+  const _ProfileStep({required this.prefs});
+
+  final UserPreferences prefs;
+
+  @override
+  ConsumerState<_ProfileStep> createState() => _ProfileStepState();
+}
+
+class _ProfileStepState extends ConsumerState<_ProfileStep> {
+  late final TextEditingController _nameController;
+
+  @override
+  void initState() {
+    super.initState();
+    _nameController = TextEditingController(
+      text: widget.prefs.trimmedUserName ?? '',
+    );
+  }
+
+  @override
+  void didUpdateWidget(covariant _ProfileStep oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final next = widget.prefs.trimmedUserName ?? '';
+    if (next != _nameController.text && next.isNotEmpty) {
+      _nameController.value = TextEditingValue(
+        text: next,
+        selection: TextSelection.collapsed(offset: next.length),
+      );
+    }
+  }
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final prefs = widget.prefs;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final l10n = context.l10n;
+    final moodTone = SectionColors.mood(theme.brightness);
+    final notifier = ref.read(userPreferencesProvider.notifier);
+
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+      children: [
+        // Step header
+        Row(
+          children: [
+            ExpressiveIconBadge(
+              icon: Icons.person_outline_rounded,
+              size: 48,
+              iconSize: 24,
+              backgroundColor: moodTone.container,
+              foregroundColor: moodTone.onContainer,
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.t('setup_profile_title'),
+                    style: theme.textTheme.headlineSmall?.copyWith(
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: -0.4,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    l10n.t('setup_profile_sub'),
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+
+        const SizedBox(height: 22),
+
+        // Name field
+        Text(
+          l10n.t('profile_name_label'),
+          style: theme.textTheme.labelLarge?.copyWith(
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        const SizedBox(height: 8),
+        TextField(
+          controller: _nameController,
+          textCapitalization: TextCapitalization.words,
+          maxLength: 40,
+          decoration: InputDecoration(
+            hintText: l10n.t('profile_name_hint'),
+            counterText: '',
+            prefixIcon: const Icon(Icons.badge_outlined),
+            filled: true,
+            fillColor: scheme.surfaceContainerLow,
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(18),
+              borderSide: BorderSide.none,
+            ),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 16,
+            ),
+          ),
+          onChanged: (value) => notifier.setUserName(value),
+        ),
+
+        const SizedBox(height: 22),
+
+        // Gender selector grid
+        Text(
+          l10n.t('profile_gender_label'),
+          style: theme.textTheme.labelLarge?.copyWith(
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        const SizedBox(height: 10),
+        GridView.count(
+          crossAxisCount: 2,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          mainAxisSpacing: 10,
+          crossAxisSpacing: 10,
+          childAspectRatio: 2.35,
+          children: [
+            for (final gender in UserGender.values)
+              _GenderChoiceTile(
+                gender: gender,
+                label: l10n.genderLabel(gender),
+                selected: prefs.gender == gender,
+                onTap: () {
+                  HapticFeedback.selectionClick();
+                  notifier.setGender(gender);
+                },
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _GenderChoiceTile extends StatelessWidget {
+  const _GenderChoiceTile({
+    required this.gender,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final UserGender gender;
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  IconData get _icon => switch (gender) {
+        UserGender.female => Icons.female_rounded,
+        UserGender.male => Icons.male_rounded,
+        UserGender.other => Icons.transgender_rounded,
+        UserGender.preferNotToSay => Icons.remove_circle_outline_rounded,
+      };
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+
+    return ExpressiveTapScale(
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 220),
+        curve: Curves.easeOutCubic,
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        decoration: BoxDecoration(
+          color:
+              selected ? scheme.primaryContainer : scheme.surfaceContainerLow,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(
+            color: selected
+                ? scheme.primary
+                : scheme.outlineVariant.withValues(alpha: 0.3),
+            width: selected ? 2 : 1,
+          ),
+        ),
+        child: Row(
+          children: [
+            Icon(
+              _icon,
+              size: 20,
+              color: selected
+                  ? scheme.onPrimaryContainer
+                  : scheme.onSurfaceVariant,
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                label,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.labelLarge?.copyWith(
+                  color:
+                      selected ? scheme.onPrimaryContainer : scheme.onSurface,
+                  fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

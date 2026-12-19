@@ -23,6 +23,8 @@ class PreferencesRepository {
   static const _kUseWeightForEstimates = 'daylog_use_weight_for_estimates';
   static const _kHideWidgetDetails = 'daylog_widget_hide_details';
   static const _kSetupCompleted = 'daylog_setup_completed';
+  static const _kUserName = 'daylog_user_name';
+  static const _kUserGender = 'daylog_user_gender';
 
   UserPreferences load() {
     final themeStr = _prefs.getString(_kThemeMode);
@@ -34,6 +36,7 @@ class PreferencesRepository {
 
     final savedMargin = _prefs.getInt(_kExtraActivityMargin) ?? 200;
     final clampedMargin = savedMargin.clamp(100, 300);
+    final rawName = _prefs.getString(_kUserName)?.trim();
 
     return UserPreferences(
       language: AppLanguage.fromCode(_prefs.getString(_kLanguage)),
@@ -50,6 +53,8 @@ class PreferencesRepository {
       useWeightForEstimates: _prefs.getBool(_kUseWeightForEstimates) ?? true,
       hideWidgetDetailsWhenLocked: _prefs.getBool(_kHideWidgetDetails) ?? false,
       hasCompletedSetup: _prefs.getBool(_kSetupCompleted) ?? false,
+      userName: (rawName == null || rawName.isEmpty) ? null : rawName,
+      gender: UserGender.fromKey(_prefs.getString(_kUserGender)),
     );
   }
 
@@ -103,6 +108,19 @@ class PreferencesRepository {
 
   Future<void> setHasCompletedSetup(bool value) async {
     await _prefs.setBool(_kSetupCompleted, value);
+  }
+
+  Future<void> setUserName(String? name) async {
+    final trimmed = name?.trim() ?? '';
+    if (trimmed.isEmpty) {
+      await _prefs.remove(_kUserName);
+    } else {
+      await _prefs.setString(_kUserName, trimmed);
+    }
+  }
+
+  Future<void> setGender(UserGender gender) async {
+    await _prefs.setString(_kUserGender, gender.key);
   }
 }
 
@@ -188,6 +206,19 @@ class PreferencesNotifier extends StateNotifier<UserPreferences> {
   Future<void> setHasCompletedSetup(bool completed) async {
     state = state.copyWith(hasCompletedSetup: completed);
     await _repo.setHasCompletedSetup(completed);
+  }
+
+  Future<void> setUserName(String? name) async {
+    final trimmed = name?.trim() ?? '';
+    state = trimmed.isEmpty
+        ? state.copyWith(clearUserName: true)
+        : state.copyWith(userName: trimmed);
+    await _repo.setUserName(trimmed);
+  }
+
+  Future<void> setGender(UserGender gender) async {
+    state = state.copyWith(gender: gender);
+    await _repo.setGender(gender);
   }
 }
 

@@ -130,6 +130,22 @@ enum ActivitySuggestionMode {
   }
 }
 
+/// Optional user gender preference set during onboarding or in Settings.
+enum UserGender {
+  preferNotToSay('prefer_not_to_say'),
+  female('female'),
+  male('male'),
+  other('other');
+
+  const UserGender(this.key);
+
+  final String key;
+
+  static UserGender fromKey(String? key) {
+    return values.firstWhere((e) => e.key == key, orElse: () => preferNotToSay);
+  }
+}
+
 @immutable
 class UserPreferences {
   const UserPreferences({
@@ -146,6 +162,8 @@ class UserPreferences {
     this.useWeightForEstimates = true,
     this.hideWidgetDetailsWhenLocked = false,
     this.hasCompletedSetup = false,
+    this.userName,
+    this.gender = UserGender.preferNotToSay,
   });
 
   final AppLanguage language;
@@ -161,6 +179,13 @@ class UserPreferences {
   final bool useWeightForEstimates;
   final bool hideWidgetDetailsWhenLocked;
   final bool hasCompletedSetup;
+  final String? userName;
+  final UserGender gender;
+
+  String? get trimmedUserName {
+    final trimmed = userName?.trim();
+    return (trimmed == null || trimmed.isEmpty) ? null : trimmed;
+  }
 
   UserPreferences copyWith({
     AppLanguage? language,
@@ -176,6 +201,9 @@ class UserPreferences {
     bool? useWeightForEstimates,
     bool? hideWidgetDetailsWhenLocked,
     bool? hasCompletedSetup,
+    String? userName,
+    bool clearUserName = false,
+    UserGender? gender,
   }) {
     return UserPreferences(
       language: language ?? this.language,
@@ -194,6 +222,8 @@ class UserPreferences {
       hideWidgetDetailsWhenLocked:
           hideWidgetDetailsWhenLocked ?? this.hideWidgetDetailsWhenLocked,
       hasCompletedSetup: hasCompletedSetup ?? this.hasCompletedSetup,
+      userName: clearUserName ? null : (userName ?? this.userName),
+      gender: gender ?? this.gender,
     );
   }
 
@@ -213,7 +243,9 @@ class UserPreferences {
             extraActivityMarginKcal == other.extraActivityMarginKcal &&
             useWeightForEstimates == other.useWeightForEstimates &&
             hideWidgetDetailsWhenLocked == other.hideWidgetDetailsWhenLocked &&
-            hasCompletedSetup == other.hasCompletedSetup;
+            hasCompletedSetup == other.hasCompletedSetup &&
+            userName == other.userName &&
+            gender == other.gender;
   }
 
   @override
@@ -231,5 +263,7 @@ class UserPreferences {
         useWeightForEstimates,
         hideWidgetDetailsWhenLocked,
         hasCompletedSetup,
+        userName,
+        gender,
       );
 }

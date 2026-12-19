@@ -634,6 +634,18 @@ const Map<String, String> translationsDe = {
   'more_ideas_sub': 'Neutrale Bewegungsideen für heute',
   'more_settings_sub': 'Sprache, Einheiten, App-Sperre, Widgets & Backup',
 
+  // Optional Profile (Name & Gender) (v2.8.0)
+  'setup_profile_title': 'Über dich (optional)',
+  'setup_profile_sub': 'Nur lokal auf deinem Gerät · jederzeit änderbar',
+  'profile_name_label': 'Dein Name',
+  'profile_name_hint': 'Optional · für die Begrüßung auf dem Startbildschirm',
+  'profile_gender_label': 'Geschlecht',
+  'gender_prefer_not_to_say': 'Keine Angabe',
+  'gender_female': 'Weiblich',
+  'gender_male': 'Männlich',
+  'gender_other': 'Divers',
+  'settings_profile': 'Profil (Name & Geschlecht)',
+
   // Plural helpers
   'entry_one': '{n} Eintrag',
   'entry_many': '{n} Einträge',

@@ -165,6 +165,7 @@ class DashboardScreen extends ConsumerWidget {
                     children: [
                       _ExpressiveHomeHeader(
                         now: now,
+                        userName: prefs.trimmedUserName,
                         onTapLogo: () => context.push('/settings/about'),
                         onTapTheme: () => ThemeQuickPickerSheet.show(context),
                       ),
@@ -304,11 +305,13 @@ class DashboardScreen extends ConsumerWidget {
 class _ExpressiveHomeHeader extends StatelessWidget {
   const _ExpressiveHomeHeader({
     required this.now,
+    this.userName,
     required this.onTapLogo,
     required this.onTapTheme,
   });
 
   final DateTime now;
+  final String? userName;
   final VoidCallback onTapLogo;
   final VoidCallback onTapTheme;
 
@@ -338,7 +341,9 @@ class _ExpressiveHomeHeader extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  context.l10n.greetingForHour(now.hour),
+                  userName != null
+                      ? '${context.l10n.greetingForHour(now.hour)}, $userName'
+                      : context.l10n.greetingForHour(now.hour),
                   style: theme.textTheme.headlineMedium?.copyWith(
                     fontWeight: FontWeight.w800,
                     letterSpacing: -0.5,
