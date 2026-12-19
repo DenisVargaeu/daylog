@@ -136,6 +136,50 @@ class BookReadingLogs extends Table {
       ];
 }
 
+/// User-configured medications and supplements with optional schedule,
+/// pre-dose offline reminders, and temporary course mode (e.g. illness).
+class MedicationItems extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get name => text().withLength(min: 1, max: 80)();
+  TextColumn get dosage => text().nullable()();
+  TextColumn get scheduleTimesCsv =>
+      text().withDefault(const Constant('08:00'))();
+  TextColumn get daysOfWeekCsv =>
+      text().withDefault(const Constant('1,2,3,4,5,6,7'))();
+  BoolColumn get reminderEnabled =>
+      boolean().withDefault(const Constant(true))();
+  IntColumn get reminderMinutesBefore =>
+      integer().withDefault(const Constant(20))();
+  BoolColumn get isTemporary => boolean().withDefault(const Constant(false))();
+  TextColumn get startDateKey => text().nullable()();
+  TextColumn get endDateKey => text().nullable()();
+  TextColumn get notes => text().nullable()();
+  BoolColumn get isArchived => boolean().withDefault(const Constant(false))();
+  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
+}
+
+/// Daily medication/supplement dose check-off linked to a daily entry and slot.
+class MedicationLogs extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get entryId => integer().references(
+        DailyEntries,
+        #id,
+        onDelete: KeyAction.cascade,
+      )();
+  IntColumn get medicationId => integer().references(
+        MedicationItems,
+        #id,
+        onDelete: KeyAction.cascade,
+      )();
+  TextColumn get scheduledTime => text().withLength(min: 5, max: 5)();
+  DateTimeColumn get takenAt => dateTime().withDefault(currentDateAndTime)();
+
+  @override
+  List<Set<Column>> get uniqueKeys => [
+        {entryId, medicationId, scheduledTime},
+      ];
+}
+
 @DriftDatabase(
   tables: [
     DailyEntries,
@@ -146,6 +190,8 @@ class BookReadingLogs extends Table {
     FoodLogs,
     Books,
     BookReadingLogs,
+    MedicationItems,
+    MedicationLogs,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -167,7 +213,7 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -186,6 +232,10 @@ class AppDatabase extends _$AppDatabase {
           if (from < 3) {
             await m.createTable(books);
             await m.createTable(bookReadingLogs);
+          }
+          if (from < 4) {
+            await m.createTable(medicationItems);
+            await m.createTable(medicationLogs);
           }
         },
         beforeOpen: (OpeningDetails details) async {

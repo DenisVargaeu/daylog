@@ -7,13 +7,14 @@ import 'package:flutter/foundation.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
-import '../../../core/database/app_database.dart';
+import '../../../core/database/app_database.dart' hide MedicationItem;
 import '../../../core/utils/date_utils.dart';
 import '../../../core/utils/validators.dart';
 import '../../../shared/models/activity_type.dart';
 import '../../../shared/models/book_item.dart';
 import '../../../shared/models/daily_record.dart';
 import '../../../shared/models/food_item.dart';
+import '../../../shared/models/medication_item.dart';
 import '../../../shared/models/mood_level.dart';
 import '../../../shared/models/sleep_quality.dart';
 import '../../journal/data/journal_repository.dart';
@@ -34,9 +35,11 @@ class ParsedDaylogImport {
     required this.habits,
     this.foodItems = const [],
     this.books = const [],
+    this.medications = const [],
     required this.records,
     required this.habitKeyByRecordDate,
     this.readingByRecordDate = const {},
+    this.medicationsByRecordDate = const {},
   });
 
   final int schemaVersion;
@@ -52,6 +55,20 @@ class ParsedDaylogImport {
         bool isArchived,
       })> foodItems;
   final List<({String title, int totalPages, bool isArchived})> books;
+  final List<
+      ({
+        String name,
+        String? dosage,
+        List<String> scheduleTimes,
+        Set<int> daysOfWeek,
+        bool reminderEnabled,
+        int reminderMinutesBefore,
+        bool isTemporary,
+        String? startDateKey,
+        String? endDateKey,
+        String? notes,
+        bool isArchived,
+      })> medications;
   final List<DailyRecord> records;
 
   /// Maps `dateKey` -> completed habit names (matched case-insensitively on import).
@@ -60,6 +77,16 @@ class ParsedDaylogImport {
   /// Maps `dateKey` -> list of `(bookTitle, totalPages, pageNumber)` reading logs.
   final Map<String, List<({String bookTitle, int totalPages, int pageNumber})>>
       readingByRecordDate;
+
+  /// Maps `dateKey` -> list of `(medicationName, scheduledTime, takenAt)` dose logs.
+  final Map<
+      String,
+      List<
+          ({
+            String medicationName,
+            String scheduledTime,
+            DateTime takenAt,
+          })>> medicationsByRecordDate;
 }
 
 @immutable
@@ -90,7 +117,7 @@ class BackupService {
   final AppDatabase _db;
   final JournalRepository _repository;
 
-  static const int currentExportVersion = 3;
+  static const int currentExportVersion = 4;
   static const List<int> _sqliteMagicHeader = [
     0x53,
     0x51,
@@ -116,6 +143,8 @@ class BackupService {
     final habits = await _repository.getAllHabits(includeArchived: true);
     final foodItems = await _repository.getAllFoodItems(includeArchived: true);
     final books = await _repository.getAllBooks(includeArchived: true);
+    final medications =
+        await _repository.getAllMedications(includeArchived: true);
     final records = await _repository.getAllRecords();
     final habitNameById = {for (final h in habits) h.id: h.name};
 
@@ -148,6 +177,22 @@ class BackupService {
             'title': b.title,
             'totalPages': b.totalPages,
             'isArchived': b.isArchived,
+          },
+      ],
+      'medications': [
+        for (final m in medications)
+          {
+            'name': m.name,
+            if (m.dosage != null) 'dosage': m.dosage,
+            'scheduleTimes': m.scheduleTimes,
+            'daysOfWeek': m.daysOfWeek.toList()..sort(),
+            'reminderEnabled': m.reminderEnabled,
+            'reminderMinutesBefore': m.reminderMinutesBefore,
+            'isTemporary': m.isTemporary,
+            if (m.startDateKey != null) 'startDateKey': m.startDateKey,
+            if (m.endDateKey != null) 'endDateKey': m.endDateKey,
+            if (m.notes != null) 'notes': m.notes,
+            'isArchived': m.isArchived,
           },
       ],
       'entries': [
@@ -193,6 +238,14 @@ class BackupService {
                   'bookTitle': rl.bookTitle,
                   'totalPages': rl.totalPages,
                   'pageNumber': rl.pageNumber,
+                },
+            ],
+            'medicationLogs': [
+              for (final ml in r.medicationLogs)
+                {
+                  'medicationName': ml.medicationName,
+                  'scheduledTime': ml.scheduledTime,
+                  'takenAt': ml.takenAt.toUtc().toIso8601String(),
                 },
             ],
           },
@@ -313,6 +366,68 @@ class BackupService {
       }
     }
 
+    final medicationsRaw = decoded['medications'];
+    final parsedMedications = <({
+      String name,
+      String? dosage,
+      List<String> scheduleTimes,
+      Set<int> daysOfWeek,
+      bool reminderEnabled,
+      int reminderMinutesBefore,
+      bool isTemporary,
+      String? startDateKey,
+      String? endDateKey,
+      String? notes,
+      bool isArchived,
+    })>[];
+    if (medicationsRaw is List) {
+      for (final item in medicationsRaw) {
+        if (item is! Map<String, dynamic>) continue;
+        final name = (item['name'] as String?)?.trim() ?? '';
+        if (name.isEmpty || name.length > 80) continue;
+        final rawTimes = item['scheduleTimes'];
+        final times = <String>[];
+        if (rawTimes is List) {
+          for (final t in rawTimes) {
+            if (t is String && MedicationItem.parseTime(t) != null) {
+              times.add(t.trim());
+            }
+          }
+        }
+        final rawDays = item['daysOfWeek'];
+        final days = <int>{};
+        if (rawDays is List) {
+          for (final d in rawDays) {
+            final n = (d as num?)?.round();
+            if (n != null && n >= 1 && n <= 7) days.add(n);
+          }
+        }
+        final lead = ((item['reminderMinutesBefore'] as num?)?.round() ?? 20)
+            .clamp(0, 180);
+        final startKey = (item['startDateKey'] as String?)?.trim();
+        final endKey = (item['endDateKey'] as String?)?.trim();
+        parsedMedications.add((
+          name: name,
+          dosage: (item['dosage'] as String?)?.trim(),
+          scheduleTimes: times.isEmpty ? const ['08:00'] : times,
+          daysOfWeek: days.isEmpty ? MedicationItem.allWeekdays : days,
+          reminderEnabled: item['reminderEnabled'] != false,
+          reminderMinutesBefore: lead,
+          isTemporary: item['isTemporary'] == true,
+          startDateKey: (startKey != null &&
+                  DaylogDateUtils.tryParseDateKey(startKey) != null)
+              ? startKey
+              : null,
+          endDateKey: (endKey != null &&
+                  DaylogDateUtils.tryParseDateKey(endKey) != null)
+              ? endKey
+              : null,
+          notes: (item['notes'] as String?)?.trim(),
+          isArchived: item['isArchived'] == true,
+        ));
+      }
+    }
+
     final entriesRaw = decoded['entries'];
     if (entriesRaw is! List) {
       throw const BackupFormatException('Export is missing an entries list.');
@@ -322,6 +437,13 @@ class BackupService {
     final habitNamesByDate = <String, Set<String>>{};
     final readingByDate =
         <String, List<({String bookTitle, int totalPages, int pageNumber})>>{};
+    final medsByDate = <String,
+        List<
+            ({
+              String medicationName,
+              String scheduledTime,
+              DateTime takenAt
+            })>>{};
     final now = DateTime.now();
 
     for (final item in entriesRaw) {
@@ -456,6 +578,33 @@ class BackupService {
         readingByDate[dateKey] = readingLogsForDate;
       }
 
+      final medLogsForDate =
+          <({String medicationName, String scheduledTime, DateTime takenAt})>[];
+      final rawMedLogs = item['medicationLogs'];
+      if (rawMedLogs is List) {
+        for (final rawMed in rawMedLogs) {
+          if (rawMed is! Map<String, dynamic>) continue;
+          final medName = (rawMed['medicationName'] as String?)?.trim() ?? '';
+          final slot = (rawMed['scheduledTime'] as String?)?.trim() ?? '';
+          if (medName.isEmpty ||
+              medName.length > 80 ||
+              MedicationItem.parseTime(slot) == null) {
+            continue;
+          }
+          final takenRaw = rawMed['takenAt'] as String?;
+          final takenAt =
+              (takenRaw != null ? DateTime.tryParse(takenRaw) : null) ?? now;
+          medLogsForDate.add((
+            medicationName: medName,
+            scheduledTime: slot,
+            takenAt: takenAt,
+          ));
+        }
+      }
+      if (medLogsForDate.isNotEmpty) {
+        medsByDate[dateKey] = medLogsForDate;
+      }
+
       parsedRecords.add(
         DailyRecord(
           dateKey: dateKey,
@@ -480,9 +629,11 @@ class BackupService {
       habits: parsedHabits,
       foodItems: parsedFoodItems,
       books: parsedBooks,
+      medications: parsedMedications,
       records: parsedRecords,
       habitKeyByRecordDate: habitNamesByDate,
       readingByRecordDate: readingByDate,
+      medicationsByRecordDate: medsByDate,
     );
   }
 
@@ -493,6 +644,7 @@ class BackupService {
   }) async {
     await _db.transaction(() async {
       if (replaceExisting) {
+        await _db.delete(_db.medicationLogs).go();
         await _db.delete(_db.bookReadingLogs).go();
         await _db.delete(_db.habitLogs).go();
         await _db.delete(_db.foodLogs).go();
@@ -500,6 +652,7 @@ class BackupService {
         await _db.delete(_db.dailyEntries).go();
         await _db.delete(_db.habits).go();
         await _db.delete(_db.books).go();
+        await _db.delete(_db.medicationItems).go();
         if (parsed.foodItems.isNotEmpty) {
           await _db.delete(_db.foodItems).go();
         }
@@ -585,6 +738,36 @@ class BackupService {
         }
       }
 
+      // Build lowercase name -> medication map, inserting missing medications cleanly.
+      final currentMeds = await _db.select(_db.medicationItems).get();
+      final medByLowerName = <String, ({int id, String name, String? dosage})>{
+        for (final m in currentMeds)
+          m.name.toLowerCase(): (id: m.id, name: m.name, dosage: m.dosage),
+      };
+      for (final m in parsed.medications) {
+        final key = m.name.toLowerCase();
+        if (!medByLowerName.containsKey(key)) {
+          final id = await _db.into(_db.medicationItems).insert(
+                MedicationItemsCompanion.insert(
+                  name: m.name,
+                  dosage: Value(m.dosage),
+                  scheduleTimesCsv: Value(
+                    MedicationItem.timesToCsv(m.scheduleTimes),
+                  ),
+                  daysOfWeekCsv: Value(MedicationItem.daysToCsv(m.daysOfWeek)),
+                  reminderEnabled: Value(m.reminderEnabled),
+                  reminderMinutesBefore: Value(m.reminderMinutesBefore),
+                  isTemporary: Value(m.isTemporary),
+                  startDateKey: Value(m.startDateKey),
+                  endDateKey: Value(m.endDateKey),
+                  notes: Value(m.notes),
+                  isArchived: Value(m.isArchived),
+                ),
+              );
+          medByLowerName[key] = (id: id, name: m.name, dosage: m.dosage);
+        }
+      }
+
       for (final record in parsed.records) {
         final completedNames =
             parsed.habitKeyByRecordDate[record.dateKey] ?? const <String>{};
@@ -634,10 +817,38 @@ class BackupService {
           );
         }
 
+        final rawMedLogs =
+            parsed.medicationsByRecordDate[record.dateKey] ?? const [];
+        final resolvedMedLogs = <MedicationLogItem>[];
+        for (final ml in rawMedLogs) {
+          final lower = ml.medicationName.toLowerCase();
+          var med = medByLowerName[lower];
+          if (med == null) {
+            final id = await _db.into(_db.medicationItems).insert(
+                  MedicationItemsCompanion.insert(
+                    name: ml.medicationName,
+                    scheduleTimesCsv: Value(ml.scheduledTime),
+                  ),
+                );
+            med = (id: id, name: ml.medicationName, dosage: null);
+            medByLowerName[lower] = med;
+          }
+          resolvedMedLogs.add(
+            MedicationLogItem(
+              medicationId: med.id,
+              medicationName: med.name,
+              dosage: med.dosage,
+              scheduledTime: ml.scheduledTime,
+              takenAt: ml.takenAt,
+            ),
+          );
+        }
+
         await _repository.saveRecord(
           record.copyWith(
             completedHabitIds: completedIds,
             readingLogs: resolvedReadings,
+            medicationLogs: resolvedMedLogs,
           ),
         );
       }

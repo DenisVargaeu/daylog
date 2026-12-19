@@ -4,6 +4,17 @@ All notable changes to **Daylog** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.9.0] - 2026-12-19
+
+### Added
+- **Medications & Supplements with Offline Pre-Dose Reminders:**
+  - Dedicated flat **Medications & supplements** hub in **More** (`/more/medications`) plus seamless 1-tap check-offs on **Home** and inside the **Daily Journal** (`Meds` tab & section)
+  - Flexible scheduling: pick multiple times of day (`Morning 08:00`, `Noon 13:00`, `Evening 20:00`, `Bedtime 22:00`, or any custom time) and choose specific days of the week (e.g. Monday only or every day)
+  - **Temporary Course Mode (`Temporary course` toggle):** Ideal for short-term illness or antibiotics (quick `3`, `5`, `7`, `10`, `14` day presets or custom start/end dates) — shows live progress (`Day X of Y`), stops appearing in daily schedules automatically after the end date, and stops reminders once completed
+  - **100% Offline Android Notifications (`AlarmManager`):** Native Kotlin pre-dose reminder scheduler (defaults to **20 minutes before** each dose, configurable from exact time up to 60 min before) with automatic reboot recovery (`BOOT_COMPLETED`) and strictly zero `INTERNET` permission
+  - **SQLite Schema v4 & JSON Backup v4:** Added `MedicationItems` and `MedicationLogs` tables with automatic v1–v3 migration and full JSON v4 export/import round-trip compatibility
+  - **Full Localization:** Complete English, Slovak, and German translations for all medication schedules, temporary courses, and reminder notifications
+
 ## [2.8.0] - 2026-12-19
 
 ### Added

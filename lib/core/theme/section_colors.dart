@@ -149,4 +149,17 @@ abstract final class SectionColors {
               container: Color(0xFFFCE6CE),
               onContainer: Color(0xFF452404),
             );
+
+  static CategoryTone medications(Brightness brightness) =>
+      brightness == Brightness.dark
+          ? const CategoryTone(
+              accent: Color(0xFF7BE0CE),
+              container: Color(0xFF103F38),
+              onContainer: Color(0xFFC5F7EE),
+            )
+          : const CategoryTone(
+              accent: Color(0xFF0E7A69),
+              container: Color(0xFFCFF4ED),
+              onContainer: Color(0xFF003B31),
+            );
 }

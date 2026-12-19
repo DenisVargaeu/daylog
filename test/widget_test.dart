@@ -85,6 +85,11 @@ void main() {
     // Return to More root -> open Settings
     await tester.tap(find.text('More'));
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Settings'),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
     await tester.ensureVisible(find.text('Settings'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Settings'));
@@ -232,6 +237,11 @@ void main() {
     // Open More -> Settings and switch to German
     await tester.tap(find.text('Viac'));
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Nastavenia'),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
     await tester.ensureVisible(find.text('Nastavenia'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Nastavenia'));

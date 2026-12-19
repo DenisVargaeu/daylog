@@ -4,6 +4,7 @@ import '../../core/utils/date_utils.dart';
 import 'activity_type.dart';
 import 'book_item.dart';
 import 'food_item.dart';
+import 'medication_item.dart';
 import 'mood_level.dart';
 import 'sleep_quality.dart';
 
@@ -152,6 +153,7 @@ class DailyRecord {
     this.foodLogs = const [],
     this.completedHabitIds = const {},
     this.readingLogs = const [],
+    this.medicationLogs = const [],
     required this.createdAt,
     required this.updatedAt,
   });
@@ -169,6 +171,7 @@ class DailyRecord {
   final List<FoodLogItem> foodLogs;
   final Set<int> completedHabitIds;
   final List<BookReadingLogItem> readingLogs;
+  final List<MedicationLogItem> medicationLogs;
   final DateTime createdAt;
   final DateTime updatedAt;
 
@@ -204,7 +207,8 @@ class DailyRecord {
       activities.isNotEmpty ||
       foodLogs.isNotEmpty ||
       completedHabitIds.isNotEmpty ||
-      readingLogs.isNotEmpty;
+      readingLogs.isNotEmpty ||
+      medicationLogs.isNotEmpty;
 
   /// Count of populated core dimensions for quick overview badges.
   int get recordedFieldCount {
@@ -216,6 +220,7 @@ class DailyRecord {
     if (activities.isNotEmpty) count++;
     if (completedHabitIds.isNotEmpty) count++;
     if (readingLogs.isNotEmpty) count++;
+    if (medicationLogs.isNotEmpty) count++;
     if (weightKg != null || heightCm != null) count++;
     if (notes != null && notes!.trim().isNotEmpty) count++;
     return count;
@@ -242,6 +247,7 @@ class DailyRecord {
     List<FoodLogItem>? foodLogs,
     Set<int>? completedHabitIds,
     List<BookReadingLogItem>? readingLogs,
+    List<MedicationLogItem>? medicationLogs,
     DateTime? createdAt,
     DateTime? updatedAt,
   }) {
@@ -261,6 +267,7 @@ class DailyRecord {
       foodLogs: foodLogs ?? this.foodLogs,
       completedHabitIds: completedHabitIds ?? this.completedHabitIds,
       readingLogs: readingLogs ?? this.readingLogs,
+      medicationLogs: medicationLogs ?? this.medicationLogs,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
     );

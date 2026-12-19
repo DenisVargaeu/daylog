@@ -6,6 +6,7 @@ import '../../features/analytics/presentation/analytics_screen.dart';
 import '../../features/dashboard/presentation/dashboard_screen.dart';
 import '../../features/history/presentation/history_screen.dart';
 import '../../features/journal/presentation/journal_screen.dart';
+import '../../features/medications/presentation/medications_screen.dart';
 import '../../features/more/presentation/more_screen.dart';
 import '../../features/onboarding/presentation/setup_guide_screen.dart';
 import '../../features/settings/data/preferences_repository.dart';
@@ -91,6 +92,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                     ),
                   ),
                   GoRoute(
+                    path: 'medications',
+                    pageBuilder: (context, state) => buildExpressiveSlidePage(
+                      key: state.pageKey,
+                      child: const MedicationsScreen(),
+                    ),
+                  ),
+                  GoRoute(
                     path: 'settings',
                     pageBuilder: (context, state) => buildExpressiveSlidePage(
                       key: state.pageKey,
@@ -111,6 +119,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/ideas',
         redirect: (context, state) => '/more/ideas',
+      ),
+      GoRoute(
+        path: '/medications',
+        redirect: (context, state) => '/more/medications',
       ),
       GoRoute(
         path: '/settings',

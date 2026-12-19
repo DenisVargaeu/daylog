@@ -197,7 +197,7 @@ void main() {
 
       final json = await backup.buildJsonExport();
       final parsed = backup.parseJsonExport(json);
-      expect(parsed.schemaVersion, 3);
+      expect(parsed.schemaVersion, BackupService.currentExportVersion);
       expect(parsed.books.length, 1);
       expect(parsed.books.first.title, 'Dune');
       expect(parsed.readingByRecordDate[dateKey]?.first.pageNumber, 210);

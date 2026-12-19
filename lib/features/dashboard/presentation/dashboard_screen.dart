@@ -12,6 +12,7 @@ import '../../../core/utils/date_utils.dart';
 import '../../../core/utils/unit_converter.dart';
 import '../../../shared/models/book_item.dart';
 import '../../../shared/models/daily_record.dart';
+import '../../../shared/models/medication_item.dart';
 import '../../../shared/models/mood_level.dart';
 import '../../../shared/models/user_preferences.dart';
 import '../../../shared/widgets/daylog_logo.dart';
@@ -211,6 +212,58 @@ class DashboardScreen extends ConsumerWidget {
                           onOpenJournal: () => context.go('/journal'),
                         ),
                       ],
+
+                      // Compact Today's Medications section directly on canvas
+                      Builder(
+                        builder: (context) {
+                          final meds = ref
+                                  .watch(activeMedicationsProvider)
+                                  .valueOrNull ??
+                              const <MedicationItem>[];
+                          final todayDay = DaylogDateUtils.dateOnly(now);
+                          final scheduledToday = [
+                            for (final m in meds)
+                              if (m.isScheduledForDate(todayDay))
+                                for (final t in m.scheduleTimes)
+                                  (med: m, time: t),
+                          ]..sort((a, b) {
+                              final c = a.time.compareTo(b.time);
+                              return c != 0
+                                  ? c
+                                  : a.med.name.compareTo(b.med.name);
+                            });
+                          if (scheduledToday.isEmpty) {
+                            return const SizedBox.shrink();
+                          }
+                          final takenSlots = <String>{
+                            for (final log
+                                in summary.todayRecord?.medicationLogs ??
+                                    const <MedicationLogItem>[])
+                              log.slotKey,
+                          };
+                          return Column(
+                            children: [
+                              const FlatSectionDivider(height: 28),
+                              _TodayMedicationsHomeCard(
+                                slots: scheduledToday,
+                                takenSlots: takenSlots,
+                                onToggle: (med, time) async {
+                                  HapticFeedback.lightImpact();
+                                  await ref
+                                      .read(journalRepositoryProvider)
+                                      .toggleMedicationDose(
+                                        todayKey,
+                                        med,
+                                        time,
+                                      );
+                                },
+                                onOpenMedications: () =>
+                                    context.go('/more/medications'),
+                              ),
+                            ],
+                          );
+                        },
+                      ),
 
                       // Compact Currently Reading section directly on canvas
                       Builder(
@@ -1421,6 +1474,108 @@ class _CurrentlyReadingHomeCard extends StatelessWidget {
             },
           ),
         ],
+      ],
+    );
+  }
+}
+
+class _TodayMedicationsHomeCard extends StatelessWidget {
+  const _TodayMedicationsHomeCard({
+    required this.slots,
+    required this.takenSlots,
+    required this.onToggle,
+    required this.onOpenMedications,
+  });
+
+  final List<({MedicationItem med, String time})> slots;
+  final Set<String> takenSlots;
+  final Future<void> Function(MedicationItem med, String time) onToggle;
+  final VoidCallback onOpenMedications;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final tone = SectionColors.medications(theme.brightness);
+    final doneCount =
+        slots.where((s) => takenSlots.contains('${s.med.id}@${s.time}')).length;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            ExpressiveIconBadge(
+              icon: Icons.medication_rounded,
+              backgroundColor: tone.container,
+              foregroundColor: tone.onContainer,
+              size: 32,
+              iconSize: 17,
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.t('med_title'),
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  Text(
+                    l10n.tf('med_today_progress', {
+                      'done': doneCount,
+                      'total': slots.length,
+                    }),
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: tone.accent,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            TextButton(
+              onPressed: onOpenMedications,
+              style: TextButton.styleFrom(
+                visualDensity: VisualDensity.compact,
+              ),
+              child: Text(l10n.t('common_see_all')),
+            ),
+          ],
+        ),
+        const SizedBox(height: 10),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final slot in slots.take(6))
+              Builder(
+                builder: (context) {
+                  final taken =
+                      takenSlots.contains('${slot.med.id}@${slot.time}');
+                  return FilterChip(
+                    selected: taken,
+                    showCheckmark: true,
+                    selectedColor: tone.container,
+                    checkmarkColor: tone.onContainer,
+                    backgroundColor: scheme.surfaceContainerLow,
+                    label: Text(
+                      '${slot.time} · ${slot.med.name}',
+                      style: theme.textTheme.labelMedium?.copyWith(
+                        color: taken ? tone.onContainer : scheme.onSurface,
+                        fontWeight: taken ? FontWeight.w700 : FontWeight.w500,
+                        decoration: taken ? TextDecoration.lineThrough : null,
+                      ),
+                    ),
+                    onSelected: (_) => onToggle(slot.med, slot.time),
+                  );
+                },
+              ),
+          ],
+        ),
       ],
     );
   }

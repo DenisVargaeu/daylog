@@ -3,7 +3,8 @@ import 'dart:async';
 import 'package:drift/drift.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/database/app_database.dart';
+import '../../../core/database/app_database.dart' hide MedicationItem;
+import '../../../core/database/app_database.dart' as db show MedicationItem;
 import '../../../core/database/database_provider.dart';
 import '../../../core/utils/date_utils.dart';
 import '../../../core/utils/validators.dart';
@@ -11,6 +12,7 @@ import '../../../shared/models/activity_type.dart';
 import '../../../shared/models/book_item.dart';
 import '../../../shared/models/daily_record.dart';
 import '../../../shared/models/food_item.dart';
+import '../../../shared/models/medication_item.dart';
 import '../../../shared/models/mood_level.dart';
 import '../../../shared/models/sleep_quality.dart';
 
@@ -71,6 +73,12 @@ class JournalRepository {
       subscriptions.add(
         _db.select(_db.books).watch().listen((_) => emitLatest()),
       );
+      subscriptions.add(
+        _db.select(_db.medicationLogs).watch().listen((_) => emitLatest()),
+      );
+      subscriptions.add(
+        _db.select(_db.medicationItems).watch().listen((_) => emitLatest()),
+      );
     };
 
     controller.onCancel = () async {
@@ -108,8 +116,11 @@ class JournalRepository {
         .get();
     final allBooks = await _db.select(_db.books).get();
     final allReadingLogs = await _db.select(_db.bookReadingLogs).get();
+    final allMedications = await _db.select(_db.medicationItems).get();
+    final allMedicationLogs = await _db.select(_db.medicationLogs).get();
 
     final booksById = {for (final b in allBooks) b.id: b};
+    final medsById = {for (final m in allMedications) m.id: m};
 
     final activitiesByEntry = <int, List<ActivityItem>>{};
     for (final row in allActivities) {
@@ -161,6 +172,22 @@ class JournalRepository {
           );
     }
 
+    final medicationLogsByEntry = <int, List<MedicationLogItem>>{};
+    for (final row in allMedicationLogs) {
+      final med = medsById[row.medicationId];
+      if (med == null) continue;
+      medicationLogsByEntry.putIfAbsent(row.entryId, () => []).add(
+            MedicationLogItem(
+              id: row.id,
+              medicationId: row.medicationId,
+              medicationName: med.name,
+              dosage: med.dosage,
+              scheduledTime: row.scheduledTime,
+              takenAt: row.takenAt,
+            ),
+          );
+    }
+
     return [
       for (final entry in entries)
         DailyRecord(
@@ -180,6 +207,8 @@ class JournalRepository {
               Set.unmodifiable(habitsByEntry[entry.id] ?? const <int>{}),
           readingLogs:
               List.unmodifiable(readingLogsByEntry[entry.id] ?? const []),
+          medicationLogs:
+              List.unmodifiable(medicationLogsByEntry[entry.id] ?? const []),
           createdAt: entry.createdAt,
           updatedAt: entry.updatedAt,
         ),
@@ -210,8 +239,14 @@ class JournalRepository {
     final readingLogsRows = await (_db.select(_db.bookReadingLogs)
           ..where((t) => t.entryId.equals(entry.id)))
         .get();
+    final medicationLogRows = await (_db.select(_db.medicationLogs)
+          ..where((t) => t.entryId.equals(entry.id)))
+        .get();
     final booksById = {
       for (final b in await _db.select(_db.books).get()) b.id: b,
+    };
+    final medsById = {
+      for (final m in await _db.select(_db.medicationItems).get()) m.id: m,
     };
 
     return DailyRecord(
@@ -258,6 +293,18 @@ class JournalRepository {
               bookTitle: booksById[row.bookId]!.title,
               totalPages: booksById[row.bookId]!.totalPages,
               pageNumber: row.pageNumber,
+            ),
+      ],
+      medicationLogs: [
+        for (final row in medicationLogRows)
+          if (medsById.containsKey(row.medicationId))
+            MedicationLogItem(
+              id: row.id,
+              medicationId: row.medicationId,
+              medicationName: medsById[row.medicationId]!.name,
+              dosage: medsById[row.medicationId]!.dosage,
+              scheduledTime: row.scheduledTime,
+              takenAt: row.takenAt,
             ),
       ],
       createdAt: entry.createdAt,
@@ -447,8 +494,91 @@ class JournalRepository {
         }
       }
 
+      // Replace medication dose check-offs for this entry cleanly.
+      await (_db.delete(_db.medicationLogs)
+            ..where((t) => t.entryId.equals(entryId)))
+          .go();
+
+      if (record.medicationLogs.isNotEmpty) {
+        final validMedIds = (await _db.select(_db.medicationItems).get())
+            .map((m) => m.id)
+            .toSet();
+        final deduped = <String, MedicationLogItem>{};
+        for (final log in record.medicationLogs) {
+          if (validMedIds.contains(log.medicationId) &&
+              MedicationItem.parseTime(log.scheduledTime) != null) {
+            deduped[log.slotKey] = log;
+          }
+        }
+        if (deduped.isNotEmpty) {
+          await _db.batch((b) {
+            b.insertAll(
+              _db.medicationLogs,
+              [
+                for (final log in deduped.values)
+                  MedicationLogsCompanion.insert(
+                    entryId: entryId,
+                    medicationId: log.medicationId,
+                    scheduledTime: log.scheduledTime,
+                    takenAt: Value(log.takenAt),
+                  ),
+              ],
+            );
+          });
+        }
+      }
+
       return entryId;
     });
+  }
+
+  /// Toggles a single medication dose slot (`medicationId` + `scheduledTime`)
+  /// on [dateKey] without disturbing any other fields of that day's record.
+  /// Returns `true` if the dose is now marked taken, `false` if unmarked.
+  Future<bool> toggleMedicationDose(
+    String dateKey,
+    MedicationItem medication,
+    String scheduledTime,
+  ) async {
+    final existing = await getRecordByDateKey(dateKey);
+    final now = DateTime.now();
+    final targetSlot = '${medication.id}@$scheduledTime';
+    final currentLogs =
+        List<MedicationLogItem>.from(existing?.medicationLogs ?? const []);
+    final idx = currentLogs.indexWhere((l) => l.slotKey == targetSlot);
+
+    final bool markedTaken;
+    if (idx >= 0) {
+      currentLogs.removeAt(idx);
+      markedTaken = false;
+    } else {
+      currentLogs.add(
+        MedicationLogItem(
+          medicationId: medication.id,
+          medicationName: medication.name,
+          dosage: medication.dosage,
+          scheduledTime: scheduledTime,
+          takenAt: now,
+        ),
+      );
+      markedTaken = true;
+    }
+
+    if (existing != null) {
+      await saveRecord(
+        existing.copyWith(medicationLogs: currentLogs, updatedAt: now),
+      );
+    } else if (markedTaken) {
+      await saveRecord(
+        DailyRecord(
+          dateKey: dateKey,
+          medicationLogs: currentLogs,
+          createdAt: now,
+          updatedAt: now,
+        ),
+      );
+    }
+    return markedTaken;
   }
 
   /// Quickly increments today's (or a specific day's) hydration in milliliters.
@@ -881,6 +1011,169 @@ class JournalRepository {
     await (_db.delete(_db.books)..where((t) => t.id.equals(id))).go();
   }
 
+  // ---------------------------------------------------------------------------
+  // Medications & Supplements CRUD
+  // ---------------------------------------------------------------------------
+
+  MedicationItem _mapMedicationRow(db.MedicationItem row) {
+    return MedicationItem(
+      id: row.id,
+      name: row.name,
+      dosage: row.dosage,
+      scheduleTimes: MedicationItem.parseTimesCsv(row.scheduleTimesCsv),
+      daysOfWeek: MedicationItem.parseDaysCsv(row.daysOfWeekCsv),
+      reminderEnabled: row.reminderEnabled,
+      reminderMinutesBefore: row.reminderMinutesBefore.clamp(0, 180),
+      isTemporary: row.isTemporary,
+      startDateKey: row.startDateKey,
+      endDateKey: row.endDateKey,
+      notes: row.notes,
+      isArchived: row.isArchived,
+      createdAt: row.createdAt,
+    );
+  }
+
+  Stream<List<MedicationItem>> watchMedications(
+      {bool includeArchived = false}) {
+    final query = _db.select(_db.medicationItems)
+      ..orderBy([
+        (t) => OrderingTerm.asc(t.isArchived),
+        (t) => OrderingTerm.desc(t.isTemporary),
+        (t) => OrderingTerm.asc(t.name),
+        (t) => OrderingTerm.asc(t.id),
+      ]);
+    if (!includeArchived) {
+      query.where((t) => t.isArchived.equals(false));
+    }
+    return query.watch().map(
+          (rows) => [for (final row in rows) _mapMedicationRow(row)],
+        );
+  }
+
+  Future<List<MedicationItem>> getAllMedications({
+    bool includeArchived = true,
+  }) async {
+    final query = _db.select(_db.medicationItems)
+      ..orderBy([
+        (t) => OrderingTerm.asc(t.isArchived),
+        (t) => OrderingTerm.desc(t.isTemporary),
+        (t) => OrderingTerm.asc(t.name),
+        (t) => OrderingTerm.asc(t.id),
+      ]);
+    if (!includeArchived) {
+      query.where((t) => t.isArchived.equals(false));
+    }
+    final rows = await query.get();
+    return [for (final row in rows) _mapMedicationRow(row)];
+  }
+
+  Future<int> createMedication({
+    required String name,
+    String? dosage,
+    required List<String> scheduleTimes,
+    required Set<int> daysOfWeek,
+    bool reminderEnabled = true,
+    int reminderMinutesBefore = 20,
+    bool isTemporary = false,
+    String? startDateKey,
+    String? endDateKey,
+    String? notes,
+  }) async {
+    final trimmedName = name.trim();
+    if (trimmedName.isEmpty || trimmedName.length > 80) {
+      throw const JournalValidationException(
+        'Medication name must be 1–80 characters.',
+      );
+    }
+    final timesCsv = MedicationItem.timesToCsv(
+      scheduleTimes.isEmpty ? const ['08:00'] : scheduleTimes,
+    );
+    final daysCsv = MedicationItem.daysToCsv(daysOfWeek);
+    final trimmedDosage = dosage?.trim();
+    final trimmedNotes = notes?.trim();
+
+    return _db.into(_db.medicationItems).insert(
+          MedicationItemsCompanion.insert(
+            name: trimmedName,
+            dosage: Value(
+              (trimmedDosage == null || trimmedDosage.isEmpty)
+                  ? null
+                  : trimmedDosage,
+            ),
+            scheduleTimesCsv: Value(timesCsv),
+            daysOfWeekCsv: Value(daysCsv),
+            reminderEnabled: Value(reminderEnabled),
+            reminderMinutesBefore: Value(reminderMinutesBefore.clamp(0, 180)),
+            isTemporary: Value(isTemporary),
+            startDateKey: Value(isTemporary ? startDateKey : null),
+            endDateKey: Value(isTemporary ? endDateKey : null),
+            notes: Value(
+              (trimmedNotes == null || trimmedNotes.isEmpty)
+                  ? null
+                  : trimmedNotes,
+            ),
+          ),
+        );
+  }
+
+  Future<void> updateMedication({
+    required int id,
+    required String name,
+    String? dosage,
+    required List<String> scheduleTimes,
+    required Set<int> daysOfWeek,
+    required bool reminderEnabled,
+    required int reminderMinutesBefore,
+    required bool isTemporary,
+    String? startDateKey,
+    String? endDateKey,
+    String? notes,
+  }) async {
+    final trimmedName = name.trim();
+    if (trimmedName.isEmpty || trimmedName.length > 80) {
+      throw const JournalValidationException(
+        'Medication name must be 1–80 characters.',
+      );
+    }
+    final timesCsv = MedicationItem.timesToCsv(
+      scheduleTimes.isEmpty ? const ['08:00'] : scheduleTimes,
+    );
+    final daysCsv = MedicationItem.daysToCsv(daysOfWeek);
+    final trimmedDosage = dosage?.trim();
+    final trimmedNotes = notes?.trim();
+
+    await (_db.update(_db.medicationItems)..where((t) => t.id.equals(id)))
+        .write(
+      MedicationItemsCompanion(
+        name: Value(trimmedName),
+        dosage: Value(
+          (trimmedDosage == null || trimmedDosage.isEmpty)
+              ? null
+              : trimmedDosage,
+        ),
+        scheduleTimesCsv: Value(timesCsv),
+        daysOfWeekCsv: Value(daysCsv),
+        reminderEnabled: Value(reminderEnabled),
+        reminderMinutesBefore: Value(reminderMinutesBefore.clamp(0, 180)),
+        isTemporary: Value(isTemporary),
+        startDateKey: Value(isTemporary ? startDateKey : null),
+        endDateKey: Value(isTemporary ? endDateKey : null),
+        notes: Value(
+          (trimmedNotes == null || trimmedNotes.isEmpty) ? null : trimmedNotes,
+        ),
+      ),
+    );
+  }
+
+  Future<void> setMedicationArchived(int id, bool archived) async {
+    await (_db.update(_db.medicationItems)..where((t) => t.id.equals(id)))
+        .write(MedicationItemsCompanion(isArchived: Value(archived)));
+  }
+
+  Future<void> deleteMedication(int id) async {
+    await (_db.delete(_db.medicationItems)..where((t) => t.id.equals(id))).go();
+  }
+
   void _validateRecord(DailyRecord record) {
     if (DaylogDateUtils.tryParseDateKey(record.dateKey) == null) {
       throw const JournalValidationException('Invalid entry date.');
@@ -1009,6 +1302,18 @@ final activeBooksProvider = StreamProvider<List<BookItem>>((ref) {
 
 final allBooksProvider = StreamProvider<List<BookItem>>((ref) {
   return ref.watch(journalRepositoryProvider).watchBooks(includeArchived: true);
+});
+
+final activeMedicationsProvider = StreamProvider<List<MedicationItem>>((ref) {
+  return ref
+      .watch(journalRepositoryProvider)
+      .watchMedications(includeArchived: false);
+});
+
+final allMedicationsProvider = StreamProvider<List<MedicationItem>>((ref) {
+  return ref
+      .watch(journalRepositoryProvider)
+      .watchMedications(includeArchived: true);
 });
 
 /// Reactive map of each book's latest logged page number across all recorded days.

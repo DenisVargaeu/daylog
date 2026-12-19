@@ -11,6 +11,7 @@ import '../../../core/utils/validators.dart';
 import '../../../shared/models/book_item.dart';
 import '../../../shared/models/daily_record.dart';
 import '../../../shared/models/food_item.dart';
+import '../../../shared/models/medication_item.dart';
 import '../../../shared/models/mood_level.dart';
 import '../../../shared/models/sleep_quality.dart';
 import '../../../shared/widgets/estimate_disclaimer_banner.dart';
@@ -19,6 +20,7 @@ import '../../../shared/widgets/expressive_section.dart';
 import '../../../shared/widgets/expressive_transitions.dart';
 import '../../../shared/widgets/metric_pill.dart';
 import '../data/journal_repository.dart';
+import '../../medications/presentation/medication_editor_sheet.dart';
 import '../../settings/data/preferences_repository.dart';
 import 'widgets/activity_editor_sheet.dart';
 import 'widgets/body_measurements_section.dart';
@@ -33,6 +35,7 @@ enum _JournalFocusTab {
   food('journal_tab_food', Icons.restaurant_outlined),
   activity('journal_tab_activity', Icons.directions_walk_rounded),
   reading('journal_tab_reading', Icons.menu_book_rounded),
+  medications('journal_tab_meds', Icons.medication_outlined),
   more('journal_tab_habits', Icons.task_alt_rounded);
 
   const _JournalFocusTab(this.labelKey, this.icon);
@@ -81,6 +84,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
   List<FoodLogItem> _foodLogs = [];
   Set<int> _completedHabitIds = {};
   List<BookReadingLogItem> _readingLogs = [];
+  List<MedicationLogItem> _medicationLogs = [];
 
   final _notesController = TextEditingController();
 
@@ -145,6 +149,9 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
     _completedHabitIds = Set<int>.from(record?.completedHabitIds ?? const {});
     _readingLogs = List<BookReadingLogItem>.from(
       record?.readingLogs ?? const [],
+    );
+    _medicationLogs = List<MedicationLogItem>.from(
+      record?.medicationLogs ?? const [],
     );
 
     _notesController.text = record?.notes ?? '';
@@ -372,6 +379,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
       foodLogs: List.unmodifiable(_foodLogs),
       completedHabitIds: Set.unmodifiable(_completedHabitIds),
       readingLogs: List.unmodifiable(_readingLogs),
+      medicationLogs: List.unmodifiable(_medicationLogs),
       createdAt: _existingRecord?.createdAt ?? now,
       updatedAt: now,
     );
@@ -505,6 +513,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
 
     final habitsAsync = ref.watch(activeHabitsProvider);
     final booksAsync = ref.watch(activeBooksProvider);
+    final medsAsync = ref.watch(activeMedicationsProvider);
     final latestBookPages = ref.watch(latestBookPagesProvider);
     final previousBody = ref.watch(
       previousBodyMeasurementsProvider(currentDateKey),
@@ -518,8 +527,19 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
     final foodTone = SectionColors.food(brightness);
     final activityTone = SectionColors.activity(brightness);
     final readingTone = SectionColors.reading(brightness);
+    final medsTone = SectionColors.medications(brightness);
     final habitsTone = SectionColors.habits(brightness);
     final notesTone = SectionColors.notes(brightness);
+    final allActiveMeds = medsAsync.valueOrNull ?? const <MedicationItem>[];
+    final scheduledMedsForDay = [
+      for (final m in allActiveMeds)
+        if (m.isScheduledForDate(_selectedDate))
+          for (final t in m.scheduleTimes) (med: m, time: t),
+    ]..sort((a, b) {
+        final c = a.time.compareTo(b.time);
+        return c != 0 ? c : a.med.name.compareTo(b.med.name);
+      });
+    final takenMedSlots = {for (final l in _medicationLogs) l.slotKey};
     final isToday = DaylogDateUtils.isToday(_selectedDate);
     final totalFoodKcal =
         _foodLogs.fold(0, (sum, item) => sum + item.totalCalories);
@@ -534,6 +554,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
         _foodLogs.isNotEmpty ||
         _activities.isNotEmpty ||
         _readingLogs.isNotEmpty ||
+        _medicationLogs.isNotEmpty ||
         _completedHabitIds.isNotEmpty ||
         _weightKg != null ||
         _heightCm != null;
@@ -544,6 +565,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
       _foodLogs.isNotEmpty,
       _activities.isNotEmpty,
       _readingLogs.isNotEmpty,
+      _medicationLogs.isNotEmpty,
       _completedHabitIds.isNotEmpty,
       _weightKg != null || _heightCm != null,
       _notesController.text.trim().isNotEmpty,
@@ -556,6 +578,9 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
         _focusTab == _JournalFocusTab.activity;
     final showReading = _focusTab == _JournalFocusTab.all ||
         _focusTab == _JournalFocusTab.reading;
+    final showMedications = _focusTab == _JournalFocusTab.medications ||
+        (_focusTab == _JournalFocusTab.all &&
+            (scheduledMedsForDay.isNotEmpty || _medicationLogs.isNotEmpty));
     final showMore =
         _focusTab == _JournalFocusTab.all || _focusTab == _JournalFocusTab.more;
 
@@ -682,6 +707,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                   _JournalFocusTab.food => foodTone,
                                   _JournalFocusTab.activity => activityTone,
                                   _JournalFocusTab.reading => readingTone,
+                                  _JournalFocusTab.medications => medsTone,
                                   _JournalFocusTab.more => habitsTone,
                                 };
                                 final selected = _focusTab == tab;
@@ -794,7 +820,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                               ),
                               const SizedBox(width: 8),
                             ],
-                            if (_readingLogs.isNotEmpty)
+                            if (_readingLogs.isNotEmpty) ...[
                               MetricPill(
                                 icon: Icons.menu_book_rounded,
                                 label: _readingLogs.length == 1
@@ -805,6 +831,21 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                     : l10n.booksCount(_readingLogs.length),
                                 backgroundColor: readingTone.container,
                                 foregroundColor: readingTone.onContainer,
+                              ),
+                              if (_medicationLogs.isNotEmpty)
+                                const SizedBox(width: 8),
+                            ],
+                            if (_medicationLogs.isNotEmpty)
+                              MetricPill(
+                                icon: Icons.medication_rounded,
+                                label: l10n.tf('med_today_progress', {
+                                  'done': _medicationLogs.length,
+                                  'total': scheduledMedsForDay.isNotEmpty
+                                      ? scheduledMedsForDay.length
+                                      : _medicationLogs.length,
+                                }),
+                                backgroundColor: medsTone.container,
+                                foregroundColor: medsTone.onContainer,
                               ),
                           ],
                         ),
@@ -1108,6 +1149,146 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                               onDeleteBook: _deleteBook,
                               onLogPage: _logBookPage,
                               onClearTodayLog: _clearBookTodayLog,
+                            ),
+                          ],
+                          if (showMedications) ...[
+                            const FlatSectionDivider(height: 28),
+                            ExpressiveSurface(
+                              padding: const EdgeInsets.symmetric(vertical: 4),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    children: [
+                                      ExpressiveIconBadge(
+                                        icon: Icons.medication_rounded,
+                                        backgroundColor: medsTone.container,
+                                        foregroundColor: medsTone.onContainer,
+                                      ),
+                                      const SizedBox(width: 12),
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              l10n.t('med_title'),
+                                              style:
+                                                  theme.textTheme.titleMedium,
+                                            ),
+                                            Text(
+                                              scheduledMedsForDay.isEmpty
+                                                  ? l10n.t('med_none_today')
+                                                  : l10n.tf(
+                                                      'med_today_progress',
+                                                      {
+                                                        'done':
+                                                            scheduledMedsForDay
+                                                                .where(
+                                                                  (s) => takenMedSlots
+                                                                      .contains(
+                                                                    '${s.med.id}@${s.time}',
+                                                                  ),
+                                                                )
+                                                                .length,
+                                                        'total':
+                                                            scheduledMedsForDay
+                                                                .length,
+                                                      },
+                                                    ),
+                                              style: theme.textTheme.bodySmall
+                                                  ?.copyWith(
+                                                color: _medicationLogs
+                                                        .isNotEmpty
+                                                    ? medsTone.accent
+                                                    : scheme.onSurfaceVariant,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      TextButton.icon(
+                                        onPressed: () =>
+                                            MedicationEditorSheet.show(context),
+                                        icon: const Icon(
+                                          Icons.add_rounded,
+                                          size: 18,
+                                        ),
+                                        label: Text(l10n.t('common_add')),
+                                      ),
+                                    ],
+                                  ),
+                                  const SizedBox(height: 12),
+                                  if (scheduledMedsForDay.isEmpty)
+                                    Text(
+                                      l10n.t('med_journal_empty_hint'),
+                                      style: theme.textTheme.bodySmall,
+                                    )
+                                  else
+                                    Wrap(
+                                      spacing: 8,
+                                      runSpacing: 8,
+                                      children: [
+                                        for (final slot in scheduledMedsForDay)
+                                          Builder(
+                                            builder: (context) {
+                                              final key =
+                                                  '${slot.med.id}@${slot.time}';
+                                              final taken =
+                                                  takenMedSlots.contains(key);
+                                              return FilterChip(
+                                                selected: taken,
+                                                selectedColor:
+                                                    medsTone.container,
+                                                checkmarkColor:
+                                                    medsTone.onContainer,
+                                                labelStyle: theme
+                                                    .textTheme.labelLarge
+                                                    ?.copyWith(
+                                                  color: taken
+                                                      ? medsTone.onContainer
+                                                      : scheme.onSurface,
+                                                ),
+                                                label: Text(
+                                                  slot.med.dosage != null &&
+                                                          slot.med.dosage!
+                                                              .isNotEmpty
+                                                      ? '${slot.time} · ${slot.med.name} (${slot.med.dosage})'
+                                                      : '${slot.time} · ${slot.med.name}',
+                                                ),
+                                                onSelected: (selected) {
+                                                  HapticFeedback
+                                                      .selectionClick();
+                                                  setState(() {
+                                                    _hasUnsavedChanges = true;
+                                                    _medicationLogs.removeWhere(
+                                                      (l) => l.slotKey == key,
+                                                    );
+                                                    if (selected) {
+                                                      _medicationLogs.add(
+                                                        MedicationLogItem(
+                                                          medicationId:
+                                                              slot.med.id,
+                                                          medicationName:
+                                                              slot.med.name,
+                                                          dosage:
+                                                              slot.med.dosage,
+                                                          scheduledTime:
+                                                              slot.time,
+                                                          takenAt:
+                                                              DateTime.now(),
+                                                        ),
+                                                      );
+                                                    }
+                                                  });
+                                                },
+                                              );
+                                            },
+                                          ),
+                                      ],
+                                    ),
+                                ],
+                              ),
                             ),
                           ],
                           if (showMore) ...[

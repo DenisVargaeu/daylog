@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/theme/section_colors.dart';
+import '../../../core/utils/date_utils.dart';
 import '../../../core/version/app_version.dart';
 import '../../../shared/widgets/daylog_logo.dart';
 import '../../../shared/widgets/expressive_section.dart';
@@ -32,6 +33,7 @@ class MoreScreen extends ConsumerWidget {
     final statsAsync = ref.watch(databaseStatsProvider);
     final habitsAsync = ref.watch(activeHabitsProvider);
     final foodsAsync = ref.watch(activeFoodItemsProvider);
+    final medsAsync = ref.watch(activeMedicationsProvider);
     final todayAsync = ref.watch(todayRecordProvider);
     final latestWeight = ref.watch(latestWeightProvider);
     final versionInfo =
@@ -39,9 +41,34 @@ class MoreScreen extends ConsumerWidget {
 
     final sleepTone = SectionColors.sleep(brightness);
     final activityTone = SectionColors.activity(brightness);
+    final medsTone = SectionColors.medications(brightness);
     final habitsTone = SectionColors.habits(brightness);
     final foodTone = SectionColors.food(brightness);
     final moodTone = SectionColors.mood(brightness);
+
+    final today = DaylogDateUtils.today();
+    final activeMeds = medsAsync.valueOrNull ?? const [];
+    var todayMedTotal = 0;
+    var todayMedTaken = 0;
+    final takenSlots = {
+      for (final log in todayAsync.valueOrNull?.medicationLogs ?? const [])
+        log.slotKey,
+    };
+    for (final med in activeMeds) {
+      if (!med.isScheduledForDate(today)) continue;
+      for (final time in med.scheduleTimes) {
+        todayMedTotal++;
+        if (takenSlots.contains('${med.id}@$time')) {
+          todayMedTaken++;
+        }
+      }
+    }
+    final medsSubtitle = todayMedTotal > 0
+        ? l10n.tf('med_today_progress', {
+            'done': todayMedTaken,
+            'total': todayMedTotal,
+          })
+        : l10n.t('more_med_sub');
 
     final plan = ActivitySuggestionEngine.compute(
       todayRecord: todayAsync.valueOrNull,
@@ -131,6 +158,21 @@ class MoreScreen extends ConsumerWidget {
                   ),
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () => context.go('/more/ideas'),
+                ),
+                ListTile(
+                  leading: ExpressiveIconBadge(
+                    icon: Icons.medication_rounded,
+                    backgroundColor: medsTone.container,
+                    foregroundColor: medsTone.onContainer,
+                  ),
+                  title: Text(l10n.t('med_title')),
+                  subtitle: Text(
+                    medsSubtitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => context.go('/more/medications'),
                 ),
               ],
             ),

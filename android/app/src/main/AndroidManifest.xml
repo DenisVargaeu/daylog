@@ -1,5 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.USE_BIOMETRIC"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32"/>
     <application
         android:label="Daylog"
         android:name="${applicationName}"
@@ -77,6 +80,16 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/daylog_energy_widget_info" />
+        </receiver>
+        <receiver
+            android:name=".MedicationReminderReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.daylog.daylog.ACTION_MEDICATION_REMINDER" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
         </receiver>
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->

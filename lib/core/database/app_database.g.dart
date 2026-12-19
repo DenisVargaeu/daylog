@@ -3100,6 +3100,983 @@ class BookReadingLogsCompanion extends UpdateCompanion<BookReadingLog> {
   }
 }
 
+class $MedicationItemsTable extends MedicationItems
+    with TableInfo<$MedicationItemsTable, MedicationItem> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $MedicationItemsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+      'id', aliasedName, false,
+      hasAutoIncrement: true,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'));
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+      'name', aliasedName, false,
+      additionalChecks:
+          GeneratedColumn.checkTextLength(minTextLength: 1, maxTextLength: 80),
+      type: DriftSqlType.string,
+      requiredDuringInsert: true);
+  static const VerificationMeta _dosageMeta = const VerificationMeta('dosage');
+  @override
+  late final GeneratedColumn<String> dosage = GeneratedColumn<String>(
+      'dosage', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _scheduleTimesCsvMeta =
+      const VerificationMeta('scheduleTimesCsv');
+  @override
+  late final GeneratedColumn<String> scheduleTimesCsv = GeneratedColumn<String>(
+      'schedule_times_csv', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      defaultValue: const Constant('08:00'));
+  static const VerificationMeta _daysOfWeekCsvMeta =
+      const VerificationMeta('daysOfWeekCsv');
+  @override
+  late final GeneratedColumn<String> daysOfWeekCsv = GeneratedColumn<String>(
+      'days_of_week_csv', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      defaultValue: const Constant('1,2,3,4,5,6,7'));
+  static const VerificationMeta _reminderEnabledMeta =
+      const VerificationMeta('reminderEnabled');
+  @override
+  late final GeneratedColumn<bool> reminderEnabled = GeneratedColumn<bool>(
+      'reminder_enabled', aliasedName, false,
+      type: DriftSqlType.bool,
+      requiredDuringInsert: false,
+      defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'CHECK ("reminder_enabled" IN (0, 1))'),
+      defaultValue: const Constant(true));
+  static const VerificationMeta _reminderMinutesBeforeMeta =
+      const VerificationMeta('reminderMinutesBefore');
+  @override
+  late final GeneratedColumn<int> reminderMinutesBefore = GeneratedColumn<int>(
+      'reminder_minutes_before', aliasedName, false,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(20));
+  static const VerificationMeta _isTemporaryMeta =
+      const VerificationMeta('isTemporary');
+  @override
+  late final GeneratedColumn<bool> isTemporary = GeneratedColumn<bool>(
+      'is_temporary', aliasedName, false,
+      type: DriftSqlType.bool,
+      requiredDuringInsert: false,
+      defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'CHECK ("is_temporary" IN (0, 1))'),
+      defaultValue: const Constant(false));
+  static const VerificationMeta _startDateKeyMeta =
+      const VerificationMeta('startDateKey');
+  @override
+  late final GeneratedColumn<String> startDateKey = GeneratedColumn<String>(
+      'start_date_key', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _endDateKeyMeta =
+      const VerificationMeta('endDateKey');
+  @override
+  late final GeneratedColumn<String> endDateKey = GeneratedColumn<String>(
+      'end_date_key', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+      'notes', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _isArchivedMeta =
+      const VerificationMeta('isArchived');
+  @override
+  late final GeneratedColumn<bool> isArchived = GeneratedColumn<bool>(
+      'is_archived', aliasedName, false,
+      type: DriftSqlType.bool,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('CHECK ("is_archived" IN (0, 1))'),
+      defaultValue: const Constant(false));
+  static const VerificationMeta _createdAtMeta =
+      const VerificationMeta('createdAt');
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+      'created_at', aliasedName, false,
+      type: DriftSqlType.dateTime,
+      requiredDuringInsert: false,
+      defaultValue: currentDateAndTime);
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        name,
+        dosage,
+        scheduleTimesCsv,
+        daysOfWeekCsv,
+        reminderEnabled,
+        reminderMinutesBefore,
+        isTemporary,
+        startDateKey,
+        endDateKey,
+        notes,
+        isArchived,
+        createdAt
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'medication_items';
+  @override
+  VerificationContext validateIntegrity(Insertable<MedicationItem> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+          _nameMeta, name.isAcceptableOrUnknown(data['name']!, _nameMeta));
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('dosage')) {
+      context.handle(_dosageMeta,
+          dosage.isAcceptableOrUnknown(data['dosage']!, _dosageMeta));
+    }
+    if (data.containsKey('schedule_times_csv')) {
+      context.handle(
+          _scheduleTimesCsvMeta,
+          scheduleTimesCsv.isAcceptableOrUnknown(
+              data['schedule_times_csv']!, _scheduleTimesCsvMeta));
+    }
+    if (data.containsKey('days_of_week_csv')) {
+      context.handle(
+          _daysOfWeekCsvMeta,
+          daysOfWeekCsv.isAcceptableOrUnknown(
+              data['days_of_week_csv']!, _daysOfWeekCsvMeta));
+    }
+    if (data.containsKey('reminder_enabled')) {
+      context.handle(
+          _reminderEnabledMeta,
+          reminderEnabled.isAcceptableOrUnknown(
+              data['reminder_enabled']!, _reminderEnabledMeta));
+    }
+    if (data.containsKey('reminder_minutes_before')) {
+      context.handle(
+          _reminderMinutesBeforeMeta,
+          reminderMinutesBefore.isAcceptableOrUnknown(
+              data['reminder_minutes_before']!, _reminderMinutesBeforeMeta));
+    }
+    if (data.containsKey('is_temporary')) {
+      context.handle(
+          _isTemporaryMeta,
+          isTemporary.isAcceptableOrUnknown(
+              data['is_temporary']!, _isTemporaryMeta));
+    }
+    if (data.containsKey('start_date_key')) {
+      context.handle(
+          _startDateKeyMeta,
+          startDateKey.isAcceptableOrUnknown(
+              data['start_date_key']!, _startDateKeyMeta));
+    }
+    if (data.containsKey('end_date_key')) {
+      context.handle(
+          _endDateKeyMeta,
+          endDateKey.isAcceptableOrUnknown(
+              data['end_date_key']!, _endDateKeyMeta));
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+          _notesMeta, notes.isAcceptableOrUnknown(data['notes']!, _notesMeta));
+    }
+    if (data.containsKey('is_archived')) {
+      context.handle(
+          _isArchivedMeta,
+          isArchived.isAcceptableOrUnknown(
+              data['is_archived']!, _isArchivedMeta));
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(_createdAtMeta,
+          createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  MedicationItem map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return MedicationItem(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      name: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}name'])!,
+      dosage: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}dosage']),
+      scheduleTimesCsv: attachedDatabase.typeMapping.read(
+          DriftSqlType.string, data['${effectivePrefix}schedule_times_csv'])!,
+      daysOfWeekCsv: attachedDatabase.typeMapping.read(
+          DriftSqlType.string, data['${effectivePrefix}days_of_week_csv'])!,
+      reminderEnabled: attachedDatabase.typeMapping
+          .read(DriftSqlType.bool, data['${effectivePrefix}reminder_enabled'])!,
+      reminderMinutesBefore: attachedDatabase.typeMapping.read(
+          DriftSqlType.int, data['${effectivePrefix}reminder_minutes_before'])!,
+      isTemporary: attachedDatabase.typeMapping
+          .read(DriftSqlType.bool, data['${effectivePrefix}is_temporary'])!,
+      startDateKey: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}start_date_key']),
+      endDateKey: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}end_date_key']),
+      notes: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}notes']),
+      isArchived: attachedDatabase.typeMapping
+          .read(DriftSqlType.bool, data['${effectivePrefix}is_archived'])!,
+      createdAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
+    );
+  }
+
+  @override
+  $MedicationItemsTable createAlias(String alias) {
+    return $MedicationItemsTable(attachedDatabase, alias);
+  }
+}
+
+class MedicationItem extends DataClass implements Insertable<MedicationItem> {
+  final int id;
+  final String name;
+  final String? dosage;
+  final String scheduleTimesCsv;
+  final String daysOfWeekCsv;
+  final bool reminderEnabled;
+  final int reminderMinutesBefore;
+  final bool isTemporary;
+  final String? startDateKey;
+  final String? endDateKey;
+  final String? notes;
+  final bool isArchived;
+  final DateTime createdAt;
+  const MedicationItem(
+      {required this.id,
+      required this.name,
+      this.dosage,
+      required this.scheduleTimesCsv,
+      required this.daysOfWeekCsv,
+      required this.reminderEnabled,
+      required this.reminderMinutesBefore,
+      required this.isTemporary,
+      this.startDateKey,
+      this.endDateKey,
+      this.notes,
+      required this.isArchived,
+      required this.createdAt});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['name'] = Variable<String>(name);
+    if (!nullToAbsent || dosage != null) {
+      map['dosage'] = Variable<String>(dosage);
+    }
+    map['schedule_times_csv'] = Variable<String>(scheduleTimesCsv);
+    map['days_of_week_csv'] = Variable<String>(daysOfWeekCsv);
+    map['reminder_enabled'] = Variable<bool>(reminderEnabled);
+    map['reminder_minutes_before'] = Variable<int>(reminderMinutesBefore);
+    map['is_temporary'] = Variable<bool>(isTemporary);
+    if (!nullToAbsent || startDateKey != null) {
+      map['start_date_key'] = Variable<String>(startDateKey);
+    }
+    if (!nullToAbsent || endDateKey != null) {
+      map['end_date_key'] = Variable<String>(endDateKey);
+    }
+    if (!nullToAbsent || notes != null) {
+      map['notes'] = Variable<String>(notes);
+    }
+    map['is_archived'] = Variable<bool>(isArchived);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  MedicationItemsCompanion toCompanion(bool nullToAbsent) {
+    return MedicationItemsCompanion(
+      id: Value(id),
+      name: Value(name),
+      dosage:
+          dosage == null && nullToAbsent ? const Value.absent() : Value(dosage),
+      scheduleTimesCsv: Value(scheduleTimesCsv),
+      daysOfWeekCsv: Value(daysOfWeekCsv),
+      reminderEnabled: Value(reminderEnabled),
+      reminderMinutesBefore: Value(reminderMinutesBefore),
+      isTemporary: Value(isTemporary),
+      startDateKey: startDateKey == null && nullToAbsent
+          ? const Value.absent()
+          : Value(startDateKey),
+      endDateKey: endDateKey == null && nullToAbsent
+          ? const Value.absent()
+          : Value(endDateKey),
+      notes:
+          notes == null && nullToAbsent ? const Value.absent() : Value(notes),
+      isArchived: Value(isArchived),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory MedicationItem.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return MedicationItem(
+      id: serializer.fromJson<int>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+      dosage: serializer.fromJson<String?>(json['dosage']),
+      scheduleTimesCsv: serializer.fromJson<String>(json['scheduleTimesCsv']),
+      daysOfWeekCsv: serializer.fromJson<String>(json['daysOfWeekCsv']),
+      reminderEnabled: serializer.fromJson<bool>(json['reminderEnabled']),
+      reminderMinutesBefore:
+          serializer.fromJson<int>(json['reminderMinutesBefore']),
+      isTemporary: serializer.fromJson<bool>(json['isTemporary']),
+      startDateKey: serializer.fromJson<String?>(json['startDateKey']),
+      endDateKey: serializer.fromJson<String?>(json['endDateKey']),
+      notes: serializer.fromJson<String?>(json['notes']),
+      isArchived: serializer.fromJson<bool>(json['isArchived']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'name': serializer.toJson<String>(name),
+      'dosage': serializer.toJson<String?>(dosage),
+      'scheduleTimesCsv': serializer.toJson<String>(scheduleTimesCsv),
+      'daysOfWeekCsv': serializer.toJson<String>(daysOfWeekCsv),
+      'reminderEnabled': serializer.toJson<bool>(reminderEnabled),
+      'reminderMinutesBefore': serializer.toJson<int>(reminderMinutesBefore),
+      'isTemporary': serializer.toJson<bool>(isTemporary),
+      'startDateKey': serializer.toJson<String?>(startDateKey),
+      'endDateKey': serializer.toJson<String?>(endDateKey),
+      'notes': serializer.toJson<String?>(notes),
+      'isArchived': serializer.toJson<bool>(isArchived),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  MedicationItem copyWith(
+          {int? id,
+          String? name,
+          Value<String?> dosage = const Value.absent(),
+          String? scheduleTimesCsv,
+          String? daysOfWeekCsv,
+          bool? reminderEnabled,
+          int? reminderMinutesBefore,
+          bool? isTemporary,
+          Value<String?> startDateKey = const Value.absent(),
+          Value<String?> endDateKey = const Value.absent(),
+          Value<String?> notes = const Value.absent(),
+          bool? isArchived,
+          DateTime? createdAt}) =>
+      MedicationItem(
+        id: id ?? this.id,
+        name: name ?? this.name,
+        dosage: dosage.present ? dosage.value : this.dosage,
+        scheduleTimesCsv: scheduleTimesCsv ?? this.scheduleTimesCsv,
+        daysOfWeekCsv: daysOfWeekCsv ?? this.daysOfWeekCsv,
+        reminderEnabled: reminderEnabled ?? this.reminderEnabled,
+        reminderMinutesBefore:
+            reminderMinutesBefore ?? this.reminderMinutesBefore,
+        isTemporary: isTemporary ?? this.isTemporary,
+        startDateKey:
+            startDateKey.present ? startDateKey.value : this.startDateKey,
+        endDateKey: endDateKey.present ? endDateKey.value : this.endDateKey,
+        notes: notes.present ? notes.value : this.notes,
+        isArchived: isArchived ?? this.isArchived,
+        createdAt: createdAt ?? this.createdAt,
+      );
+  MedicationItem copyWithCompanion(MedicationItemsCompanion data) {
+    return MedicationItem(
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+      dosage: data.dosage.present ? data.dosage.value : this.dosage,
+      scheduleTimesCsv: data.scheduleTimesCsv.present
+          ? data.scheduleTimesCsv.value
+          : this.scheduleTimesCsv,
+      daysOfWeekCsv: data.daysOfWeekCsv.present
+          ? data.daysOfWeekCsv.value
+          : this.daysOfWeekCsv,
+      reminderEnabled: data.reminderEnabled.present
+          ? data.reminderEnabled.value
+          : this.reminderEnabled,
+      reminderMinutesBefore: data.reminderMinutesBefore.present
+          ? data.reminderMinutesBefore.value
+          : this.reminderMinutesBefore,
+      isTemporary:
+          data.isTemporary.present ? data.isTemporary.value : this.isTemporary,
+      startDateKey: data.startDateKey.present
+          ? data.startDateKey.value
+          : this.startDateKey,
+      endDateKey:
+          data.endDateKey.present ? data.endDateKey.value : this.endDateKey,
+      notes: data.notes.present ? data.notes.value : this.notes,
+      isArchived:
+          data.isArchived.present ? data.isArchived.value : this.isArchived,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MedicationItem(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('dosage: $dosage, ')
+          ..write('scheduleTimesCsv: $scheduleTimesCsv, ')
+          ..write('daysOfWeekCsv: $daysOfWeekCsv, ')
+          ..write('reminderEnabled: $reminderEnabled, ')
+          ..write('reminderMinutesBefore: $reminderMinutesBefore, ')
+          ..write('isTemporary: $isTemporary, ')
+          ..write('startDateKey: $startDateKey, ')
+          ..write('endDateKey: $endDateKey, ')
+          ..write('notes: $notes, ')
+          ..write('isArchived: $isArchived, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+      id,
+      name,
+      dosage,
+      scheduleTimesCsv,
+      daysOfWeekCsv,
+      reminderEnabled,
+      reminderMinutesBefore,
+      isTemporary,
+      startDateKey,
+      endDateKey,
+      notes,
+      isArchived,
+      createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is MedicationItem &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.dosage == this.dosage &&
+          other.scheduleTimesCsv == this.scheduleTimesCsv &&
+          other.daysOfWeekCsv == this.daysOfWeekCsv &&
+          other.reminderEnabled == this.reminderEnabled &&
+          other.reminderMinutesBefore == this.reminderMinutesBefore &&
+          other.isTemporary == this.isTemporary &&
+          other.startDateKey == this.startDateKey &&
+          other.endDateKey == this.endDateKey &&
+          other.notes == this.notes &&
+          other.isArchived == this.isArchived &&
+          other.createdAt == this.createdAt);
+}
+
+class MedicationItemsCompanion extends UpdateCompanion<MedicationItem> {
+  final Value<int> id;
+  final Value<String> name;
+  final Value<String?> dosage;
+  final Value<String> scheduleTimesCsv;
+  final Value<String> daysOfWeekCsv;
+  final Value<bool> reminderEnabled;
+  final Value<int> reminderMinutesBefore;
+  final Value<bool> isTemporary;
+  final Value<String?> startDateKey;
+  final Value<String?> endDateKey;
+  final Value<String?> notes;
+  final Value<bool> isArchived;
+  final Value<DateTime> createdAt;
+  const MedicationItemsCompanion({
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.dosage = const Value.absent(),
+    this.scheduleTimesCsv = const Value.absent(),
+    this.daysOfWeekCsv = const Value.absent(),
+    this.reminderEnabled = const Value.absent(),
+    this.reminderMinutesBefore = const Value.absent(),
+    this.isTemporary = const Value.absent(),
+    this.startDateKey = const Value.absent(),
+    this.endDateKey = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.isArchived = const Value.absent(),
+    this.createdAt = const Value.absent(),
+  });
+  MedicationItemsCompanion.insert({
+    this.id = const Value.absent(),
+    required String name,
+    this.dosage = const Value.absent(),
+    this.scheduleTimesCsv = const Value.absent(),
+    this.daysOfWeekCsv = const Value.absent(),
+    this.reminderEnabled = const Value.absent(),
+    this.reminderMinutesBefore = const Value.absent(),
+    this.isTemporary = const Value.absent(),
+    this.startDateKey = const Value.absent(),
+    this.endDateKey = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.isArchived = const Value.absent(),
+    this.createdAt = const Value.absent(),
+  }) : name = Value(name);
+  static Insertable<MedicationItem> custom({
+    Expression<int>? id,
+    Expression<String>? name,
+    Expression<String>? dosage,
+    Expression<String>? scheduleTimesCsv,
+    Expression<String>? daysOfWeekCsv,
+    Expression<bool>? reminderEnabled,
+    Expression<int>? reminderMinutesBefore,
+    Expression<bool>? isTemporary,
+    Expression<String>? startDateKey,
+    Expression<String>? endDateKey,
+    Expression<String>? notes,
+    Expression<bool>? isArchived,
+    Expression<DateTime>? createdAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (dosage != null) 'dosage': dosage,
+      if (scheduleTimesCsv != null) 'schedule_times_csv': scheduleTimesCsv,
+      if (daysOfWeekCsv != null) 'days_of_week_csv': daysOfWeekCsv,
+      if (reminderEnabled != null) 'reminder_enabled': reminderEnabled,
+      if (reminderMinutesBefore != null)
+        'reminder_minutes_before': reminderMinutesBefore,
+      if (isTemporary != null) 'is_temporary': isTemporary,
+      if (startDateKey != null) 'start_date_key': startDateKey,
+      if (endDateKey != null) 'end_date_key': endDateKey,
+      if (notes != null) 'notes': notes,
+      if (isArchived != null) 'is_archived': isArchived,
+      if (createdAt != null) 'created_at': createdAt,
+    });
+  }
+
+  MedicationItemsCompanion copyWith(
+      {Value<int>? id,
+      Value<String>? name,
+      Value<String?>? dosage,
+      Value<String>? scheduleTimesCsv,
+      Value<String>? daysOfWeekCsv,
+      Value<bool>? reminderEnabled,
+      Value<int>? reminderMinutesBefore,
+      Value<bool>? isTemporary,
+      Value<String?>? startDateKey,
+      Value<String?>? endDateKey,
+      Value<String?>? notes,
+      Value<bool>? isArchived,
+      Value<DateTime>? createdAt}) {
+    return MedicationItemsCompanion(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      dosage: dosage ?? this.dosage,
+      scheduleTimesCsv: scheduleTimesCsv ?? this.scheduleTimesCsv,
+      daysOfWeekCsv: daysOfWeekCsv ?? this.daysOfWeekCsv,
+      reminderEnabled: reminderEnabled ?? this.reminderEnabled,
+      reminderMinutesBefore:
+          reminderMinutesBefore ?? this.reminderMinutesBefore,
+      isTemporary: isTemporary ?? this.isTemporary,
+      startDateKey: startDateKey ?? this.startDateKey,
+      endDateKey: endDateKey ?? this.endDateKey,
+      notes: notes ?? this.notes,
+      isArchived: isArchived ?? this.isArchived,
+      createdAt: createdAt ?? this.createdAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (dosage.present) {
+      map['dosage'] = Variable<String>(dosage.value);
+    }
+    if (scheduleTimesCsv.present) {
+      map['schedule_times_csv'] = Variable<String>(scheduleTimesCsv.value);
+    }
+    if (daysOfWeekCsv.present) {
+      map['days_of_week_csv'] = Variable<String>(daysOfWeekCsv.value);
+    }
+    if (reminderEnabled.present) {
+      map['reminder_enabled'] = Variable<bool>(reminderEnabled.value);
+    }
+    if (reminderMinutesBefore.present) {
+      map['reminder_minutes_before'] =
+          Variable<int>(reminderMinutesBefore.value);
+    }
+    if (isTemporary.present) {
+      map['is_temporary'] = Variable<bool>(isTemporary.value);
+    }
+    if (startDateKey.present) {
+      map['start_date_key'] = Variable<String>(startDateKey.value);
+    }
+    if (endDateKey.present) {
+      map['end_date_key'] = Variable<String>(endDateKey.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (isArchived.present) {
+      map['is_archived'] = Variable<bool>(isArchived.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MedicationItemsCompanion(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('dosage: $dosage, ')
+          ..write('scheduleTimesCsv: $scheduleTimesCsv, ')
+          ..write('daysOfWeekCsv: $daysOfWeekCsv, ')
+          ..write('reminderEnabled: $reminderEnabled, ')
+          ..write('reminderMinutesBefore: $reminderMinutesBefore, ')
+          ..write('isTemporary: $isTemporary, ')
+          ..write('startDateKey: $startDateKey, ')
+          ..write('endDateKey: $endDateKey, ')
+          ..write('notes: $notes, ')
+          ..write('isArchived: $isArchived, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $MedicationLogsTable extends MedicationLogs
+    with TableInfo<$MedicationLogsTable, MedicationLog> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $MedicationLogsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+      'id', aliasedName, false,
+      hasAutoIncrement: true,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'));
+  static const VerificationMeta _entryIdMeta =
+      const VerificationMeta('entryId');
+  @override
+  late final GeneratedColumn<int> entryId = GeneratedColumn<int>(
+      'entry_id', aliasedName, false,
+      type: DriftSqlType.int,
+      requiredDuringInsert: true,
+      defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'REFERENCES daily_entries (id) ON DELETE CASCADE'));
+  static const VerificationMeta _medicationIdMeta =
+      const VerificationMeta('medicationId');
+  @override
+  late final GeneratedColumn<int> medicationId = GeneratedColumn<int>(
+      'medication_id', aliasedName, false,
+      type: DriftSqlType.int,
+      requiredDuringInsert: true,
+      defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'REFERENCES medication_items (id) ON DELETE CASCADE'));
+  static const VerificationMeta _scheduledTimeMeta =
+      const VerificationMeta('scheduledTime');
+  @override
+  late final GeneratedColumn<String> scheduledTime = GeneratedColumn<String>(
+      'scheduled_time', aliasedName, false,
+      additionalChecks:
+          GeneratedColumn.checkTextLength(minTextLength: 5, maxTextLength: 5),
+      type: DriftSqlType.string,
+      requiredDuringInsert: true);
+  static const VerificationMeta _takenAtMeta =
+      const VerificationMeta('takenAt');
+  @override
+  late final GeneratedColumn<DateTime> takenAt = GeneratedColumn<DateTime>(
+      'taken_at', aliasedName, false,
+      type: DriftSqlType.dateTime,
+      requiredDuringInsert: false,
+      defaultValue: currentDateAndTime);
+  @override
+  List<GeneratedColumn> get $columns =>
+      [id, entryId, medicationId, scheduledTime, takenAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'medication_logs';
+  @override
+  VerificationContext validateIntegrity(Insertable<MedicationLog> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('entry_id')) {
+      context.handle(_entryIdMeta,
+          entryId.isAcceptableOrUnknown(data['entry_id']!, _entryIdMeta));
+    } else if (isInserting) {
+      context.missing(_entryIdMeta);
+    }
+    if (data.containsKey('medication_id')) {
+      context.handle(
+          _medicationIdMeta,
+          medicationId.isAcceptableOrUnknown(
+              data['medication_id']!, _medicationIdMeta));
+    } else if (isInserting) {
+      context.missing(_medicationIdMeta);
+    }
+    if (data.containsKey('scheduled_time')) {
+      context.handle(
+          _scheduledTimeMeta,
+          scheduledTime.isAcceptableOrUnknown(
+              data['scheduled_time']!, _scheduledTimeMeta));
+    } else if (isInserting) {
+      context.missing(_scheduledTimeMeta);
+    }
+    if (data.containsKey('taken_at')) {
+      context.handle(_takenAtMeta,
+          takenAt.isAcceptableOrUnknown(data['taken_at']!, _takenAtMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+        {entryId, medicationId, scheduledTime},
+      ];
+  @override
+  MedicationLog map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return MedicationLog(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      entryId: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}entry_id'])!,
+      medicationId: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}medication_id'])!,
+      scheduledTime: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}scheduled_time'])!,
+      takenAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}taken_at'])!,
+    );
+  }
+
+  @override
+  $MedicationLogsTable createAlias(String alias) {
+    return $MedicationLogsTable(attachedDatabase, alias);
+  }
+}
+
+class MedicationLog extends DataClass implements Insertable<MedicationLog> {
+  final int id;
+  final int entryId;
+  final int medicationId;
+  final String scheduledTime;
+  final DateTime takenAt;
+  const MedicationLog(
+      {required this.id,
+      required this.entryId,
+      required this.medicationId,
+      required this.scheduledTime,
+      required this.takenAt});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['entry_id'] = Variable<int>(entryId);
+    map['medication_id'] = Variable<int>(medicationId);
+    map['scheduled_time'] = Variable<String>(scheduledTime);
+    map['taken_at'] = Variable<DateTime>(takenAt);
+    return map;
+  }
+
+  MedicationLogsCompanion toCompanion(bool nullToAbsent) {
+    return MedicationLogsCompanion(
+      id: Value(id),
+      entryId: Value(entryId),
+      medicationId: Value(medicationId),
+      scheduledTime: Value(scheduledTime),
+      takenAt: Value(takenAt),
+    );
+  }
+
+  factory MedicationLog.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return MedicationLog(
+      id: serializer.fromJson<int>(json['id']),
+      entryId: serializer.fromJson<int>(json['entryId']),
+      medicationId: serializer.fromJson<int>(json['medicationId']),
+      scheduledTime: serializer.fromJson<String>(json['scheduledTime']),
+      takenAt: serializer.fromJson<DateTime>(json['takenAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'entryId': serializer.toJson<int>(entryId),
+      'medicationId': serializer.toJson<int>(medicationId),
+      'scheduledTime': serializer.toJson<String>(scheduledTime),
+      'takenAt': serializer.toJson<DateTime>(takenAt),
+    };
+  }
+
+  MedicationLog copyWith(
+          {int? id,
+          int? entryId,
+          int? medicationId,
+          String? scheduledTime,
+          DateTime? takenAt}) =>
+      MedicationLog(
+        id: id ?? this.id,
+        entryId: entryId ?? this.entryId,
+        medicationId: medicationId ?? this.medicationId,
+        scheduledTime: scheduledTime ?? this.scheduledTime,
+        takenAt: takenAt ?? this.takenAt,
+      );
+  MedicationLog copyWithCompanion(MedicationLogsCompanion data) {
+    return MedicationLog(
+      id: data.id.present ? data.id.value : this.id,
+      entryId: data.entryId.present ? data.entryId.value : this.entryId,
+      medicationId: data.medicationId.present
+          ? data.medicationId.value
+          : this.medicationId,
+      scheduledTime: data.scheduledTime.present
+          ? data.scheduledTime.value
+          : this.scheduledTime,
+      takenAt: data.takenAt.present ? data.takenAt.value : this.takenAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MedicationLog(')
+          ..write('id: $id, ')
+          ..write('entryId: $entryId, ')
+          ..write('medicationId: $medicationId, ')
+          ..write('scheduledTime: $scheduledTime, ')
+          ..write('takenAt: $takenAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, entryId, medicationId, scheduledTime, takenAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is MedicationLog &&
+          other.id == this.id &&
+          other.entryId == this.entryId &&
+          other.medicationId == this.medicationId &&
+          other.scheduledTime == this.scheduledTime &&
+          other.takenAt == this.takenAt);
+}
+
+class MedicationLogsCompanion extends UpdateCompanion<MedicationLog> {
+  final Value<int> id;
+  final Value<int> entryId;
+  final Value<int> medicationId;
+  final Value<String> scheduledTime;
+  final Value<DateTime> takenAt;
+  const MedicationLogsCompanion({
+    this.id = const Value.absent(),
+    this.entryId = const Value.absent(),
+    this.medicationId = const Value.absent(),
+    this.scheduledTime = const Value.absent(),
+    this.takenAt = const Value.absent(),
+  });
+  MedicationLogsCompanion.insert({
+    this.id = const Value.absent(),
+    required int entryId,
+    required int medicationId,
+    required String scheduledTime,
+    this.takenAt = const Value.absent(),
+  })  : entryId = Value(entryId),
+        medicationId = Value(medicationId),
+        scheduledTime = Value(scheduledTime);
+  static Insertable<MedicationLog> custom({
+    Expression<int>? id,
+    Expression<int>? entryId,
+    Expression<int>? medicationId,
+    Expression<String>? scheduledTime,
+    Expression<DateTime>? takenAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (entryId != null) 'entry_id': entryId,
+      if (medicationId != null) 'medication_id': medicationId,
+      if (scheduledTime != null) 'scheduled_time': scheduledTime,
+      if (takenAt != null) 'taken_at': takenAt,
+    });
+  }
+
+  MedicationLogsCompanion copyWith(
+      {Value<int>? id,
+      Value<int>? entryId,
+      Value<int>? medicationId,
+      Value<String>? scheduledTime,
+      Value<DateTime>? takenAt}) {
+    return MedicationLogsCompanion(
+      id: id ?? this.id,
+      entryId: entryId ?? this.entryId,
+      medicationId: medicationId ?? this.medicationId,
+      scheduledTime: scheduledTime ?? this.scheduledTime,
+      takenAt: takenAt ?? this.takenAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (entryId.present) {
+      map['entry_id'] = Variable<int>(entryId.value);
+    }
+    if (medicationId.present) {
+      map['medication_id'] = Variable<int>(medicationId.value);
+    }
+    if (scheduledTime.present) {
+      map['scheduled_time'] = Variable<String>(scheduledTime.value);
+    }
+    if (takenAt.present) {
+      map['taken_at'] = Variable<DateTime>(takenAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MedicationLogsCompanion(')
+          ..write('id: $id, ')
+          ..write('entryId: $entryId, ')
+          ..write('medicationId: $medicationId, ')
+          ..write('scheduledTime: $scheduledTime, ')
+          ..write('takenAt: $takenAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -3112,6 +4089,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $BooksTable books = $BooksTable(this);
   late final $BookReadingLogsTable bookReadingLogs =
       $BookReadingLogsTable(this);
+  late final $MedicationItemsTable medicationItems =
+      $MedicationItemsTable(this);
+  late final $MedicationLogsTable medicationLogs = $MedicationLogsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -3124,7 +4104,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         foodItems,
         foodLogs,
         books,
-        bookReadingLogs
+        bookReadingLogs,
+        medicationItems,
+        medicationLogs
       ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules(
@@ -3176,6 +4158,20 @@ abstract class _$AppDatabase extends GeneratedDatabase {
                 limitUpdateKind: UpdateKind.delete),
             result: [
               TableUpdate('book_reading_logs', kind: UpdateKind.delete),
+            ],
+          ),
+          WritePropagation(
+            on: TableUpdateQuery.onTableName('daily_entries',
+                limitUpdateKind: UpdateKind.delete),
+            result: [
+              TableUpdate('medication_logs', kind: UpdateKind.delete),
+            ],
+          ),
+          WritePropagation(
+            on: TableUpdateQuery.onTableName('medication_items',
+                limitUpdateKind: UpdateKind.delete),
+            result: [
+              TableUpdate('medication_logs', kind: UpdateKind.delete),
             ],
           ),
         ],
@@ -3269,6 +4265,20 @@ final class $$DailyEntriesTableReferences
 
     final cache =
         $_typedResult.readTableOrNull(_bookReadingLogsRefsTable($_db));
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: cache));
+  }
+
+  static MultiTypedResultKey<$MedicationLogsTable, List<MedicationLog>>
+      _medicationLogsRefsTable(_$AppDatabase db) =>
+          MultiTypedResultKey.fromTable(db.medicationLogs,
+              aliasName: 'daily_entries__id__medication_logs__entry_id');
+
+  $$MedicationLogsTableProcessedTableManager get medicationLogsRefs {
+    final manager = $$MedicationLogsTableTableManager($_db, $_db.medicationLogs)
+        .filter((f) => f.entryId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_medicationLogsRefsTable($_db));
     return ProcessedTableManager(
         manager.$state.copyWith(prefetchedData: cache));
   }
@@ -3392,6 +4402,27 @@ class $$DailyEntriesTableFilterComposer
             $$BookReadingLogsTableFilterComposer(
               $db: $db,
               $table: $db.bookReadingLogs,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+
+  Expression<bool> medicationLogsRefs(
+      Expression<bool> Function($$MedicationLogsTableFilterComposer f) f) {
+    final $$MedicationLogsTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.medicationLogs,
+        getReferencedColumn: (t) => t.entryId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$MedicationLogsTableFilterComposer(
+              $db: $db,
+              $table: $db.medicationLogs,
               $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
               joinBuilder: joinBuilder,
               $removeJoinBuilderFromRootComposer:
@@ -3571,6 +4602,27 @@ class $$DailyEntriesTableAnnotationComposer
             ));
     return f(composer);
   }
+
+  Expression<T> medicationLogsRefs<T extends Object>(
+      Expression<T> Function($$MedicationLogsTableAnnotationComposer a) f) {
+    final $$MedicationLogsTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.medicationLogs,
+        getReferencedColumn: (t) => t.entryId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$MedicationLogsTableAnnotationComposer(
+              $db: $db,
+              $table: $db.medicationLogs,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
 }
 
 class $$DailyEntriesTableTableManager extends RootTableManager<
@@ -3588,7 +4640,8 @@ class $$DailyEntriesTableTableManager extends RootTableManager<
         {bool activityLogsRefs,
         bool habitLogsRefs,
         bool foodLogsRefs,
-        bool bookReadingLogsRefs})> {
+        bool bookReadingLogsRefs,
+        bool medicationLogsRefs})> {
   $$DailyEntriesTableTableManager(_$AppDatabase db, $DailyEntriesTable table)
       : super(TableManagerState(
           db: db,
@@ -3661,14 +4714,16 @@ class $$DailyEntriesTableTableManager extends RootTableManager<
               {activityLogsRefs = false,
               habitLogsRefs = false,
               foodLogsRefs = false,
-              bookReadingLogsRefs = false}) {
+              bookReadingLogsRefs = false,
+              medicationLogsRefs = false}) {
             return PrefetchHooks(
               db: db,
               explicitlyWatchedTables: [
                 if (activityLogsRefs) db.activityLogs,
                 if (habitLogsRefs) db.habitLogs,
                 if (foodLogsRefs) db.foodLogs,
-                if (bookReadingLogsRefs) db.bookReadingLogs
+                if (bookReadingLogsRefs) db.bookReadingLogs,
+                if (medicationLogsRefs) db.medicationLogs
               ],
               addJoins: null,
               getPrefetchedDataCallback: (items) async {
@@ -3726,6 +4781,21 @@ class $$DailyEntriesTableTableManager extends RootTableManager<
                                 .bookReadingLogsRefs,
                         currentColumn: 'id',
                         referencedColumn: 'entry_id',
+                        typedResults: items),
+                  if (medicationLogsRefs)
+                    await $_getPrefetchedDataByColumns<
+                            DailyEntry,
+                            $DailyEntriesTable,
+                            MedicationLog,
+                            $MedicationLogsTable>(
+                        currentTable: table,
+                        referencedTable: $$DailyEntriesTableReferences
+                            ._medicationLogsRefsTable(db),
+                        managerFromTypedResult: (p0) =>
+                            $$DailyEntriesTableReferences(db, table, p0)
+                                .medicationLogsRefs,
+                        currentColumn: 'id',
+                        referencedColumn: 'entry_id',
                         typedResults: items)
                 ];
               },
@@ -3749,7 +4819,8 @@ typedef $$DailyEntriesTableProcessedTableManager = ProcessedTableManager<
         {bool activityLogsRefs,
         bool habitLogsRefs,
         bool foodLogsRefs,
-        bool bookReadingLogsRefs})>;
+        bool bookReadingLogsRefs,
+        bool medicationLogsRefs})>;
 typedef $$ActivityLogsTableCreateCompanionBuilder = ActivityLogsCompanion
     Function({
   Value<int> id,
@@ -5930,6 +7001,738 @@ typedef $$BookReadingLogsTableProcessedTableManager = ProcessedTableManager<
     (BookReadingLog, $$BookReadingLogsTableReferences),
     BookReadingLog,
     PrefetchHooks Function({bool entryId, bool bookId})>;
+typedef $$MedicationItemsTableCreateCompanionBuilder = MedicationItemsCompanion
+    Function({
+  Value<int> id,
+  required String name,
+  Value<String?> dosage,
+  Value<String> scheduleTimesCsv,
+  Value<String> daysOfWeekCsv,
+  Value<bool> reminderEnabled,
+  Value<int> reminderMinutesBefore,
+  Value<bool> isTemporary,
+  Value<String?> startDateKey,
+  Value<String?> endDateKey,
+  Value<String?> notes,
+  Value<bool> isArchived,
+  Value<DateTime> createdAt,
+});
+typedef $$MedicationItemsTableUpdateCompanionBuilder = MedicationItemsCompanion
+    Function({
+  Value<int> id,
+  Value<String> name,
+  Value<String?> dosage,
+  Value<String> scheduleTimesCsv,
+  Value<String> daysOfWeekCsv,
+  Value<bool> reminderEnabled,
+  Value<int> reminderMinutesBefore,
+  Value<bool> isTemporary,
+  Value<String?> startDateKey,
+  Value<String?> endDateKey,
+  Value<String?> notes,
+  Value<bool> isArchived,
+  Value<DateTime> createdAt,
+});
+
+final class $$MedicationItemsTableReferences extends BaseReferences<
+    _$AppDatabase, $MedicationItemsTable, MedicationItem> {
+  $$MedicationItemsTableReferences(
+      super.$_db, super.$_table, super.$_typedResult);
+
+  static MultiTypedResultKey<$MedicationLogsTable, List<MedicationLog>>
+      _medicationLogsRefsTable(_$AppDatabase db) =>
+          MultiTypedResultKey.fromTable(db.medicationLogs,
+              aliasName:
+                  'medication_items__id__medication_logs__medication_id');
+
+  $$MedicationLogsTableProcessedTableManager get medicationLogsRefs {
+    final manager = $$MedicationLogsTableTableManager($_db, $_db.medicationLogs)
+        .filter((f) => f.medicationId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_medicationLogsRefsTable($_db));
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: cache));
+  }
+}
+
+class $$MedicationItemsTableFilterComposer
+    extends Composer<_$AppDatabase, $MedicationItemsTable> {
+  $$MedicationItemsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get name => $composableBuilder(
+      column: $table.name, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get dosage => $composableBuilder(
+      column: $table.dosage, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get scheduleTimesCsv => $composableBuilder(
+      column: $table.scheduleTimesCsv,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get daysOfWeekCsv => $composableBuilder(
+      column: $table.daysOfWeekCsv, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get reminderEnabled => $composableBuilder(
+      column: $table.reminderEnabled,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get reminderMinutesBefore => $composableBuilder(
+      column: $table.reminderMinutesBefore,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get isTemporary => $composableBuilder(
+      column: $table.isTemporary, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get startDateKey => $composableBuilder(
+      column: $table.startDateKey, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get endDateKey => $composableBuilder(
+      column: $table.endDateKey, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get notes => $composableBuilder(
+      column: $table.notes, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get isArchived => $composableBuilder(
+      column: $table.isArchived, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnFilters(column));
+
+  Expression<bool> medicationLogsRefs(
+      Expression<bool> Function($$MedicationLogsTableFilterComposer f) f) {
+    final $$MedicationLogsTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.medicationLogs,
+        getReferencedColumn: (t) => t.medicationId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$MedicationLogsTableFilterComposer(
+              $db: $db,
+              $table: $db.medicationLogs,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+}
+
+class $$MedicationItemsTableOrderingComposer
+    extends Composer<_$AppDatabase, $MedicationItemsTable> {
+  $$MedicationItemsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get name => $composableBuilder(
+      column: $table.name, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get dosage => $composableBuilder(
+      column: $table.dosage, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get scheduleTimesCsv => $composableBuilder(
+      column: $table.scheduleTimesCsv,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get daysOfWeekCsv => $composableBuilder(
+      column: $table.daysOfWeekCsv,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get reminderEnabled => $composableBuilder(
+      column: $table.reminderEnabled,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get reminderMinutesBefore => $composableBuilder(
+      column: $table.reminderMinutesBefore,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get isTemporary => $composableBuilder(
+      column: $table.isTemporary, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get startDateKey => $composableBuilder(
+      column: $table.startDateKey,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get endDateKey => $composableBuilder(
+      column: $table.endDateKey, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+      column: $table.notes, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get isArchived => $composableBuilder(
+      column: $table.isArchived, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnOrderings(column));
+}
+
+class $$MedicationItemsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $MedicationItemsTable> {
+  $$MedicationItemsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get dosage =>
+      $composableBuilder(column: $table.dosage, builder: (column) => column);
+
+  GeneratedColumn<String> get scheduleTimesCsv => $composableBuilder(
+      column: $table.scheduleTimesCsv, builder: (column) => column);
+
+  GeneratedColumn<String> get daysOfWeekCsv => $composableBuilder(
+      column: $table.daysOfWeekCsv, builder: (column) => column);
+
+  GeneratedColumn<bool> get reminderEnabled => $composableBuilder(
+      column: $table.reminderEnabled, builder: (column) => column);
+
+  GeneratedColumn<int> get reminderMinutesBefore => $composableBuilder(
+      column: $table.reminderMinutesBefore, builder: (column) => column);
+
+  GeneratedColumn<bool> get isTemporary => $composableBuilder(
+      column: $table.isTemporary, builder: (column) => column);
+
+  GeneratedColumn<String> get startDateKey => $composableBuilder(
+      column: $table.startDateKey, builder: (column) => column);
+
+  GeneratedColumn<String> get endDateKey => $composableBuilder(
+      column: $table.endDateKey, builder: (column) => column);
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  GeneratedColumn<bool> get isArchived => $composableBuilder(
+      column: $table.isArchived, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  Expression<T> medicationLogsRefs<T extends Object>(
+      Expression<T> Function($$MedicationLogsTableAnnotationComposer a) f) {
+    final $$MedicationLogsTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.medicationLogs,
+        getReferencedColumn: (t) => t.medicationId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$MedicationLogsTableAnnotationComposer(
+              $db: $db,
+              $table: $db.medicationLogs,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+}
+
+class $$MedicationItemsTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $MedicationItemsTable,
+    MedicationItem,
+    $$MedicationItemsTableFilterComposer,
+    $$MedicationItemsTableOrderingComposer,
+    $$MedicationItemsTableAnnotationComposer,
+    $$MedicationItemsTableCreateCompanionBuilder,
+    $$MedicationItemsTableUpdateCompanionBuilder,
+    (MedicationItem, $$MedicationItemsTableReferences),
+    MedicationItem,
+    PrefetchHooks Function({bool medicationLogsRefs})> {
+  $$MedicationItemsTableTableManager(
+      _$AppDatabase db, $MedicationItemsTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$MedicationItemsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$MedicationItemsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$MedicationItemsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            Value<String> name = const Value.absent(),
+            Value<String?> dosage = const Value.absent(),
+            Value<String> scheduleTimesCsv = const Value.absent(),
+            Value<String> daysOfWeekCsv = const Value.absent(),
+            Value<bool> reminderEnabled = const Value.absent(),
+            Value<int> reminderMinutesBefore = const Value.absent(),
+            Value<bool> isTemporary = const Value.absent(),
+            Value<String?> startDateKey = const Value.absent(),
+            Value<String?> endDateKey = const Value.absent(),
+            Value<String?> notes = const Value.absent(),
+            Value<bool> isArchived = const Value.absent(),
+            Value<DateTime> createdAt = const Value.absent(),
+          }) =>
+              MedicationItemsCompanion(
+            id: id,
+            name: name,
+            dosage: dosage,
+            scheduleTimesCsv: scheduleTimesCsv,
+            daysOfWeekCsv: daysOfWeekCsv,
+            reminderEnabled: reminderEnabled,
+            reminderMinutesBefore: reminderMinutesBefore,
+            isTemporary: isTemporary,
+            startDateKey: startDateKey,
+            endDateKey: endDateKey,
+            notes: notes,
+            isArchived: isArchived,
+            createdAt: createdAt,
+          ),
+          createCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            required String name,
+            Value<String?> dosage = const Value.absent(),
+            Value<String> scheduleTimesCsv = const Value.absent(),
+            Value<String> daysOfWeekCsv = const Value.absent(),
+            Value<bool> reminderEnabled = const Value.absent(),
+            Value<int> reminderMinutesBefore = const Value.absent(),
+            Value<bool> isTemporary = const Value.absent(),
+            Value<String?> startDateKey = const Value.absent(),
+            Value<String?> endDateKey = const Value.absent(),
+            Value<String?> notes = const Value.absent(),
+            Value<bool> isArchived = const Value.absent(),
+            Value<DateTime> createdAt = const Value.absent(),
+          }) =>
+              MedicationItemsCompanion.insert(
+            id: id,
+            name: name,
+            dosage: dosage,
+            scheduleTimesCsv: scheduleTimesCsv,
+            daysOfWeekCsv: daysOfWeekCsv,
+            reminderEnabled: reminderEnabled,
+            reminderMinutesBefore: reminderMinutesBefore,
+            isTemporary: isTemporary,
+            startDateKey: startDateKey,
+            endDateKey: endDateKey,
+            notes: notes,
+            isArchived: isArchived,
+            createdAt: createdAt,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (
+                    e.readTable<$MedicationItemsTable, MedicationItem>(table),
+                    $$MedicationItemsTableReferences(db, table, e)
+                  ))
+              .toList(),
+          prefetchHooksCallback: ({medicationLogsRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [
+                if (medicationLogsRefs) db.medicationLogs
+              ],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (medicationLogsRefs)
+                    await $_getPrefetchedDataByColumns<
+                            MedicationItem,
+                            $MedicationItemsTable,
+                            MedicationLog,
+                            $MedicationLogsTable>(
+                        currentTable: table,
+                        referencedTable: $$MedicationItemsTableReferences
+                            ._medicationLogsRefsTable(db),
+                        managerFromTypedResult: (p0) =>
+                            $$MedicationItemsTableReferences(db, table, p0)
+                                .medicationLogsRefs,
+                        currentColumn: 'id',
+                        referencedColumn: 'medication_id',
+                        typedResults: items)
+                ];
+              },
+            );
+          },
+        ));
+}
+
+typedef $$MedicationItemsTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $MedicationItemsTable,
+    MedicationItem,
+    $$MedicationItemsTableFilterComposer,
+    $$MedicationItemsTableOrderingComposer,
+    $$MedicationItemsTableAnnotationComposer,
+    $$MedicationItemsTableCreateCompanionBuilder,
+    $$MedicationItemsTableUpdateCompanionBuilder,
+    (MedicationItem, $$MedicationItemsTableReferences),
+    MedicationItem,
+    PrefetchHooks Function({bool medicationLogsRefs})>;
+typedef $$MedicationLogsTableCreateCompanionBuilder = MedicationLogsCompanion
+    Function({
+  Value<int> id,
+  required int entryId,
+  required int medicationId,
+  required String scheduledTime,
+  Value<DateTime> takenAt,
+});
+typedef $$MedicationLogsTableUpdateCompanionBuilder = MedicationLogsCompanion
+    Function({
+  Value<int> id,
+  Value<int> entryId,
+  Value<int> medicationId,
+  Value<String> scheduledTime,
+  Value<DateTime> takenAt,
+});
+
+final class $$MedicationLogsTableReferences
+    extends BaseReferences<_$AppDatabase, $MedicationLogsTable, MedicationLog> {
+  $$MedicationLogsTableReferences(
+      super.$_db, super.$_table, super.$_typedResult);
+
+  static $DailyEntriesTable _entryIdTable(_$AppDatabase db) => db.dailyEntries
+      .createAlias('medication_logs__entry_id__daily_entries__id');
+
+  $$DailyEntriesTableProcessedTableManager get entryId {
+    final $_column = $_itemColumn<int>('entry_id')!;
+
+    final manager = $$DailyEntriesTableTableManager($_db, $_db.dailyEntries)
+        .filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_entryIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: [item]));
+  }
+
+  static $MedicationItemsTable _medicationIdTable(_$AppDatabase db) =>
+      db.medicationItems
+          .createAlias('medication_logs__medication_id__medication_items__id');
+
+  $$MedicationItemsTableProcessedTableManager get medicationId {
+    final $_column = $_itemColumn<int>('medication_id')!;
+
+    final manager =
+        $$MedicationItemsTableTableManager($_db, $_db.medicationItems)
+            .filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_medicationIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: [item]));
+  }
+}
+
+class $$MedicationLogsTableFilterComposer
+    extends Composer<_$AppDatabase, $MedicationLogsTable> {
+  $$MedicationLogsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get scheduledTime => $composableBuilder(
+      column: $table.scheduledTime, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get takenAt => $composableBuilder(
+      column: $table.takenAt, builder: (column) => ColumnFilters(column));
+
+  $$DailyEntriesTableFilterComposer get entryId {
+    final $$DailyEntriesTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.entryId,
+        referencedTable: $db.dailyEntries,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$DailyEntriesTableFilterComposer(
+              $db: $db,
+              $table: $db.dailyEntries,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  $$MedicationItemsTableFilterComposer get medicationId {
+    final $$MedicationItemsTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.medicationId,
+        referencedTable: $db.medicationItems,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$MedicationItemsTableFilterComposer(
+              $db: $db,
+              $table: $db.medicationItems,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$MedicationLogsTableOrderingComposer
+    extends Composer<_$AppDatabase, $MedicationLogsTable> {
+  $$MedicationLogsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get scheduledTime => $composableBuilder(
+      column: $table.scheduledTime,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get takenAt => $composableBuilder(
+      column: $table.takenAt, builder: (column) => ColumnOrderings(column));
+
+  $$DailyEntriesTableOrderingComposer get entryId {
+    final $$DailyEntriesTableOrderingComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.entryId,
+        referencedTable: $db.dailyEntries,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$DailyEntriesTableOrderingComposer(
+              $db: $db,
+              $table: $db.dailyEntries,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  $$MedicationItemsTableOrderingComposer get medicationId {
+    final $$MedicationItemsTableOrderingComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.medicationId,
+        referencedTable: $db.medicationItems,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$MedicationItemsTableOrderingComposer(
+              $db: $db,
+              $table: $db.medicationItems,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$MedicationLogsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $MedicationLogsTable> {
+  $$MedicationLogsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get scheduledTime => $composableBuilder(
+      column: $table.scheduledTime, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get takenAt =>
+      $composableBuilder(column: $table.takenAt, builder: (column) => column);
+
+  $$DailyEntriesTableAnnotationComposer get entryId {
+    final $$DailyEntriesTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.entryId,
+        referencedTable: $db.dailyEntries,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$DailyEntriesTableAnnotationComposer(
+              $db: $db,
+              $table: $db.dailyEntries,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  $$MedicationItemsTableAnnotationComposer get medicationId {
+    final $$MedicationItemsTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.medicationId,
+        referencedTable: $db.medicationItems,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$MedicationItemsTableAnnotationComposer(
+              $db: $db,
+              $table: $db.medicationItems,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$MedicationLogsTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $MedicationLogsTable,
+    MedicationLog,
+    $$MedicationLogsTableFilterComposer,
+    $$MedicationLogsTableOrderingComposer,
+    $$MedicationLogsTableAnnotationComposer,
+    $$MedicationLogsTableCreateCompanionBuilder,
+    $$MedicationLogsTableUpdateCompanionBuilder,
+    (MedicationLog, $$MedicationLogsTableReferences),
+    MedicationLog,
+    PrefetchHooks Function({bool entryId, bool medicationId})> {
+  $$MedicationLogsTableTableManager(
+      _$AppDatabase db, $MedicationLogsTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$MedicationLogsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$MedicationLogsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$MedicationLogsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            Value<int> entryId = const Value.absent(),
+            Value<int> medicationId = const Value.absent(),
+            Value<String> scheduledTime = const Value.absent(),
+            Value<DateTime> takenAt = const Value.absent(),
+          }) =>
+              MedicationLogsCompanion(
+            id: id,
+            entryId: entryId,
+            medicationId: medicationId,
+            scheduledTime: scheduledTime,
+            takenAt: takenAt,
+          ),
+          createCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            required int entryId,
+            required int medicationId,
+            required String scheduledTime,
+            Value<DateTime> takenAt = const Value.absent(),
+          }) =>
+              MedicationLogsCompanion.insert(
+            id: id,
+            entryId: entryId,
+            medicationId: medicationId,
+            scheduledTime: scheduledTime,
+            takenAt: takenAt,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (
+                    e.readTable<$MedicationLogsTable, MedicationLog>(table),
+                    $$MedicationLogsTableReferences(db, table, e)
+                  ))
+              .toList(),
+          prefetchHooksCallback: ({entryId = false, medicationId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins: <
+                  T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic>>(state) {
+                if (entryId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.entryId,
+                    referencedTable:
+                        $$MedicationLogsTableReferences._entryIdTable(db),
+                    referencedColumn:
+                        $$MedicationLogsTableReferences._entryIdTable(db).id,
+                  ) as T;
+                }
+                if (medicationId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.medicationId,
+                    referencedTable:
+                        $$MedicationLogsTableReferences._medicationIdTable(db),
+                    referencedColumn: $$MedicationLogsTableReferences
+                        ._medicationIdTable(db)
+                        .id,
+                  ) as T;
+                }
+
+                return state;
+              },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ));
+}
+
+typedef $$MedicationLogsTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $MedicationLogsTable,
+    MedicationLog,
+    $$MedicationLogsTableFilterComposer,
+    $$MedicationLogsTableOrderingComposer,
+    $$MedicationLogsTableAnnotationComposer,
+    $$MedicationLogsTableCreateCompanionBuilder,
+    $$MedicationLogsTableUpdateCompanionBuilder,
+    (MedicationLog, $$MedicationLogsTableReferences),
+    MedicationLog,
+    PrefetchHooks Function({bool entryId, bool medicationId})>;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -5950,4 +7753,8 @@ class $AppDatabaseManager {
       $$BooksTableTableManager(_db, _db.books);
   $$BookReadingLogsTableTableManager get bookReadingLogs =>
       $$BookReadingLogsTableTableManager(_db, _db.bookReadingLogs);
+  $$MedicationItemsTableTableManager get medicationItems =>
+      $$MedicationItemsTableTableManager(_db, _db.medicationItems);
+  $$MedicationLogsTableTableManager get medicationLogs =>
+      $$MedicationLogsTableTableManager(_db, _db.medicationLogs);
 }
