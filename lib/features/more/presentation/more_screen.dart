@@ -12,7 +12,6 @@ import '../../journal/data/journal_repository.dart';
 import '../../settings/data/preferences_repository.dart';
 import '../../settings/presentation/food_catalog_sheet.dart';
 import '../../settings/presentation/habits_management_sheet.dart';
-import '../../settings/presentation/settings_screen.dart';
 import '../../settings/presentation/theme_picker_widgets.dart';
 import '../../suggestions/domain/activity_suggestion_engine.dart';
 
@@ -30,7 +29,6 @@ class MoreScreen extends ConsumerWidget {
     final brightness = theme.brightness;
 
     final prefs = ref.watch(userPreferencesProvider);
-    final statsAsync = ref.watch(databaseStatsProvider);
     final habitsAsync = ref.watch(activeHabitsProvider);
     final foodsAsync = ref.watch(activeFoodItemsProvider);
     final medsAsync = ref.watch(activeMedicationsProvider);
@@ -39,7 +37,6 @@ class MoreScreen extends ConsumerWidget {
     final versionInfo =
         ref.watch(appVersionProvider).valueOrNull ?? AppVersionInfo.fallback;
 
-    final sleepTone = SectionColors.sleep(brightness);
     final activityTone = SectionColors.activity(brightness);
     final medsTone = SectionColors.medications(brightness);
     final habitsTone = SectionColors.habits(brightness);
@@ -87,14 +84,6 @@ class MoreScreen extends ConsumerWidget {
                     'kcal': plan.remainingKcal,
                   })));
 
-    final historySubtitle = statsAsync.when(
-      loading: () => l10n.t('more_history_sub'),
-      error: (_, __) => l10n.t('more_history_sub'),
-      data: (stats) => stats.entryCount > 0
-          ? '${l10n.entriesCount(stats.entryCount)} · ${l10n.t('more_history_sub')}'
-          : l10n.t('more_history_sub'),
-    );
-
     final habitsCount = habitsAsync.valueOrNull?.length ?? 0;
     final foodsCount = foodsAsync.valueOrNull?.length ?? 0;
     final themeSummary = prefs.useDynamicColor
@@ -129,21 +118,6 @@ class MoreScreen extends ConsumerWidget {
             ),
             ExpressiveGroup(
               children: [
-                ListTile(
-                  leading: ExpressiveIconBadge(
-                    icon: Icons.calendar_month_rounded,
-                    backgroundColor: sleepTone.container,
-                    foregroundColor: sleepTone.onContainer,
-                  ),
-                  title: Text(l10n.t('nav_history')),
-                  subtitle: Text(
-                    historySubtitle,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  trailing: const Icon(Icons.chevron_right_rounded),
-                  onTap: () => context.go('/more/history'),
-                ),
                 ListTile(
                   leading: ExpressiveIconBadge(
                     icon: Icons.bolt_rounded,

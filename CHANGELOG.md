@@ -4,6 +4,14 @@ All notable changes to **Daylog** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.11.0] - 2026-12-20
+
+### Changed
+- **Center Circular `+` ("Add to journal") Bottom Navigation Bar:**
+  - Redesigned the bottom navigation bar around a prominent Material 3 circular **`+`** button in the exact center labeled **Add to journal** (`Pridať do denníka` / `Ins Tagebuch`)
+  - Balanced left and right navigation slots: **Home** and **History** on the left, **Analytics** and **More** on the right (with `/history` promoted back to a top-level branch and `/more/history` redirecting cleanly)
+  - Streamlined the **More** hub by removing the redundant History row so Activity Ideas, Medications & Supplements, Catalogs, and Settings are immediately accessible
+
 ## [2.10.0] - 2026-12-20
 
 ### Added

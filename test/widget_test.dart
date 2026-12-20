@@ -12,7 +12,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   testWidgets(
-      'navigates all 4 bottom tabs, More hub screens, and saves a journal entry',
+      'navigates 5-slot center-plus navbar, More hub screens, and saves a journal entry',
       (WidgetTester tester) async {
     SharedPreferences.setMockInitialValues({'daylog_setup_completed': true});
     final prefs = await SharedPreferences.getInstance();
@@ -29,17 +29,18 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    // Bottom navigation bar has exactly 4 top-level tabs: Home, Journal, Analytics, More
+    // Bottom navigation bar has Home, History, center + (Add to journal), Analytics, More
     expect(find.text('Home'), findsOneWidget);
-    expect(find.text('Journal'), findsOneWidget);
+    expect(find.text('History'), findsOneWidget);
+    expect(find.text('Add to journal'), findsOneWidget);
     expect(find.text('Analytics'), findsOneWidget);
     expect(find.text('More'), findsOneWidget);
 
     // Home renders empty state cleanly
     expect(find.text('Your journal starts here'), findsOneWidget);
 
-    // Navigate to Journal tab
-    await tester.tap(find.text('Journal'));
+    // Navigate to Journal via center "+" (Add to journal) button
+    await tester.tap(find.text('Add to journal'));
     await tester.pumpAndSettle();
     expect(find.text('Daily journal'), findsOneWidget);
 
@@ -54,6 +55,11 @@ void main() {
     await tester.tap(find.text('Home'));
     await tester.pumpAndSettle();
     expect(find.text('Logged today'), findsAtLeastNWidgets(1));
+
+    // Navigate to History directly from the bottom bar
+    await tester.tap(find.text('History'));
+    await tester.pumpAndSettle();
+    expect(find.text('Calendar'), findsOneWidget);
 
     // Navigate to Analytics tab directly from the bottom bar and scroll to Mood overview
     await tester.tap(find.text('Analytics'));
@@ -74,13 +80,6 @@ void main() {
     await tester.tap(find.text('Activity ideas'));
     await tester.pumpAndSettle();
     expect(find.text('Activity ideas'), findsOneWidget);
-
-    // Return to More root by tapping More tab -> open History
-    await tester.tap(find.text('More'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('History'));
-    await tester.pumpAndSettle();
-    expect(find.text('Calendar'), findsOneWidget);
 
     // Return to More root -> open Settings
     await tester.tap(find.text('More'));

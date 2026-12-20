@@ -620,6 +620,7 @@ const Map<String, String> translationsSk = {
 
   // Simplified 4-tab Navigation & More Menu (v2.7.0)
   'nav_more': 'Viac',
+  'nav_add_journal': 'Pridať do denníka',
   'more_section_explore': 'Prehľad a návrhy',
   'more_section_manage': 'Katalógy a vzhľad',
   'more_section_app': 'Aplikácia a nastavenia',

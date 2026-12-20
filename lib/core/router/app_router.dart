@@ -47,6 +47,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           );
         },
         branches: [
+          // 0: Home (left 1)
           StatefulShellBranch(
             routes: [
               GoRoute(
@@ -55,6 +56,16 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               ),
             ],
           ),
+          // 1: History (left 2)
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/history',
+                builder: (context, state) => const HistoryScreen(),
+              ),
+            ],
+          ),
+          // 2: Add to journal (center prominent + circle)
           StatefulShellBranch(
             routes: [
               GoRoute(
@@ -63,6 +74,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               ),
             ],
           ),
+          // 3: Analytics (right 1)
           StatefulShellBranch(
             routes: [
               GoRoute(
@@ -71,19 +83,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               ),
             ],
           ),
+          // 4: More (right 2)
           StatefulShellBranch(
             routes: [
               GoRoute(
                 path: '/more',
                 builder: (context, state) => const MoreScreen(),
                 routes: [
-                  GoRoute(
-                    path: 'history',
-                    pageBuilder: (context, state) => buildExpressiveSlidePage(
-                      key: state.pageKey,
-                      child: const HistoryScreen(),
-                    ),
-                  ),
                   GoRoute(
                     path: 'ideas',
                     pageBuilder: (context, state) => buildExpressiveSlidePage(
@@ -111,10 +117,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           ),
         ],
       ),
-      // Legacy / deep-link redirects (e.g. Home "See all", Android Home Widget)
+      // Legacy / deep-link redirects (e.g. Android Home Widgets & Notifications)
       GoRoute(
-        path: '/history',
-        redirect: (context, state) => '/more/history',
+        path: '/more/history',
+        redirect: (context, state) => '/history',
       ),
       GoRoute(
         path: '/ideas',

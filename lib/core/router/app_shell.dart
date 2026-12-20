@@ -10,13 +10,15 @@ typedef _NavDestination = ({
   String labelKey,
   IconData icon,
   IconData selectedIcon,
+  bool isCenterAction,
 });
 
-/// Responsive Material 3 Expressive navigation shell with 4 spacious top-level
-/// destinations: Home, Journal, Analytics, and More.
+/// Responsive Material 3 Expressive navigation shell featuring a balanced
+/// 5-slot bottom bar with a prominent circular center `+` button
+/// ("Add to journal") flanked by Home & History on the left and Analytics &
+/// More on the right.
 ///
-/// Uses a clean flat bottom navigation bar on phones and switches to a
-/// [NavigationRail] with centered content on tablets and foldables.
+/// Switches to a [NavigationRail] with centered content on tablets & foldables.
 class AppShell extends StatelessWidget {
   const AppShell({
     super.key,
@@ -31,29 +33,44 @@ class AppShell extends StatelessWidget {
       labelKey: 'nav_home',
       icon: Icons.home_outlined,
       selectedIcon: Icons.home_rounded,
+      isCenterAction: false,
     ),
     (
       branchIndex: 1,
-      labelKey: 'nav_journal',
-      icon: Icons.edit_note_outlined,
-      selectedIcon: Icons.edit_note_rounded,
+      labelKey: 'nav_history',
+      icon: Icons.calendar_month_outlined,
+      selectedIcon: Icons.calendar_month_rounded,
+      isCenterAction: false,
     ),
     (
       branchIndex: 2,
-      labelKey: 'nav_analytics',
-      icon: Icons.insights_outlined,
-      selectedIcon: Icons.insights_rounded,
+      labelKey: 'nav_add_journal',
+      icon: Icons.add_rounded,
+      selectedIcon: Icons.add_rounded,
+      isCenterAction: true,
     ),
     (
       branchIndex: 3,
+      labelKey: 'nav_analytics',
+      icon: Icons.insights_outlined,
+      selectedIcon: Icons.insights_rounded,
+      isCenterAction: false,
+    ),
+    (
+      branchIndex: 4,
       labelKey: 'nav_more',
       icon: Icons.grid_view_outlined,
       selectedIcon: Icons.grid_view_rounded,
+      isCenterAction: false,
     ),
   ];
 
-  void _onSelectBranch(int branchIndex) {
-    HapticFeedback.selectionClick();
+  void _onSelectBranch(int branchIndex, {bool isCenter = false}) {
+    if (isCenter) {
+      HapticFeedback.lightImpact();
+    } else {
+      HapticFeedback.selectionClick();
+    }
     navigationShell.goBranch(
       branchIndex,
       initialLocation: branchIndex == navigationShell.currentIndex,
@@ -71,14 +88,17 @@ class AppShell extends StatelessWidget {
     final useRail = width >= 720;
 
     if (useRail) {
+      final scheme = Theme.of(context).colorScheme;
       return Scaffold(
         body: SafeArea(
           child: Row(
             children: [
               NavigationRail(
                 selectedIndex: safeSelectedIndex,
-                onDestinationSelected: (idx) =>
-                    _onSelectBranch(_destinations[idx].branchIndex),
+                onDestinationSelected: (idx) => _onSelectBranch(
+                  _destinations[idx].branchIndex,
+                  isCenter: _destinations[idx].isCenterAction,
+                ),
                 labelType: NavigationRailLabelType.all,
                 groupAlignment: -0.85,
                 leading: const Padding(
@@ -88,8 +108,36 @@ class AppShell extends StatelessWidget {
                 destinations: [
                   for (final d in _destinations)
                     NavigationRailDestination(
-                      icon: Icon(d.icon),
-                      selectedIcon: Icon(d.selectedIcon),
+                      icon: d.isCenterAction
+                          ? Container(
+                              width: 40,
+                              height: 40,
+                              decoration: BoxDecoration(
+                                color: scheme.primary,
+                                shape: BoxShape.circle,
+                              ),
+                              child: Icon(
+                                Icons.add_rounded,
+                                color: scheme.onPrimary,
+                                size: 24,
+                              ),
+                            )
+                          : Icon(d.icon),
+                      selectedIcon: d.isCenterAction
+                          ? Container(
+                              width: 40,
+                              height: 40,
+                              decoration: BoxDecoration(
+                                color: scheme.primary,
+                                shape: BoxShape.circle,
+                              ),
+                              child: Icon(
+                                Icons.add_rounded,
+                                color: scheme.onPrimary,
+                                size: 24,
+                              ),
+                            )
+                          : Icon(d.selectedIcon),
                       label: Text(context.l10n.t(d.labelKey)),
                     ),
                 ],
@@ -113,7 +161,10 @@ class AppShell extends StatelessWidget {
       body: navigationShell,
       bottomNavigationBar: _ExpressiveBottomNavBar(
         selectedIndex: safeSelectedIndex,
-        onSelect: (idx) => _onSelectBranch(_destinations[idx].branchIndex),
+        onSelect: (idx) => _onSelectBranch(
+          _destinations[idx].branchIndex,
+          isCenter: _destinations[idx].isCenterAction,
+        ),
         destinations: _destinations,
       ),
     );
@@ -148,19 +199,96 @@ class _ExpressiveBottomNavBar extends StatelessWidget {
       child: SafeArea(
         top: false,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+          padding: const EdgeInsets.fromLTRB(6, 4, 6, 6),
           child: Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               for (var i = 0; i < destinations.length; i++)
                 Expanded(
-                  child: _NavDockItem(
-                    label: context.l10n.t(destinations[i].labelKey),
-                    icon: destinations[i].icon,
-                    selectedIcon: destinations[i].selectedIcon,
-                    selected: i == selectedIndex,
-                    onTap: () => onSelect(i),
+                  flex: destinations[i].isCenterAction ? 13 : 10,
+                  child: destinations[i].isCenterAction
+                      ? _CenterAddJournalDockItem(
+                          label: context.l10n.t(destinations[i].labelKey),
+                          selected: i == selectedIndex,
+                          onTap: () => onSelect(i),
+                        )
+                      : _NavDockItem(
+                          label: context.l10n.t(destinations[i].labelKey),
+                          icon: destinations[i].icon,
+                          selectedIcon: destinations[i].selectedIcon,
+                          selected: i == selectedIndex,
+                          onTap: () => onSelect(i),
+                        ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _CenterAddJournalDockItem extends StatelessWidget {
+  const _CenterAddJournalDockItem({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+
+    return Semantics(
+      selected: selected,
+      button: true,
+      label: label,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(24),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 2),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 220),
+                curve: Curves.easeOutCubic,
+                width: selected ? 48 : 44,
+                height: selected ? 48 : 44,
+                decoration: BoxDecoration(
+                  color: scheme.primary,
+                  shape: BoxShape.circle,
+                  border: selected
+                      ? Border.all(
+                          color: scheme.primaryContainer,
+                          width: 3,
+                        )
+                      : null,
+                ),
+                child: Icon(
+                  Icons.add_rounded,
+                  size: 28,
+                  color: scheme.onPrimary,
+                ),
+              ),
+              const SizedBox(height: 3),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    fontWeight: selected ? FontWeight.w800 : FontWeight.w700,
+                    color: selected ? scheme.primary : scheme.onSurface,
                   ),
                 ),
+              ),
             ],
           ),
         ),
@@ -197,19 +325,19 @@ class _NavDockItem extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(22),
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 4),
+          padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 2),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               AnimatedContainer(
                 duration: const Duration(milliseconds: 220),
                 curve: Curves.easeOutCubic,
-                width: selected ? 60 : 36,
-                height: 32,
+                width: selected ? 50 : 34,
+                height: 30,
                 decoration: BoxDecoration(
                   color:
                       selected ? scheme.secondaryContainer : Colors.transparent,
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(15),
                 ),
                 child: Icon(
                   selected ? selectedIcon : icon,
@@ -220,13 +348,16 @@ class _NavDockItem extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 4),
-              Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.labelSmall?.copyWith(
-                  fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                  color: selected ? scheme.onSurface : scheme.onSurfaceVariant,
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                    color:
+                        selected ? scheme.onSurface : scheme.onSurfaceVariant,
+                  ),
                 ),
               ),
             ],

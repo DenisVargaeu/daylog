@@ -627,6 +627,7 @@ const Map<String, String> translationsDe = {
 
   // Simplified 4-tab Navigation & More Menu (v2.7.0)
   'nav_more': 'Mehr',
+  'nav_add_journal': 'Ins Tagebuch',
   'more_section_explore': 'Entdecken',
   'more_section_manage': 'Kataloge & Design',
   'more_section_app': 'App & Einstellungen',
