@@ -697,6 +697,20 @@ const Map<String, String> translationsEn = {
   'med_disclaimer':
       'Personal offline organizer only — not medical advice. Always follow your doctor\'s or pharmacist\'s instructions for dosing and timing.',
 
+  // BMI informational calculation (v2.10.0)
+  'bmi_title': 'BMI (Body Mass Index)',
+  'bmi_formula_label': 'Calculated from weight & height',
+  'bmi_analytics_sub': 'Latest logged: {weight} · {height}',
+  'bmi_adults_only_badge': 'Adults only · approx.',
+  'bmi_cat_underweight': 'Underweight',
+  'bmi_cat_normal': 'Normal weight',
+  'bmi_cat_overweight': 'Overweight',
+  'bmi_cat_obesity_1': 'Obesity class I',
+  'bmi_cat_obesity_2': 'Obesity class II',
+  'bmi_cat_obesity_3': 'Obesity class III',
+  'bmi_disclaimer':
+      'Rough reference for adults only — not exact and not medical information or advice. Not suitable for children/teens and does not account for muscle mass, body composition, or overall health.',
+
   // Plural helpers
   'entry_one': '{n} entry',
   'entry_many': '{n} entries',

@@ -4,6 +4,13 @@ All notable changes to **Daylog** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.10.0] - 2026-12-20
+
+### Added
+- **Informational BMI Calculation with Adult Reference Categories (Strictly Non-Medical):**
+  - Automatically computes **BMI** (`weight / height²`, in `kg/m²`) and displays the standard rough adult-only reference category (`< 18.5` Underweight, `18.5 – 24.9` Normal weight, `25.0 – 29.9` Overweight, `30.0 – 34.9` Obesity class I, `35.0 – 39.9` Obesity class II, `≥ 40.0` Obesity class III) live in **Daily Journal → Body Measurements**, **History**, and **Analytics**
+  - Never invents missing measurements and always pairs the value with a prominent warning that the scale is approximate, for adults only, not exact, and not medical information or advice (**English, Slovak, and German**)
+
 ## [2.9.0] - 2026-12-19
 
 ### Added

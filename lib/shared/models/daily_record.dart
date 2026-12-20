@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/utils/date_utils.dart';
+import '../../core/utils/unit_converter.dart';
 import 'activity_type.dart';
 import 'book_item.dart';
 import 'food_item.dart';
@@ -195,6 +196,13 @@ class DailyRecord {
   /// neither food nor activity was logged.
   int? get netEstimatedCalories =>
       hasEnergyData ? totalFoodCalories - totalActivityCalories : null;
+
+  /// Pure mathematical BMI when both weight and height are recorded for this
+  /// day, or `null` otherwise (strictly informational, never medical advice).
+  double? get bmi => UnitConverter.calculateBmi(
+        weightKg: weightKg,
+        heightCm: heightCm,
+      );
 
   bool get hasAnyContent =>
       weightKg != null ||

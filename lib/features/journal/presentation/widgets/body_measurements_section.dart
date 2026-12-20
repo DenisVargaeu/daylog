@@ -56,9 +56,15 @@ class BodyMeasurementsSectionEditor extends StatelessWidget {
     final l10n = context.l10n;
     final bodyTone = SectionColors.body(theme.brightness);
 
+    final bmi = UnitConverter.calculateBmi(
+      weightKg: weightKg,
+      heightCm: heightCm,
+    );
+
     final loggedParts = <String>[
       if (weightKg != null) UnitConverter.formatWeight(weightKg!, weightUnit),
       if (heightCm != null) UnitConverter.formatHeight(heightCm!, heightUnit),
+      if (bmi != null) 'BMI ${UnitConverter.formatBmi(bmi)}',
     ];
     final prevParts = <String>[
       if (previousWeight != null)
@@ -157,9 +163,145 @@ class BodyMeasurementsSectionEditor extends StatelessWidget {
                     tone: bodyTone,
                     onChanged: onHeightChanged,
                   ),
+                  if (bmi != null) ...[
+                    const SizedBox(height: 16),
+                    Divider(
+                      height: 1,
+                      color: scheme.outlineVariant.withValues(alpha: 0.45),
+                    ),
+                    const SizedBox(height: 14),
+                    _BmiInfoBlock(
+                      bmi: bmi,
+                      tone: bodyTone,
+                    ),
+                  ],
                 ],
               ),
             ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _BmiInfoBlock extends StatelessWidget {
+  const _BmiInfoBlock({
+    required this.bmi,
+    required this.tone,
+  });
+
+  final double bmi;
+  final CategoryTone tone;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final category = UnitConverter.adultBmiCategory(bmi);
+
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: scheme.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              ExpressiveIconBadge(
+                icon: Icons.calculate_outlined,
+                backgroundColor: tone.container,
+                foregroundColor: tone.onContainer,
+                size: 32,
+                iconSize: 17,
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.t('bmi_title'),
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    Text(
+                      l10n.t('bmi_formula_label'),
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Text(
+                '${UnitConverter.formatBmi(bmi)} kg/m²',
+                style: AppTypography.tabular(
+                  theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                    color: tone.accent,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 8,
+            runSpacing: 6,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 5,
+                ),
+                decoration: BoxDecoration(
+                  color: tone.container,
+                  borderRadius: BorderRadius.circular(999),
+                ),
+                child: Text(
+                  '${l10n.adultBmiCategoryLabel(category)} (${category.rangeLabel})',
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    color: tone.onContainer,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              Text(
+                l10n.t('bmi_adults_only_badge'),
+                style: theme.textTheme.labelSmall?.copyWith(
+                  color: scheme.onSurfaceVariant,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(
+                Icons.warning_amber_rounded,
+                size: 16,
+                color: scheme.onSurfaceVariant,
+              ),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  l10n.t('bmi_disclaimer'),
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                    height: 1.35,
+                  ),
+                ),
+              ),
+            ],
           ),
         ],
       ),

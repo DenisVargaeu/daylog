@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../features/analytics/domain/analytics_calculator.dart';
+import '../utils/unit_converter.dart';
 import '../../shared/models/activity_type.dart';
 import '../../shared/models/food_item.dart';
 import '../../shared/models/mood_level.dart';
@@ -166,6 +167,15 @@ class AppLocalizations {
         UserGender.female => t('gender_female'),
         UserGender.male => t('gender_male'),
         UserGender.other => t('gender_other'),
+      };
+
+  String adultBmiCategoryLabel(AdultBmiCategory category) => switch (category) {
+        AdultBmiCategory.underweight => t('bmi_cat_underweight'),
+        AdultBmiCategory.normal => t('bmi_cat_normal'),
+        AdultBmiCategory.overweight => t('bmi_cat_overweight'),
+        AdultBmiCategory.obesity1 => t('bmi_cat_obesity_1'),
+        AdultBmiCategory.obesity2 => t('bmi_cat_obesity_2'),
+        AdultBmiCategory.obesity3 => t('bmi_cat_obesity_3'),
       };
 }
 

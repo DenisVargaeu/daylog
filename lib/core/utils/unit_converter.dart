@@ -130,4 +130,46 @@ abstract final class UnitConverter {
     if (mins == 0) return '${hours}h';
     return '${hours}h ${mins}m';
   }
+
+  /// Pure mathematical Body Mass Index (`weightKg / (heightMeters^2)`).
+  ///
+  /// Returns `null` when either weight or height is missing or non-positive.
+  /// Strictly informational — never medical advice or a diagnostic measure.
+  static double? calculateBmi({
+    required double? weightKg,
+    required double? heightCm,
+  }) {
+    if (weightKg == null || heightCm == null) return null;
+    if (weightKg <= 0 || heightCm <= 0) return null;
+    final heightM = heightCm / 100.0;
+    return weightKg / (heightM * heightM);
+  }
+
+  static String formatBmi(double bmi) => bmi.toStringAsFixed(1);
+
+  /// Standard WHO reference BMI category for adults only (rough reference,
+  /// never exact and never medical advice).
+  static AdultBmiCategory adultBmiCategory(double bmi) {
+    final rounded = double.parse(bmi.toStringAsFixed(1));
+    if (rounded < 18.5) return AdultBmiCategory.underweight;
+    if (rounded < 25.0) return AdultBmiCategory.normal;
+    if (rounded < 30.0) return AdultBmiCategory.overweight;
+    if (rounded < 35.0) return AdultBmiCategory.obesity1;
+    if (rounded < 40.0) return AdultBmiCategory.obesity2;
+    return AdultBmiCategory.obesity3;
+  }
+}
+
+/// Rough reference BMI categories for adults only (not applicable to children
+/// or teenagers, not exact, and not medical advice).
+enum AdultBmiCategory {
+  underweight('< 18.5'),
+  normal('18.5 – 24.9'),
+  overweight('25.0 – 29.9'),
+  obesity1('30.0 – 34.9'),
+  obesity2('35.0 – 39.9'),
+  obesity3('≥ 40.0');
+
+  const AdultBmiCategory(this.rangeLabel);
+  final String rangeLabel;
 }

@@ -702,6 +702,20 @@ const Map<String, String> translationsSk = {
   'med_disclaimer':
       'Iba osobný offline organizér — nie je to lekárska rada. Dávkovanie a čas užívania vždy dodržiavajte podľa pokynov lekára alebo lekárnika.',
 
+  // BMI informational calculation (v2.10.0)
+  'bmi_title': 'BMI (index telesnej hmotnosti)',
+  'bmi_formula_label': 'Vypočítané z váhy a výšky',
+  'bmi_analytics_sub': 'Posledný záznam: {weight} · {height}',
+  'bmi_adults_only_badge': 'Iba pre dospelých · orientačne',
+  'bmi_cat_underweight': 'Podváha',
+  'bmi_cat_normal': 'Normálna hmotnosť',
+  'bmi_cat_overweight': 'Nadváha',
+  'bmi_cat_obesity_1': 'Obezita I. stupňa',
+  'bmi_cat_obesity_2': 'Obezita II. stupňa',
+  'bmi_cat_obesity_3': 'Obezita III. stupňa',
+  'bmi_disclaimer':
+      'Orientačná kategória platná iba pre dospelých — nie je presná a nie je to lekárska informácia ani rada. Neplatí pre deti/tínedžerov a nezohľadňuje svalovú hmotu, stavbu tela ani celkové zdravie.',
+
   // Plural helpers
   'entry_one': '{n} záznam',
   'entry_many': '{n} záznamov',

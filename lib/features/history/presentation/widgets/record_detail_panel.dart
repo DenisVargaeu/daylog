@@ -173,6 +173,14 @@ class RecordDetailPanel extends StatelessWidget {
                   backgroundColor: bodyTone.container,
                   foregroundColor: bodyTone.onContainer,
                 ),
+              if (r.bmi != null)
+                MetricPill(
+                  icon: Icons.calculate_outlined,
+                  label:
+                      'BMI ${UnitConverter.formatBmi(r.bmi!)} · ${l10n.adultBmiCategoryLabel(UnitConverter.adultBmiCategory(r.bmi!))}',
+                  backgroundColor: bodyTone.container,
+                  foregroundColor: bodyTone.onContainer,
+                ),
               for (final rl in r.readingLogs)
                 MetricPill(
                   icon: Icons.menu_book_rounded,
@@ -185,6 +193,29 @@ class RecordDetailPanel extends StatelessWidget {
                 ),
             ],
           ),
+          if (r.bmi != null) ...[
+            const SizedBox(height: 10),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(
+                  Icons.warning_amber_rounded,
+                  size: 15,
+                  color: scheme.onSurfaceVariant,
+                ),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    l10n.t('bmi_disclaimer'),
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                      height: 1.35,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
 
           // Daily energy estimate summary (only when food or activity is logged)
           if (r.hasEnergyData) ...[
