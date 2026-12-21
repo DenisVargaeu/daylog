@@ -615,6 +615,8 @@ const Map<String, String> translationsDe = {
   'reading_analytics_finished_count': '{done}/{total} fertig',
   'reading_home_card_title': 'Aktuell am Lesen',
   'reading_log_today_cta': 'Seite eintragen',
+  'reading_show_more_books': 'Weitere Bücher anzeigen ({n})',
+  'reading_show_less_books': 'Weitere Bücher ausblenden',
 
   // Expressive Sliders for Hydration & Body Measurements (v2.4.0)
   'journal_water_not_logged': 'Noch kein Wasser erfasst',

@@ -1,12 +1,17 @@
 import 'package:daylog/core/database/app_database.dart';
+import 'package:daylog/core/l10n/app_localizations.dart';
 import 'package:daylog/core/utils/date_utils.dart';
 import 'package:daylog/features/analytics/domain/analytics_calculator.dart';
 import 'package:daylog/features/analytics/domain/reading_analytics.dart';
+import 'package:daylog/features/analytics/presentation/widgets/reading_analytics_section.dart';
 import 'package:daylog/features/journal/data/journal_repository.dart';
+import 'package:daylog/features/journal/presentation/widgets/reading_journal_section.dart';
 import 'package:daylog/features/settings/data/backup_service.dart';
 import 'package:daylog/shared/models/book_item.dart';
 import 'package:daylog/shared/models/daily_record.dart';
 import 'package:drift/native.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -221,5 +226,137 @@ void main() {
         await freshDb.close();
       }
     });
+
+    testWidgets(
+      'ReadingAnalyticsSection collapses books beyond 3 into expandable drawer',
+      (tester) async {
+        final now = DateTime.now();
+        final books = [
+          for (var i = 1; i <= 5; i++)
+            BookItem(
+              id: i,
+              title: 'Book #$i',
+              totalPages: 200,
+              isArchived: false,
+              createdAt: now,
+            ),
+        ];
+
+        final analytics = AnalyticsCalculator.compute(
+          allRecords: const [],
+          activeHabits: const [],
+          range: AnalyticsRange.week,
+          periodOffset: 0,
+        );
+        final snapshot = ReadingAnalyticsCalculator.compute(
+          allRecords: const [],
+          allBooks: books,
+          analyticsSnapshot: analytics,
+        );
+
+        await tester.pumpWidget(
+          MaterialApp(
+            locale: const Locale('en'),
+            localizationsDelegates: const [
+              AppLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: Scaffold(
+              body: SingleChildScrollView(
+                child: ReadingAnalyticsSection(readingSnapshot: snapshot),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        // First 3 books shown directly; books 4 & 5 tucked in drawer
+        expect(find.text('Show 2 more books'), findsOneWidget);
+        expect(find.text('Hide extra books'), findsNothing);
+
+        await tester.ensureVisible(find.text('Show 2 more books'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Show 2 more books'));
+        await tester.pumpAndSettle();
+
+        expect(find.text('Hide extra books'), findsOneWidget);
+        expect(find.text('Book #4'), findsWidgets);
+        expect(find.text('Book #5'), findsWidgets);
+
+        await tester.tap(find.text('Hide extra books'));
+        await tester.pumpAndSettle();
+
+        expect(find.text('Show 2 more books'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'ReadingJournalSection shows active books first and collapses beyond 3',
+      (tester) async {
+        final now = DateTime.now();
+        final books = [
+          for (var i = 1; i <= 5; i++)
+            BookItem(
+              id: i,
+              title: 'Journal Book #$i',
+              totalPages: 200,
+              isArchived: false,
+              createdAt: now,
+            ),
+        ];
+
+        await tester.pumpWidget(
+          MaterialApp(
+            locale: const Locale('en'),
+            localizationsDelegates: const [
+              AppLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: Scaffold(
+              body: SingleChildScrollView(
+                child: ReadingJournalSection(
+                  books: books,
+                  todayLogs: const [],
+                  latestPageByBook: const {
+                    1: 200, // finished
+                    2: 200, // finished
+                    3: 200, // finished
+                    4: 90, // actively reading -> should float to top!
+                    5: 10, // actively reading -> should float to top!
+                  },
+                  onAddBook: () {},
+                  onEditBook: (_) {},
+                  onArchiveBook: (_) {},
+                  onDeleteBook: (_) {},
+                  onLogPage: (_, __) {},
+                  onClearTodayLog: (_) {},
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        // Active unfinished books float into the top 3 visible cards
+        expect(find.text('Journal Book #4'), findsOneWidget);
+        expect(find.text('Journal Book #5'), findsOneWidget);
+        expect(find.text('Show 2 more books'), findsOneWidget);
+        expect(find.text('Journal Book #3'), findsNothing);
+
+        await tester.ensureVisible(find.text('Show 2 more books'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Show 2 more books'));
+        await tester.pumpAndSettle();
+
+        expect(find.text('Hide extra books'), findsOneWidget);
+        expect(find.text('Journal Book #3'), findsOneWidget);
+      },
+    );
   });
 }

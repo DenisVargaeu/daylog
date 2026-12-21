@@ -397,7 +397,7 @@ class _BookPageLogSheetState extends State<_BookPageLogSheet> {
 }
 
 /// Book reading tracker section inside the Daily Journal editor.
-class ReadingJournalSection extends StatelessWidget {
+class ReadingJournalSection extends StatefulWidget {
   const ReadingJournalSection({
     super.key,
     required this.books,
@@ -422,23 +422,97 @@ class ReadingJournalSection extends StatelessWidget {
   final ValueChanged<int> onClearTodayLog;
 
   @override
+  State<ReadingJournalSection> createState() => _ReadingJournalSectionState();
+}
+
+class _ReadingJournalSectionState extends State<ReadingJournalSection> {
+  static const int _collapsedBookLimit = 3;
+  bool _booksExpanded = false;
+
+  Widget _buildBookCard(
+    BuildContext context,
+    BookItem book,
+    Map<int, BookReadingLogItem> todayLogByBook,
+    CategoryTone readingTone,
+  ) {
+    return _BookProgressCard(
+      book: book,
+      todayLog: todayLogByBook[book.id],
+      lastKnownPage: widget.latestPageByBook[book.id],
+      tone: readingTone,
+      onEdit: () => widget.onEditBook(book),
+      onArchive: () => widget.onArchiveBook(book),
+      onDelete: () => widget.onDeleteBook(book),
+      onTapLogPage: () async {
+        final seedPage = todayLogByBook[book.id]?.pageNumber ??
+            widget.latestPageByBook[book.id] ??
+            0;
+        final page = await showBookPageLogSheet(
+          context,
+          book: book,
+          initialPage: seedPage,
+        );
+        if (page != null) {
+          widget.onLogPage(book, page);
+        }
+      },
+      onQuickBump: (delta) {
+        HapticFeedback.selectionClick();
+        final base = todayLogByBook[book.id]?.pageNumber ??
+            widget.latestPageByBook[book.id] ??
+            0;
+        final next = (base + delta).clamp(0, book.totalPages);
+        widget.onLogPage(book, next);
+      },
+      onClearToday: todayLogByBook.containsKey(book.id)
+          ? () => widget.onClearTodayLog(book.id)
+          : null,
+    );
+  }
+
+  @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final l10n = context.l10n;
     final readingTone = SectionColors.reading(theme.brightness);
 
-    final todayLogByBook = {for (final l in todayLogs) l.bookId: l};
+    final todayLogByBook = {for (final l in widget.todayLogs) l.bookId: l};
 
-    final subtitle = todayLogs.isNotEmpty
-        ? todayLogs
+    // Show today's logged books and active unfinished books first so the
+    // top 3 visible cards are always the most relevant ones.
+    final orderedBooks = List<BookItem>.from(widget.books)
+      ..sort((a, b) {
+        final aToday = todayLogByBook.containsKey(a.id);
+        final bToday = todayLogByBook.containsKey(b.id);
+        if (aToday != bToday) return aToday ? -1 : 1;
+
+        final aPage = todayLogByBook[a.id]?.pageNumber ??
+            widget.latestPageByBook[a.id] ??
+            0;
+        final bPage = todayLogByBook[b.id]?.pageNumber ??
+            widget.latestPageByBook[b.id] ??
+            0;
+        final aDone = a.totalPages > 0 && aPage >= a.totalPages;
+        final bDone = b.totalPages > 0 && bPage >= b.totalPages;
+        if (aDone != bDone) return aDone ? 1 : -1;
+        return 0;
+      });
+
+    final visibleBooks = orderedBooks.take(_collapsedBookLimit).toList();
+    final hiddenBooks = orderedBooks.length > _collapsedBookLimit
+        ? orderedBooks.sublist(_collapsedBookLimit)
+        : const <BookItem>[];
+
+    final subtitle = widget.todayLogs.isNotEmpty
+        ? widget.todayLogs
             .map(
               (l) => '${l.bookTitle}: ${l.progressPercent}%',
             )
             .join(' · ')
-        : books.isEmpty
+        : widget.books.isEmpty
             ? l10n.t('reading_subtitle_empty')
-            : l10n.booksCount(books.length);
+            : l10n.booksCount(widget.books.length);
 
     return ExpressiveSurface(
       padding: const EdgeInsets.symmetric(vertical: 4),
@@ -479,14 +553,14 @@ class ReadingJournalSection extends StatelessWidget {
                     vertical: 8,
                   ),
                 ),
-                onPressed: onAddBook,
+                onPressed: widget.onAddBook,
                 icon: const Icon(Icons.add_rounded, size: 18),
                 label: Text(l10n.t('reading_add_book')),
               ),
             ],
           ),
           const SizedBox(height: 14),
-          if (books.isEmpty)
+          if (widget.books.isEmpty)
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(14),
@@ -516,7 +590,7 @@ class ReadingJournalSection extends StatelessWidget {
                       backgroundColor: readingTone.container,
                       foregroundColor: readingTone.onContainer,
                     ),
-                    onPressed: onAddBook,
+                    onPressed: widget.onAddBook,
                     icon: const Icon(Icons.auto_stories_rounded, size: 18),
                     label: Text(l10n.t('reading_add_first_book')),
                   ),
@@ -526,41 +600,88 @@ class ReadingJournalSection extends StatelessWidget {
           else
             Column(
               children: [
-                for (var i = 0; i < books.length; i++) ...[
+                for (var i = 0; i < visibleBooks.length; i++) ...[
                   if (i > 0) const SizedBox(height: 10),
-                  _BookProgressCard(
-                    book: books[i],
-                    todayLog: todayLogByBook[books[i].id],
-                    lastKnownPage: latestPageByBook[books[i].id],
-                    tone: readingTone,
-                    onEdit: () => onEditBook(books[i]),
-                    onArchive: () => onArchiveBook(books[i]),
-                    onDelete: () => onDeleteBook(books[i]),
-                    onTapLogPage: () async {
-                      final seedPage =
-                          todayLogByBook[books[i].id]?.pageNumber ??
-                              latestPageByBook[books[i].id] ??
-                              0;
-                      final page = await showBookPageLogSheet(
-                        context,
-                        book: books[i],
-                        initialPage: seedPage,
-                      );
-                      if (page != null) {
-                        onLogPage(books[i], page);
-                      }
-                    },
-                    onQuickBump: (delta) {
-                      HapticFeedback.selectionClick();
-                      final base = todayLogByBook[books[i].id]?.pageNumber ??
-                          latestPageByBook[books[i].id] ??
-                          0;
-                      final next = (base + delta).clamp(0, books[i].totalPages);
-                      onLogPage(books[i], next);
-                    },
-                    onClearToday: todayLogByBook.containsKey(books[i].id)
-                        ? () => onClearTodayLog(books[i].id)
-                        : null,
+                  _buildBookCard(
+                    context,
+                    visibleBooks[i],
+                    todayLogByBook,
+                    readingTone,
+                  ),
+                ],
+                if (hiddenBooks.isNotEmpty) ...[
+                  const SizedBox(height: 10),
+                  Material(
+                    color: readingTone.container.withValues(alpha: 0.42),
+                    borderRadius: BorderRadius.circular(14),
+                    clipBehavior: Clip.antiAlias,
+                    child: InkWell(
+                      onTap: () =>
+                          setState(() => _booksExpanded = !_booksExpanded),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 11,
+                        ),
+                        child: Row(
+                          children: [
+                            Icon(
+                              Icons.auto_stories_outlined,
+                              size: 18,
+                              color: readingTone.onContainer,
+                            ),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: Text(
+                                _booksExpanded
+                                    ? l10n.t('reading_show_less_books')
+                                    : l10n.tf('reading_show_more_books', {
+                                        'n': hiddenBooks.length,
+                                      }),
+                                style: theme.textTheme.labelLarge?.copyWith(
+                                  color: readingTone.onContainer,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                            AnimatedRotation(
+                              turns: _booksExpanded ? 0.5 : 0.0,
+                              duration: const Duration(milliseconds: 220),
+                              curve: Curves.easeOutCubic,
+                              child: Icon(
+                                Icons.expand_more_rounded,
+                                color: readingTone.onContainer,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                  AnimatedSize(
+                    duration: const Duration(milliseconds: 260),
+                    curve: Curves.easeOutCubic,
+                    alignment: Alignment.topCenter,
+                    child: _booksExpanded
+                        ? Padding(
+                            padding: const EdgeInsets.only(top: 10),
+                            child: Column(
+                              children: [
+                                for (var i = 0;
+                                    i < hiddenBooks.length;
+                                    i++) ...[
+                                  if (i > 0) const SizedBox(height: 10),
+                                  _buildBookCard(
+                                    context,
+                                    hiddenBooks[i],
+                                    todayLogByBook,
+                                    readingTone,
+                                  ),
+                                ],
+                              ],
+                            ),
+                          )
+                        : const SizedBox.shrink(),
                   ),
                 ],
               ],

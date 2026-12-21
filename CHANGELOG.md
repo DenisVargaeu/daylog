@@ -4,6 +4,13 @@ All notable changes to **Daylog** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.11.1] - 2026-12-21
+
+### Fixed
+- **Collapsible Book List Drawer (> 3 Books):**
+  - When more than 3 books are tracked, **Analytics → Reading** and **Daily Journal → Reading** now display the top 3 most relevant books directly and neatly tuck the remaining books into a smooth expandable dropdown drawer (`Show X more books` / `Zobraziť ďalšie knihy (X)` / `Weitere Bücher anzeigen (X)`)
+  - Prioritized actively reading / unfinished books first in **Daily Journal** and **Home → Currently reading** so large libraries stay clean and easy to navigate
+
 ## [2.11.0] - 2026-12-20
 
 ### Changed

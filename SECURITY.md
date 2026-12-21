@@ -39,10 +39,10 @@ Before installing, you can verify both the APK checksum and signing certificate 
 
 ```bash
 # 1. Verify file SHA-256 matches the checksum published on GitHub Releases / docs
-sha256sum daylog-v2.11.0-android.apk
+sha256sum daylog-v2.11.1-android.apk
 
 # 2. Verify APK signing certificate
-apksigner verify --print-certs daylog-v2.11.0-android.apk
+apksigner verify --print-certs daylog-v2.11.1-android.apk
 ```
 
 Expected **Signing Certificate SHA-256**:
@@ -54,7 +54,7 @@ Expected **Signing Certificate SHA-256**:
 You can also confirm that the APK requests zero internet permission:
 
 ```bash
-aapt2 dump permissions daylog-v2.11.0-android.apk
+aapt2 dump permissions daylog-v2.11.1-android.apk
 ```
 
 ---

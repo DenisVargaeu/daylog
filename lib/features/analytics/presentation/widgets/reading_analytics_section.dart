@@ -29,8 +29,11 @@ class ReadingAnalyticsSection extends StatefulWidget {
 }
 
 class _ReadingAnalyticsSectionState extends State<ReadingAnalyticsSection> {
+  static const int _collapsedBookLimit = 3;
+
   /// `null` = All books (pages read per day), non-null = specific book page curve.
   int? _selectedBookId;
+  bool _booksExpanded = false;
 
   @override
   Widget build(BuildContext context) {
@@ -55,6 +58,10 @@ class _ReadingAnalyticsSectionState extends State<ReadingAnalyticsSection> {
     final selectedStat = _selectedBookId == null
         ? null
         : snap.bookStats.where((s) => s.book.id == _selectedBookId).firstOrNull;
+    final visibleStats = snap.bookStats.take(_collapsedBookLimit).toList();
+    final hiddenStats = snap.bookStats.length > _collapsedBookLimit
+        ? snap.bookStats.sublist(_collapsedBookLimit)
+        : const <BookProgressStat>[];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -138,11 +145,82 @@ class _ReadingAnalyticsSectionState extends State<ReadingAnalyticsSection> {
                 ],
               ),
               const SizedBox(height: 16),
-              for (var i = 0; i < snap.bookStats.length; i++) ...[
+              for (var i = 0; i < visibleStats.length; i++) ...[
                 if (i > 0) const SizedBox(height: 16),
                 _BookProgressRow(
-                  stat: snap.bookStats[i],
+                  stat: visibleStats[i],
                   tone: readingTone,
+                ),
+              ],
+              if (hiddenStats.isNotEmpty) ...[
+                const SizedBox(height: 14),
+                Material(
+                  color: readingTone.container.withValues(alpha: 0.42),
+                  borderRadius: BorderRadius.circular(14),
+                  clipBehavior: Clip.antiAlias,
+                  child: InkWell(
+                    onTap: () =>
+                        setState(() => _booksExpanded = !_booksExpanded),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 11,
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.auto_stories_outlined,
+                            size: 18,
+                            color: readingTone.onContainer,
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              _booksExpanded
+                                  ? l10n.t('reading_show_less_books')
+                                  : l10n.tf('reading_show_more_books', {
+                                      'n': hiddenStats.length,
+                                    }),
+                              style: theme.textTheme.labelLarge?.copyWith(
+                                color: readingTone.onContainer,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                          AnimatedRotation(
+                            turns: _booksExpanded ? 0.5 : 0.0,
+                            duration: const Duration(milliseconds: 220),
+                            curve: Curves.easeOutCubic,
+                            child: Icon(
+                              Icons.expand_more_rounded,
+                              color: readingTone.onContainer,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                AnimatedSize(
+                  duration: const Duration(milliseconds: 260),
+                  curve: Curves.easeOutCubic,
+                  alignment: Alignment.topCenter,
+                  child: _booksExpanded
+                      ? Padding(
+                          padding: const EdgeInsets.only(top: 16),
+                          child: Column(
+                            children: [
+                              for (var i = 0; i < hiddenStats.length; i++) ...[
+                                if (i > 0) const SizedBox(height: 16),
+                                _BookProgressRow(
+                                  stat: hiddenStats[i],
+                                  tone: readingTone,
+                                ),
+                              ],
+                            ],
+                          ),
+                        )
+                      : const SizedBox.shrink(),
                 ),
               ],
             ],

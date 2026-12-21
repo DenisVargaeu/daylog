@@ -608,6 +608,8 @@ const Map<String, String> translationsSk = {
   'reading_analytics_finished_count': '{done}/{total} dočítané',
   'reading_home_card_title': 'Práve čítam',
   'reading_log_today_cta': 'Zapísať stranu',
+  'reading_show_more_books': 'Zobraziť ďalšie knihy ({n})',
+  'reading_show_less_books': 'Skryť ostatné knihy',
 
   // Expressive Sliders for Hydration & Body Measurements (v2.4.0)
   'journal_water_not_logged': 'Voda ešte nie je zapísaná',

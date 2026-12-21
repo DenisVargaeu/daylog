@@ -1398,7 +1398,17 @@ class _CurrentlyReadingHomeCard extends StatelessWidget {
     final theme = Theme.of(context);
     final l10n = context.l10n;
     final readingTone = SectionColors.reading(theme.brightness);
-    final previewBooks = books.take(2).toList();
+    // Prioritize unfinished books so Home shows what the user is actively reading.
+    final sortedBooks = List<BookItem>.from(books)
+      ..sort((a, b) {
+        final aDone =
+            a.totalPages > 0 && (latestPageByBook[a.id] ?? 0) >= a.totalPages;
+        final bDone =
+            b.totalPages > 0 && (latestPageByBook[b.id] ?? 0) >= b.totalPages;
+        if (aDone != bDone) return aDone ? 1 : -1;
+        return 0;
+      });
+    final previewBooks = sortedBooks.take(2).toList();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
