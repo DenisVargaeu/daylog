@@ -25,6 +25,10 @@ class PreferencesRepository {
   static const _kSetupCompleted = 'daylog_setup_completed';
   static const _kUserName = 'daylog_user_name';
   static const _kUserGender = 'daylog_user_gender';
+  static const _kDailyTargetsEnabled = 'daylog_daily_targets_enabled';
+  static const _kTargetHydrationMl = 'daylog_target_hydration_ml';
+  static const _kTargetSleepMinutes = 'daylog_target_sleep_minutes';
+  static const _kTargetActivityMinutes = 'daylog_target_activity_minutes';
 
   UserPreferences load() {
     final themeStr = _prefs.getString(_kThemeMode);
@@ -37,6 +41,16 @@ class PreferencesRepository {
     final savedMargin = _prefs.getInt(_kExtraActivityMargin) ?? 200;
     final clampedMargin = savedMargin.clamp(100, 300);
     final rawName = _prefs.getString(_kUserName)?.trim();
+
+    final targetHydration = (_prefs.getInt(_kTargetHydrationMl) ??
+            UserPreferences.defaultTargetHydrationMl)
+        .clamp(500, 6000);
+    final targetSleep = (_prefs.getInt(_kTargetSleepMinutes) ??
+            UserPreferences.defaultTargetSleepMinutes)
+        .clamp(240, 720);
+    final targetActivity = (_prefs.getInt(_kTargetActivityMinutes) ??
+            UserPreferences.defaultTargetActivityMinutes)
+        .clamp(10, 180);
 
     return UserPreferences(
       language: AppLanguage.fromCode(_prefs.getString(_kLanguage)),
@@ -55,6 +69,10 @@ class PreferencesRepository {
       hasCompletedSetup: _prefs.getBool(_kSetupCompleted) ?? false,
       userName: (rawName == null || rawName.isEmpty) ? null : rawName,
       gender: UserGender.fromKey(_prefs.getString(_kUserGender)),
+      dailyTargetsEnabled: _prefs.getBool(_kDailyTargetsEnabled) ?? true,
+      targetHydrationMl: targetHydration,
+      targetSleepMinutes: targetSleep,
+      targetActivityMinutes: targetActivity,
     );
   }
 
@@ -121,6 +139,22 @@ class PreferencesRepository {
 
   Future<void> setGender(UserGender gender) async {
     await _prefs.setString(_kUserGender, gender.key);
+  }
+
+  Future<void> setDailyTargetsEnabled(bool value) async {
+    await _prefs.setBool(_kDailyTargetsEnabled, value);
+  }
+
+  Future<void> setTargetHydrationMl(int ml) async {
+    await _prefs.setInt(_kTargetHydrationMl, ml.clamp(500, 6000));
+  }
+
+  Future<void> setTargetSleepMinutes(int minutes) async {
+    await _prefs.setInt(_kTargetSleepMinutes, minutes.clamp(240, 720));
+  }
+
+  Future<void> setTargetActivityMinutes(int minutes) async {
+    await _prefs.setInt(_kTargetActivityMinutes, minutes.clamp(10, 180));
   }
 }
 
@@ -219,6 +253,42 @@ class PreferencesNotifier extends StateNotifier<UserPreferences> {
   Future<void> setGender(UserGender gender) async {
     state = state.copyWith(gender: gender);
     await _repo.setGender(gender);
+  }
+
+  Future<void> setDailyTargetsEnabled(bool enabled) async {
+    state = state.copyWith(dailyTargetsEnabled: enabled);
+    await _repo.setDailyTargetsEnabled(enabled);
+  }
+
+  Future<void> setDailyTargets({
+    bool? enabled,
+    int? hydrationMl,
+    int? sleepMinutes,
+    int? activityMinutes,
+  }) async {
+    final safeHydration = hydrationMl?.clamp(500, 6000);
+    final safeSleep = sleepMinutes?.clamp(240, 720);
+    final safeActivity = activityMinutes?.clamp(10, 180);
+    state = state.copyWith(
+      dailyTargetsEnabled: enabled,
+      targetHydrationMl: safeHydration,
+      targetSleepMinutes: safeSleep,
+      targetActivityMinutes: safeActivity,
+    );
+    if (enabled != null) await _repo.setDailyTargetsEnabled(enabled);
+    if (safeHydration != null) await _repo.setTargetHydrationMl(safeHydration);
+    if (safeSleep != null) await _repo.setTargetSleepMinutes(safeSleep);
+    if (safeActivity != null) {
+      await _repo.setTargetActivityMinutes(safeActivity);
+    }
+  }
+
+  Future<void> resetDailyTargets() async {
+    await setDailyTargets(
+      hydrationMl: UserPreferences.defaultTargetHydrationMl,
+      sleepMinutes: UserPreferences.defaultTargetSleepMinutes,
+      activityMinutes: UserPreferences.defaultTargetActivityMinutes,
+    );
   }
 }
 

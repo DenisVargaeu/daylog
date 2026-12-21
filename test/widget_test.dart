@@ -36,7 +36,13 @@ void main() {
     expect(find.text('Analytics'), findsOneWidget);
     expect(find.text('More'), findsOneWidget);
 
-    // Home renders empty state cleanly
+    // Home renders daily target rings and empty state cleanly
+    expect(find.text('Daily rings'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Your journal starts here'),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('Your journal starts here'), findsOneWidget);
 
     // Navigate to Journal via center "+" (Add to journal) button
@@ -186,7 +192,7 @@ void main() {
     // Finish onboarding -> lands on Home and persists preferences
     await tester.tap(find.text('Start journaling'));
     await tester.pumpAndSettle();
-    expect(find.text('Your journal starts here'), findsOneWidget);
+    expect(find.text('Daily rings'), findsOneWidget);
     expect(prefs.getBool('daylog_setup_completed'), isTrue);
     expect(prefs.getString('daylog_hydration_unit'), 'flOz');
     expect(prefs.getString('daylog_suggestion_mode'), 'extra');
@@ -297,7 +303,7 @@ void main() {
     }
     await tester.pumpAndSettle();
     expect(find.text('Daylog is locked'), findsNothing);
-    expect(find.text('Your journal starts here'), findsOneWidget);
+    expect(find.text('Daily rings'), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(milliseconds: 50));

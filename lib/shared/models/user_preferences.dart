@@ -164,7 +164,15 @@ class UserPreferences {
     this.hasCompletedSetup = false,
     this.userName,
     this.gender = UserGender.preferNotToSay,
+    this.dailyTargetsEnabled = true,
+    this.targetHydrationMl = defaultTargetHydrationMl,
+    this.targetSleepMinutes = defaultTargetSleepMinutes,
+    this.targetActivityMinutes = defaultTargetActivityMinutes,
   });
+
+  static const int defaultTargetHydrationMl = 2000;
+  static const int defaultTargetSleepMinutes = 480; // 8h 0m
+  static const int defaultTargetActivityMinutes = 30;
 
   final AppLanguage language;
   final ThemeMode themeMode;
@@ -181,6 +189,10 @@ class UserPreferences {
   final bool hasCompletedSetup;
   final String? userName;
   final UserGender gender;
+  final bool dailyTargetsEnabled;
+  final int targetHydrationMl;
+  final int targetSleepMinutes;
+  final int targetActivityMinutes;
 
   String? get trimmedUserName {
     final trimmed = userName?.trim();
@@ -204,6 +216,10 @@ class UserPreferences {
     String? userName,
     bool clearUserName = false,
     UserGender? gender,
+    bool? dailyTargetsEnabled,
+    int? targetHydrationMl,
+    int? targetSleepMinutes,
+    int? targetActivityMinutes,
   }) {
     return UserPreferences(
       language: language ?? this.language,
@@ -224,6 +240,11 @@ class UserPreferences {
       hasCompletedSetup: hasCompletedSetup ?? this.hasCompletedSetup,
       userName: clearUserName ? null : (userName ?? this.userName),
       gender: gender ?? this.gender,
+      dailyTargetsEnabled: dailyTargetsEnabled ?? this.dailyTargetsEnabled,
+      targetHydrationMl: targetHydrationMl ?? this.targetHydrationMl,
+      targetSleepMinutes: targetSleepMinutes ?? this.targetSleepMinutes,
+      targetActivityMinutes:
+          targetActivityMinutes ?? this.targetActivityMinutes,
     );
   }
 
@@ -245,7 +266,11 @@ class UserPreferences {
             hideWidgetDetailsWhenLocked == other.hideWidgetDetailsWhenLocked &&
             hasCompletedSetup == other.hasCompletedSetup &&
             userName == other.userName &&
-            gender == other.gender;
+            gender == other.gender &&
+            dailyTargetsEnabled == other.dailyTargetsEnabled &&
+            targetHydrationMl == other.targetHydrationMl &&
+            targetSleepMinutes == other.targetSleepMinutes &&
+            targetActivityMinutes == other.targetActivityMinutes;
   }
 
   @override
@@ -265,5 +290,9 @@ class UserPreferences {
         hasCompletedSetup,
         userName,
         gender,
+        dailyTargetsEnabled,
+        targetHydrationMl,
+        targetSleepMinutes,
+        targetActivityMinutes,
       );
 }

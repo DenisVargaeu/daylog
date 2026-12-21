@@ -25,26 +25,34 @@ double _xAxisInterval(int bucketCount) {
 
 /// Interactive line chart for sleep duration with true missing-data gaps.
 class SleepTrendChart extends StatelessWidget {
-  const SleepTrendChart({super.key, required this.snapshot});
+  const SleepTrendChart({
+    super.key,
+    required this.snapshot,
+    this.targetSleepMinutes,
+  });
 
   final AnalyticsSnapshot snapshot;
+  final int? targetSleepMinutes;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final l10n = context.l10n;
     final sleepTone = SectionColors.sleep(theme.brightness);
 
     if (snapshot.sleepDaysCount == 0) {
       return _NoMetricDataCard(
         icon: Icons.bedtime_outlined,
-        title: context.l10n.t('journal_sleep_duration'),
+        title: l10n.t('journal_sleep_duration'),
         message: 'No sleep entries recorded in this period.',
       );
     }
 
     final spots = <FlSpot>[];
-    var maxHours = 8.0;
+    final targetHours =
+        targetSleepMinutes != null ? targetSleepMinutes! / 60.0 : null;
+    var maxHours = math.max(8.0, targetHours ?? 8.0);
     for (final b in snapshot.buckets) {
       if (b.avgSleepMinutes == null) {
         spots.add(FlSpot.nullSpot);
@@ -105,6 +113,40 @@ class SleepTrendChart extends StatelessWidget {
                 maxX: math.max(1, snapshot.buckets.length - 1).toDouble(),
                 minY: 0,
                 maxY: maxY,
+                extraLinesData: targetHours != null
+                    ? ExtraLinesData(
+                        horizontalLines: [
+                          HorizontalLine(
+                            y: targetHours,
+                            color: sleepTone.accent.withValues(alpha: 0.65),
+                            strokeWidth: 1.5,
+                            dashArray: const [6, 4],
+                            label: HorizontalLineLabel(
+                              show: true,
+                              alignment: Alignment.topRight,
+                              padding: const EdgeInsets.only(
+                                right: 4,
+                                bottom: 2,
+                              ),
+                              style: AppTypography.tabular(
+                                theme.textTheme.labelSmall?.copyWith(
+                                  color: sleepTone.accent,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              labelResolver: (_) => l10n.tf(
+                                'targets_chart_line',
+                                {
+                                  'value': UnitConverter.formatSleepDuration(
+                                    targetSleepMinutes!,
+                                  ),
+                                },
+                              ),
+                            ),
+                          ),
+                        ],
+                      )
+                    : const ExtraLinesData(),
                 gridData: FlGridData(
                   show: true,
                   drawVerticalLine: false,
@@ -222,24 +264,31 @@ class SleepTrendChart extends StatelessWidget {
 
 /// Interactive bar chart for physical activity minutes on recorded active days.
 class ActivityTrendChart extends StatelessWidget {
-  const ActivityTrendChart({super.key, required this.snapshot});
+  const ActivityTrendChart({
+    super.key,
+    required this.snapshot,
+    this.targetActivityMinutes,
+  });
 
   final AnalyticsSnapshot snapshot;
+  final int? targetActivityMinutes;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final l10n = context.l10n;
+    final actTone = SectionColors.activity(theme.brightness);
 
     if (snapshot.activeDaysCount == 0) {
       return _NoMetricDataCard(
         icon: Icons.directions_walk_rounded,
-        title: context.l10n.t('analytics_activity_trend'),
+        title: l10n.t('analytics_activity_trend'),
         message: 'No physical activity recorded in this period.',
       );
     }
 
-    var maxMins = 60;
+    var maxMins = math.max(60, targetActivityMinutes ?? 60);
     for (final b in snapshot.buckets) {
       final m = b.totalActivityMinutes ?? 0;
       if (m > maxMins) maxMins = m;
@@ -292,6 +341,40 @@ class ActivityTrendChart extends StatelessWidget {
               BarChartData(
                 maxY: maxY,
                 minY: 0,
+                extraLinesData: targetActivityMinutes != null
+                    ? ExtraLinesData(
+                        horizontalLines: [
+                          HorizontalLine(
+                            y: targetActivityMinutes!.toDouble(),
+                            color: actTone.accent.withValues(alpha: 0.65),
+                            strokeWidth: 1.5,
+                            dashArray: const [6, 4],
+                            label: HorizontalLineLabel(
+                              show: true,
+                              alignment: Alignment.topRight,
+                              padding: const EdgeInsets.only(
+                                right: 4,
+                                bottom: 2,
+                              ),
+                              style: AppTypography.tabular(
+                                theme.textTheme.labelSmall?.copyWith(
+                                  color: actTone.accent,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              labelResolver: (_) => l10n.tf(
+                                'targets_chart_line',
+                                {
+                                  'value': UnitConverter.formatActivityDuration(
+                                    targetActivityMinutes!,
+                                  ),
+                                },
+                              ),
+                            ),
+                          ),
+                        ],
+                      )
+                    : const ExtraLinesData(),
                 gridData: FlGridData(
                   show: true,
                   drawVerticalLine: false,
@@ -632,26 +715,36 @@ class HydrationTrendChart extends StatelessWidget {
     super.key,
     required this.snapshot,
     required this.unit,
+    this.targetHydrationMl,
   });
 
   final AnalyticsSnapshot snapshot;
   final HydrationUnit unit;
+  final int? targetHydrationMl;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final l10n = context.l10n;
+    final hydroTone = SectionColors.hydration(theme.brightness);
 
     if (snapshot.hydrationDaysCount == 0) {
       return _NoMetricDataCard(
         icon: Icons.water_drop_outlined,
-        title: context.l10n.t('unit_hydration'),
+        title: l10n.t('unit_hydration'),
         message: 'No hydration entries recorded in this period.',
       );
     }
 
     final spots = <FlSpot>[];
-    var maxDisplay = unit == HydrationUnit.ml ? 2000.0 : 64.0;
+    final targetDisplay = targetHydrationMl != null
+        ? UnitConverter.hydrationFromMl(targetHydrationMl!, unit)
+        : null;
+    var maxDisplay = math.max(
+      unit == HydrationUnit.ml ? 2000.0 : 64.0,
+      targetDisplay ?? 0.0,
+    );
     for (final b in snapshot.buckets) {
       if (b.avgHydrationMl == null) {
         spots.add(FlSpot.nullSpot);
@@ -686,6 +779,41 @@ class HydrationTrendChart extends StatelessWidget {
                 maxX: math.max(1, snapshot.buckets.length - 1).toDouble(),
                 minY: 0,
                 maxY: maxY,
+                extraLinesData: targetDisplay != null
+                    ? ExtraLinesData(
+                        horizontalLines: [
+                          HorizontalLine(
+                            y: targetDisplay,
+                            color: hydroTone.accent.withValues(alpha: 0.65),
+                            strokeWidth: 1.5,
+                            dashArray: const [6, 4],
+                            label: HorizontalLineLabel(
+                              show: true,
+                              alignment: Alignment.topRight,
+                              padding: const EdgeInsets.only(
+                                right: 4,
+                                bottom: 2,
+                              ),
+                              style: AppTypography.tabular(
+                                theme.textTheme.labelSmall?.copyWith(
+                                  color: hydroTone.accent,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              labelResolver: (_) => l10n.tf(
+                                'targets_chart_line',
+                                {
+                                  'value': UnitConverter.formatHydration(
+                                    targetHydrationMl!,
+                                    unit,
+                                  ),
+                                },
+                              ),
+                            ),
+                          ),
+                        ],
+                      )
+                    : const ExtraLinesData(),
                 gridData: FlGridData(
                   show: true,
                   drawVerticalLine: false,

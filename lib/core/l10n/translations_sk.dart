@@ -611,6 +611,27 @@ const Map<String, String> translationsSk = {
   'reading_show_more_books': 'Zobraziť ďalšie knihy ({n})',
   'reading_show_less_books': 'Skryť ostatné knihy',
 
+  // Personal Daily Targets & Progress Rings (v2.12.0)
+  'targets_title': 'Denné krúžky',
+  'targets_period_title': 'Priemerné krúžky za obdobie',
+  'targets_period_sub': 'Priemer iba zo zaznamenaných dní',
+  'targets_settings_title': 'Denné ciele a krúžky',
+  'targets_settings_off': 'Skryté · Voliteľné orientačné ciele sú vypnuté',
+  'targets_sheet_title': 'Vlastné denné ciele',
+  'targets_sheet_toggle': 'Zobrazovať denné krúžky cieľov',
+  'targets_sheet_toggle_sub':
+      'Zobrazí sústredné krúžky na Domove a referenčné čiary v Analytike.',
+  'targets_hydration_label': 'Cieľ pitného režimu',
+  'targets_sleep_label': 'Cieľ spánku',
+  'targets_activity_label': 'Cieľ pohybu',
+  'targets_reset_defaults': 'Obnoviť predvolené',
+  'targets_neutral_note':
+      'Voliteľné orientačné ciele len pre teba — bez hodnotenia, tlaku a povinnosti.',
+  'targets_rings_closed': '{closed}/3',
+  'targets_rings_label': 'splnené',
+  'targets_chart_line': 'Cieľ {value}',
+  'targets_customize': 'Upraviť ciele',
+
   // Expressive Sliders for Hydration & Body Measurements (v2.4.0)
   'journal_water_not_logged': 'Voda ešte nie je zapísaná',
   'journal_log_water': 'Zapísať vodu',

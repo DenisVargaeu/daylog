@@ -4,6 +4,15 @@ All notable changes to **Daylog** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.12.0] - 2026-12-21
+
+### Added
+- **Personal Daily Targets & Concentric Progress Rings (Apple Health / Google Fit Style):**
+  - Added smooth animated 3-ring concentric progress visualization (**Hydration** outer ring, **Sleep** middle ring, **Activity** inner ring) with live completion count (`0/3`–`3/3`) on **Home** and **Analytics** (period averages across recorded days only)
+  - Added subtle dashed **target reference lines** on the **Sleep**, **Activity**, and **Hydration** charts in **Analytics**
+  - Added a Material 3 Expressive **Personal daily targets** editor sheet (accessible directly from the Home/Analytics tune button or **Settings → Daily targets & rings**) with sliders for Hydration, Sleep, and Activity, unit-aware formatting (`ml / fl oz`), Reset Defaults, and a master toggle to hide rings completely
+  - Fully localized in **English, Slovak, and German** while preserving Daylog's neutral, optional-everything philosophy
+
 ## [2.11.1] - 2026-12-21
 
 ### Fixed

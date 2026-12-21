@@ -9,12 +9,14 @@ import '../../../core/theme/section_colors.dart';
 import '../../../core/utils/unit_converter.dart';
 import '../../../shared/models/book_item.dart';
 import '../../../shared/models/daily_record.dart';
+import '../../../shared/widgets/daily_target_rings.dart';
 import '../../../shared/widgets/empty_state_view.dart';
 import '../../../shared/widgets/expressive_loading_screen.dart';
 import '../../../shared/widgets/expressive_section.dart';
 import '../../../shared/widgets/expressive_transitions.dart';
 import '../../journal/data/journal_repository.dart';
 import '../../settings/data/preferences_repository.dart';
+import '../../settings/presentation/daily_targets_sheet.dart';
 import '../domain/analytics_calculator.dart';
 import '../domain/reading_analytics.dart';
 import 'widgets/analytics_charts.dart';
@@ -280,17 +282,46 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
                       ],
 
                       if (snapshot.loggedDaysCount > 0) ...[
+                        // Period average concentric rings (All tab when daily targets enabled)
+                        if (_category == _AnalyticsCategory.all &&
+                            prefs.dailyTargetsEnabled) ...[
+                          DailyTargetsRingsSection(
+                            title: l10n.t('targets_period_title'),
+                            subtitle: l10n.t('targets_period_sub'),
+                            rings: buildDailyTargetRings(
+                              context: context,
+                              prefs: prefs,
+                              hydrationMl: snapshot.avgHydrationMl,
+                              sleepMinutes: snapshot.avgSleepMinutes,
+                              activityMinutes: snapshot.avgActiveDayMinutes,
+                            ),
+                            onEditTargets: () =>
+                                DailyTargetsSheet.show(context),
+                          ),
+                          const FlatSectionDivider(height: 28),
+                        ],
+
                         // Sleep chart
                         if (_category == _AnalyticsCategory.all ||
                             _category == _AnalyticsCategory.sleep) ...[
-                          SleepTrendChart(snapshot: snapshot),
+                          SleepTrendChart(
+                            snapshot: snapshot,
+                            targetSleepMinutes: prefs.dailyTargetsEnabled
+                                ? prefs.targetSleepMinutes
+                                : null,
+                          ),
                           const SizedBox(height: 14),
                         ],
 
                         // Activity & Energy charts
                         if (_category == _AnalyticsCategory.all ||
                             _category == _AnalyticsCategory.energy) ...[
-                          ActivityTrendChart(snapshot: snapshot),
+                          ActivityTrendChart(
+                            snapshot: snapshot,
+                            targetActivityMinutes: prefs.dailyTargetsEnabled
+                                ? prefs.targetActivityMinutes
+                                : null,
+                          ),
                           const SizedBox(height: 14),
                           if (snapshot.foodDaysCount > 0 ||
                               snapshot.burnedDaysCount > 0 ||
@@ -313,6 +344,9 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
                           HydrationTrendChart(
                             snapshot: snapshot,
                             unit: prefs.hydrationUnit,
+                            targetHydrationMl: prefs.dailyTargetsEnabled
+                                ? prefs.targetHydrationMl
+                                : null,
                           ),
                           if (snapshot.weightDaysCount > 0) ...[
                             const SizedBox(height: 14),

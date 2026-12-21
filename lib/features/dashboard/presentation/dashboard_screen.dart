@@ -15,6 +15,7 @@ import '../../../shared/models/daily_record.dart';
 import '../../../shared/models/medication_item.dart';
 import '../../../shared/models/mood_level.dart';
 import '../../../shared/models/user_preferences.dart';
+import '../../../shared/widgets/daily_target_rings.dart';
 import '../../../shared/widgets/daylog_logo.dart';
 import '../../../shared/widgets/empty_state_view.dart';
 import '../../../shared/widgets/expressive_loading_screen.dart';
@@ -23,6 +24,7 @@ import '../../journal/data/journal_repository.dart';
 import '../../journal/presentation/widgets/activity_editor_sheet.dart';
 import '../../journal/presentation/widgets/food_picker_sheet.dart';
 import '../../settings/data/preferences_repository.dart';
+import '../../settings/presentation/daily_targets_sheet.dart';
 import '../../settings/presentation/theme_picker_widgets.dart';
 import '../domain/dashboard_summary.dart';
 
@@ -192,6 +194,26 @@ class DashboardScreen extends ConsumerWidget {
                         onQuickActivity: () =>
                             _quickAddActivity(context, ref, todayKey),
                       ),
+
+                      // Concentric daily target rings (Apple Health / Google Fit style)
+                      if (prefs.dailyTargetsEnabled) ...[
+                        const FlatSectionDivider(height: 24),
+                        DailyTargetsRingsSection(
+                          title: l10n.t('targets_title'),
+                          rings: buildDailyTargetRings(
+                            context: context,
+                            prefs: prefs,
+                            hydrationMl: summary.todayRecord?.hydrationMl,
+                            sleepMinutes: summary.todayRecord?.sleepMinutes,
+                            activityMinutes: summary.todayRecord != null &&
+                                    summary.todayRecord!.activities.isNotEmpty
+                                ? summary.todayRecord!.totalActivityMinutes
+                                : null,
+                          ),
+                          onTap: () => context.go('/journal'),
+                          onEditTargets: () => DailyTargetsSheet.show(context),
+                        ),
+                      ],
 
                       // Inline 1-tap mood check-in directly on canvas
                       if (summary.todayRecord?.mood == null) ...[

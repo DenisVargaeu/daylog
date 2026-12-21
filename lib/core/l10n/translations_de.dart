@@ -618,6 +618,27 @@ const Map<String, String> translationsDe = {
   'reading_show_more_books': 'Weitere Bücher anzeigen ({n})',
   'reading_show_less_books': 'Weitere Bücher ausblenden',
 
+  // Personal Daily Targets & Progress Rings (v2.12.0)
+  'targets_title': 'Tagesringe',
+  'targets_period_title': 'Durchschnittsringe im Zeitraum',
+  'targets_period_sub': 'Durchschnitt nur aus erfassten Tagen',
+  'targets_settings_title': 'Tagesziele & Ringe',
+  'targets_settings_off': 'Ausgeblendet · Optionale Richtziele sind aus',
+  'targets_sheet_title': 'Persönliche Tagesziele',
+  'targets_sheet_toggle': 'Tagesziel-Ringe anzeigen',
+  'targets_sheet_toggle_sub':
+      'Zeigt konzentrische Ringe auf Start und Richtlinien in den Analysen.',
+  'targets_hydration_label': 'Wasserziel',
+  'targets_sleep_label': 'Schlafziel',
+  'targets_activity_label': 'Bewegungsziel',
+  'targets_reset_defaults': 'Zurücksetzen',
+  'targets_neutral_note':
+      'Optionale persönliche Richtwerte — ohne Bewertung, Druck oder Pflicht.',
+  'targets_rings_closed': '{closed}/3',
+  'targets_rings_label': 'erreicht',
+  'targets_chart_line': 'Ziel {value}',
+  'targets_customize': 'Ziele anpassen',
+
   // Expressive Sliders for Hydration & Body Measurements (v2.4.0)
   'journal_water_not_logged': 'Noch kein Wasser erfasst',
   'journal_log_water': 'Wasser erfassen',

@@ -14,6 +14,7 @@ import '../../../core/database/database_provider.dart';
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/theme/section_colors.dart';
 import '../../../core/utils/date_utils.dart';
+import '../../../core/utils/unit_converter.dart';
 import '../../../core/version/app_version.dart';
 import '../../../shared/models/user_preferences.dart';
 import '../../../shared/widgets/daylog_logo.dart';
@@ -25,6 +26,7 @@ import '../../security/presentation/pin_setup_sheet.dart';
 import '../../widget/data/home_widget_service.dart';
 import '../data/backup_service.dart';
 import '../data/preferences_repository.dart';
+import 'daily_targets_sheet.dart';
 import 'food_catalog_sheet.dart';
 import 'habits_management_sheet.dart';
 import 'theme_picker_widgets.dart';
@@ -745,6 +747,26 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       subtitle: Text(l10n.t('settings_food_db_sub')),
                       trailing: const Icon(Icons.chevron_right_rounded),
                       onTap: () => FoodCatalogSheet.show(context),
+                    ),
+                    ListTile(
+                      leading: ExpressiveIconBadge(
+                        icon: Icons.track_changes_rounded,
+                        backgroundColor:
+                            SectionColors.hydration(theme.brightness).container,
+                        foregroundColor:
+                            SectionColors.hydration(theme.brightness)
+                                .onContainer,
+                      ),
+                      title: Text(l10n.t('targets_settings_title')),
+                      subtitle: Text(
+                        prefs.dailyTargetsEnabled
+                            ? '${UnitConverter.formatHydration(prefs.targetHydrationMl, prefs.hydrationUnit)} · ${UnitConverter.formatSleepDuration(prefs.targetSleepMinutes)} · ${UnitConverter.formatActivityDuration(prefs.targetActivityMinutes)}'
+                            : l10n.t('targets_settings_off'),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: () => DailyTargetsSheet.show(context),
                     ),
                     ListTile(
                       leading: ExpressiveIconBadge(
