@@ -117,7 +117,7 @@ class BackupService {
   final AppDatabase _db;
   final JournalRepository _repository;
 
-  static const int currentExportVersion = 5;
+  static const int currentExportVersion = 6;
   static const List<int> _sqliteMagicHeader = [
     0x53,
     0x51,
@@ -205,6 +205,8 @@ class BackupService {
             if (r.sleepQuality != null) 'sleepQuality': r.sleepQuality!.score,
             if (r.hydrationMl != null) 'hydrationMl': r.hydrationMl,
             if (r.steps != null) 'steps': r.steps,
+            if (r.screenTimeMinutes != null)
+              'screenTimeMinutes': r.screenTimeMinutes,
             if (r.mood != null) 'moodScore': r.mood!.score,
             if (r.notes != null) 'notes': r.notes,
             'activities': [
@@ -461,6 +463,7 @@ class BackupService {
       final sleepQualityScore = (item['sleepQuality'] as num?)?.round();
       final hydrationMl = (item['hydrationMl'] as num?)?.round();
       final steps = (item['steps'] as num?)?.round();
+      final screenTimeMinutes = (item['screenTimeMinutes'] as num?)?.round();
       final moodScore = (item['moodScore'] as num?)?.round();
       final notes = item['notes'] as String?;
 
@@ -470,6 +473,7 @@ class BackupService {
           !DaylogValidators.isValidScore(sleepQualityScore) ||
           !DaylogValidators.isValidHydrationMl(hydrationMl) ||
           !DaylogValidators.isValidSteps(steps) ||
+          !DaylogValidators.isValidScreenTimeMinutes(screenTimeMinutes) ||
           !DaylogValidators.isValidScore(moodScore)) {
         throw BackupFormatException(
           'Entry for $dateKey contains out-of-range values.',
@@ -617,6 +621,7 @@ class BackupService {
           sleepQuality: SleepQuality.fromScore(sleepQualityScore),
           hydrationMl: hydrationMl,
           steps: steps,
+          screenTimeMinutes: screenTimeMinutes,
           mood: MoodLevel.fromScore(moodScore),
           notes: notes,
           activities: activities,

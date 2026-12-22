@@ -1,0 +1,5 @@
+Novinky vo v2.16.0 (Offline čas pred obrazovkou):
+- Vlastná obrazovka Čas pred obrazovkou pod Viac napojená na systémové dáta Androidu (100 % offline, bez internetu)
+- Automaticky ukladá denný čas do každého dňa v denníku (SQLite aj JSON v6 zálohy)
+- Zobrazuje top aplikácie dnes, nočný čas (22:00–05:00), počet prebudení, orientačný limit a 7-dňový graf
+- Spolu s Krokmi vo Viac a zobrazením na Home, v Denníku a Histórii

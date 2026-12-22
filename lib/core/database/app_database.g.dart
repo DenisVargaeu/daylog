@@ -63,6 +63,12 @@ class $DailyEntriesTable extends DailyEntries
   late final GeneratedColumn<int> steps = GeneratedColumn<int>(
       'steps', aliasedName, true,
       type: DriftSqlType.int, requiredDuringInsert: false);
+  static const VerificationMeta _screenTimeMinutesMeta =
+      const VerificationMeta('screenTimeMinutes');
+  @override
+  late final GeneratedColumn<int> screenTimeMinutes = GeneratedColumn<int>(
+      'screen_time_minutes', aliasedName, true,
+      type: DriftSqlType.int, requiredDuringInsert: false);
   static const VerificationMeta _moodScoreMeta =
       const VerificationMeta('moodScore');
   @override
@@ -100,6 +106,7 @@ class $DailyEntriesTable extends DailyEntries
         sleepQuality,
         hydrationMl,
         steps,
+        screenTimeMinutes,
         moodScore,
         notes,
         createdAt,
@@ -154,6 +161,12 @@ class $DailyEntriesTable extends DailyEntries
       context.handle(
           _stepsMeta, steps.isAcceptableOrUnknown(data['steps']!, _stepsMeta));
     }
+    if (data.containsKey('screen_time_minutes')) {
+      context.handle(
+          _screenTimeMinutesMeta,
+          screenTimeMinutes.isAcceptableOrUnknown(
+              data['screen_time_minutes']!, _screenTimeMinutesMeta));
+    }
     if (data.containsKey('mood_score')) {
       context.handle(_moodScoreMeta,
           moodScore.isAcceptableOrUnknown(data['mood_score']!, _moodScoreMeta));
@@ -195,6 +208,8 @@ class $DailyEntriesTable extends DailyEntries
           .read(DriftSqlType.int, data['${effectivePrefix}hydration_ml']),
       steps: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}steps']),
+      screenTimeMinutes: attachedDatabase.typeMapping.read(
+          DriftSqlType.int, data['${effectivePrefix}screen_time_minutes']),
       moodScore: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}mood_score']),
       notes: attachedDatabase.typeMapping
@@ -221,6 +236,7 @@ class DailyEntry extends DataClass implements Insertable<DailyEntry> {
   final int? sleepQuality;
   final int? hydrationMl;
   final int? steps;
+  final int? screenTimeMinutes;
   final int? moodScore;
   final String? notes;
   final DateTime createdAt;
@@ -234,6 +250,7 @@ class DailyEntry extends DataClass implements Insertable<DailyEntry> {
       this.sleepQuality,
       this.hydrationMl,
       this.steps,
+      this.screenTimeMinutes,
       this.moodScore,
       this.notes,
       required this.createdAt,
@@ -260,6 +277,9 @@ class DailyEntry extends DataClass implements Insertable<DailyEntry> {
     }
     if (!nullToAbsent || steps != null) {
       map['steps'] = Variable<int>(steps);
+    }
+    if (!nullToAbsent || screenTimeMinutes != null) {
+      map['screen_time_minutes'] = Variable<int>(screenTimeMinutes);
     }
     if (!nullToAbsent || moodScore != null) {
       map['mood_score'] = Variable<int>(moodScore);
@@ -293,6 +313,9 @@ class DailyEntry extends DataClass implements Insertable<DailyEntry> {
           : Value(hydrationMl),
       steps:
           steps == null && nullToAbsent ? const Value.absent() : Value(steps),
+      screenTimeMinutes: screenTimeMinutes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(screenTimeMinutes),
       moodScore: moodScore == null && nullToAbsent
           ? const Value.absent()
           : Value(moodScore),
@@ -315,6 +338,7 @@ class DailyEntry extends DataClass implements Insertable<DailyEntry> {
       sleepQuality: serializer.fromJson<int?>(json['sleepQuality']),
       hydrationMl: serializer.fromJson<int?>(json['hydrationMl']),
       steps: serializer.fromJson<int?>(json['steps']),
+      screenTimeMinutes: serializer.fromJson<int?>(json['screenTimeMinutes']),
       moodScore: serializer.fromJson<int?>(json['moodScore']),
       notes: serializer.fromJson<String?>(json['notes']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
@@ -333,6 +357,7 @@ class DailyEntry extends DataClass implements Insertable<DailyEntry> {
       'sleepQuality': serializer.toJson<int?>(sleepQuality),
       'hydrationMl': serializer.toJson<int?>(hydrationMl),
       'steps': serializer.toJson<int?>(steps),
+      'screenTimeMinutes': serializer.toJson<int?>(screenTimeMinutes),
       'moodScore': serializer.toJson<int?>(moodScore),
       'notes': serializer.toJson<String?>(notes),
       'createdAt': serializer.toJson<DateTime>(createdAt),
@@ -349,6 +374,7 @@ class DailyEntry extends DataClass implements Insertable<DailyEntry> {
           Value<int?> sleepQuality = const Value.absent(),
           Value<int?> hydrationMl = const Value.absent(),
           Value<int?> steps = const Value.absent(),
+          Value<int?> screenTimeMinutes = const Value.absent(),
           Value<int?> moodScore = const Value.absent(),
           Value<String?> notes = const Value.absent(),
           DateTime? createdAt,
@@ -364,6 +390,9 @@ class DailyEntry extends DataClass implements Insertable<DailyEntry> {
             sleepQuality.present ? sleepQuality.value : this.sleepQuality,
         hydrationMl: hydrationMl.present ? hydrationMl.value : this.hydrationMl,
         steps: steps.present ? steps.value : this.steps,
+        screenTimeMinutes: screenTimeMinutes.present
+            ? screenTimeMinutes.value
+            : this.screenTimeMinutes,
         moodScore: moodScore.present ? moodScore.value : this.moodScore,
         notes: notes.present ? notes.value : this.notes,
         createdAt: createdAt ?? this.createdAt,
@@ -384,6 +413,9 @@ class DailyEntry extends DataClass implements Insertable<DailyEntry> {
       hydrationMl:
           data.hydrationMl.present ? data.hydrationMl.value : this.hydrationMl,
       steps: data.steps.present ? data.steps.value : this.steps,
+      screenTimeMinutes: data.screenTimeMinutes.present
+          ? data.screenTimeMinutes.value
+          : this.screenTimeMinutes,
       moodScore: data.moodScore.present ? data.moodScore.value : this.moodScore,
       notes: data.notes.present ? data.notes.value : this.notes,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
@@ -402,6 +434,7 @@ class DailyEntry extends DataClass implements Insertable<DailyEntry> {
           ..write('sleepQuality: $sleepQuality, ')
           ..write('hydrationMl: $hydrationMl, ')
           ..write('steps: $steps, ')
+          ..write('screenTimeMinutes: $screenTimeMinutes, ')
           ..write('moodScore: $moodScore, ')
           ..write('notes: $notes, ')
           ..write('createdAt: $createdAt, ')
@@ -411,8 +444,20 @@ class DailyEntry extends DataClass implements Insertable<DailyEntry> {
   }
 
   @override
-  int get hashCode => Object.hash(id, dateKey, weightKg, heightCm, sleepMinutes,
-      sleepQuality, hydrationMl, steps, moodScore, notes, createdAt, updatedAt);
+  int get hashCode => Object.hash(
+      id,
+      dateKey,
+      weightKg,
+      heightCm,
+      sleepMinutes,
+      sleepQuality,
+      hydrationMl,
+      steps,
+      screenTimeMinutes,
+      moodScore,
+      notes,
+      createdAt,
+      updatedAt);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -425,6 +470,7 @@ class DailyEntry extends DataClass implements Insertable<DailyEntry> {
           other.sleepQuality == this.sleepQuality &&
           other.hydrationMl == this.hydrationMl &&
           other.steps == this.steps &&
+          other.screenTimeMinutes == this.screenTimeMinutes &&
           other.moodScore == this.moodScore &&
           other.notes == this.notes &&
           other.createdAt == this.createdAt &&
@@ -440,6 +486,7 @@ class DailyEntriesCompanion extends UpdateCompanion<DailyEntry> {
   final Value<int?> sleepQuality;
   final Value<int?> hydrationMl;
   final Value<int?> steps;
+  final Value<int?> screenTimeMinutes;
   final Value<int?> moodScore;
   final Value<String?> notes;
   final Value<DateTime> createdAt;
@@ -453,6 +500,7 @@ class DailyEntriesCompanion extends UpdateCompanion<DailyEntry> {
     this.sleepQuality = const Value.absent(),
     this.hydrationMl = const Value.absent(),
     this.steps = const Value.absent(),
+    this.screenTimeMinutes = const Value.absent(),
     this.moodScore = const Value.absent(),
     this.notes = const Value.absent(),
     this.createdAt = const Value.absent(),
@@ -467,6 +515,7 @@ class DailyEntriesCompanion extends UpdateCompanion<DailyEntry> {
     this.sleepQuality = const Value.absent(),
     this.hydrationMl = const Value.absent(),
     this.steps = const Value.absent(),
+    this.screenTimeMinutes = const Value.absent(),
     this.moodScore = const Value.absent(),
     this.notes = const Value.absent(),
     this.createdAt = const Value.absent(),
@@ -481,6 +530,7 @@ class DailyEntriesCompanion extends UpdateCompanion<DailyEntry> {
     Expression<int>? sleepQuality,
     Expression<int>? hydrationMl,
     Expression<int>? steps,
+    Expression<int>? screenTimeMinutes,
     Expression<int>? moodScore,
     Expression<String>? notes,
     Expression<DateTime>? createdAt,
@@ -495,6 +545,7 @@ class DailyEntriesCompanion extends UpdateCompanion<DailyEntry> {
       if (sleepQuality != null) 'sleep_quality': sleepQuality,
       if (hydrationMl != null) 'hydration_ml': hydrationMl,
       if (steps != null) 'steps': steps,
+      if (screenTimeMinutes != null) 'screen_time_minutes': screenTimeMinutes,
       if (moodScore != null) 'mood_score': moodScore,
       if (notes != null) 'notes': notes,
       if (createdAt != null) 'created_at': createdAt,
@@ -511,6 +562,7 @@ class DailyEntriesCompanion extends UpdateCompanion<DailyEntry> {
       Value<int?>? sleepQuality,
       Value<int?>? hydrationMl,
       Value<int?>? steps,
+      Value<int?>? screenTimeMinutes,
       Value<int?>? moodScore,
       Value<String?>? notes,
       Value<DateTime>? createdAt,
@@ -524,6 +576,7 @@ class DailyEntriesCompanion extends UpdateCompanion<DailyEntry> {
       sleepQuality: sleepQuality ?? this.sleepQuality,
       hydrationMl: hydrationMl ?? this.hydrationMl,
       steps: steps ?? this.steps,
+      screenTimeMinutes: screenTimeMinutes ?? this.screenTimeMinutes,
       moodScore: moodScore ?? this.moodScore,
       notes: notes ?? this.notes,
       createdAt: createdAt ?? this.createdAt,
@@ -558,6 +611,9 @@ class DailyEntriesCompanion extends UpdateCompanion<DailyEntry> {
     if (steps.present) {
       map['steps'] = Variable<int>(steps.value);
     }
+    if (screenTimeMinutes.present) {
+      map['screen_time_minutes'] = Variable<int>(screenTimeMinutes.value);
+    }
     if (moodScore.present) {
       map['mood_score'] = Variable<int>(moodScore.value);
     }
@@ -584,6 +640,7 @@ class DailyEntriesCompanion extends UpdateCompanion<DailyEntry> {
           ..write('sleepQuality: $sleepQuality, ')
           ..write('hydrationMl: $hydrationMl, ')
           ..write('steps: $steps, ')
+          ..write('screenTimeMinutes: $screenTimeMinutes, ')
           ..write('moodScore: $moodScore, ')
           ..write('notes: $notes, ')
           ..write('createdAt: $createdAt, ')
@@ -4225,6 +4282,7 @@ typedef $$DailyEntriesTableCreateCompanionBuilder = DailyEntriesCompanion
   Value<int?> sleepQuality,
   Value<int?> hydrationMl,
   Value<int?> steps,
+  Value<int?> screenTimeMinutes,
   Value<int?> moodScore,
   Value<String?> notes,
   Value<DateTime> createdAt,
@@ -4240,6 +4298,7 @@ typedef $$DailyEntriesTableUpdateCompanionBuilder = DailyEntriesCompanion
   Value<int?> sleepQuality,
   Value<int?> hydrationMl,
   Value<int?> steps,
+  Value<int?> screenTimeMinutes,
   Value<int?> moodScore,
   Value<String?> notes,
   Value<DateTime> createdAt,
@@ -4355,6 +4414,10 @@ class $$DailyEntriesTableFilterComposer
 
   ColumnFilters<int> get steps => $composableBuilder(
       column: $table.steps, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get screenTimeMinutes => $composableBuilder(
+      column: $table.screenTimeMinutes,
+      builder: (column) => ColumnFilters(column));
 
   ColumnFilters<int> get moodScore => $composableBuilder(
       column: $table.moodScore, builder: (column) => ColumnFilters(column));
@@ -4509,6 +4572,10 @@ class $$DailyEntriesTableOrderingComposer
   ColumnOrderings<int> get steps => $composableBuilder(
       column: $table.steps, builder: (column) => ColumnOrderings(column));
 
+  ColumnOrderings<int> get screenTimeMinutes => $composableBuilder(
+      column: $table.screenTimeMinutes,
+      builder: (column) => ColumnOrderings(column));
+
   ColumnOrderings<int> get moodScore => $composableBuilder(
       column: $table.moodScore, builder: (column) => ColumnOrderings(column));
 
@@ -4554,6 +4621,9 @@ class $$DailyEntriesTableAnnotationComposer
 
   GeneratedColumn<int> get steps =>
       $composableBuilder(column: $table.steps, builder: (column) => column);
+
+  GeneratedColumn<int> get screenTimeMinutes => $composableBuilder(
+      column: $table.screenTimeMinutes, builder: (column) => column);
 
   GeneratedColumn<int> get moodScore =>
       $composableBuilder(column: $table.moodScore, builder: (column) => column);
@@ -4709,6 +4779,7 @@ class $$DailyEntriesTableTableManager extends RootTableManager<
             Value<int?> sleepQuality = const Value.absent(),
             Value<int?> hydrationMl = const Value.absent(),
             Value<int?> steps = const Value.absent(),
+            Value<int?> screenTimeMinutes = const Value.absent(),
             Value<int?> moodScore = const Value.absent(),
             Value<String?> notes = const Value.absent(),
             Value<DateTime> createdAt = const Value.absent(),
@@ -4723,6 +4794,7 @@ class $$DailyEntriesTableTableManager extends RootTableManager<
             sleepQuality: sleepQuality,
             hydrationMl: hydrationMl,
             steps: steps,
+            screenTimeMinutes: screenTimeMinutes,
             moodScore: moodScore,
             notes: notes,
             createdAt: createdAt,
@@ -4737,6 +4809,7 @@ class $$DailyEntriesTableTableManager extends RootTableManager<
             Value<int?> sleepQuality = const Value.absent(),
             Value<int?> hydrationMl = const Value.absent(),
             Value<int?> steps = const Value.absent(),
+            Value<int?> screenTimeMinutes = const Value.absent(),
             Value<int?> moodScore = const Value.absent(),
             Value<String?> notes = const Value.absent(),
             Value<DateTime> createdAt = const Value.absent(),
@@ -4751,6 +4824,7 @@ class $$DailyEntriesTableTableManager extends RootTableManager<
             sleepQuality: sleepQuality,
             hydrationMl: hydrationMl,
             steps: steps,
+            screenTimeMinutes: screenTimeMinutes,
             moodScore: moodScore,
             notes: notes,
             createdAt: createdAt,

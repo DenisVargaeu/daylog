@@ -3316,3 +3316,207 @@ code {
     gap: 4px;
   }
 }
+
+/* ==========================================================================
+   Cozy Christmas / Winter Spirit (Tasteful, Toggleable, Reduced-Motion Safe)
+   ========================================================================== */
+
+.festive-snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 95;
+  opacity: 1;
+  transition: opacity 0.35s ease;
+}
+
+html[data-festive="off"] .festive-snow-canvas,
+html[data-festive="off"] .festive-lights,
+html[data-festive="off"] .festive-badge-pill,
+html[data-festive="off"] .brand::after {
+  opacity: 0;
+  pointer-events: none;
+}
+
+html[data-festive="off"] .festive-lights {
+  display: none;
+}
+
+.festive-toggle-btn {
+  position: relative;
+}
+
+.festive-toggle-btn.is-active {
+  color: #1B7A58;
+  border-color: color-mix(in srgb, #1B7A58 45%, var(--outline-variant));
+  background: color-mix(in srgb, #1B7A58 12%, var(--surface-card));
+}
+
+[data-theme="dark"] .festive-toggle-btn.is-active {
+  color: #8BE0BE;
+  border-color: color-mix(in srgb, #8BE0BE 40%, var(--outline-variant));
+  background: color-mix(in srgb, #8BE0BE 14%, var(--surface-card));
+}
+
+/* Delicate Twinkling Fairy-Light Garland under Sticky Header */
+.festive-lights {
+  position: relative;
+  height: 18px;
+  overflow: hidden;
+  pointer-events: none;
+  border-top: 1px solid color-mix(in srgb, var(--outline-variant) 55%, transparent);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, #C43E3E 8%, transparent) 0%,
+    color-mix(in srgb, #D69E2E 9%, transparent) 25%,
+    color-mix(in srgb, #2B6A58 10%, transparent) 50%,
+    color-mix(in srgb, #D69E2E 9%, transparent) 75%,
+    color-mix(in srgb, #C43E3E 8%, transparent) 100%
+  );
+}
+
+.festive-lights-wire {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-around;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 12px;
+  position: relative;
+}
+
+.festive-lights-wire::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: color-mix(in srgb, var(--on-surface-variant) 28%, transparent);
+}
+
+.festive-bulb {
+  position: relative;
+  display: inline-block;
+  width: 7px;
+  height: 10px;
+  margin-top: 3px;
+  border-radius: 50% 50% 55% 55%;
+  animation: festiveTwinkle 2.8s ease-in-out infinite;
+}
+
+.festive-bulb::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 1.5px;
+  width: 4px;
+  height: 2.5px;
+  border-radius: 1px;
+  background: color-mix(in srgb, var(--on-surface-variant) 55%, transparent);
+}
+
+.festive-bulb:nth-child(4n + 1) {
+  background: #E04F4F;
+  box-shadow: 0 2px 9px rgba(224, 79, 79, 0.55);
+  animation-delay: 0s;
+}
+
+.festive-bulb:nth-child(4n + 2) {
+  background: #EBB548;
+  box-shadow: 0 2px 9px rgba(235, 181, 72, 0.6);
+  animation-delay: 0.7s;
+}
+
+.festive-bulb:nth-child(4n + 3) {
+  background: #3DA37D;
+  box-shadow: 0 2px 9px rgba(61, 163, 125, 0.55);
+  animation-delay: 1.4s;
+}
+
+.festive-bulb:nth-child(4n + 4) {
+  background: #67B8E8;
+  box-shadow: 0 2px 9px rgba(103, 184, 232, 0.55);
+  animation-delay: 2.1s;
+}
+
+@keyframes festiveTwinkle {
+  0%, 100% {
+    opacity: 0.55;
+    transform: translateY(0) scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(0.5px) scale(1.06);
+  }
+}
+
+/* Cozy Holiday Greeting Pill in Hero */
+.festive-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, #C43E3E 13%, var(--surface-card)),
+    color-mix(in srgb, #2B6A58 14%, var(--surface-card))
+  );
+  border: 1px solid color-mix(in srgb, #D69E2E 42%, var(--outline-variant));
+  color: var(--on-surface);
+  transition: opacity 0.25s ease;
+}
+
+.festive-badge-pill .festive-star {
+  color: #D69E2E;
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+/* Subtle Santa-red + gold winter sparkle accent on brand icon */
+.brand {
+  position: relative;
+}
+
+html:not([data-festive="off"]) .brand::after {
+  content: '❄';
+  position: absolute;
+  top: -4px;
+  left: 26px;
+  width: 17px;
+  height: 17px;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  line-height: 1;
+  border-radius: 50%;
+  background: #C43E3E;
+  color: #FFFDF8;
+  box-shadow: 0 2px 6px rgba(196, 62, 62, 0.42);
+  border: 1.5px solid var(--surface);
+  pointer-events: none;
+}
+
+/* Subtle winter frost aura on Hero in festive mode */
+html:not([data-festive="off"]) .hero {
+  background-image:
+    radial-gradient(ellipse 52% 48% at 88% 12%, color-mix(in srgb, #C43E3E 10%, transparent), transparent 70%),
+    radial-gradient(ellipse 46% 48% at 12% 82%, color-mix(in srgb, #D69E2E 9%, transparent), transparent 72%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .festive-bulb {
+    animation: none;
+    opacity: 0.85;
+  }
+
+  .festive-snow-canvas {
+    display: none;
+  }
+}

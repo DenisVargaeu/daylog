@@ -23,6 +23,7 @@ class MainActivity : FlutterFragmentActivity(), SensorEventListener {
     private var widgetChannel: MethodChannel? = null
     private var reminderChannel: MethodChannel? = null
     private var stepChannel: MethodChannel? = null
+    private var screenTimeChannel: MethodChannel? = null
     private var pendingLaunchRoute: String? = null
     private var pendingNotifPermissionResult: MethodChannel.Result? = null
     private var pendingStepPermissionResult: MethodChannel.Result? = null
@@ -217,6 +218,38 @@ class MainActivity : FlutterFragmentActivity(), SensorEventListener {
                 else -> result.notImplemented()
             }
         }
+
+        val stChannel = MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            SCREEN_TIME_CHANNEL_NAME,
+        )
+        screenTimeChannel = stChannel
+        stChannel.setMethodCallHandler { call, result ->
+            when (call.method) {
+                "getStatus" -> {
+                    val daysBack = (call.arguments as? Int) ?: 7
+                    result.success(
+                        ScreenTimeManager.buildStatusMap(this, daysBack),
+                    )
+                }
+
+                "setEnabled" -> {
+                    val enabled = (call.arguments as? Boolean) ?: false
+                    ScreenTimeManager.setEnabled(this, enabled)
+                    result.success(
+                        ScreenTimeManager.buildStatusMap(this, 7),
+                    )
+                }
+
+                "openUsageAccessSettings" -> {
+                    result.success(
+                        ScreenTimeManager.openUsageAccessSettings(this),
+                    )
+                }
+
+                else -> result.notImplemented()
+            }
+        }
     }
 
     override fun onResume() {
@@ -309,6 +342,8 @@ class MainActivity : FlutterFragmentActivity(), SensorEventListener {
         reminderChannel = null
         stepChannel?.setMethodCallHandler(null)
         stepChannel = null
+        screenTimeChannel?.setMethodCallHandler(null)
+        screenTimeChannel = null
         super.cleanUpFlutterEngine(flutterEngine)
     }
 
@@ -318,7 +353,8 @@ class MainActivity : FlutterFragmentActivity(), SensorEventListener {
             route == "/journal" ||
             route == "/ideas" ||
             route == "/more/medications" ||
-            route == "/more/steps"
+            route == "/more/steps" ||
+            route == "/more/screen-time"
         ) {
             pendingLaunchRoute = route
             return route
@@ -330,6 +366,7 @@ class MainActivity : FlutterFragmentActivity(), SensorEventListener {
         private const val CHANNEL_NAME = "com.daylog.daylog/home_widget"
         private const val REMINDER_CHANNEL_NAME = "com.daylog.daylog/med_reminders"
         private const val STEP_CHANNEL_NAME = "com.daylog.daylog/steps"
+        private const val SCREEN_TIME_CHANNEL_NAME = "com.daylog.daylog/screen_time"
         private const val REQ_CODE_POST_NOTIFICATIONS = 4201
         private const val REQ_CODE_ACTIVITY_RECOGNITION = 4202
         private val mainHandler = Handler(Looper.getMainLooper())

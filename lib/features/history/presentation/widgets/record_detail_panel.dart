@@ -161,6 +161,14 @@ class RecordDetailPanel extends StatelessWidget {
                   backgroundColor: activityTone.container,
                   foregroundColor: activityTone.onContainer,
                 ),
+              if (r.screenTimeMinutes != null && r.screenTimeMinutes! > 0)
+                MetricPill(
+                  icon: Icons.phone_android_rounded,
+                  label:
+                      '${l10n.t('st_title')} ${UnitConverter.formatSleepDuration(r.screenTimeMinutes!)}',
+                  backgroundColor: sleepTone.container,
+                  foregroundColor: sleepTone.onContainer,
+                ),
               if (r.weightKg != null)
                 MetricPill(
                   icon: Icons.monitor_weight_outlined,

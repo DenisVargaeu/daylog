@@ -478,24 +478,24 @@
   if (verifyTabs.length > 0) {
     const ABI_DATA = {
       arm64: {
-        pill: 'v2.15.0 · versionCode 2032',
-        file: 'daylog-v2.15.0-arm64-v8a.apk',
-        sha256: 'cee84f3432bba7cc58ce752896355a28a9453e168300f1f6a7dfffda4131218f'
+        pill: 'v2.16.0 · versionCode 2033',
+        file: 'daylog-v2.16.0-arm64-v8a.apk',
+        sha256: '2e8b288d76ee05f12670fd7b113a684a6f4fc632230128cb79781f98ab25b50d'
       },
       armv7: {
-        pill: 'v2.15.0 · versionCode 1032',
-        file: 'daylog-v2.15.0-armeabi-v7a.apk',
-        sha256: '8f38c856d4abe827faa8a5db2c4f66315ca690ca77f0ccdcc92e0e87b810d339'
+        pill: 'v2.16.0 · versionCode 1033',
+        file: 'daylog-v2.16.0-armeabi-v7a.apk',
+        sha256: '659c66dee1c5cab510069d27d7a589a925972e434ac1078c4e0047413b4cdd26'
       },
       x86_64: {
-        pill: 'v2.15.0 · versionCode 4032',
-        file: 'daylog-v2.15.0-x86_64.apk',
-        sha256: '566cdcca2421d11e76337499639b4630bb71e8475b50756bc425b5326aaa8964'
+        pill: 'v2.16.0 · versionCode 4033',
+        file: 'daylog-v2.16.0-x86_64.apk',
+        sha256: '3a47cb51387a8684b4f8d9ad7de03a269d68f9f2d50e4fa54e908942d60b9b9d'
       },
       universal: {
-        pill: 'v2.15.0 · versionCode 32',
-        file: 'daylog-v2.15.0-android.apk',
-        sha256: 'a52fc4f036222c55a18d6eddc1266be81148229274de2f434577f3d275e73d70'
+        pill: 'v2.16.0 · versionCode 33',
+        file: 'daylog-v2.16.0-android.apk',
+        sha256: '09a8dbd9a63f8d45d571e4452058cc256f9f9fd3d236f10d9cc3ab94ccec6799'
       }
     };
 
@@ -637,4 +637,158 @@
       }
     });
   });
+
+  // =========================================================================
+  // Cozy Christmas / Winter Spirit (Garland + Gentle Snowfall + Toggle)
+  // =========================================================================
+  (function initChristmasSpirit() {
+    const STORAGE_KEY = 'daylog-festive';
+    const root = document.documentElement;
+    const reducedMotion =
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let festiveEnabled = true;
+    try {
+      festiveEnabled = localStorage.getItem(STORAGE_KEY) !== 'off';
+    } catch (_) {
+      festiveEnabled = true;
+    }
+
+    const applyFestiveState = (enabled) => {
+      festiveEnabled = enabled;
+      root.setAttribute('data-festive', enabled ? 'on' : 'off');
+      try {
+        localStorage.setItem(STORAGE_KEY, enabled ? 'on' : 'off');
+      } catch (_) {}
+      if (toggleBtn) {
+        toggleBtn.classList.toggle('is-active', enabled);
+        toggleBtn.setAttribute('aria-pressed', String(enabled));
+        toggleBtn.title = enabled
+          ? 'Turn off winter snow & holiday lights'
+          : 'Turn on winter snow & holiday lights';
+      }
+    };
+
+    // 1. Inject Fairy-Light Garland cleanly under the sticky header
+    const header = document.querySelector('.site-header');
+    if (header && !header.querySelector('.festive-lights')) {
+      const garland = document.createElement('div');
+      garland.className = 'festive-lights';
+      garland.setAttribute('aria-hidden', 'true');
+      const wire = document.createElement('div');
+      wire.className = 'festive-lights-wire';
+      const bulbCount = window.innerWidth < 640 ? 14 : 28;
+      for (let i = 0; i < bulbCount; i++) {
+        const bulb = document.createElement('span');
+        bulb.className = 'festive-bulb';
+        wire.appendChild(bulb);
+      }
+      garland.appendChild(wire);
+      const mobileNav = header.querySelector('.mobile-nav');
+      if (mobileNav) {
+        header.insertBefore(garland, mobileNav);
+      } else {
+        header.appendChild(garland);
+      }
+    }
+
+    // 2. Inject 1-Click Snowflake Toggle Button in Header Actions
+    let toggleBtn = null;
+    const headerActions = document.querySelector('.header-actions');
+    if (headerActions && !document.getElementById('festive-toggle')) {
+      toggleBtn = document.createElement('button');
+      toggleBtn.type = 'button';
+      toggleBtn.id = 'festive-toggle';
+      toggleBtn.className = 'icon-btn festive-toggle-btn';
+      toggleBtn.setAttribute('aria-label', 'Toggle holiday snow and lights');
+      toggleBtn.innerHTML =
+        '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07"></path>' +
+        '<path d="m10 4 2 2 2-2M10 20l2-2 2 2M4 10l2 2-2 2M20 10l-2 2 2 2"></path>' +
+        '</svg>';
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      if (themeToggleBtn) {
+        headerActions.insertBefore(toggleBtn, themeToggleBtn);
+      } else {
+        headerActions.prepend(toggleBtn);
+      }
+      toggleBtn.addEventListener('click', () => {
+        applyFestiveState(!festiveEnabled);
+      });
+    }
+
+    applyFestiveState(festiveEnabled);
+
+    // 3. Gentle Falling Snowflakes Canvas (respects reduced motion & tab visibility)
+    if (reducedMotion) return;
+
+    const canvas = document.createElement('canvas');
+    canvas.className = 'festive-snow-canvas';
+    canvas.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(canvas);
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    const resize = () => {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    const flakeCount = width < 640 ? 28 : 48;
+    const flakes = Array.from({ length: flakeCount }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: 1.4 + Math.random() * 2.6,
+      speedY: 0.35 + Math.random() * 0.75,
+      swayAmp: 0.25 + Math.random() * 0.55,
+      swayFreq: 0.008 + Math.random() * 0.014,
+      phase: Math.random() * Math.PI * 2,
+      alpha: 0.32 + Math.random() * 0.48
+    }));
+
+    let tick = 0;
+    const render = () => {
+      if (!document.hidden && festiveEnabled) {
+        ctx.clearRect(0, 0, width, height);
+        const isDark = root.getAttribute('data-theme') === 'dark';
+        tick += 1;
+
+        for (let i = 0; i < flakes.length; i++) {
+          const f = flakes[i];
+          f.y += f.speedY;
+          f.x += Math.sin(tick * f.swayFreq + f.phase) * f.swayAmp;
+
+          if (f.y > height + 8) {
+            f.y = -8;
+            f.x = Math.random() * width;
+          }
+          if (f.x > width + 8) f.x = -8;
+          if (f.x < -8) f.x = width + 8;
+
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = isDark
+            ? `rgba(235, 246, 255, ${f.alpha})`
+            : `rgba(126, 168, 194, ${f.alpha * 0.72})`;
+          ctx.fill();
+        }
+      } else if (!festiveEnabled) {
+        ctx.clearRect(0, 0, width, height);
+      }
+      window.requestAnimationFrame(render);
+    };
+
+    window.requestAnimationFrame(render);
+  })();
 })();

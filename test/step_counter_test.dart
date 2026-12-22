@@ -61,12 +61,12 @@ void main() {
       expect((await repo.getRecordByDateKey('2026-12-21'))?.steps, 9100);
     });
 
-    test('JSON v5 export and import preserve daily steps cleanly', () async {
+    test('JSON export and import preserve daily steps cleanly', () async {
       await repo.syncDailySteps({'2026-12-22': 6543});
       final json = await backup.buildJsonExport();
       final parsed = backup.parseJsonExport(json);
 
-      expect(parsed.schemaVersion, 5);
+      expect(parsed.schemaVersion, BackupService.currentExportVersion);
       expect(parsed.records.single.steps, 6543);
 
       await backup.applyJsonImport(parsed, replaceExisting: true);

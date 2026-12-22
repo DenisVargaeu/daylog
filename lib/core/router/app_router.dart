@@ -12,6 +12,7 @@ import '../../features/onboarding/presentation/setup_guide_screen.dart';
 import '../../features/settings/data/preferences_repository.dart';
 import '../../features/settings/presentation/about_screen.dart';
 import '../../features/settings/presentation/privacy_info_screen.dart';
+import '../../features/screen_time/presentation/screen_time_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
 import '../../features/steps/presentation/steps_screen.dart';
 import '../../features/suggestions/presentation/suggestions_screen.dart';
@@ -115,6 +116,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                     ),
                   ),
                   GoRoute(
+                    path: 'screen-time',
+                    pageBuilder: (context, state) => buildExpressiveSlidePage(
+                      key: state.pageKey,
+                      child: const ScreenTimeScreen(),
+                    ),
+                  ),
+                  GoRoute(
                     path: 'settings',
                     pageBuilder: (context, state) => buildExpressiveSlidePage(
                       key: state.pageKey,
@@ -143,6 +151,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/steps',
         redirect: (context, state) => '/more/steps',
+      ),
+      GoRoute(
+        path: '/screen-time',
+        redirect: (context, state) => '/more/screen-time',
       ),
       GoRoute(
         path: '/settings',

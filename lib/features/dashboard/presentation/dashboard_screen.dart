@@ -26,6 +26,7 @@ import '../../../shared/widgets/expressive_section.dart';
 import '../../journal/data/journal_repository.dart';
 import '../../journal/presentation/widgets/activity_editor_sheet.dart';
 import '../../journal/presentation/widgets/food_picker_sheet.dart';
+import '../../screen_time/data/screen_time_service.dart';
 import '../../settings/data/preferences_repository.dart';
 import '../../settings/presentation/daily_targets_sheet.dart';
 import '../../settings/presentation/theme_picker_widgets.dart';
@@ -348,6 +349,119 @@ class DashboardScreen extends ConsumerWidget {
                                                   valueColor:
                                                       AlwaysStoppedAnimation(
                                                     activityTone.accent,
+                                                  ),
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                        const SizedBox(width: 8),
+                                        Icon(
+                                          Icons.chevron_right_rounded,
+                                          color: scheme.onSurfaceVariant,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          );
+                        },
+                      ),
+
+                      // Compact Today's Screen Time strip (shown when active or recorded)
+                      Builder(
+                        builder: (context) {
+                          final stStatus = ref.watch(screenTimeProvider);
+                          final todayScreenTime = math.max(
+                            summary.todayRecord?.screenTimeMinutes ?? 0,
+                            stStatus.todayMinutes,
+                          );
+                          if (todayScreenTime <= 0 &&
+                              !stStatus.isActivelyTracking) {
+                            return const SizedBox.shrink();
+                          }
+                          final stTone = SectionColors.sleep(
+                            Theme.of(context).brightness,
+                          );
+                          final scheme = Theme.of(context).colorScheme;
+                          final theme = Theme.of(context);
+                          final progress = prefs.targetScreenTimeMinutes > 0
+                              ? (todayScreenTime /
+                                      prefs.targetScreenTimeMinutes)
+                                  .clamp(0.0, 1.0)
+                              : 0.0;
+                          return Column(
+                            children: [
+                              const FlatSectionDivider(height: 20),
+                              DaylogStaggeredReveal(
+                                index: 4,
+                                child: DaylogSpringPress(
+                                  onTap: () => context.go('/more/screen-time'),
+                                  child: ExpressiveSurface(
+                                    color: scheme.surfaceContainerLow,
+                                    showBorder: true,
+                                    padding: const EdgeInsets.all(14),
+                                    child: Row(
+                                      children: [
+                                        ExpressiveIconBadge(
+                                          icon: Icons.phone_android_rounded,
+                                          backgroundColor: stTone.container,
+                                          foregroundColor: stTone.onContainer,
+                                        ),
+                                        const SizedBox(width: 12),
+                                        Expanded(
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              Row(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment
+                                                        .spaceBetween,
+                                                children: [
+                                                  Text(
+                                                    l10n.t('st_today_label'),
+                                                    style: theme
+                                                        .textTheme.labelLarge
+                                                        ?.copyWith(
+                                                      fontWeight:
+                                                          FontWeight.w700,
+                                                    ),
+                                                  ),
+                                                  DaylogAnimatedMetricText(
+                                                    text: todayScreenTime > 0
+                                                        ? UnitConverter
+                                                            .formatSleepDuration(
+                                                            todayScreenTime,
+                                                          )
+                                                        : '0m',
+                                                    style:
+                                                        AppTypography.tabular(
+                                                      theme.textTheme.labelLarge
+                                                          ?.copyWith(
+                                                        fontWeight:
+                                                            FontWeight.w800,
+                                                        color: stTone.accent,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                              const SizedBox(height: 8),
+                                              ClipRRect(
+                                                borderRadius:
+                                                    BorderRadius.circular(999),
+                                                child: LinearProgressIndicator(
+                                                  value: progress,
+                                                  minHeight: 7,
+                                                  backgroundColor: stTone
+                                                      .container
+                                                      .withValues(alpha: 0.55),
+                                                  valueColor:
+                                                      AlwaysStoppedAnimation(
+                                                    stTone.accent,
                                                   ),
                                                 ),
                                               ),

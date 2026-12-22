@@ -816,6 +816,48 @@ const Map<String, String> translationsDe = {
   'steps_history_empty':
       'Aktiviere oben das automatische Zählen und geh mit deinem Smartphone los, um tägliche Schritte aufzuzeichnen.',
 
+  // Screen Time (Offline Android UsageStatsManager)
+  'st_title': 'Bildschirmzeit',
+  'st_today_label': 'Heutige Bildschirmzeit',
+  'st_ring_subtitle': 'heute',
+  'st_sync_now': 'Bildschirmzeit aktualisieren',
+  'st_synced_msg': 'Bildschirmzeit im Tagebuch gespeichert',
+  'st_more_sub': 'Offline-Handynutzung & Top-Apps',
+  'st_more_active_sub': '{dur} heute · Nutzungszugriff',
+  'st_info_title': '100 % lokale Nutzungsdaten',
+  'st_info_body':
+      'Liest lokale Android-Nutzungsdaten (dieselbe Quelle wie Digital Wellbeing) rein offline ohne Internet. Werte können leicht um wenige Minuten von Digital Wellbeing abweichen.',
+  'st_auto_saved_note':
+      'Wird automatisch im Eintrag jedes Tages gespeichert — verlässt nie dein Gerät.',
+  'st_journal_auto_note':
+      'Automatisch aus Android-Nutzungsdaten · Tippen für Details',
+  'st_controls_section': 'Automatische Synchronisierung',
+  'st_auto_toggle_title': 'Bildschirmzeit automatisch synchronisieren',
+  'st_auto_toggle_sub':
+      'Speichert die tägliche Bildschirmzeit automatisch in deinem Tagebuch',
+  'st_permission_guide':
+      'Android erfordert manuellen Nutzungszugriff: Tippe unten, wähle Daylog und aktiviere den Zugriff.',
+  'st_open_usage_settings': 'Nutzungszugriff öffnen',
+  'st_daily_ref_label': 'Tages-Orientierungswert (optional)',
+  'st_status_active': 'Aktiv',
+  'st_status_paused': 'Pausiert',
+  'st_status_permission': 'Zugriff nötig',
+  'st_tracking_enabled_msg':
+      'Automatische Bildschirmzeit-Synchronisierung aktiv',
+  'st_tracking_paused_msg': 'Bildschirmzeit-Synchronisierung pausiert',
+  'st_permission_needed_msg':
+      'Bitte erlaube Daylog den Nutzungszugriff in den Android-Einstellungen',
+  'st_wakeups_chip': '{count} Aktivierungen',
+  'st_night_chip': 'Nacht (22–05): {dur}',
+  'st_7d_avg_chip': '7T-Schnitt: {avg}',
+  'st_top_apps_section': 'Top-Apps heute',
+  'st_last_7_days': 'Letzte 7 Tage',
+  'st_chart_honest_note':
+      'Es werden nur Tage mit erfasster Bildschirmzeit angezeigt — fehlende Tage werden nie erfunden.',
+  'st_history_section': 'Täglicher Verlauf',
+  'st_history_empty':
+      'Aktiviere oben die Synchronisierung und erlaube den Nutzungszugriff in den Android-Einstellungen.',
+
   // Plural helpers
   'entry_one': '{n} Eintrag',
   'entry_many': '{n} Einträge',

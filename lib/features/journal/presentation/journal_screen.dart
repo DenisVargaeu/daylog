@@ -26,6 +26,7 @@ import '../../../shared/widgets/expressive_transitions.dart';
 import '../../../shared/widgets/metric_pill.dart';
 import '../data/journal_repository.dart';
 import '../../medications/presentation/medication_editor_sheet.dart';
+import '../../screen_time/data/screen_time_service.dart';
 import '../../settings/data/preferences_repository.dart';
 import '../../steps/data/step_counter_service.dart';
 import 'widgets/activity_editor_sheet.dart';
@@ -85,6 +86,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
   SleepQuality? _sleepQuality;
   int? _hydrationMl;
   int? _steps;
+  int? _screenTimeMinutes;
   double? _weightKg;
   double? _heightCm;
   List<ActivityItem> _activities = [];
@@ -151,6 +153,10 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
         : null;
     _steps =
         (record?.steps != null && record!.steps! > 0) ? record.steps : null;
+    _screenTimeMinutes =
+        (record?.screenTimeMinutes != null && record!.screenTimeMinutes! > 0)
+            ? record.screenTimeMinutes
+            : null;
     _weightKg = record?.weightKg;
     _heightCm = record?.heightCm;
     _activities = List<ActivityItem>.from(record?.activities ?? const []);
@@ -379,6 +385,9 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
       hydrationMl:
           (_hydrationMl != null && _hydrationMl! > 0) ? _hydrationMl : null,
       steps: (_steps != null && _steps! > 0) ? _steps : _existingRecord?.steps,
+      screenTimeMinutes: (_screenTimeMinutes != null && _screenTimeMinutes! > 0)
+          ? _screenTimeMinutes
+          : _existingRecord?.screenTimeMinutes,
       mood: _mood,
       notes: _notesController.text.trim().isEmpty
           ? null
@@ -1216,6 +1225,95 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                                       Text(
                                                         l10n.t(
                                                             'steps_journal_auto_note'),
+                                                        style: theme.textTheme
+                                                            .labelSmall
+                                                            ?.copyWith(
+                                                          color: scheme
+                                                              .onSurfaceVariant,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                                Icon(
+                                                  Icons.chevron_right_rounded,
+                                                  size: 18,
+                                                  color:
+                                                      scheme.onSurfaceVariant,
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                      );
+                                    },
+                                  ),
+                                  Builder(
+                                    builder: (context) {
+                                      final stStatus =
+                                          ref.watch(screenTimeProvider);
+                                      final isToday = DaylogDateUtils.isToday(
+                                        _selectedDate,
+                                      );
+                                      final displayMins = isToday
+                                          ? math.max(
+                                              _screenTimeMinutes ?? 0,
+                                              stStatus.todayMinutes,
+                                            )
+                                          : (_screenTimeMinutes ?? 0);
+                                      if (displayMins <= 0 &&
+                                          !(isToday &&
+                                              stStatus.isActivelyTracking)) {
+                                        return const SizedBox.shrink();
+                                      }
+                                      return Padding(
+                                        padding: const EdgeInsets.only(top: 10),
+                                        child: InkWell(
+                                          borderRadius:
+                                              BorderRadius.circular(14),
+                                          onTap: () =>
+                                              context.go('/more/screen-time'),
+                                          child: Container(
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 12,
+                                              vertical: 10,
+                                            ),
+                                            decoration: BoxDecoration(
+                                              color:
+                                                  scheme.surfaceContainerHigh,
+                                              borderRadius:
+                                                  BorderRadius.circular(14),
+                                            ),
+                                            child: Row(
+                                              children: [
+                                                Icon(
+                                                  Icons.phone_android_rounded,
+                                                  size: 18,
+                                                  color: sleepTone.accent,
+                                                ),
+                                                const SizedBox(width: 10),
+                                                Expanded(
+                                                  child: Column(
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .start,
+                                                    children: [
+                                                      Text(
+                                                        '${l10n.t('st_title')}: ${displayMins > 0 ? UnitConverter.formatSleepDuration(displayMins) : '0m'}',
+                                                        style: AppTypography
+                                                            .tabular(
+                                                          theme.textTheme
+                                                              .labelLarge
+                                                              ?.copyWith(
+                                                            fontWeight:
+                                                                FontWeight.w700,
+                                                          ),
+                                                        ),
+                                                      ),
+                                                      Text(
+                                                        l10n.t(
+                                                          'st_journal_auto_note',
+                                                        ),
                                                         style: theme.textTheme
                                                             .labelSmall
                                                             ?.copyWith(

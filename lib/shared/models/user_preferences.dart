@@ -230,6 +230,8 @@ class UserPreferences {
     this.targetActivityMinutes = defaultTargetActivityMinutes,
     this.stepTrackingEnabled = false,
     this.targetDailySteps = defaultTargetDailySteps,
+    this.screenTimeEnabled = false,
+    this.targetScreenTimeMinutes = defaultTargetScreenTimeMinutes,
     this.cornerStyle = AppCornerStyle.rounded,
     this.textScale = AppTextScale.normal,
     this.layoutDensity = AppLayoutDensity.comfortable,
@@ -240,6 +242,7 @@ class UserPreferences {
   static const int defaultTargetSleepMinutes = 480; // 8h 0m
   static const int defaultTargetActivityMinutes = 30;
   static const int defaultTargetDailySteps = 8000;
+  static const int defaultTargetScreenTimeMinutes = 180; // 3h 0m
 
   final AppLanguage language;
   final ThemeMode themeMode;
@@ -262,6 +265,8 @@ class UserPreferences {
   final int targetActivityMinutes;
   final bool stepTrackingEnabled;
   final int targetDailySteps;
+  final bool screenTimeEnabled;
+  final int targetScreenTimeMinutes;
   final AppCornerStyle cornerStyle;
   final AppTextScale textScale;
   final AppLayoutDensity layoutDensity;
@@ -295,6 +300,8 @@ class UserPreferences {
     int? targetActivityMinutes,
     bool? stepTrackingEnabled,
     int? targetDailySteps,
+    bool? screenTimeEnabled,
+    int? targetScreenTimeMinutes,
     AppCornerStyle? cornerStyle,
     AppTextScale? textScale,
     AppLayoutDensity? layoutDensity,
@@ -326,6 +333,9 @@ class UserPreferences {
           targetActivityMinutes ?? this.targetActivityMinutes,
       stepTrackingEnabled: stepTrackingEnabled ?? this.stepTrackingEnabled,
       targetDailySteps: targetDailySteps ?? this.targetDailySteps,
+      screenTimeEnabled: screenTimeEnabled ?? this.screenTimeEnabled,
+      targetScreenTimeMinutes:
+          targetScreenTimeMinutes ?? this.targetScreenTimeMinutes,
       cornerStyle: cornerStyle ?? this.cornerStyle,
       textScale: textScale ?? this.textScale,
       layoutDensity: layoutDensity ?? this.layoutDensity,
@@ -358,6 +368,8 @@ class UserPreferences {
             targetActivityMinutes == other.targetActivityMinutes &&
             stepTrackingEnabled == other.stepTrackingEnabled &&
             targetDailySteps == other.targetDailySteps &&
+            screenTimeEnabled == other.screenTimeEnabled &&
+            targetScreenTimeMinutes == other.targetScreenTimeMinutes &&
             cornerStyle == other.cornerStyle &&
             textScale == other.textScale &&
             layoutDensity == other.layoutDensity &&
@@ -387,6 +399,8 @@ class UserPreferences {
         targetActivityMinutes,
         stepTrackingEnabled,
         targetDailySteps,
+        screenTimeEnabled,
+        targetScreenTimeMinutes,
         cornerStyle,
         textScale,
         layoutDensity,

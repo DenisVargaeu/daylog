@@ -804,6 +804,47 @@ const Map<String, String> translationsEn = {
   'steps_history_empty':
       'Enable automatic step counting above and walk with your phone to start recording daily steps.',
 
+  // Screen Time (Offline Android UsageStatsManager)
+  'st_title': 'Screen Time',
+  'st_today_label': 'Today\'s screen time',
+  'st_ring_subtitle': 'today',
+  'st_sync_now': 'Refresh screen time',
+  'st_synced_msg': 'Screen time synced with your journal',
+  'st_more_sub': 'Offline phone usage & top apps',
+  'st_more_active_sub': '{dur} today · Usage access',
+  'st_info_title': '100% offline phone usage stats',
+  'st_info_body':
+      'Reads Android\'s local Usage Access data (the same source as Digital Wellbeing) strictly on-device with zero internet. Totals may differ slightly by a few minutes from Digital Wellbeing.',
+  'st_auto_saved_note':
+      'Automatically saved to each day\'s journal entry — never uploaded anywhere.',
+  'st_journal_auto_note':
+      'Auto-synced from Android Usage Access · Tap for details',
+  'st_controls_section': 'Automatic sync & reference',
+  'st_auto_toggle_title': 'Sync screen time automatically',
+  'st_auto_toggle_sub':
+      'Saves daily screen time from Android Usage Access into your journal',
+  'st_permission_guide':
+      'Android requires manual Usage Access approval: tap below, select Daylog, and turn on Permit usage access.',
+  'st_open_usage_settings': 'Open Usage Access settings',
+  'st_daily_ref_label': 'Daily reference (optional)',
+  'st_status_active': 'Active',
+  'st_status_paused': 'Paused',
+  'st_status_permission': 'Access needed',
+  'st_tracking_enabled_msg': 'Automatic screen time sync enabled',
+  'st_tracking_paused_msg': 'Automatic screen time sync paused',
+  'st_permission_needed_msg':
+      'Grant Usage Access for Daylog in Android Settings',
+  'st_wakeups_chip': '{count} wakeups',
+  'st_night_chip': 'Night (22–05): {dur}',
+  'st_7d_avg_chip': '7d avg: {avg}',
+  'st_top_apps_section': 'Top apps today',
+  'st_last_7_days': 'Last 7 days',
+  'st_chart_honest_note':
+      'Only days with recorded screen time are shown — unrecorded days are never faked.',
+  'st_history_section': 'Daily screen time history',
+  'st_history_empty':
+      'Enable automatic sync above and allow Usage Access in Android Settings to start recording daily screen time.',
+
   // Plural helpers
   'entry_one': '{n} entry',
   'entry_many': '{n} entries',

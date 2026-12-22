@@ -1,0 +1,5 @@
+New in v2.16.0 (Offline Screen Time):
+- Dedicated Screen Time screen under More powered by Android Usage Access (100% offline, zero internet)
+- Automatically saves daily screen time into each day's journal entry (SQLite & JSON v6 backups)
+- Shows top apps today, night-time usage (22:00-05:00), screen wakeups, optional daily reference & 7-day chart
+- Paired with Steps in More and shown cleanly on Home, Daily Journal & History (EN/SK/DE)

@@ -1,0 +1,5 @@
+Neu in v2.16.0 (Offline-Bildschirmzeit):
+- Eigener Bereich Bildschirmzeit unter Mehr über den lokalen Android-Nutzungszugriff (100 % offline, ohne Internet)
+- Speichert die tägliche Bildschirmzeit automatisch im Tagebuch (SQLite & JSON v6 Backups)
+- Zeigt Top-Apps heute, Nachtnutzung (22:00–05:00), Bildschirm-Aktivierungen, Orientierungswert & 7-Tage-Diagramm
+- Integriert in Mehr, Home, Tagebuch und Verlauf (EN/SK/DE)

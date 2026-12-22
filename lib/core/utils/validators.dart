@@ -18,6 +18,9 @@ abstract final class DaylogValidators {
   static const int minSteps = 0;
   static const int maxSteps = 250000;
 
+  static const int minScreenTimeMinutes = 0;
+  static const int maxScreenTimeMinutes = 24 * 60;
+
   static const int minActivityMinutes = 1;
   static const int maxActivityMinutes = 24 * 60;
 
@@ -218,6 +221,10 @@ abstract final class DaylogValidators {
 
   static bool isValidSteps(int? steps) =>
       steps == null || (steps >= minSteps && steps <= maxSteps);
+
+  static bool isValidScreenTimeMinutes(int? minutes) =>
+      minutes == null ||
+      (minutes >= minScreenTimeMinutes && minutes <= maxScreenTimeMinutes);
 
   static String? validateBookTitle(String? raw) {
     final trimmed = raw?.trim() ?? '';

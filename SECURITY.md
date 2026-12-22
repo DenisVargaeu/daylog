@@ -6,8 +6,8 @@ Security, privacy, and data-integrity updates are provided for the latest offici
 
 | Version | Supported |
 | --- | --- |
-| `2.15.x` (Latest) | ✅ Yes |
-| `< 2.15.0` | ❌ No — please update to the latest release |
+| `2.16.x` (Latest) | ✅ Yes |
+| `< 2.16.0` | ❌ No — please update to the latest release |
 
 Official releases are published exclusively on [GitHub Releases](https://github.com/DenisVargaeu/daylog/releases) (and can be auto-updated via [Obtainium](https://github.com/ImranR98/Obtainium)).
 
@@ -25,7 +25,7 @@ Daylog is built from the ground up as a **100% offline-first, privacy-first** An
   - When both App Lock and **Hide details when App Lock is on** are enabled, all 4 Android Home Screen Widgets mask personal metrics.
 - **From-Source SQLite:** Daylog compiles unmodified Public Domain **SQLite `3.52.0`** (`third_party/sqlite3/sqlite3.c`) directly from C source via Android NDK — shipping zero prebuilt third-party native database binaries.
 - **Crash-Safe Backups & Restores:**
-  - Exported JSON (`schemaVersion 5`) and SQLite (`.sqlite`) backups are created only on explicit user action and saved wherever the user chooses.
+  - Exported JSON (`schemaVersion 6`) and SQLite (`.sqlite`) backups are created only on explicit user action and saved wherever the user chooses.
   - SQLite restore validation runs against an isolated temporary copy (never mutating the original backup file) and swaps `daylog.sqlite` atomically.
   - Users are responsible for protecting any backup files they export or share outside the app.
 
@@ -39,10 +39,10 @@ Before installing, you can verify both the APK checksum and signing certificate 
 
 ```bash
 # 1. Verify file SHA-256 matches the checksum published on GitHub Releases / docs
-sha256sum daylog-v2.15.0-arm64-v8a.apk
+sha256sum daylog-v2.16.0-arm64-v8a.apk
 
 # 2. Verify APK signing certificate
-apksigner verify --print-certs daylog-v2.15.0-arm64-v8a.apk
+apksigner verify --print-certs daylog-v2.16.0-arm64-v8a.apk
 ```
 
 Expected **Signing Certificate SHA-256**:
@@ -54,7 +54,7 @@ Expected **Signing Certificate SHA-256**:
 You can also confirm that the APK requests zero internet permission:
 
 ```bash
-aapt2 dump permissions daylog-v2.15.0-arm64-v8a.apk
+aapt2 dump permissions daylog-v2.16.0-arm64-v8a.apk
 ```
 
 ---

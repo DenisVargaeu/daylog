@@ -199,6 +199,7 @@ class JournalRepository {
           sleepQuality: SleepQuality.fromScore(entry.sleepQuality),
           hydrationMl: entry.hydrationMl,
           steps: entry.steps,
+          screenTimeMinutes: entry.screenTimeMinutes,
           mood: MoodLevel.fromScore(entry.moodScore),
           notes: entry.notes,
           activities:
@@ -259,6 +260,7 @@ class JournalRepository {
       sleepQuality: SleepQuality.fromScore(entry.sleepQuality),
       hydrationMl: entry.hydrationMl,
       steps: entry.steps,
+      screenTimeMinutes: entry.screenTimeMinutes,
       mood: MoodLevel.fromScore(entry.moodScore),
       notes: entry.notes,
       activities: [
@@ -350,6 +352,7 @@ class JournalRepository {
                 sleepQuality: Value(record.sleepQuality?.score),
                 hydrationMl: Value(record.hydrationMl),
                 steps: Value(record.steps),
+                screenTimeMinutes: Value(record.screenTimeMinutes),
                 moodScore: Value(record.mood?.score),
                 notes: Value(trimmedNotes),
                 createdAt: Value(now),
@@ -367,6 +370,7 @@ class JournalRepository {
             sleepQuality: Value(record.sleepQuality?.score),
             hydrationMl: Value(record.hydrationMl),
             steps: Value(record.steps),
+            screenTimeMinutes: Value(record.screenTimeMinutes),
             moodScore: Value(record.mood?.score),
             notes: Value(trimmedNotes),
             updatedAt: Value(now),
@@ -1213,6 +1217,11 @@ class JournalRepository {
         'Steps must be between 0 and 250,000.',
       );
     }
+    if (!DaylogValidators.isValidScreenTimeMinutes(record.screenTimeMinutes)) {
+      throw const JournalValidationException(
+        'Screen time must be between 0 and 1,440 minutes.',
+      );
+    }
     final notesError = DaylogValidators.validateNotes(record.notes);
     if (notesError != null) {
       throw JournalValidationException(notesError);
@@ -1350,6 +1359,59 @@ class JournalRepository {
         );
       }
     });
+  }
+
+  /// Automatically syncs Android UsageStats daily screen time (`YYYY-MM-DD -> minutes`)
+  /// into SQLite [DailyEntries], preserving any higher existing value and never
+  /// inventing entries for zero-minute days.
+  Future<int> syncDailyScreenTime(
+      Map<String, int> dailyMinutesByDateKey) async {
+    if (dailyMinutesByDateKey.isEmpty) return 0;
+    final now = DateTime.now();
+    var updatedCount = 0;
+
+    await _db.transaction(() async {
+      for (final entry in dailyMinutesByDateKey.entries) {
+        final dateKey = entry.key;
+        final minutes = entry.value;
+        if (DaylogDateUtils.tryParseDateKey(dateKey) == null) continue;
+        if (minutes <= 0 ||
+            !DaylogValidators.isValidScreenTimeMinutes(minutes)) {
+          continue;
+        }
+
+        final existing = await (_db.select(_db.dailyEntries)
+              ..where((t) => t.dateKey.equals(dateKey)))
+            .getSingleOrNull();
+
+        if (existing == null) {
+          await _db.into(_db.dailyEntries).insert(
+                DailyEntriesCompanion.insert(
+                  dateKey: dateKey,
+                  screenTimeMinutes: Value(minutes),
+                  createdAt: Value(now),
+                  updatedAt: Value(now),
+                ),
+              );
+          updatedCount++;
+        } else {
+          final current = existing.screenTimeMinutes ?? 0;
+          if (minutes > current) {
+            await (_db.update(_db.dailyEntries)
+                  ..where((t) => t.id.equals(existing.id)))
+                .write(
+              DailyEntriesCompanion(
+                screenTimeMinutes: Value(minutes),
+                updatedAt: Value(now),
+              ),
+            );
+            updatedCount++;
+          }
+        }
+      }
+    });
+
+    return updatedCount;
   }
 }
 

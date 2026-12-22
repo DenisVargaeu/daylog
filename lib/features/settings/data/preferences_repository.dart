@@ -31,6 +31,8 @@ class PreferencesRepository {
   static const _kTargetActivityMinutes = 'daylog_target_activity_minutes';
   static const _kStepTrackingEnabled = 'daylog_step_tracking_enabled';
   static const _kTargetDailySteps = 'daylog_target_daily_steps';
+  static const _kScreenTimeEnabled = 'daylog_screen_time_enabled';
+  static const _kTargetScreenTimeMinutes = 'daylog_target_screen_time_minutes';
   static const _kCornerStyle = 'daylog_corner_style';
   static const _kTextScale = 'daylog_text_scale';
   static const _kLayoutDensity = 'daylog_layout_density';
@@ -60,6 +62,9 @@ class PreferencesRepository {
     final targetSteps = (_prefs.getInt(_kTargetDailySteps) ??
             UserPreferences.defaultTargetDailySteps)
         .clamp(1000, 50000);
+    final targetScreenTime = (_prefs.getInt(_kTargetScreenTimeMinutes) ??
+            UserPreferences.defaultTargetScreenTimeMinutes)
+        .clamp(30, 720);
 
     return UserPreferences(
       language: AppLanguage.fromCode(_prefs.getString(_kLanguage)),
@@ -84,6 +89,8 @@ class PreferencesRepository {
       targetActivityMinutes: targetActivity,
       stepTrackingEnabled: _prefs.getBool(_kStepTrackingEnabled) ?? false,
       targetDailySteps: targetSteps,
+      screenTimeEnabled: _prefs.getBool(_kScreenTimeEnabled) ?? false,
+      targetScreenTimeMinutes: targetScreenTime,
       cornerStyle: AppCornerStyle.fromKey(_prefs.getString(_kCornerStyle)),
       textScale: AppTextScale.fromKey(_prefs.getString(_kTextScale)),
       layoutDensity:
@@ -179,6 +186,14 @@ class PreferencesRepository {
 
   Future<void> setTargetDailySteps(int steps) async {
     await _prefs.setInt(_kTargetDailySteps, steps.clamp(1000, 50000));
+  }
+
+  Future<void> setScreenTimeEnabled(bool value) async {
+    await _prefs.setBool(_kScreenTimeEnabled, value);
+  }
+
+  Future<void> setTargetScreenTimeMinutes(int minutes) async {
+    await _prefs.setInt(_kTargetScreenTimeMinutes, minutes.clamp(30, 720));
   }
 
   Future<void> setCornerStyle(AppCornerStyle style) async {
@@ -360,6 +375,17 @@ class PreferencesNotifier extends StateNotifier<UserPreferences> {
     final safe = steps.clamp(1000, 50000);
     state = state.copyWith(targetDailySteps: safe);
     await _repo.setTargetDailySteps(safe);
+  }
+
+  Future<void> setScreenTimeEnabled(bool enabled) async {
+    state = state.copyWith(screenTimeEnabled: enabled);
+    await _repo.setScreenTimeEnabled(enabled);
+  }
+
+  Future<void> setTargetScreenTimeMinutes(int minutes) async {
+    final safe = minutes.clamp(30, 720);
+    state = state.copyWith(targetScreenTimeMinutes: safe);
+    await _repo.setTargetScreenTimeMinutes(safe);
   }
 }
 

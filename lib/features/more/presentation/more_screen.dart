@@ -17,6 +17,7 @@ import '../../../shared/widgets/daylog_logo.dart';
 import '../../../shared/widgets/daylog_motion_widgets.dart';
 import '../../../shared/widgets/expressive_section.dart';
 import '../../journal/data/journal_repository.dart';
+import '../../screen_time/data/screen_time_service.dart';
 import '../../security/data/app_lock_service.dart';
 import '../../settings/data/preferences_repository.dart';
 import '../../settings/presentation/daily_targets_sheet.dart';
@@ -46,6 +47,7 @@ class MoreScreen extends ConsumerWidget {
     final medsAsync = ref.watch(activeMedicationsProvider);
     final todayAsync = ref.watch(todayRecordProvider);
     final stepStatus = ref.watch(stepCounterProvider);
+    final stStatus = ref.watch(screenTimeProvider);
     final latestWeight = ref.watch(latestWeightProvider);
     final versionInfo =
         ref.watch(appVersionProvider).valueOrNull ?? AppVersionInfo.fallback;
@@ -69,6 +71,20 @@ class MoreScreen extends ConsumerWidget {
         : (todaySteps > 0
             ? '${UnitConverter.formatStepsCount(todaySteps)} ${l10n.t('steps_unit')}'
             : l10n.t('steps_more_sub'));
+
+    final todayScreenTime = math.max(
+      todayRecord?.screenTimeMinutes ?? 0,
+      stStatus.todayMinutes,
+    );
+    final screenTimeSubtitle = stStatus.isActivelyTracking
+        ? l10n.tf('st_more_active_sub', {
+            'dur': todayScreenTime > 0
+                ? UnitConverter.formatSleepDuration(todayScreenTime)
+                : '0m',
+          })
+        : (todayScreenTime > 0
+            ? UnitConverter.formatSleepDuration(todayScreenTime)
+            : l10n.t('st_more_sub'));
     final activeMeds = medsAsync.valueOrNull ?? const [];
     var todayMedTotal = 0;
     var todayMedTaken = 0;
@@ -250,97 +266,51 @@ class MoreScreen extends ConsumerWidget {
             ),
           ),
 
-          // 2. Quick Tools Visual Hub
+          // 2. Quick Tools Visual Hub (3x2 grid)
           SectionHeader(
             title: l10n.t('more_quick_tools'),
             padding: const EdgeInsets.fromLTRB(4, 22, 4, 10),
           ),
           DaylogStaggeredReveal(
             index: 1,
-            child: DaylogSpringPress(
-              onTap: () => context.go('/more/steps'),
-              child: Material(
-                color: scheme.surfaceContainerLow,
-                shape: RoundedRectangleBorder(
-                  borderRadius:
-                      BorderRadius.circular(visualStyle.containerRadius),
-                  side: BorderSide(
-                    color: visualStyle.highContrastBorders
-                        ? scheme.outline.withValues(alpha: 0.45)
-                        : scheme.outlineVariant.withValues(alpha: 0.55),
-                  ),
-                ),
-                clipBehavior: Clip.antiAlias,
-                child: InkWell(
-                  onTap: () => context.go('/more/steps'),
-                  child: Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Row(
-                      children: [
-                        ExpressiveIconBadge(
-                          icon: Icons.directions_walk_rounded,
-                          backgroundColor: activityTone.container,
-                          foregroundColor: activityTone.onContainer,
-                        ),
-                        const SizedBox(width: 14),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                children: [
-                                  Text(
-                                    l10n.t('steps_title'),
-                                    style: theme.textTheme.titleSmall?.copyWith(
-                                      fontWeight: FontWeight.w800,
-                                    ),
-                                  ),
-                                  const SizedBox(width: 8),
-                                  if (stepStatus.isActivelyTracking)
-                                    Container(
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 8,
-                                        vertical: 2,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        color: activityTone.container,
-                                        borderRadius:
-                                            BorderRadius.circular(999),
-                                      ),
-                                      child: Text(
-                                        UnitConverter.formatStepsCount(
-                                          todaySteps,
-                                        ),
-                                        style: AppTypography.tabular(
-                                          theme.textTheme.labelSmall?.copyWith(
-                                            color: activityTone.onContainer,
-                                            fontWeight: FontWeight.w800,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                ],
-                              ),
-                              const SizedBox(height: 2),
-                              Text(
-                                stepsSubtitle,
-                                style: theme.textTheme.bodySmall?.copyWith(
-                                  color: scheme.onSurfaceVariant,
-                                ),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ],
-                          ),
-                        ),
-                        Icon(
-                          Icons.chevron_right_rounded,
-                          color: scheme.onSurfaceVariant,
-                        ),
-                      ],
+            child: IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    child: _MoreToolCard(
+                      icon: Icons.directions_walk_rounded,
+                      tone: activityTone,
+                      title: l10n.t('steps_title'),
+                      subtitle: stepsSubtitle,
+                      badge: stepStatus.isActivelyTracking || todaySteps > 0
+                          ? UnitConverter.formatStepsCount(todaySteps)
+                          : null,
+                      radius: visualStyle.containerRadius,
+                      highContrast: visualStyle.highContrastBorders,
+                      onTap: () => context.go('/more/steps'),
                     ),
                   ),
-                ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: _MoreToolCard(
+                      icon: Icons.phone_android_rounded,
+                      tone: sleepTone,
+                      title: l10n.t('st_title'),
+                      subtitle: screenTimeSubtitle,
+                      badge: stStatus.isActivelyTracking || todayScreenTime > 0
+                          ? (todayScreenTime > 0
+                              ? UnitConverter.formatSleepDuration(
+                                  todayScreenTime,
+                                )
+                              : '0m')
+                          : null,
+                      radius: visualStyle.containerRadius,
+                      highContrast: visualStyle.highContrastBorders,
+                      onTap: () => context.go('/more/screen-time'),
+                    ),
+                  ),
+                ],
               ),
             ),
           ),

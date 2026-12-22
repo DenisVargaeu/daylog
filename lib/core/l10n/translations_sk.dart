@@ -809,6 +809,46 @@ const Map<String, String> translationsSk = {
   'steps_history_empty':
       'Zapni automatické počítanie krokov vyššie a prejdi sa s mobilom, aby sa začali ukladať denné záznamy.',
 
+  // Screen Time (Offline Android UsageStatsManager)
+  'st_title': 'Čas pred obrazovkou',
+  'st_today_label': 'Dnešný čas na mobile',
+  'st_ring_subtitle': 'dnes',
+  'st_sync_now': 'Obnoviť čas pred obrazovkou',
+  'st_synced_msg': 'Čas pred obrazovkou uložený do denníka',
+  'st_more_sub': 'Offline používanie mobilu a top appky',
+  'st_more_active_sub': '{dur} dnes · Prístup k používaniu',
+  'st_info_title': '100 % offline dáta z telefónu',
+  'st_info_body':
+      'Číta lokálne systémové dáta Androidu (rovnaký zdroj ako Digitálna rovnováha) čisto v zariadení bez internetu. Hodnoty sa môžu o pár minút líšiť od Digitálnej rovnováhy.',
+  'st_auto_saved_note':
+      'Automaticky sa ukladá do záznamu každého dňa — nikam sa neodosiela.',
+  'st_journal_auto_note': 'Automaticky zo systému Android · Ťukni pre detaily',
+  'st_controls_section': 'Automatická synchronizácia a cieľ',
+  'st_auto_toggle_title': 'Synchronizovať čas automaticky',
+  'st_auto_toggle_sub':
+      'Automaticky ukladá denný čas pred obrazovkou do tvojho denníka',
+  'st_permission_guide':
+      'Android vyžaduje ručné povolenie Prístup k údajom o používaní: ťukni nižšie, vyber Daylog a zapni prístup.',
+  'st_open_usage_settings': 'Otvoriť nastavenia prístupu',
+  'st_daily_ref_label': 'Denný orientačný limit (voliteľný)',
+  'st_status_active': 'Aktívne',
+  'st_status_paused': 'Pozastavené',
+  'st_status_permission': 'Chýba prístup',
+  'st_tracking_enabled_msg': 'Automatická synchronizácia času zapnutá',
+  'st_tracking_paused_msg': 'Automatická synchronizácia času pozastavená',
+  'st_permission_needed_msg':
+      'Povoľ Daylogu Prístup k údajom o používaní v nastaveniach',
+  'st_wakeups_chip': '{count} prebudení',
+  'st_night_chip': 'Noc (22–05): {dur}',
+  'st_7d_avg_chip': '7d priemer: {avg}',
+  'st_top_apps_section': 'Najpoužívanejšie appky dnes',
+  'st_last_7_days': 'Posledných 7 dní',
+  'st_chart_honest_note':
+      'Zobrazujú sa len dni so zaznamenaným časom — chýbajúce dni sa nevymýšľajú.',
+  'st_history_section': 'História času pred obrazovkou',
+  'st_history_empty':
+      'Zapni synchronizáciu vyššie a povoľ Prístup k údajom o používaní v nastaveniach Androidu.',
+
   // Plural helpers
   'entry_one': '{n} záznam',
   'entry_many': '{n} záznamov',

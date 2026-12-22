@@ -4,6 +4,17 @@ All notable changes to **Daylog** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.16.0] - 2026-12-22
+
+### Added
+- **Offline Screen Time (`More → Screen Time`):**
+  - Added a dedicated **Screen Time** page under **More** (`/more/screen-time`) backed by Android's native `UsageStatsManager` (`UsageEvents` per local calendar day — the same system data source as Digital Wellbeing), 100% offline with strictly zero `INTERNET` permission
+  - Automatically syncs the last 7 days of daily screen time directly into each day's SQLite journal entry (`DailyEntries.screenTimeMinutes`) on app launch and resume (including right after granting Usage Access in Android Settings)
+  - Displays an animated daily screen time ring, **Top Apps today** with proportional bars, **Night-time usage (22:00–05:00)**, **screen wakeups**, an optional neutral daily reference slider, an honest 7-day bar chart, and a 30-day history list
+  - Integrated automatically into **More** (paired with Steps at top of Quick Tools), **Home** (compact Today's Screen Time strip), **Daily Journal**, and **History** day details
+  - **SQLite Schema v6 & JSON Backup v6:** Added `DailyEntries.screenTimeMinutes` with seamless v1–v5 migration and full JSON export/import round-trip compatibility
+  - **Full Localization:** Complete English, Slovak, and German translations
+
 ## [2.15.0] - 2026-12-22
 
 ### Added
