@@ -1,0 +1,5 @@
+New in v2.14.0 (DaylogMotion):
+- Centralized spring animation system inspired by HyperOS, Liquid Glass & Material 3 Expressive
+- Translucent Liquid Glass bottom navigation bar with spring pills & fluid screen transitions
+- Animated dashboard counters, smooth Daily Target Rings transitions, gradual chart reveals & animated BMI bar
+- Smooth record expand/delete animations, shimmer loaders, floating feedback banners & full reduced-motion support

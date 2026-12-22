@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/app_localizations.dart';
+import '../../../core/motion/daylog_motion.dart';
 import '../../../core/theme/app_shapes.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/theme/section_colors.dart';
@@ -10,6 +11,7 @@ import '../../../core/utils/unit_converter.dart';
 import '../../../shared/models/book_item.dart';
 import '../../../shared/models/daily_record.dart';
 import '../../../shared/widgets/daily_target_rings.dart';
+import '../../../shared/widgets/daylog_motion_widgets.dart';
 import '../../../shared/widgets/empty_state_view.dart';
 import '../../../shared/widgets/expressive_loading_screen.dart';
 import '../../../shared/widgets/expressive_section.dart';
@@ -273,8 +275,11 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
                       if (_category == _AnalyticsCategory.reading ||
                           (_category == _AnalyticsCategory.all &&
                               readingSnapshot.hasBooks)) ...[
-                        ReadingAnalyticsSection(
-                          readingSnapshot: readingSnapshot,
+                        DaylogChartReveal(
+                          delayIndex: 0,
+                          child: ReadingAnalyticsSection(
+                            readingSnapshot: readingSnapshot,
+                          ),
                         ),
                         if (_category == _AnalyticsCategory.all &&
                             snapshot.loggedDaysCount > 0)
@@ -285,18 +290,21 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
                         // Period average concentric rings (All tab when daily targets enabled)
                         if (_category == _AnalyticsCategory.all &&
                             prefs.dailyTargetsEnabled) ...[
-                          DailyTargetsRingsSection(
-                            title: l10n.t('targets_period_title'),
-                            subtitle: l10n.t('targets_period_sub'),
-                            rings: buildDailyTargetRings(
-                              context: context,
-                              prefs: prefs,
-                              hydrationMl: snapshot.avgHydrationMl,
-                              sleepMinutes: snapshot.avgSleepMinutes,
-                              activityMinutes: snapshot.avgActiveDayMinutes,
+                          DaylogChartReveal(
+                            delayIndex: 1,
+                            child: DailyTargetsRingsSection(
+                              title: l10n.t('targets_period_title'),
+                              subtitle: l10n.t('targets_period_sub'),
+                              rings: buildDailyTargetRings(
+                                context: context,
+                                prefs: prefs,
+                                hydrationMl: snapshot.avgHydrationMl,
+                                sleepMinutes: snapshot.avgSleepMinutes,
+                                activityMinutes: snapshot.avgActiveDayMinutes,
+                              ),
+                              onEditTargets: () =>
+                                  DailyTargetsSheet.show(context),
                             ),
-                            onEditTargets: () =>
-                                DailyTargetsSheet.show(context),
                           ),
                           const FlatSectionDivider(height: 28),
                         ],
@@ -304,11 +312,14 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
                         // Sleep chart
                         if (_category == _AnalyticsCategory.all ||
                             _category == _AnalyticsCategory.sleep) ...[
-                          SleepTrendChart(
-                            snapshot: snapshot,
-                            targetSleepMinutes: prefs.dailyTargetsEnabled
-                                ? prefs.targetSleepMinutes
-                                : null,
+                          DaylogChartReveal(
+                            delayIndex: 2,
+                            child: SleepTrendChart(
+                              snapshot: snapshot,
+                              targetSleepMinutes: prefs.dailyTargetsEnabled
+                                  ? prefs.targetSleepMinutes
+                                  : null,
+                            ),
                           ),
                           const SizedBox(height: 14),
                         ],
@@ -316,17 +327,23 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
                         // Activity & Energy charts
                         if (_category == _AnalyticsCategory.all ||
                             _category == _AnalyticsCategory.energy) ...[
-                          ActivityTrendChart(
-                            snapshot: snapshot,
-                            targetActivityMinutes: prefs.dailyTargetsEnabled
-                                ? prefs.targetActivityMinutes
-                                : null,
+                          DaylogChartReveal(
+                            delayIndex: 3,
+                            child: ActivityTrendChart(
+                              snapshot: snapshot,
+                              targetActivityMinutes: prefs.dailyTargetsEnabled
+                                  ? prefs.targetActivityMinutes
+                                  : null,
+                            ),
                           ),
                           const SizedBox(height: 14),
                           if (snapshot.foodDaysCount > 0 ||
                               snapshot.burnedDaysCount > 0 ||
                               _category == _AnalyticsCategory.energy) ...[
-                            EnergyEstimateChart(snapshot: snapshot),
+                            DaylogChartReveal(
+                              delayIndex: 4,
+                              child: EnergyEstimateChart(snapshot: snapshot),
+                            ),
                             const SizedBox(height: 14),
                           ],
                         ],
@@ -334,25 +351,34 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
                         // Mood chart & distribution
                         if (_category == _AnalyticsCategory.all ||
                             _category == _AnalyticsCategory.mood) ...[
-                          MoodAnalyticsCard(snapshot: snapshot),
+                          DaylogChartReveal(
+                            delayIndex: 4,
+                            child: MoodAnalyticsCard(snapshot: snapshot),
+                          ),
                           const SizedBox(height: 14),
                         ],
 
                         // Hydration, Weight & Habits
                         if (_category == _AnalyticsCategory.all ||
                             _category == _AnalyticsCategory.habits) ...[
-                          HydrationTrendChart(
-                            snapshot: snapshot,
-                            unit: prefs.hydrationUnit,
-                            targetHydrationMl: prefs.dailyTargetsEnabled
-                                ? prefs.targetHydrationMl
-                                : null,
+                          DaylogChartReveal(
+                            delayIndex: 5,
+                            child: HydrationTrendChart(
+                              snapshot: snapshot,
+                              unit: prefs.hydrationUnit,
+                              targetHydrationMl: prefs.dailyTargetsEnabled
+                                  ? prefs.targetHydrationMl
+                                  : null,
+                            ),
                           ),
                           if (snapshot.weightDaysCount > 0) ...[
                             const SizedBox(height: 14),
-                            WeightLogChart(
-                              snapshot: snapshot,
-                              unit: prefs.weightUnit,
+                            DaylogChartReveal(
+                              delayIndex: 5,
+                              child: WeightLogChart(
+                                snapshot: snapshot,
+                                unit: prefs.weightUnit,
+                              ),
                             ),
                           ],
                           Builder(
@@ -541,16 +567,12 @@ class _SummaryTile extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 8),
-          Text(
-            value,
-            style: AppTypography.tabular(
-              theme.textTheme.headlineSmall?.copyWith(
-                color: foregroundColor,
-                fontWeight: FontWeight.w700,
-              ),
+          DaylogAnimatedMetricText(
+            text: value,
+            style: theme.textTheme.headlineSmall?.copyWith(
+              color: foregroundColor,
+              fontWeight: FontWeight.w700,
             ),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
           ),
           const SizedBox(height: 2),
           Text(
@@ -696,37 +718,49 @@ class _AnalyticsBmiCard extends StatelessWidget {
                   ],
                 ),
               ),
-              Text(
-                '${UnitConverter.formatBmi(bmi)} kg/m²',
-                style: AppTypography.tabular(
-                  theme.textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w800,
-                    color: bodyTone.accent,
+              DaylogAnimatedNumber(
+                value: bmi,
+                builder: (context, animatedBmi) => Text(
+                  '${UnitConverter.formatBmi(animatedBmi)} kg/m²',
+                  style: AppTypography.tabular(
+                    theme.textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.w800,
+                      color: bodyTone.accent,
+                    ),
                   ),
                 ),
               ),
             ],
           ),
           const SizedBox(height: 10),
+          DaylogAnimatedBmiBar(bmi: bmi, accentColor: bodyTone.accent),
+          const SizedBox(height: 10),
           Wrap(
             spacing: 8,
             runSpacing: 6,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 5,
+              AnimatedSwitcher(
+                duration: DaylogMotion.resolveDuration(
+                  context,
+                  DaylogMotion.standard,
                 ),
-                decoration: BoxDecoration(
-                  color: bodyTone.container,
-                  borderRadius: BorderRadius.circular(999),
-                ),
-                child: Text(
-                  '${l10n.adultBmiCategoryLabel(category)} (${category.rangeLabel})',
-                  style: theme.textTheme.labelMedium?.copyWith(
-                    color: bodyTone.onContainer,
-                    fontWeight: FontWeight.w700,
+                child: Container(
+                  key: ValueKey(category),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 5,
+                  ),
+                  decoration: BoxDecoration(
+                    color: bodyTone.container,
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                  child: Text(
+                    '${l10n.adultBmiCategoryLabel(category)} (${category.rangeLabel})',
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: bodyTone.onContainer,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
               ),

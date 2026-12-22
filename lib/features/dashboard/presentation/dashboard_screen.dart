@@ -17,6 +17,7 @@ import '../../../shared/models/mood_level.dart';
 import '../../../shared/models/user_preferences.dart';
 import '../../../shared/widgets/daily_target_rings.dart';
 import '../../../shared/widgets/daylog_logo.dart';
+import '../../../shared/widgets/daylog_motion_widgets.dart';
 import '../../../shared/widgets/empty_state_view.dart';
 import '../../../shared/widgets/expressive_loading_screen.dart';
 import '../../../shared/widgets/expressive_section.dart';
@@ -166,61 +167,77 @@ class DashboardScreen extends ConsumerWidget {
                   padding: const EdgeInsets.fromLTRB(20, 14, 20, 36),
                   sliver: SliverList.list(
                     children: [
-                      _ExpressiveHomeHeader(
-                        now: now,
-                        userName: prefs.trimmedUserName,
-                        onTapLogo: () => context.push('/settings/about'),
-                        onTapTheme: () => ThemeQuickPickerSheet.show(context),
+                      DaylogStaggeredReveal(
+                        index: 0,
+                        child: _ExpressiveHomeHeader(
+                          now: now,
+                          userName: prefs.trimmedUserName,
+                          onTapLogo: () => context.push('/settings/about'),
+                          onTapTheme: () => ThemeQuickPickerSheet.show(context),
+                        ),
                       ),
                       const FlatSectionDivider(height: 24),
 
                       // Compact flat Today status strip (directly on canvas)
-                      _TodayHeroCard(
-                        todayRecord: summary.todayRecord,
-                        activeHabitCount: activeHabitCount,
-                        onOpenTodayJournal: () => context.go('/journal'),
+                      DaylogStaggeredReveal(
+                        index: 1,
+                        child: _TodayHeroCard(
+                          todayRecord: summary.todayRecord,
+                          activeHabitCount: activeHabitCount,
+                          onOpenTodayJournal: () => context.go('/journal'),
+                        ),
                       ),
                       const SizedBox(height: 16),
 
                       // One-tap quick logging bar
-                      _QuickActionsRow(
-                        waterLabel: UnitConverter.quickHydrationStepLabel(
-                          prefs.hydrationUnit,
+                      DaylogStaggeredReveal(
+                        index: 2,
+                        child: _QuickActionsRow(
+                          waterLabel: UnitConverter.quickHydrationStepLabel(
+                            prefs.hydrationUnit,
+                          ),
+                          onQuickWater: () =>
+                              _quickAddWater(context, ref, todayKey, prefs),
+                          onQuickFood: () =>
+                              _quickAddFood(context, ref, todayKey),
+                          onQuickActivity: () =>
+                              _quickAddActivity(context, ref, todayKey),
                         ),
-                        onQuickWater: () =>
-                            _quickAddWater(context, ref, todayKey, prefs),
-                        onQuickFood: () =>
-                            _quickAddFood(context, ref, todayKey),
-                        onQuickActivity: () =>
-                            _quickAddActivity(context, ref, todayKey),
                       ),
 
                       // Concentric daily target rings (Apple Health / Google Fit style)
                       if (prefs.dailyTargetsEnabled) ...[
                         const FlatSectionDivider(height: 24),
-                        DailyTargetsRingsSection(
-                          title: l10n.t('targets_title'),
-                          rings: buildDailyTargetRings(
-                            context: context,
-                            prefs: prefs,
-                            hydrationMl: summary.todayRecord?.hydrationMl,
-                            sleepMinutes: summary.todayRecord?.sleepMinutes,
-                            activityMinutes: summary.todayRecord != null &&
-                                    summary.todayRecord!.activities.isNotEmpty
-                                ? summary.todayRecord!.totalActivityMinutes
-                                : null,
+                        DaylogStaggeredReveal(
+                          index: 3,
+                          child: DailyTargetsRingsSection(
+                            title: l10n.t('targets_title'),
+                            rings: buildDailyTargetRings(
+                              context: context,
+                              prefs: prefs,
+                              hydrationMl: summary.todayRecord?.hydrationMl,
+                              sleepMinutes: summary.todayRecord?.sleepMinutes,
+                              activityMinutes: summary.todayRecord != null &&
+                                      summary.todayRecord!.activities.isNotEmpty
+                                  ? summary.todayRecord!.totalActivityMinutes
+                                  : null,
+                            ),
+                            onTap: () => context.go('/journal'),
+                            onEditTargets: () =>
+                                DailyTargetsSheet.show(context),
                           ),
-                          onTap: () => context.go('/journal'),
-                          onEditTargets: () => DailyTargetsSheet.show(context),
                         ),
                       ],
 
                       // Inline 1-tap mood check-in directly on canvas
                       if (summary.todayRecord?.mood == null) ...[
                         const FlatSectionDivider(height: 28),
-                        _QuickMoodCheckInCard(
-                          onSelectMood: (mood) =>
-                              _quickSetMood(context, ref, todayKey, mood),
+                        DaylogStaggeredReveal(
+                          index: 4,
+                          child: _QuickMoodCheckInCard(
+                            onSelectMood: (mood) =>
+                                _quickSetMood(context, ref, todayKey, mood),
+                          ),
                         ),
                       ],
 
@@ -228,10 +245,13 @@ class DashboardScreen extends ConsumerWidget {
                       if (summary.todayRecord != null &&
                           summary.todayRecord!.hasAnyContent) ...[
                         const FlatSectionDivider(height: 28),
-                        _TodayBentoGrid(
-                          record: summary.todayRecord!,
-                          prefs: prefs,
-                          onOpenJournal: () => context.go('/journal'),
+                        DaylogStaggeredReveal(
+                          index: 4,
+                          child: _TodayBentoGrid(
+                            record: summary.todayRecord!,
+                            prefs: prefs,
+                            onOpenJournal: () => context.go('/journal'),
+                          ),
                         ),
                       ],
 
@@ -860,9 +880,8 @@ class _BentoTile extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
 
-    return InkWell(
+    return DaylogSpringPress(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(12),
       child: Padding(
         padding: padding,
         child: Column(
@@ -885,16 +904,12 @@ class _BentoTile extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 6),
-            Text(
-              value,
-              style: AppTypography.tabular(
-                theme.textTheme.titleLarge?.copyWith(
-                  color: scheme.onSurface,
-                  fontWeight: FontWeight.w700,
-                ),
+            DaylogAnimatedMetricText(
+              text: value,
+              style: theme.textTheme.titleLarge?.copyWith(
+                color: scheme.onSurface,
+                fontWeight: FontWeight.w700,
               ),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
             ),
             const SizedBox(height: 2),
             Text(

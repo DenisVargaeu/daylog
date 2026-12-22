@@ -1,11 +1,12 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../../core/l10n/app_localizations.dart';
+import '../../core/motion/daylog_motion.dart';
 import '../../core/theme/app_shapes.dart';
 import 'daylog_logo.dart';
+import 'daylog_motion_widgets.dart';
 
 /// Material 3 Expressive morphing scalloped loading indicator inspired by
 /// Android 16's organic `LoadingIndicator`.
@@ -154,19 +155,48 @@ class ExpressiveLoadingView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
     return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const ExpressiveLoadingIndicator(size: 56),
-          const SizedBox(height: 16),
-          Text(
-            label,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const ExpressiveLoadingIndicator(size: 56),
+            const SizedBox(height: 16),
+            Text(
+              label,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: scheme.onSurfaceVariant,
+              ),
             ),
-          ),
-        ],
+            const SizedBox(height: 22),
+            DaylogShimmer(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: 210,
+                    height: 12,
+                    decoration: BoxDecoration(
+                      color: scheme.surfaceContainerHigh,
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Container(
+                    width: 148,
+                    height: 10,
+                    decoration: BoxDecoration(
+                      color: scheme.surfaceContainerHigh,
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -192,13 +222,17 @@ class ExpressiveWavyProgress extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final clamped = value.clamp(0.0, 1.0);
+    final duration = DaylogMotion.resolveDuration(
+      context,
+      DaylogMotion.emphasized,
+    );
     return SizedBox(
       height: height,
       width: double.infinity,
       child: TweenAnimationBuilder<double>(
-        tween: Tween<double>(end: clamped),
-        duration: const Duration(milliseconds: 340),
-        curve: Curves.easeOutCubic,
+        tween: Tween<double>(begin: 0.0, end: clamped),
+        duration: duration,
+        curve: DaylogMotion.emphasizedDecelerate,
         builder: (context, animatedValue, _) {
           return CustomPaint(
             painter: _WavyProgressPainter(
@@ -284,13 +318,13 @@ class _WavyProgressPainter extends CustomPainter {
   }
 }
 
-/// Subtle tactile spring scale wrapper for Material 3 Expressive buttons & cards.
-class ExpressiveTapScale extends StatefulWidget {
+/// Subtle tactile HyperOS spring scale wrapper for buttons & cards.
+class ExpressiveTapScale extends StatelessWidget {
   const ExpressiveTapScale({
     super.key,
     required this.child,
     this.onTap,
-    this.scaleDown = 0.97,
+    this.scaleDown = DaylogMotion.pressScaleCard,
     this.enableHaptics = true,
   });
 
@@ -300,36 +334,12 @@ class ExpressiveTapScale extends StatefulWidget {
   final bool enableHaptics;
 
   @override
-  State<ExpressiveTapScale> createState() => _ExpressiveTapScaleState();
-}
-
-class _ExpressiveTapScaleState extends State<ExpressiveTapScale> {
-  bool _pressed = false;
-
-  @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      behavior: HitTestBehavior.translucent,
-      onTapDown:
-          widget.onTap != null ? (_) => setState(() => _pressed = true) : null,
-      onTapUp:
-          widget.onTap != null ? (_) => setState(() => _pressed = false) : null,
-      onTapCancel:
-          widget.onTap != null ? () => setState(() => _pressed = false) : null,
-      onTap: widget.onTap != null
-          ? () {
-              if (widget.enableHaptics) {
-                HapticFeedback.selectionClick();
-              }
-              widget.onTap!();
-            }
-          : null,
-      child: AnimatedScale(
-        scale: _pressed ? widget.scaleDown : 1.0,
-        duration: const Duration(milliseconds: 140),
-        curve: Curves.easeOutBack,
-        child: widget.child,
-      ),
+    return DaylogSpringPress(
+      onTap: onTap,
+      pressedScale: scaleDown,
+      enableHaptics: enableHaptics,
+      child: child,
     );
   }
 }
@@ -381,7 +391,7 @@ class _DaylogLaunchOverlayState extends State<DaylogLaunchOverlay>
 
   @override
   Widget build(BuildContext context) {
-    if (_finished) return widget.child;
+    if (_finished || DaylogMotion.reduceMotion(context)) return widget.child;
 
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;

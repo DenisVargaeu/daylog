@@ -1,12 +1,15 @@
 import 'dart:math' as math;
+import 'dart:ui' show lerpDouble;
 
 import 'package:flutter/material.dart';
 
 import '../../core/l10n/app_localizations.dart';
+import '../../core/motion/daylog_motion.dart';
 import '../../core/theme/app_typography.dart';
 import '../../core/theme/section_colors.dart';
 import '../../core/utils/unit_converter.dart';
 import '../models/user_preferences.dart';
+import 'daylog_motion_widgets.dart';
 
 /// Immutable data model for a single concentric ring metric.
 @immutable
@@ -122,8 +125,9 @@ List<TargetRingData> buildDailyTargetRings({
 /// Concentric Material 3 Expressive progress rings inspired by Apple Health / Google Fit.
 ///
 /// Renders outer -> inner rings with translucent tracks, rounded stroke caps,
-/// smooth tween animation, and a clean center completion counter.
-class ConcentricProgressRings extends StatelessWidget {
+/// continuous interpolation from previous -> new values (never snapping back
+/// to 0 on incremental updates), and reduced-motion compliance via [DaylogMotion].
+class ConcentricProgressRings extends StatefulWidget {
   const ConcentricProgressRings({
     super.key,
     required this.rings,
@@ -140,30 +144,118 @@ class ConcentricProgressRings extends StatelessWidget {
   final Widget? centerWidget;
 
   @override
+  State<ConcentricProgressRings> createState() =>
+      _ConcentricProgressRingsState();
+}
+
+class _ConcentricProgressRingsState extends State<ConcentricProgressRings>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+  late List<double> _fromProgress;
+  late List<double> _toProgress;
+  bool _initialized = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: DaylogMotion.rings,
+    );
+    _fromProgress = List<double>.filled(widget.rings.length, 0.0);
+    _toProgress = [for (final r in widget.rings) r.clampedProgress];
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_initialized) return;
+    _initialized = true;
+    if (DaylogMotion.reduceMotion(context)) {
+      _fromProgress = List<double>.from(_toProgress);
+      _controller.value = 1.0;
+    } else {
+      _controller.forward(from: 0.0);
+    }
+  }
+
+  @override
+  void didUpdateWidget(covariant ConcentricProgressRings oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final nextTargets = [for (final r in widget.rings) r.clampedProgress];
+    var changed = nextTargets.length != _toProgress.length;
+    if (!changed) {
+      for (var i = 0; i < nextTargets.length; i++) {
+        if ((nextTargets[i] - _toProgress[i]).abs() > 0.001) {
+          changed = true;
+          break;
+        }
+      }
+    }
+    if (!changed) return;
+
+    final t = DaylogMotion.emphasizedDecelerate.transform(_controller.value);
+    final currentSnapshot = <double>[
+      for (var i = 0; i < nextTargets.length; i++)
+        lerpDouble(
+              i < _fromProgress.length ? _fromProgress[i] : 0.0,
+              i < _toProgress.length ? _toProgress[i] : 0.0,
+              t,
+            ) ??
+            0.0,
+    ];
+    _fromProgress = currentSnapshot;
+    _toProgress = nextTargets;
+
+    if (DaylogMotion.reduceMotion(context)) {
+      _fromProgress = List<double>.from(_toProgress);
+      _controller.value = 1.0;
+    } else {
+      _controller.duration = DaylogMotion.emphasized;
+      _controller.forward(from: 0.0);
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final surfaceColor = Theme.of(context).colorScheme.surface;
-    final progressKey =
-        rings.map((r) => r.clampedProgress.toStringAsFixed(3)).join('_');
 
-    return TweenAnimationBuilder<double>(
-      key: ValueKey('rings_$progressKey'),
-      tween: Tween<double>(begin: 0.0, end: 1.0),
-      duration: const Duration(milliseconds: 650),
-      curve: Curves.easeOutCubic,
-      builder: (context, t, child) {
+    return AnimatedBuilder(
+      animation: _controller,
+      builder: (context, child) {
+        final t = DaylogMotion.emphasizedDecelerate.transform(
+          _controller.value,
+        );
+        final animatedValues = <double>[
+          for (var i = 0; i < widget.rings.length; i++)
+            (lerpDouble(
+                      i < _fromProgress.length ? _fromProgress[i] : 0.0,
+                      i < _toProgress.length ? _toProgress[i] : 0.0,
+                      t,
+                    ) ??
+                    0.0)
+                .clamp(0.0, 1.0),
+        ];
+
         return SizedBox(
-          width: size,
-          height: size,
+          width: widget.size,
+          height: widget.size,
           child: Stack(
             alignment: Alignment.center,
             children: [
               CustomPaint(
-                size: Size.square(size),
+                size: Size.square(widget.size),
                 painter: _ConcentricRingsPainter(
-                  rings: rings,
-                  animationFactor: t,
-                  strokeWidth: strokeWidth,
-                  ringGap: ringGap,
+                  rings: widget.rings,
+                  progressValues: animatedValues,
+                  strokeWidth: widget.strokeWidth,
+                  ringGap: widget.ringGap,
                   surfaceColor: surfaceColor,
                 ),
               ),
@@ -172,7 +264,7 @@ class ConcentricProgressRings extends StatelessWidget {
           ),
         );
       },
-      child: centerWidget,
+      child: widget.centerWidget,
     );
   }
 }
@@ -180,14 +272,14 @@ class ConcentricProgressRings extends StatelessWidget {
 class _ConcentricRingsPainter extends CustomPainter {
   _ConcentricRingsPainter({
     required this.rings,
-    required this.animationFactor,
+    required this.progressValues,
     required this.strokeWidth,
     required this.ringGap,
     required this.surfaceColor,
   });
 
   final List<TargetRingData> rings;
-  final double animationFactor;
+  final List<double> progressValues;
   final double strokeWidth;
   final double ringGap;
   final Color surfaceColor;
@@ -214,7 +306,8 @@ class _ConcentricRingsPainter extends CustomPainter {
         ..strokeCap = StrokeCap.round;
       canvas.drawCircle(center, radius, trackPaint);
 
-      final animatedProgress = ring.clampedProgress * animationFactor;
+      final animatedProgress =
+          i < progressValues.length ? progressValues[i] : 0.0;
       if (animatedProgress <= 0.001) continue;
 
       final sweepAngle = animatedProgress >= 0.999
@@ -259,11 +352,19 @@ class _ConcentricRingsPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _ConcentricRingsPainter oldDelegate) {
-    return oldDelegate.animationFactor != animationFactor ||
-        oldDelegate.strokeWidth != strokeWidth ||
+    if (oldDelegate.strokeWidth != strokeWidth ||
         oldDelegate.ringGap != ringGap ||
         oldDelegate.surfaceColor != surfaceColor ||
-        oldDelegate.rings != rings;
+        oldDelegate.progressValues.length != progressValues.length ||
+        oldDelegate.rings != rings) {
+      return true;
+    }
+    for (var i = 0; i < progressValues.length; i++) {
+      if ((oldDelegate.progressValues[i] - progressValues[i]).abs() > 0.0005) {
+        return true;
+      }
+    }
+    return false;
   }
 }
 
@@ -475,24 +576,40 @@ class _RingLegendRow extends StatelessWidget {
                   color: ring.onContainerColor,
                 ),
                 const SizedBox(width: 2),
-                Text(
-                  '${ring.percent}%',
-                  style: AppTypography.tabular(
-                    theme.textTheme.labelSmall?.copyWith(
-                      color: ring.onContainerColor,
-                      fontWeight: FontWeight.w700,
+                DaylogAnimatedNumber(
+                  value: ring.percent.toDouble(),
+                  builder: (context, val) => Text(
+                    '${val.round()}%',
+                    style: AppTypography.tabular(
+                      theme.textTheme.labelSmall?.copyWith(
+                        color: ring.onContainerColor,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ),
                 ),
               ],
             ),
           )
+        else if (ring.isLogged)
+          DaylogAnimatedNumber(
+            value: ring.percent.toDouble(),
+            builder: (context, val) => Text(
+              '${val.round()}%',
+              style: AppTypography.tabular(
+                theme.textTheme.labelMedium?.copyWith(
+                  color: ring.color,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+          )
         else
           Text(
-            ring.isLogged ? '${ring.percent}%' : '—',
+            '—',
             style: AppTypography.tabular(
               theme.textTheme.labelMedium?.copyWith(
-                color: ring.isLogged ? ring.color : scheme.onSurfaceVariant,
+                color: scheme.onSurfaceVariant,
                 fontWeight: FontWeight.w700,
               ),
             ),

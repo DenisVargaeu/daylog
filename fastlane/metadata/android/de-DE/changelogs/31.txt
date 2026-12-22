@@ -1,0 +1,5 @@
+Neu in v2.14.0 (DaylogMotion):
+- Zentrales Feder-Animationssystem inspiriert von HyperOS, Liquid Glass & Material 3 Expressive
+- Transluzente Liquid-Glass-Navigationsleiste mit Feder-Pills & sanften Seitenübergängen
+- Animierte Dashboard-Zähler, flüssige Tagesziel-Ringe, sanfte Diagramme & animierte BMI-Leiste
+- Sanfte Ein-/Ausblend-Animationen für Einträge, Shimmer-Ladeanzeigen, Feedback-Banner & Respekt für reduzierte Bewegung

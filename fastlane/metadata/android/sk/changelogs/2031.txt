@@ -1,0 +1,5 @@
+Novinky vo v2.14.0 (DaylogMotion):
+- Centralizovaný systém pružinových animácií inšpirovaný HyperOS, Liquid Glass a Material 3 Expressive
+- Polopriehľadná spodná lišta v štýle Liquid Glass s pružinovými kartami a plynulými prechodmi obrazoviek
+- Animované číselné štatistiky, plynulé krúžky cieľov, postupné odhaľovanie grafov a animovaný BMI ukazovateľ
+- Plynulé rozbaľovanie/mazanie záznamov, shimmer načítanie, jemné notifikácie a plná podpora obmedzenia pohybu

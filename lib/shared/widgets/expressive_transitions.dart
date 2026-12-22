@@ -1,64 +1,35 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-/// Material 3 Expressive horizontal Shared-Axis slide + fade transition
-/// for pushed pages in [GoRouter].
+import '../../core/motion/daylog_motion.dart';
+
+/// Material 3 Expressive + HyperOS fluid page transition for pushed routes in
+/// [GoRouter], backed by [DaylogMotion.buildPage].
 CustomTransitionPage<T> buildExpressiveSlidePage<T>({
   required LocalKey key,
   required Widget child,
-  Duration duration = const Duration(milliseconds: 280),
+  DaylogPageTransitionStyle style =
+      DaylogPageTransitionStyle.sharedAxisHorizontal,
+  Duration? duration,
 }) {
-  return CustomTransitionPage<T>(
+  return DaylogMotion.buildPage<T>(
     key: key,
     child: child,
-    transitionDuration: duration,
-    reverseTransitionDuration: const Duration(milliseconds: 230),
-    transitionsBuilder: (context, animation, secondaryAnimation, child) {
-      final curved = CurvedAnimation(
-        parent: animation,
-        curve: Curves.easeOutCubic,
-        reverseCurve: Curves.easeInCubic,
-      );
-      final slideIn = Tween<Offset>(
-        begin: const Offset(0.10, 0),
-        end: Offset.zero,
-      ).animate(curved);
-
-      final secondaryCurved = CurvedAnimation(
-        parent: secondaryAnimation,
-        curve: Curves.easeOutCubic,
-      );
-      final slideOut = Tween<Offset>(
-        begin: Offset.zero,
-        end: const Offset(-0.05, 0),
-      ).animate(secondaryCurved);
-
-      return SlideTransition(
-        position: slideOut,
-        child: FadeTransition(
-          opacity: curved,
-          child: SlideTransition(
-            position: slideIn,
-            child: child,
-          ),
-        ),
-      );
-    },
+    style: style,
+    duration: duration,
   );
 }
 
 /// Directional horizontal slide + fade switcher for card/category transitions
 /// inside a screen (e.g. Journal focus tabs, Analytics category chips & periods).
 ///
-/// Pass a monotonic [transitionDirection] (`1` for left-to-right / forward,
-/// `-1` for right-to-left / backward) so cards glide naturally in the direction
-/// the user tapped.
+/// Automatically respects OS reduced-motion preferences via [DaylogMotion].
 class ExpressiveSlideSwitcher extends StatelessWidget {
   const ExpressiveSlideSwitcher({
     super.key,
     required this.child,
     this.transitionDirection = 1,
-    this.duration = const Duration(milliseconds: 260),
+    this.duration = DaylogMotion.standard,
   });
 
   final Widget child;
@@ -67,13 +38,18 @@ class ExpressiveSlideSwitcher extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final effectiveDuration = DaylogMotion.resolveDuration(context, duration);
+    if (effectiveDuration == Duration.zero) {
+      return child;
+    }
+
     final dir = transitionDirection >= 0 ? 1.0 : -1.0;
 
     return AnimatedSwitcher(
-      duration: duration,
-      reverseDuration: const Duration(milliseconds: 190),
-      switchInCurve: Curves.easeOutCubic,
-      switchOutCurve: Curves.easeInCubic,
+      duration: effectiveDuration,
+      reverseDuration: DaylogMotion.quick,
+      switchInCurve: DaylogMotion.emphasizedDecelerate,
+      switchOutCurve: DaylogMotion.emphasizedAccelerate,
       layoutBuilder: (currentChild, previousChildren) {
         return Stack(
           alignment: Alignment.topCenter,
@@ -86,17 +62,24 @@ class ExpressiveSlideSwitcher extends StatelessWidget {
       transitionBuilder: (widget, animation) {
         final isIncoming = widget.key == child.key;
         final beginOffset =
-            isIncoming ? Offset(dir * 0.06, 0) : Offset(-dir * 0.04, 0);
+            isIncoming ? Offset(dir * 0.055, 0) : Offset(-dir * 0.035, 0);
         final offsetAnim = Tween<Offset>(
           begin: beginOffset,
           end: Offset.zero,
+        ).animate(animation);
+        final scaleAnim = Tween<double>(
+          begin: isIncoming ? 0.985 : 1.0,
+          end: 1.0,
         ).animate(animation);
 
         return FadeTransition(
           opacity: animation,
           child: SlideTransition(
             position: offsetAnim,
-            child: widget,
+            child: ScaleTransition(
+              scale: scaleAnim,
+              child: widget,
+            ),
           ),
         );
       },
@@ -135,7 +118,7 @@ class _AnimatedBranchContainerState extends State<AnimatedBranchContainer>
     _previousIndex = widget.currentIndex;
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 280),
+      duration: DaylogMotion.standard,
       value: 1.0,
     );
   }
@@ -146,7 +129,11 @@ class _AnimatedBranchContainerState extends State<AnimatedBranchContainer>
     if (widget.currentIndex != oldWidget.currentIndex) {
       _previousIndex = oldWidget.currentIndex;
       _direction = widget.currentIndex > oldWidget.currentIndex ? 1 : -1;
-      _controller.forward(from: 0.0);
+      if (DaylogMotion.reduceMotion(context)) {
+        _controller.value = 1.0;
+      } else {
+        _controller.forward(from: 0.0);
+      }
     }
   }
 
@@ -161,7 +148,9 @@ class _AnimatedBranchContainerState extends State<AnimatedBranchContainer>
     return AnimatedBuilder(
       animation: _controller,
       builder: (context, _) {
-        final t = Curves.easeOutCubic.transform(_controller.value);
+        final t = DaylogMotion.emphasizedDecelerate.transform(
+          _controller.value,
+        );
         final isAnimating = _controller.isAnimating;
 
         return Stack(
@@ -200,7 +189,7 @@ class _AnimatedBranchContainerState extends State<AnimatedBranchContainer>
     }
 
     if (isCurrent) {
-      final dx = (1.0 - t) * 0.065 * _direction;
+      final dx = (1.0 - t) * 0.055 * _direction;
       final scale = 0.985 + (0.015 * t);
       return TickerMode(
         enabled: true,
@@ -218,7 +207,7 @@ class _AnimatedBranchContainerState extends State<AnimatedBranchContainer>
     }
 
     // Outgoing branch smoothly glides away and fades out without accepting input.
-    final dx = -t * 0.045 * _direction;
+    final dx = -t * 0.04 * _direction;
     return IgnorePointer(
       ignoring: true,
       child: TickerMode(

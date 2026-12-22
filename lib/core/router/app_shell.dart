@@ -3,7 +3,9 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../shared/widgets/daylog_logo.dart';
+import '../../shared/widgets/daylog_motion_widgets.dart';
 import '../l10n/app_localizations.dart';
+import '../motion/daylog_motion.dart';
 
 typedef _NavDestination = ({
   int branchIndex,
@@ -185,21 +187,18 @@ class _ExpressiveBottomNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: scheme.surface,
-        border: Border(
-          top: BorderSide(
-            color: scheme.outlineVariant.withValues(alpha: 0.22),
-            width: 1,
-          ),
-        ),
-      ),
+    return DaylogLiquidGlassSurface(
+      blurSigma: 14.0,
+      tintColor: isDark ? scheme.surfaceContainerLow : scheme.surface,
+      opacity: isDark ? 0.84 : 0.88,
+      showTopBorder: true,
+      showSpecularHighlight: true,
       child: SafeArea(
         top: false,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(6, 4, 6, 6),
+          padding: const EdgeInsets.fromLTRB(6, 5, 6, 6),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
@@ -243,38 +242,62 @@ class _CenterAddJournalDockItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final duration = DaylogMotion.resolveDuration(
+      context,
+      DaylogMotion.standard,
+    );
 
     return Semantics(
       selected: selected,
       button: true,
       label: label,
-      child: InkWell(
+      child: DaylogSpringPress(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(24),
+        pressedScale: DaylogMotion.pressScaleOrb,
+        enableHaptics: false,
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 2),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               AnimatedContainer(
-                duration: const Duration(milliseconds: 220),
-                curve: Curves.easeOutCubic,
+                duration: duration,
+                curve: DaylogMotion.springFluid,
                 width: selected ? 48 : 44,
                 height: selected ? 48 : 44,
                 decoration: BoxDecoration(
                   color: scheme.primary,
                   shape: BoxShape.circle,
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [
+                      Color.alphaBlend(
+                        Colors.white.withValues(alpha: 0.22),
+                        scheme.primary,
+                      ),
+                      scheme.primary,
+                    ],
+                  ),
                   border: selected
                       ? Border.all(
                           color: scheme.primaryContainer,
                           width: 3,
                         )
-                      : null,
+                      : Border.all(
+                          color: Colors.white.withValues(alpha: 0.18),
+                          width: 1,
+                        ),
                 ),
-                child: Icon(
-                  Icons.add_rounded,
-                  size: 28,
-                  color: scheme.onPrimary,
+                child: AnimatedRotation(
+                  turns: selected ? 0.125 : 0.0,
+                  duration: duration,
+                  curve: DaylogMotion.springFluid,
+                  child: Icon(
+                    Icons.add_rounded,
+                    size: 28,
+                    color: scheme.onPrimary,
+                  ),
                 ),
               ),
               const SizedBox(height: 3),
@@ -316,48 +339,60 @@ class _NavDockItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final duration = DaylogMotion.resolveDuration(
+      context,
+      DaylogMotion.standard,
+    );
 
     return Semantics(
       selected: selected,
       button: true,
       label: label,
-      child: InkWell(
+      child: DaylogSpringPress(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(22),
+        pressedScale: 0.92,
+        enableHaptics: false,
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 2),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               AnimatedContainer(
-                duration: const Duration(milliseconds: 220),
-                curve: Curves.easeOutCubic,
-                width: selected ? 50 : 34,
+                duration: duration,
+                curve: DaylogMotion.springFluid,
+                width: selected ? 52 : 34,
                 height: 30,
                 decoration: BoxDecoration(
                   color:
                       selected ? scheme.secondaryContainer : Colors.transparent,
                   borderRadius: BorderRadius.circular(15),
                 ),
-                child: Icon(
-                  selected ? selectedIcon : icon,
-                  size: 22,
-                  color: selected
-                      ? scheme.onSecondaryContainer
-                      : scheme.onSurfaceVariant,
+                child: AnimatedScale(
+                  scale: selected ? 1.06 : 1.0,
+                  duration: duration,
+                  curve: DaylogMotion.springPop,
+                  child: Icon(
+                    selected ? selectedIcon : icon,
+                    size: 22,
+                    color: selected
+                        ? scheme.onSecondaryContainer
+                        : scheme.onSurfaceVariant,
+                  ),
                 ),
               ),
               const SizedBox(height: 4),
               FittedBox(
                 fit: BoxFit.scaleDown,
-                child: Text(
-                  label,
-                  maxLines: 1,
-                  style: theme.textTheme.labelSmall?.copyWith(
+                child: AnimatedDefaultTextStyle(
+                  duration: duration,
+                  curve: DaylogMotion.emphasizedDecelerate,
+                  style: (theme.textTheme.labelSmall ?? const TextStyle())
+                      .copyWith(
                     fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                     color:
                         selected ? scheme.onSurface : scheme.onSurfaceVariant,
                   ),
+                  child: Text(label, maxLines: 1),
                 ),
               ),
             ],

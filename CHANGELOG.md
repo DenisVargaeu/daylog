@@ -4,6 +4,16 @@ All notable changes to **Daylog** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.14.0] - 2026-12-22
+
+### Added
+- **DaylogMotion — Centralized Advanced Animation System:**
+  - Introduced `DaylogMotion` (`lib/core/motion/daylog_motion.dart`) and reusable motion primitives (`lib/shared/widgets/daylog_motion_widgets.dart`) unifying HyperOS-inspired real `SpringSimulation` physics, Material 3 Expressive emphasized curves, and tasteful Apple Liquid Glass translucent accents with zero external dependencies
+  - **Page & Navigation Motion:** Upgraded all `GoRouter` transitions (`sharedAxisHorizontal`, `modalVertical`, `fadeScale`) and `AnimatedBranchContainer` with fluid parallax & scale depth while preserving full tab state, plus a translucent Liquid Glass bottom navigation bar with spring-animated selection pills and a specular center `+` orb
+  - **Dashboard, Analytics & BMI Motion:** Added staggered entrance reveals on Home and More, animated numeric metric counters (`DaylogAnimatedMetricText`, `DaylogAnimatedNumber`), continuous previous→new interpolation on concentric Daily Target Rings, gradual chart reveals, animated progress bars, and animated BMI figures with a sliding adult-reference indicator bar
+  - **Record Management, Loading & Feedback:** Added smooth AnimatedSize transitions for History detail panels, record deletions, and Journal food/activity edits, subtle `DaylogShimmer` loading skeletons, calm empty-state reveals, and animated floating feedback banners (`showDaylogFeedback`)
+  - **Accessibility First:** Every animation, spring, blur, and shimmer strictly respects system reduced-motion settings (`disableAnimations` / `accessibleNavigation`)
+
 ## [2.13.0] - 2026-12-22
 
 ### Added

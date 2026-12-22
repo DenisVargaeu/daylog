@@ -4,12 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
+import '../../../../core/motion/daylog_motion.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/theme/section_colors.dart';
 import '../../../../core/utils/date_utils.dart';
 import '../../../../core/utils/unit_converter.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../shared/models/user_preferences.dart';
+import '../../../../shared/widgets/daylog_motion_widgets.dart';
 import '../../../../shared/widgets/expressive_section.dart';
 import '../../../../shared/widgets/expressive_wavy_slider.dart';
 
@@ -163,18 +165,31 @@ class BodyMeasurementsSectionEditor extends StatelessWidget {
                     tone: bodyTone,
                     onChanged: onHeightChanged,
                   ),
-                  if (bmi != null) ...[
-                    const SizedBox(height: 16),
-                    Divider(
-                      height: 1,
-                      color: scheme.outlineVariant.withValues(alpha: 0.45),
+                  AnimatedSize(
+                    duration: DaylogMotion.resolveDuration(
+                      context,
+                      DaylogMotion.medium,
                     ),
-                    const SizedBox(height: 14),
-                    _BmiInfoBlock(
-                      bmi: bmi,
-                      tone: bodyTone,
-                    ),
-                  ],
+                    curve: DaylogMotion.emphasizedDecelerate,
+                    alignment: Alignment.topCenter,
+                    child: bmi != null
+                        ? Column(
+                            children: [
+                              const SizedBox(height: 16),
+                              Divider(
+                                height: 1,
+                                color: scheme.outlineVariant
+                                    .withValues(alpha: 0.45),
+                              ),
+                              const SizedBox(height: 14),
+                              _BmiInfoBlock(
+                                bmi: bmi,
+                                tone: bodyTone,
+                              ),
+                            ],
+                          )
+                        : const SizedBox.shrink(),
+                  ),
                 ],
               ),
             ),
@@ -239,37 +254,50 @@ class _BmiInfoBlock extends StatelessWidget {
                   ],
                 ),
               ),
-              Text(
-                '${UnitConverter.formatBmi(bmi)} kg/m²',
-                style: AppTypography.tabular(
-                  theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w800,
-                    color: tone.accent,
+              DaylogAnimatedNumber(
+                value: bmi,
+                duration: DaylogMotion.standard,
+                builder: (context, animatedBmi) => Text(
+                  '${UnitConverter.formatBmi(animatedBmi)} kg/m²',
+                  style: AppTypography.tabular(
+                    theme.textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w800,
+                      color: tone.accent,
+                    ),
                   ),
                 ),
               ),
             ],
           ),
           const SizedBox(height: 10),
+          DaylogAnimatedBmiBar(bmi: bmi, accentColor: tone.accent),
+          const SizedBox(height: 10),
           Wrap(
             spacing: 8,
             runSpacing: 6,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 5,
+              AnimatedSwitcher(
+                duration: DaylogMotion.resolveDuration(
+                  context,
+                  DaylogMotion.standard,
                 ),
-                decoration: BoxDecoration(
-                  color: tone.container,
-                  borderRadius: BorderRadius.circular(999),
-                ),
-                child: Text(
-                  '${l10n.adultBmiCategoryLabel(category)} (${category.rangeLabel})',
-                  style: theme.textTheme.labelMedium?.copyWith(
-                    color: tone.onContainer,
-                    fontWeight: FontWeight.w700,
+                child: Container(
+                  key: ValueKey(category),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 5,
+                  ),
+                  decoration: BoxDecoration(
+                    color: tone.container,
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                  child: Text(
+                    '${l10n.adultBmiCategoryLabel(category)} (${category.rangeLabel})',
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: tone.onContainer,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
               ),

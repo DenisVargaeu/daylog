@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/app_localizations.dart';
+import '../../../core/motion/daylog_motion.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/theme/section_colors.dart';
 import '../../../core/utils/date_utils.dart';
@@ -14,6 +15,7 @@ import '../../../shared/models/food_item.dart';
 import '../../../shared/models/medication_item.dart';
 import '../../../shared/models/mood_level.dart';
 import '../../../shared/models/sleep_quality.dart';
+import '../../../shared/widgets/daylog_motion_widgets.dart';
 import '../../../shared/widgets/estimate_disclaimer_banner.dart';
 import '../../../shared/widgets/expressive_loading_screen.dart';
 import '../../../shared/widgets/expressive_section.dart';
@@ -350,13 +352,11 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
 
   Future<void> _save() async {
     if (!_formKey.currentState!.validate()) {
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(
-          SnackBar(
-            content: Text(context.l10n.t('journal_fix_fields')),
-          ),
-        );
+      showDaylogFeedback(
+        context,
+        message: context.l10n.t('journal_fix_fields'),
+        isError: true,
+      );
       return;
     }
 
@@ -385,13 +385,12 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
     );
 
     if (!record.hasAnyContent) {
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(
-          SnackBar(
-            content: Text(context.l10n.t('journal_need_one_detail')),
-          ),
-        );
+      showDaylogFeedback(
+        context,
+        message: context.l10n.t('journal_need_one_detail'),
+        isError: true,
+        icon: Icons.info_outline_rounded,
+      );
       return;
     }
 
@@ -407,27 +406,21 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
         _hasUnsavedChanges = false;
         _saving = false;
       });
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(
-          SnackBar(
-            content: Text(
-              '${context.l10n.t('journal_saved')} · ${DaylogDateUtils.formatShortDate(_selectedDate, locale: context.l10n.languageCode)}',
-            ),
-          ),
-        );
+      showDaylogFeedback(
+        context,
+        message:
+            '${context.l10n.t('journal_saved')} · ${DaylogDateUtils.formatShortDate(_selectedDate, locale: context.l10n.languageCode)}',
+      );
       if (widget.isStandalonePage && Navigator.of(context).canPop()) {
         Navigator.of(context).pop(true);
       }
     } catch (error) {
       if (!mounted) return;
       setState(() => _saving = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            context.l10n.tf('journal_save_error', {'error': error}),
-          ),
-        ),
+      showDaylogFeedback(
+        context,
+        message: context.l10n.tf('journal_save_error', {'error': error}),
+        isError: true,
       );
     }
   }
@@ -472,11 +465,11 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
         .deleteRecordByDateKey(_existingRecord!.dateKey);
     if (!mounted) return;
 
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(content: Text(l10n.t('journal_deleted'))),
-      );
+    showDaylogFeedback(
+      context,
+      message: l10n.t('journal_deleted'),
+      icon: Icons.delete_outline_rounded,
+    );
 
     if (widget.isStandalonePage && Navigator.of(context).canPop()) {
       Navigator.of(context).pop(true);
@@ -1021,26 +1014,39 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                       ),
                                     ],
                                   ),
-                                  if (_foodLogs.isNotEmpty) ...[
-                                    const SizedBox(height: 12),
-                                    for (var i = 0;
-                                        i < _foodLogs.length;
-                                        i++) ...[
-                                      _FoodLogTile(
-                                        item: _foodLogs[i],
-                                        onEdit: () => _addOrEditFoodLog(
-                                          existing: _foodLogs[i],
-                                          index: i,
-                                        ),
-                                        onRemove: () => setState(() {
-                                          _hasUnsavedChanges = true;
-                                          _foodLogs.removeAt(i);
-                                        }),
-                                      ),
-                                      if (i < _foodLogs.length - 1)
-                                        const SizedBox(height: 8),
-                                    ],
-                                  ],
+                                  AnimatedSize(
+                                    duration: DaylogMotion.resolveDuration(
+                                      context,
+                                      DaylogMotion.standard,
+                                    ),
+                                    curve: DaylogMotion.emphasizedDecelerate,
+                                    alignment: Alignment.topCenter,
+                                    child: _foodLogs.isNotEmpty
+                                        ? Column(
+                                            children: [
+                                              const SizedBox(height: 12),
+                                              for (var i = 0;
+                                                  i < _foodLogs.length;
+                                                  i++) ...[
+                                                _FoodLogTile(
+                                                  item: _foodLogs[i],
+                                                  onEdit: () =>
+                                                      _addOrEditFoodLog(
+                                                    existing: _foodLogs[i],
+                                                    index: i,
+                                                  ),
+                                                  onRemove: () => setState(() {
+                                                    _hasUnsavedChanges = true;
+                                                    _foodLogs.removeAt(i);
+                                                  }),
+                                                ),
+                                                if (i < _foodLogs.length - 1)
+                                                  const SizedBox(height: 8),
+                                              ],
+                                            ],
+                                          )
+                                        : const SizedBox.shrink(),
+                                  ),
                                 ],
                               ),
                             ),
@@ -1104,26 +1110,39 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                       ),
                                     ],
                                   ),
-                                  if (_activities.isNotEmpty) ...[
-                                    const SizedBox(height: 12),
-                                    for (var i = 0;
-                                        i < _activities.length;
-                                        i++) ...[
-                                      _ActivityTile(
-                                        item: _activities[i],
-                                        onEdit: () => _addOrEditActivity(
-                                          existing: _activities[i],
-                                          index: i,
-                                        ),
-                                        onRemove: () => setState(() {
-                                          _hasUnsavedChanges = true;
-                                          _activities.removeAt(i);
-                                        }),
-                                      ),
-                                      if (i < _activities.length - 1)
-                                        const SizedBox(height: 8),
-                                    ],
-                                  ],
+                                  AnimatedSize(
+                                    duration: DaylogMotion.resolveDuration(
+                                      context,
+                                      DaylogMotion.standard,
+                                    ),
+                                    curve: DaylogMotion.emphasizedDecelerate,
+                                    alignment: Alignment.topCenter,
+                                    child: _activities.isNotEmpty
+                                        ? Column(
+                                            children: [
+                                              const SizedBox(height: 12),
+                                              for (var i = 0;
+                                                  i < _activities.length;
+                                                  i++) ...[
+                                                _ActivityTile(
+                                                  item: _activities[i],
+                                                  onEdit: () =>
+                                                      _addOrEditActivity(
+                                                    existing: _activities[i],
+                                                    index: i,
+                                                  ),
+                                                  onRemove: () => setState(() {
+                                                    _hasUnsavedChanges = true;
+                                                    _activities.removeAt(i);
+                                                  }),
+                                                ),
+                                                if (i < _activities.length - 1)
+                                                  const SizedBox(height: 8),
+                                              ],
+                                            ],
+                                          )
+                                        : const SizedBox.shrink(),
+                                  ),
                                 ],
                               ),
                             ),
@@ -1538,11 +1557,16 @@ class _MoodButton extends StatelessWidget {
     final scheme = theme.colorScheme;
     final accent = level.accentColor(scheme);
 
+    final duration = DaylogMotion.resolveDuration(
+      context,
+      DaylogMotion.quick,
+    );
+
     return ExpressiveTapScale(
       onTap: onTap,
       child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        curve: Curves.easeOutCubic,
+        duration: duration,
+        curve: DaylogMotion.springFluid,
         decoration: BoxDecoration(
           color: selected
               ? accent.withValues(alpha: 0.2)
@@ -1554,10 +1578,15 @@ class _MoodButton extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(
-                level.icon,
-                size: 25,
-                color: selected ? accent : scheme.onSurfaceVariant,
+              AnimatedScale(
+                scale: selected ? 1.12 : 1.0,
+                duration: duration,
+                curve: DaylogMotion.springPop,
+                child: Icon(
+                  level.icon,
+                  size: 25,
+                  color: selected ? accent : scheme.onSurfaceVariant,
+                ),
               ),
               const SizedBox(height: 5),
               Text(

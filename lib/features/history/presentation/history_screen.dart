@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/app_localizations.dart';
+import '../../../core/motion/daylog_motion.dart';
 import '../../../core/theme/app_shapes.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/theme/section_colors.dart';
@@ -10,6 +11,7 @@ import '../../../core/utils/date_utils.dart';
 import '../../../core/utils/unit_converter.dart';
 import '../../../shared/models/daily_record.dart';
 import '../../../shared/models/user_preferences.dart';
+import '../../../shared/widgets/daylog_motion_widgets.dart';
 import '../../../shared/widgets/empty_state_view.dart';
 import '../../../shared/widgets/expressive_loading_screen.dart';
 import '../../../shared/widgets/expressive_section.dart';
@@ -34,6 +36,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
   late DateTime _selectedDate;
   final _searchController = TextEditingController();
   String _searchQuery = '';
+  final Set<String> _removingDateKeys = <String>{};
 
   @override
   void initState() {
@@ -99,14 +102,25 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
         ],
       ),
     );
-    if (confirmed != true) return;
+    if (confirmed != true || !mounted) return;
+    final removeDuration = DaylogMotion.resolveDuration(
+      context,
+      DaylogMotion.standard,
+    );
+    if (removeDuration > Duration.zero && mounted) {
+      setState(() => _removingDateKeys.add(record.dateKey));
+      await Future<void>.delayed(removeDuration);
+    }
     await ref
         .read(journalRepositoryProvider)
         .deleteRecordByDateKey(record.dateKey);
     if (mounted) {
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(l10n.t('journal_deleted'))));
+      setState(() => _removingDateKeys.remove(record.dateKey));
+      showDaylogFeedback(
+        context,
+        message: l10n.t('journal_deleted'),
+        icon: Icons.delete_outline_rounded,
+      );
     }
   }
 
@@ -213,21 +227,44 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
           onJumpToday: _jumpToToday,
         ),
         const FlatSectionDivider(height: 24),
-        AnimatedSwitcher(
-          duration: const Duration(milliseconds: 200),
-          child: KeyedSubtree(
-            key: ValueKey(selectedKey),
-            child: RecordDetailPanel(
-              date: _selectedDate,
-              record: selectedRecord,
-              habitsById: habitsById,
-              prefs: prefs,
-              onEdit: () => context.push('/entry/$selectedKey'),
-              onDelete: () {
-                if (selectedRecord != null) {
-                  _confirmAndDelete(selectedRecord);
-                }
-              },
+        AnimatedSize(
+          duration: DaylogMotion.resolveDuration(
+            context,
+            DaylogMotion.medium,
+          ),
+          curve: DaylogMotion.emphasizedDecelerate,
+          alignment: Alignment.topCenter,
+          child: AnimatedSwitcher(
+            duration: DaylogMotion.resolveDuration(
+              context,
+              DaylogMotion.standard,
+            ),
+            switchInCurve: DaylogMotion.emphasizedDecelerate,
+            switchOutCurve: DaylogMotion.emphasizedAccelerate,
+            transitionBuilder: (child, animation) {
+              final slide = Tween<Offset>(
+                begin: const Offset(0, 0.04),
+                end: Offset.zero,
+              ).animate(animation);
+              return FadeTransition(
+                opacity: animation,
+                child: SlideTransition(position: slide, child: child),
+              );
+            },
+            child: KeyedSubtree(
+              key: ValueKey(selectedKey),
+              child: RecordDetailPanel(
+                date: _selectedDate,
+                record: selectedRecord,
+                habitsById: habitsById,
+                prefs: prefs,
+                onEdit: () => context.push('/entry/$selectedKey'),
+                onDelete: () {
+                  if (selectedRecord != null) {
+                    _confirmAndDelete(selectedRecord);
+                  }
+                },
+              ),
             ),
           ),
         ),
@@ -340,11 +377,22 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
             ExpressiveGroup(
               children: [
                 for (final r in entry.value)
-                  _HistoryListRow(
-                    record: r,
-                    prefs: prefs,
-                    onTap: () => context.push('/entry/${r.dateKey}'),
-                    onDelete: () => _confirmAndDelete(r),
+                  AnimatedSize(
+                    key: ValueKey('history_row_${r.dateKey}'),
+                    duration: DaylogMotion.resolveDuration(
+                      context,
+                      DaylogMotion.standard,
+                    ),
+                    curve: DaylogMotion.emphasizedDecelerate,
+                    alignment: Alignment.topCenter,
+                    child: _removingDateKeys.contains(r.dateKey)
+                        ? const SizedBox.shrink()
+                        : _HistoryListRow(
+                            record: r,
+                            prefs: prefs,
+                            onTap: () => context.push('/entry/${r.dateKey}'),
+                            onDelete: () => _confirmAndDelete(r),
+                          ),
                   ),
               ],
             ),

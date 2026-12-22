@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/app_localizations.dart';
+import '../../../core/motion/daylog_motion.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/theme/section_colors.dart';
@@ -12,6 +12,7 @@ import '../../../core/utils/unit_converter.dart';
 import '../../../core/version/app_version.dart';
 import '../../../shared/widgets/daily_target_rings.dart';
 import '../../../shared/widgets/daylog_logo.dart';
+import '../../../shared/widgets/daylog_motion_widgets.dart';
 import '../../../shared/widgets/expressive_section.dart';
 import '../../journal/data/journal_repository.dart';
 import '../../security/data/app_lock_service.dart';
@@ -135,101 +136,104 @@ class MoreScreen extends ConsumerWidget {
         padding: const EdgeInsets.fromLTRB(20, 4, 20, 36),
         children: [
           // 1. Organized Profile & Status Hero Card
-          ExpressiveSurface(
-            color: scheme.surfaceContainerLow,
-            showBorder: true,
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    if (userName != null)
-                      Container(
-                        width: 46,
-                        height: 46,
-                        decoration: BoxDecoration(
-                          color: scheme.primaryContainer,
-                          shape: BoxShape.circle,
-                        ),
-                        alignment: Alignment.center,
-                        child: Text(
-                          userName.characters.first.toUpperCase(),
-                          style: theme.textTheme.titleLarge?.copyWith(
-                            color: scheme.onPrimaryContainer,
-                            fontWeight: FontWeight.w800,
+          DaylogStaggeredReveal(
+            index: 0,
+            child: ExpressiveSurface(
+              color: scheme.surfaceContainerLow,
+              showBorder: true,
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      if (userName != null)
+                        Container(
+                          width: 46,
+                          height: 46,
+                          decoration: BoxDecoration(
+                            color: scheme.primaryContainer,
+                            shape: BoxShape.circle,
                           ),
-                        ),
-                      )
-                    else
-                      const DaylogLogo(size: 46, useThemeColors: true),
-                    const SizedBox(width: 14),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            userName ?? 'Daylog',
-                            style: theme.textTheme.titleMedium?.copyWith(
+                          alignment: Alignment.center,
+                          child: Text(
+                            userName.characters.first.toUpperCase(),
+                            style: theme.textTheme.titleLarge?.copyWith(
+                              color: scheme.onPrimaryContainer,
                               fontWeight: FontWeight.w800,
                             ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
                           ),
-                          const SizedBox(height: 2),
-                          Text(
-                            'v${versionInfo.displayVersion} · $themeSummary',
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              color: scheme.onSurfaceVariant,
+                        )
+                      else
+                        const DaylogLogo(size: 46, useThemeColors: true),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              userName ?? 'Daylog',
+                              style: theme.textTheme.titleMedium?.copyWith(
+                                fontWeight: FontWeight.w800,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                             ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ],
-                      ),
-                    ),
-                    FilledButton.tonalIcon(
-                      style: FilledButton.styleFrom(
-                        visualDensity: VisualDensity.compact,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 8,
+                            const SizedBox(height: 2),
+                            Text(
+                              'v${versionInfo.displayVersion} · $themeSummary',
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: scheme.onSurfaceVariant,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ],
                         ),
                       ),
-                      onPressed: () => ThemeQuickPickerSheet.show(context),
-                      icon: const Icon(Icons.palette_outlined, size: 17),
-                      label: Text(l10n.themeModeLabel(prefs.themeMode)),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 14),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    _StatusChipPill(
-                      icon: Icons.shield_outlined,
-                      label: l10n.t('more_hero_offline_badge'),
-                      backgroundColor: scheme.surfaceContainerHighest,
-                      foregroundColor: scheme.onSurfaceVariant,
-                    ),
-                    if (prefs.dailyTargetsEnabled)
-                      _StatusChipPill(
-                        icon: Icons.track_changes_rounded,
-                        label: '${l10n.t('targets_title')}: $closedRings/3',
-                        backgroundColor: hydroTone.container,
-                        foregroundColor: hydroTone.onContainer,
+                      FilledButton.tonalIcon(
+                        style: FilledButton.styleFrom(
+                          visualDensity: VisualDensity.compact,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 8,
+                          ),
+                        ),
+                        onPressed: () => ThemeQuickPickerSheet.show(context),
+                        icon: const Icon(Icons.palette_outlined, size: 17),
+                        label: Text(l10n.themeModeLabel(prefs.themeMode)),
                       ),
-                    if (lockState.isEnabled)
+                    ],
+                  ),
+                  const SizedBox(height: 14),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
                       _StatusChipPill(
-                        icon: Icons.lock_outline_rounded,
-                        label: l10n.t('more_hero_lock_on'),
-                        backgroundColor: sleepTone.container,
-                        foregroundColor: sleepTone.onContainer,
+                        icon: Icons.shield_outlined,
+                        label: l10n.t('more_hero_offline_badge'),
+                        backgroundColor: scheme.surfaceContainerHighest,
+                        foregroundColor: scheme.onSurfaceVariant,
                       ),
-                  ],
-                ),
-              ],
+                      if (prefs.dailyTargetsEnabled)
+                        _StatusChipPill(
+                          icon: Icons.track_changes_rounded,
+                          label: '${l10n.t('targets_title')}: $closedRings/3',
+                          backgroundColor: hydroTone.container,
+                          foregroundColor: hydroTone.onContainer,
+                        ),
+                      if (lockState.isEnabled)
+                        _StatusChipPill(
+                          icon: Icons.lock_outline_rounded,
+                          label: l10n.t('more_hero_lock_on'),
+                          backgroundColor: sleepTone.container,
+                          foregroundColor: sleepTone.onContainer,
+                        ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
 
@@ -238,71 +242,78 @@ class MoreScreen extends ConsumerWidget {
             title: l10n.t('more_quick_tools'),
             padding: const EdgeInsets.fromLTRB(4, 22, 4, 10),
           ),
-          IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Expanded(
-                  child: _MoreToolCard(
-                    icon: Icons.medication_rounded,
-                    tone: medsTone,
-                    title: l10n.t('med_title'),
-                    subtitle: medsSubtitle,
-                    badge: todayMedTotal > 0
-                        ? '$todayMedTaken/$todayMedTotal'
-                        : null,
-                    radius: visualStyle.containerRadius,
-                    highContrast: visualStyle.highContrastBorders,
-                    onTap: () => context.go('/more/medications'),
+          DaylogStaggeredReveal(
+            index: 1,
+            child: IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    child: _MoreToolCard(
+                      icon: Icons.medication_rounded,
+                      tone: medsTone,
+                      title: l10n.t('med_title'),
+                      subtitle: medsSubtitle,
+                      badge: todayMedTotal > 0
+                          ? '$todayMedTaken/$todayMedTotal'
+                          : null,
+                      radius: visualStyle.containerRadius,
+                      highContrast: visualStyle.highContrastBorders,
+                      onTap: () => context.go('/more/medications'),
+                    ),
                   ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: _MoreToolCard(
-                    icon: Icons.bolt_rounded,
-                    tone: activityTone,
-                    title: l10n.t('ideas_title'),
-                    subtitle: ideasSubtitle,
-                    radius: visualStyle.containerRadius,
-                    highContrast: visualStyle.highContrastBorders,
-                    onTap: () => context.go('/more/ideas'),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: _MoreToolCard(
+                      icon: Icons.bolt_rounded,
+                      tone: activityTone,
+                      title: l10n.t('ideas_title'),
+                      subtitle: ideasSubtitle,
+                      radius: visualStyle.containerRadius,
+                      highContrast: visualStyle.highContrastBorders,
+                      onTap: () => context.go('/more/ideas'),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
           const SizedBox(height: 12),
-          IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Expanded(
-                  child: _MoreToolCard(
-                    icon: Icons.track_changes_rounded,
-                    tone: hydroTone,
-                    title: l10n.t('targets_settings_title'),
-                    subtitle: targetsSubtitle,
-                    badge: prefs.dailyTargetsEnabled ? '$closedRings/3' : null,
-                    radius: visualStyle.containerRadius,
-                    highContrast: visualStyle.highContrastBorders,
-                    onTap: () => DailyTargetsSheet.show(context),
+          DaylogStaggeredReveal(
+            index: 2,
+            child: IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    child: _MoreToolCard(
+                      icon: Icons.track_changes_rounded,
+                      tone: hydroTone,
+                      title: l10n.t('targets_settings_title'),
+                      subtitle: targetsSubtitle,
+                      badge:
+                          prefs.dailyTargetsEnabled ? '$closedRings/3' : null,
+                      radius: visualStyle.containerRadius,
+                      highContrast: visualStyle.highContrastBorders,
+                      onTap: () => DailyTargetsSheet.show(context),
+                    ),
                   ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: _MoreToolCard(
-                    icon: Icons.palette_rounded,
-                    tone: moodTone,
-                    title: l10n.t('theme_quick_title'),
-                    subtitle: prefs.amoledDark
-                        ? '$themeSummary · AMOLED'
-                        : '$themeSummary · ${l10n.cornerStyleLabel(prefs.cornerStyle)}',
-                    radius: visualStyle.containerRadius,
-                    highContrast: visualStyle.highContrastBorders,
-                    onTap: () => ThemeQuickPickerSheet.show(context),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: _MoreToolCard(
+                      icon: Icons.palette_rounded,
+                      tone: moodTone,
+                      title: l10n.t('theme_quick_title'),
+                      subtitle: prefs.amoledDark
+                          ? '$themeSummary · AMOLED'
+                          : '$themeSummary · ${l10n.cornerStyleLabel(prefs.cornerStyle)}',
+                      radius: visualStyle.containerRadius,
+                      highContrast: visualStyle.highContrastBorders,
+                      onTap: () => ThemeQuickPickerSheet.show(context),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
 
@@ -466,24 +477,21 @@ class _MoreToolCard extends StatelessWidget {
     final scheme = theme.colorScheme;
     final borderRadius = BorderRadius.circular(radius);
 
-    return Material(
-      color: scheme.surfaceContainerLow,
-      shape: RoundedRectangleBorder(
-        borderRadius: borderRadius,
-        side: BorderSide(
-          color: highContrast
-              ? tone.accent.withValues(alpha: 0.55)
-              : scheme.outlineVariant.withValues(alpha: 0.24),
-          width: 1,
+    return DaylogSpringPress(
+      onTap: onTap,
+      pressedScale: DaylogMotion.pressScaleCard,
+      child: Material(
+        color: scheme.surfaceContainerLow,
+        shape: RoundedRectangleBorder(
+          borderRadius: borderRadius,
+          side: BorderSide(
+            color: highContrast
+                ? tone.accent.withValues(alpha: 0.55)
+                : scheme.outlineVariant.withValues(alpha: 0.24),
+            width: 1,
+          ),
         ),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: () {
-          HapticFeedback.selectionClick();
-          onTap();
-        },
-        borderRadius: borderRadius,
+        clipBehavior: Clip.antiAlias,
         child: Padding(
           padding: const EdgeInsets.all(14),
           child: Column(

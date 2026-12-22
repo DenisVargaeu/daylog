@@ -15,6 +15,7 @@ import '../../features/settings/presentation/privacy_info_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
 import '../../features/suggestions/presentation/suggestions_screen.dart';
 import '../../shared/widgets/expressive_transitions.dart';
+import '../motion/daylog_motion.dart';
 import 'app_shell.dart';
 
 final _rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
@@ -32,6 +33,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           final isReplay = state.uri.queryParameters['replay'] == 'true';
           return buildExpressiveSlidePage(
             key: state.pageKey,
+            style: DaylogPageTransitionStyle.modalVertical,
             child: SetupGuideScreen(isReplay: isReplay),
           );
         },
@@ -141,6 +143,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           final dateKey = state.pathParameters['dateKey'];
           return buildExpressiveSlidePage(
             key: state.pageKey,
+            style: DaylogPageTransitionStyle.modalVertical,
             child: JournalScreen(
               initialDateKey: dateKey,
               isStandalonePage: true,
@@ -153,6 +156,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: '/settings/privacy',
         pageBuilder: (context, state) => buildExpressiveSlidePage(
           key: state.pageKey,
+          style: DaylogPageTransitionStyle.fadeScale,
           child: const PrivacyInfoScreen(),
         ),
       ),
@@ -161,6 +165,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: '/settings/about',
         pageBuilder: (context, state) => buildExpressiveSlidePage(
           key: state.pageKey,
+          style: DaylogPageTransitionStyle.fadeScale,
           child: const AboutScreen(),
         ),
       ),
