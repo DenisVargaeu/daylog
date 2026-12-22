@@ -1,0 +1,4 @@
+Novinky vo v2.17.0 (Rýchle dlaždice & Krok 7):
+- 5 natívnych Android Quick Settings dlaždíc priamo v hornej lište: + Voda (+250 ml offline), − Voda (−250 ml offline), Pridať spánok, Denník dňa a Kroky
+- Pridanie dlaždíc jedným ťuknutím v Nastaveniach (Android 13+) so živými hodnotami a rešpektovaním App Locku
+- Krok 7 (Voliteľné povolenia) v Sprievodcovi prvým spustením pre upozornenia, krokomer a Screen Time

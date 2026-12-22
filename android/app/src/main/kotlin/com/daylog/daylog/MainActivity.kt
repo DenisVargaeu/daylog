@@ -60,6 +60,7 @@ class MainActivity : FlutterFragmentActivity(), SensorEventListener {
                     if (args != null) {
                         DaylogHomeWidgetStore.saveSnapshot(this, args)
                         DaylogHomeWidgetProvider.updateAllWidgetTypes(this)
+                        DaylogQuickSettingsHelper.refreshAllTiles(this)
                     }
                     result.success(true)
                 }
@@ -107,6 +108,17 @@ class MainActivity : FlutterFragmentActivity(), SensorEventListener {
                     result.success(
                         DaylogHomeWidgetProvider.requestPinWidget(this, widgetType),
                     )
+                }
+
+                "canRequestQuickTile" -> {
+                    result.success(DaylogQuickSettingsHelper.canRequestAddTile())
+                }
+
+                "requestAddQuickTile" -> {
+                    val tileKey = (call.arguments as? String) ?: ""
+                    DaylogQuickSettingsHelper.requestAddTile(this, tileKey) { added ->
+                        mainHandler.post { result.success(added) }
+                    }
                 }
 
                 else -> result.notImplemented()

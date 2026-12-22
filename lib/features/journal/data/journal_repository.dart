@@ -592,7 +592,7 @@ class JournalRepository {
   /// Quickly increments today's (or a specific day's) hydration in milliliters.
   /// Creates the entry if none exists yet for [dateKey].
   Future<void> addHydration(String dateKey, int deltaMl) async {
-    if (deltaMl <= 0) return;
+    if (deltaMl == 0) return;
     final existing = await getRecordByDateKey(dateKey);
     final now = DateTime.now();
     final currentMl = existing?.hydrationMl ?? 0;
@@ -601,9 +601,11 @@ class JournalRepository {
 
     if (existing != null) {
       await saveRecord(
-        existing.copyWith(hydrationMl: nextMl, updatedAt: now),
+        nextMl <= 0
+            ? existing.copyWith(clearHydration: true, updatedAt: now)
+            : existing.copyWith(hydrationMl: nextMl, updatedAt: now),
       );
-    } else {
+    } else if (nextMl > 0) {
       await saveRecord(
         DailyRecord(
           dateKey: dateKey,

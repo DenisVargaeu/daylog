@@ -4,6 +4,21 @@ All notable changes to **Daylog** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.17.0] - 2026-12-22
+
+### Added
+- **Android Quick Settings Tiles (Control Center):**
+  - Added **5 native Android Quick Settings Tiles** (`TileService`) right in your Android notification shade / Control Center alongside Wi-Fi and Bluetooth — 100% offline with zero `INTERNET` permission:
+    - **`+ Water`:** Instant 1-tap offline `+250 ml` (`+8 fl oz`) hydration increment with live today total in the tile subtitle (no app launch needed)
+    - **`− Water`:** Instant 1-tap offline `−250 ml` (`−8 fl oz`) hydration adjustment clamped cleanly at `0 ml`
+    - **`Add Sleep`:** Displays today's logged sleep duration and jumps directly to Today's Journal in 1 tap
+    - **`Daylog Entry`:** Instant shortcut to Today's Journal showing today's logged status
+    - **`Daylog Steps`:** Displays today's hardware step count and opens `More → Steps`
+  - Added a dedicated **Quick Settings Tiles** section in **Settings** with 1-tap tile addition via Android 13+ `StatusBarManager.requestAddTileService` (and manual edit guidance on Android 7–12)
+  - Respects App Lock privacy masking (`Hide details when App Lock is on`) and stays synchronized with all 4 Android Home Screen Widgets
+- **Step 7 — Optional Permissions Hub in First-Time Setup Guide:**
+  - Expanded the First-Time Setup Guide to **7 steps**, adding a clean **Step 7: Optional permissions** screen to grant Notifications (offline medication reminders), Physical Activity Sensor (automatic step counter), and Usage Access (offline Screen Time) individually or with one **Allow all permissions** button — with automatic status refresh on returning from Android Settings and clear 100% offline reassurance
+
 ## [2.16.0] - 2026-12-22
 
 ### Added

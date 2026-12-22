@@ -858,6 +858,45 @@ const Map<String, String> translationsDe = {
   'st_history_empty':
       'Aktiviere oben die Synchronisierung und erlaube den Nutzungszugriff in den Android-Einstellungen.',
 
+  // Setup Step 7: Permissions Hub
+  'setup_permissions_title': 'Optionale Berechtigungen',
+  'setup_permissions_sub': 'Für Erinnerungen, Schritte & Bildschirmzeit',
+  'setup_permissions_offline_note':
+      'Alles bleibt 100 % offline auf deinem Gerät (Daylog hat keine Internet-Berechtigung). Du kannst jede Berechtigung überspringen und später aktivieren.',
+  'setup_permissions_allow_all': 'Alle erlauben',
+  'setup_perm_notif_title': 'Benachrichtigungen',
+  'setup_perm_notif_sub':
+      'Für Offline-Erinnerungen an Medikamente & Ergänzungen',
+  'setup_perm_steps_title': 'Bewegungssensor (Schritte)',
+  'setup_perm_steps_sub': 'Zählt tägliche Schritte automatisch mit dem Handy',
+  'setup_perm_st_title': 'Nutzungszugriff (Bildschirmzeit)',
+  'setup_perm_st_sub': 'Liest lokale Bildschirmzeit & Top-Apps offline',
+  'setup_perm_allow': 'Erlauben',
+  'setup_perm_open_settings': 'Einstellungen',
+  'setup_perm_granted': 'Erlaubt',
+  'setup_permissions_optional_footer':
+      'Alle Berechtigungen sind freiwillig — du kannst jederzeit direkt starten.',
+
+  // Android Quick Settings Tiles (Control Center)
+  'settings_section_qs': 'Schnelleinstellungen-Kacheln',
+  'settings_section_qs_sub':
+      'Füge Daylog-Tasten direkt neben WLAN & Bluetooth hinzu',
+  'settings_qs_add_water': '+ Wasser Kachel',
+  'settings_qs_add_water_sub':
+      'Fügt sofort +250 ml offline über die Statusleiste hinzu',
+  'settings_qs_less_water': '− Wasser Kachel',
+  'settings_qs_less_water_sub':
+      'Zieht sofort −250 ml offline über die Statusleiste ab',
+  'settings_qs_add_sleep': 'Schlaf hinzufügen Kachel',
+  'settings_qs_add_sleep_sub': 'Zeigt heutigen Schlaf und öffnet das Tagebuch',
+  'settings_qs_quick_log': 'Daylog-Eintrag Kachel',
+  'settings_qs_quick_log_sub': 'Öffnet das heutige Tagebuch mit einem Tipp',
+  'settings_qs_steps': 'Daylog-Schritte Kachel',
+  'settings_qs_steps_sub': 'Zeigt heutige Schritte und öffnet die Schrittseite',
+  'settings_qs_added_msg': 'Kachel zu den Schnelleinstellungen hinzugefügt',
+  'settings_qs_manual_hint':
+      'Ziehe die Android-Statusleiste herunter, tippe auf Bearbeiten und füge die Daylog-Kacheln hinzu.',
+
   // Plural helpers
   'entry_one': '{n} Eintrag',
   'entry_many': '{n} Einträge',

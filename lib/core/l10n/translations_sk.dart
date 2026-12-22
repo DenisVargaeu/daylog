@@ -849,6 +849,44 @@ const Map<String, String> translationsSk = {
   'st_history_empty':
       'Zapni synchronizáciu vyššie a povoľ Prístup k údajom o používaní v nastaveniach Androidu.',
 
+  // Setup Step 7: Permissions Hub
+  'setup_permissions_title': 'Voliteľné povolenia',
+  'setup_permissions_sub': 'Aby fungovali pripomienky, kroky aj čas na mobile',
+  'setup_permissions_offline_note':
+      'Všetko ostáva 100 % offline v telefóne (Daylog nemá žiadne povolenie na internet). Ktorékoľvek povolenie môžeš preskočiť a zapnúť neskôr.',
+  'setup_permissions_allow_all': 'Povoliť všetko naraz',
+  'setup_perm_notif_title': 'Upozornenia',
+  'setup_perm_notif_sub': 'Na offline pripomienky liekov a doplnkov',
+  'setup_perm_steps_title': 'Senzor pohybu (kroky)',
+  'setup_perm_steps_sub': 'Automaticky počíta denné kroky s mobilom',
+  'setup_perm_st_title': 'Prístup k používaniu (Screen Time)',
+  'setup_perm_st_sub': 'Lokálne číta denný čas pred obrazovkou a top appky',
+  'setup_perm_allow': 'Povoliť',
+  'setup_perm_open_settings': 'Nastavenia',
+  'setup_perm_granted': 'Povolené',
+  'setup_permissions_optional_footer':
+      'Všetky povolenia sú dobrovoľné — kedykoľvek môžeš kliknúť na Začať používať Daylog.',
+
+  // Android Quick Settings Tiles (Control Center)
+  'settings_section_qs': 'Rýchle dlaždice (Control Center)',
+  'settings_section_qs_sub':
+      'Pridaj si tlačidlá Daylog priamo do hornej lišty vedľa Wi-Fi a Bluetooth',
+  'settings_qs_add_water': 'Dlaždica + Voda',
+  'settings_qs_add_water_sub':
+      'Okamžite pripočíta +250 ml offline bez otvorenia appky',
+  'settings_qs_less_water': 'Dlaždica − Voda',
+  'settings_qs_less_water_sub':
+      'Okamžite odpočíta −250 ml offline bez otvorenia appky',
+  'settings_qs_add_sleep': 'Dlaždica Pridať spánok',
+  'settings_qs_add_sleep_sub': 'Ukáže dnešný spánok a otvorí rýchly zápis',
+  'settings_qs_quick_log': 'Dlaždica Denník dňa',
+  'settings_qs_quick_log_sub': 'Otvorí dnešný denník jedným ťuknutím z lišty',
+  'settings_qs_steps': 'Dlaždica Kroky',
+  'settings_qs_steps_sub': 'Ukáže dnešné kroky a otvorí stránku Kroky',
+  'settings_qs_added_msg': 'Dlaždica bola pridaná do rýchlych nastavení',
+  'settings_qs_manual_hint':
+      'Stiahni hornú lištu Androidu, ťukni na Upraviť (ceruzka) a pretiahni dlaždice Daylog nahor.',
+
   // Plural helpers
   'entry_one': '{n} záznam',
   'entry_many': '{n} záznamov',

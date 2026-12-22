@@ -845,6 +845,46 @@ const Map<String, String> translationsEn = {
   'st_history_empty':
       'Enable automatic sync above and allow Usage Access in Android Settings to start recording daily screen time.',
 
+  // Setup Step 7: Permissions Hub
+  'setup_permissions_title': 'Optional permissions',
+  'setup_permissions_sub':
+      'Enable features like reminders, steps & screen time',
+  'setup_permissions_offline_note':
+      'Everything stays 100% offline on your phone (Daylog has zero internet permission). You can skip any permission and enable it later.',
+  'setup_permissions_allow_all': 'Allow all permissions',
+  'setup_perm_notif_title': 'Notifications',
+  'setup_perm_notif_sub': 'For offline medication & supplement reminders',
+  'setup_perm_steps_title': 'Physical activity sensor',
+  'setup_perm_steps_sub': 'Counts daily steps automatically with your phone',
+  'setup_perm_st_title': 'Usage Access (Screen Time)',
+  'setup_perm_st_sub': 'Reads local daily screen time & top apps offline',
+  'setup_perm_allow': 'Allow',
+  'setup_perm_open_settings': 'Settings',
+  'setup_perm_granted': 'Allowed',
+  'setup_permissions_optional_footer':
+      'All permissions are optional — tap Start using Daylog anytime.',
+
+  // Android Quick Settings Tiles (Control Center)
+  'settings_section_qs': 'Quick Settings Tiles',
+  'settings_section_qs_sub':
+      'Add 1-tap Daylog controls to your Android Control Center',
+  'settings_qs_add_water': '+ Water tile',
+  'settings_qs_add_water_sub': 'Add +250 ml offline right from Quick Settings',
+  'settings_qs_less_water': '− Water tile',
+  'settings_qs_less_water_sub':
+      'Subtract −250 ml offline right from Quick Settings',
+  'settings_qs_add_sleep': 'Add Sleep tile',
+  'settings_qs_add_sleep_sub':
+      'See today\'s sleep and jump straight to logging',
+  'settings_qs_quick_log': 'Daylog Entry tile',
+  'settings_qs_quick_log_sub':
+      'Open today\'s journal in one tap from the shade',
+  'settings_qs_steps': 'Daylog Steps tile',
+  'settings_qs_steps_sub': 'Glance at today\'s steps and open Steps',
+  'settings_qs_added_msg': 'Quick Settings tile added to your Control Center',
+  'settings_qs_manual_hint':
+      'Pull down Android Quick Settings, tap Edit (pencil), and drag Daylog tiles into your panel.',
+
   // Plural helpers
   'entry_one': '{n} entry',
   'entry_many': '{n} entries',

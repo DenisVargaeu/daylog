@@ -16,8 +16,11 @@ import '../../../shared/widgets/estimate_disclaimer_banner.dart';
 import '../../../shared/widgets/expressive_loading_screen.dart';
 import '../../../shared/widgets/expressive_section.dart';
 import '../../journal/data/journal_repository.dart';
+import '../../medications/data/medication_reminder_service.dart';
+import '../../screen_time/data/screen_time_service.dart';
 import '../../settings/data/preferences_repository.dart';
 import '../../settings/presentation/theme_picker_widgets.dart';
+import '../../steps/data/step_counter_service.dart';
 
 /// Flagship Material 3 Expressive first-time setup guide allowing new users to
 /// choose language (default English, plus Slovak & German), custom color theme,
@@ -37,7 +40,7 @@ class SetupGuideScreen extends ConsumerStatefulWidget {
 }
 
 class _SetupGuideScreenState extends ConsumerState<SetupGuideScreen> {
-  static const int _totalSteps = 6;
+  static const int _totalSteps = 7;
 
   late final PageController _pageController;
   int _currentStep = 0;
@@ -194,6 +197,7 @@ class _SetupGuideScreenState extends ConsumerState<SetupGuideScreen> {
                       _DailyGoalsStep(prefs: prefs),
                       _ActivityIdeasStep(prefs: prefs),
                       _StarterHabitsStep(onAddHabit: _promptAddHabit),
+                      const _PermissionsStep(),
                     ],
                   ),
                 ),
@@ -1757,6 +1761,348 @@ class _QuickAddHabitDialogState extends State<_QuickAddHabitDialog> {
           child: Text(l10n.t('common_add')),
         ),
       ],
+    );
+  }
+}
+
+/// Step 7: Optional Android permissions hub so notifications (medication
+/// reminders), hardware step counter, and offline Screen Time work right away.
+class _PermissionsStep extends ConsumerStatefulWidget {
+  const _PermissionsStep();
+
+  @override
+  ConsumerState<_PermissionsStep> createState() => _PermissionsStepState();
+}
+
+class _PermissionsStepState extends ConsumerState<_PermissionsStep>
+    with WidgetsBindingObserver {
+  bool _hasNotifications = false;
+  bool _checking = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _refreshStatuses());
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed && mounted) {
+      _refreshStatuses();
+    }
+  }
+
+  Future<void> _refreshStatuses() async {
+    if (_checking || !mounted) return;
+    _checking = true;
+    try {
+      final notif = await ref
+          .read(medicationReminderServiceProvider)
+          .hasNotificationPermission();
+      await ref.read(stepCounterProvider.notifier).refreshAndSync();
+      await ref.read(screenTimeProvider.notifier).refreshAndSync();
+      if (mounted) {
+        setState(() => _hasNotifications = notif);
+      }
+    } finally {
+      _checking = false;
+    }
+  }
+
+  Future<void> _requestNotifications() async {
+    final granted = await ref
+        .read(medicationReminderServiceProvider)
+        .requestNotificationPermission();
+    if (mounted) {
+      setState(() => _hasNotifications = granted);
+    }
+  }
+
+  Future<void> _requestSteps() async {
+    await ref.read(stepCounterProvider.notifier).setTrackingEnabled(true);
+  }
+
+  Future<void> _requestScreenTime() async {
+    final hasPerm =
+        await ref.read(screenTimeProvider.notifier).setTrackingEnabled(true);
+    if (!hasPerm && mounted) {
+      await ref.read(screenTimeProvider.notifier).openUsageAccessSettings();
+    }
+  }
+
+  Future<void> _allowAll() async {
+    if (!_hasNotifications) {
+      await _requestNotifications();
+    }
+    if (!mounted) return;
+    final steps = ref.read(stepCounterProvider);
+    if (steps.sensorAvailable && !steps.isActivelyTracking) {
+      await _requestSteps();
+    }
+    if (!mounted) return;
+    final st = ref.read(screenTimeProvider);
+    if (!st.isActivelyTracking) {
+      await _requestScreenTime();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final l10n = context.l10n;
+    final brightness = theme.brightness;
+
+    final medsTone = SectionColors.medications(brightness);
+    final activityTone = SectionColors.activity(brightness);
+    final sleepTone = SectionColors.sleep(brightness);
+    final hydroTone = SectionColors.hydration(brightness);
+
+    final stepStatus = ref.watch(stepCounterProvider);
+    final stStatus = ref.watch(screenTimeProvider);
+
+    final stepsGranted = stepStatus.isActivelyTracking;
+    final screenTimeGranted = stStatus.isActivelyTracking;
+    final allGranted = _hasNotifications &&
+        (!stepStatus.sensorAvailable || stepsGranted) &&
+        screenTimeGranted;
+
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+      children: [
+        Row(
+          children: [
+            ExpressiveIconBadge(
+              icon: Icons.verified_user_outlined,
+              size: 48,
+              iconSize: 24,
+              backgroundColor: hydroTone.container,
+              foregroundColor: hydroTone.onContainer,
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.t('setup_permissions_title'),
+                    style: theme.textTheme.headlineSmall?.copyWith(
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: -0.4,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    l10n.t('setup_permissions_sub'),
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 16),
+
+        // 100% offline privacy reassurance
+        ExpressiveSurface(
+          color: scheme.secondaryContainer.withValues(alpha: 0.45),
+          showBorder: true,
+          padding: const EdgeInsets.all(14),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(
+                Icons.shield_outlined,
+                size: 20,
+                color: scheme.onSecondaryContainer,
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  l10n.t('setup_permissions_offline_note'),
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: scheme.onSecondaryContainer,
+                    height: 1.35,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 14),
+
+        if (!allGranted) ...[
+          FilledButton.tonalIcon(
+            onPressed: _allowAll,
+            icon: const Icon(Icons.done_all_rounded, size: 19),
+            label: Text(l10n.t('setup_permissions_allow_all')),
+          ),
+          const SizedBox(height: 14),
+        ],
+
+        ExpressiveGroup(
+          children: [
+            _PermissionRowTile(
+              icon: Icons.notifications_active_outlined,
+              iconBackground: medsTone.container,
+              iconForeground: medsTone.onContainer,
+              title: l10n.t('setup_perm_notif_title'),
+              subtitle: l10n.t('setup_perm_notif_sub'),
+              granted: _hasNotifications,
+              actionLabel: l10n.t('setup_perm_allow'),
+              grantedLabel: l10n.t('setup_perm_granted'),
+              onAction: _requestNotifications,
+            ),
+            _PermissionRowTile(
+              icon: Icons.directions_walk_rounded,
+              iconBackground: activityTone.container,
+              iconForeground: activityTone.onContainer,
+              title: l10n.t('setup_perm_steps_title'),
+              subtitle: stepStatus.sensorAvailable
+                  ? l10n.t('setup_perm_steps_sub')
+                  : l10n.t('steps_sensor_unavailable_msg'),
+              granted: stepsGranted,
+              disabled: !stepStatus.sensorAvailable,
+              actionLabel: l10n.t('setup_perm_allow'),
+              grantedLabel: l10n.t('setup_perm_granted'),
+              onAction: _requestSteps,
+            ),
+            _PermissionRowTile(
+              icon: Icons.phone_android_rounded,
+              iconBackground: sleepTone.container,
+              iconForeground: sleepTone.onContainer,
+              title: l10n.t('setup_perm_st_title'),
+              subtitle: l10n.t('setup_perm_st_sub'),
+              granted: screenTimeGranted,
+              actionLabel: l10n.t('setup_perm_open_settings'),
+              grantedLabel: l10n.t('setup_perm_granted'),
+              onAction: _requestScreenTime,
+            ),
+          ],
+        ),
+        const SizedBox(height: 14),
+        Text(
+          l10n.t('setup_permissions_optional_footer'),
+          textAlign: TextAlign.center,
+          style: theme.textTheme.bodySmall?.copyWith(
+            color: scheme.onSurfaceVariant,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _PermissionRowTile extends StatelessWidget {
+  const _PermissionRowTile({
+    required this.icon,
+    required this.iconBackground,
+    required this.iconForeground,
+    required this.title,
+    required this.subtitle,
+    required this.granted,
+    required this.actionLabel,
+    required this.grantedLabel,
+    required this.onAction,
+    this.disabled = false,
+  });
+
+  final IconData icon;
+  final Color iconBackground;
+  final Color iconForeground;
+  final String title;
+  final String subtitle;
+  final bool granted;
+  final bool disabled;
+  final String actionLabel;
+  final String grantedLabel;
+  final VoidCallback onAction;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          ExpressiveIconBadge(
+            icon: icon,
+            backgroundColor: iconBackground,
+            foregroundColor: iconForeground,
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  subtitle,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                    height: 1.3,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 10),
+          if (granted)
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+              decoration: BoxDecoration(
+                color: scheme.primaryContainer,
+                borderRadius: BorderRadius.circular(999),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.check_rounded,
+                    size: 15,
+                    color: scheme.onPrimaryContainer,
+                  ),
+                  const SizedBox(width: 4),
+                  Text(
+                    grantedLabel,
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: scheme.onPrimaryContainer,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ],
+              ),
+            )
+          else
+            FilledButton.tonal(
+              style: FilledButton.styleFrom(
+                visualDensity: VisualDensity.compact,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              ),
+              onPressed: disabled ? null : onAction,
+              child: Text(actionLabel),
+            ),
+        ],
+      ),
     );
   }
 }

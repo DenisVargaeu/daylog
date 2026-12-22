@@ -1,0 +1,4 @@
+New in v2.17.0 (Quick Settings Tiles & Setup Step 7):
+- 5 native Android Quick Settings Tiles right in Control Center: + Water (+250 ml offline), - Water (-250 ml offline), Add Sleep, Daylog Entry & Daylog Steps
+- 1-tap tile pinning in Settings (Android 13+) with live tile subtitles and App Lock privacy masking
+- Step 7 (Optional Permissions Hub) added to First-Time Setup Guide for Notifications, Step Sensor & Usage Access

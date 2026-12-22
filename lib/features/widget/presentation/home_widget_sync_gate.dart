@@ -107,7 +107,12 @@ class _HomeWidgetSyncGateState extends ConsumerState<HomeWidgetSyncGate>
       ref.read(appRouterProvider).go('/home');
       return;
     }
-    if (route == '/home' || route == '/journal' || route == '/ideas') {
+    if (route == '/home' ||
+        route == '/journal' ||
+        route == '/ideas' ||
+        route == '/more/steps' ||
+        route == '/more/screen-time' ||
+        route == '/more/medications') {
       ref.read(appRouterProvider).go(route);
     }
   }

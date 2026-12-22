@@ -1,0 +1,4 @@
+Neu in v2.17.0 (Schnelleinstellungen & Schritt 7):
+- 5 native Android Quick Settings Kacheln im Kontrollzentrum: + Wasser (+250 ml offline), − Wasser (−250 ml offline), Schlaf hinzufügen, Daylog-Eintrag & Schritte
+- 1-Tipp-Hinzufügen in den Einstellungen (Android 13+) mit Live-Untertiteln & App-Lock-Schutz
+- Schritt 7 (Optionale Berechtigungen) im Einrichtungsassistenten für Benachrichtigungen, Schrittzähler & Bildschirmzeit

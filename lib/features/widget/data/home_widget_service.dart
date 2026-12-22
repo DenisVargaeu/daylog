@@ -21,6 +21,18 @@ enum DaylogWidgetType {
   final String key;
 }
 
+/// Supported native Android Control Center Quick Settings Tiles.
+enum DaylogQuickTileType {
+  addWater('add_water'),
+  lessWater('less_water'),
+  addSleep('add_sleep'),
+  quickLog('quick_log'),
+  steps('steps');
+
+  const DaylogQuickTileType(this.key);
+  final String key;
+}
+
 /// Pending hydration delta tapped directly on an Android Home Screen Widget
 /// while Daylog was closed or in the background.
 @immutable
@@ -62,6 +74,8 @@ class HomeWidgetSnapshot {
     required this.moodScore,
     required this.moodText,
     required this.activityText,
+    this.sleepText = '—',
+    this.stepsText = '—',
     required this.habitsText,
     required this.intakeText,
     required this.burnText,
@@ -106,6 +120,13 @@ class HomeWidgetSnapshot {
     final activityText = activityMinutes > 0
         ? UnitConverter.formatActivityDuration(activityMinutes)
         : '—';
+    final sleepMinutes = todayRecord?.sleepMinutes ?? 0;
+    final sleepText = sleepMinutes > 0
+        ? UnitConverter.formatSleepDuration(sleepMinutes)
+        : '—';
+    final stepsCount = todayRecord?.steps ?? 0;
+    final stepsText =
+        stepsCount > 0 ? UnitConverter.formatStepsCount(stepsCount) : '—';
 
     final completedHabits = todayRecord?.completedHabitIds.length ?? 0;
     final habitsText =
@@ -137,6 +158,8 @@ class HomeWidgetSnapshot {
       moodScore: moodScore,
       moodText: moodText,
       activityText: activityText,
+      sleepText: sleepText,
+      stepsText: stepsText,
       habitsText: habitsText,
       intakeText: intakeText,
       burnText: burnText,
@@ -174,6 +197,8 @@ class HomeWidgetSnapshot {
   final int moodScore;
   final String moodText;
   final String activityText;
+  final String sleepText;
+  final String stepsText;
   final String habitsText;
   final String intakeText;
   final String burnText;
@@ -211,6 +236,8 @@ class HomeWidgetSnapshot {
       'moodScore': moodScore,
       'moodText': moodText,
       'activityText': activityText,
+      'sleepText': sleepText,
+      'stepsText': stepsText,
       'habitsText': habitsText,
       'intakeText': intakeText,
       'burnText': burnText,
@@ -252,6 +279,8 @@ class HomeWidgetSnapshot {
             moodScore == other.moodScore &&
             moodText == other.moodText &&
             activityText == other.activityText &&
+            sleepText == other.sleepText &&
+            stepsText == other.stepsText &&
             habitsText == other.habitsText &&
             intakeText == other.intakeText &&
             burnText == other.burnText &&
@@ -290,6 +319,8 @@ class HomeWidgetSnapshot {
         moodScore,
         moodText,
         activityText,
+        sleepText,
+        stepsText,
         habitsText,
         intakeText,
         burnText,
@@ -365,7 +396,7 @@ class HomeWidgetService {
       if (raw == null) return null;
       final dateKey = raw['dateKey'];
       final deltaMl = raw['deltaMl'];
-      if (dateKey is String && deltaMl is num && deltaMl.toInt() > 0) {
+      if (dateKey is String && deltaMl is num && deltaMl.toInt() != 0) {
         return PendingWidgetWater(
           dateKey: dateKey,
           deltaMl: deltaMl.toInt(),
@@ -403,7 +434,12 @@ class HomeWidgetService {
   Future<String?> consumeLaunchRoute() async {
     try {
       final route = await _channel.invokeMethod<String>('consumeLaunchRoute');
-      if (route == '/home' || route == '/journal' || route == '/ideas') {
+      if (route == '/home' ||
+          route == '/journal' ||
+          route == '/ideas' ||
+          route == '/more/steps' ||
+          route == '/more/screen-time' ||
+          route == '/more/medications') {
         return route;
       }
       return null;
@@ -430,6 +466,30 @@ class HomeWidgetService {
     try {
       return await _channel.invokeMethod<bool>(
             'requestPinWidget',
+            type.key,
+          ) ??
+          false;
+    } on MissingPluginException {
+      return false;
+    } on PlatformException {
+      return false;
+    }
+  }
+
+  Future<bool> canRequestQuickTile() async {
+    try {
+      return await _channel.invokeMethod<bool>('canRequestQuickTile') ?? false;
+    } on MissingPluginException {
+      return false;
+    } on PlatformException {
+      return false;
+    }
+  }
+
+  Future<bool> requestAddQuickTile(DaylogQuickTileType type) async {
+    try {
+      return await _channel.invokeMethod<bool>(
+            'requestAddQuickTile',
             type.key,
           ) ??
           false;

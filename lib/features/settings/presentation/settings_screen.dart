@@ -369,6 +369,18 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     );
   }
 
+  Future<void> _addQuickSettingsTile(DaylogQuickTileType type) async {
+    final l10n = context.l10n;
+    final service = ref.read(homeWidgetServiceProvider);
+    final added = await service.requestAddQuickTile(type);
+    if (!mounted) return;
+    _showMessage(
+      added
+          ? l10n.t('settings_qs_added_msg')
+          : l10n.t('settings_qs_manual_hint'),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final prefs = ref.watch(userPreferencesProvider);
@@ -1180,6 +1192,88 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                           Text(l10n.t('settings_widget_hide_details_sub')),
                       value: prefs.hideWidgetDetailsWhenLocked,
                       onChanged: prefsNotifier.setHideWidgetDetailsWhenLocked,
+                    ),
+                  ],
+                ),
+                SectionHeader(
+                  title: l10n.t('settings_section_qs'),
+                  subtitle: l10n.t('settings_section_qs_sub'),
+                ),
+                ExpressiveGroup(
+                  children: [
+                    ListTile(
+                      leading: ExpressiveIconBadge(
+                        icon: Icons.water_drop_rounded,
+                        backgroundColor:
+                            SectionColors.hydration(theme.brightness).container,
+                        foregroundColor:
+                            SectionColors.hydration(theme.brightness)
+                                .onContainer,
+                      ),
+                      title: Text(l10n.t('settings_qs_add_water')),
+                      subtitle: Text(l10n.t('settings_qs_add_water_sub')),
+                      trailing: const Icon(Icons.add_circle_outline_rounded),
+                      onTap: () => _addQuickSettingsTile(
+                        DaylogQuickTileType.addWater,
+                      ),
+                    ),
+                    ListTile(
+                      leading: ExpressiveIconBadge(
+                        icon: Icons.remove_circle_outline_rounded,
+                        backgroundColor:
+                            SectionColors.hydration(theme.brightness).container,
+                        foregroundColor:
+                            SectionColors.hydration(theme.brightness)
+                                .onContainer,
+                      ),
+                      title: Text(l10n.t('settings_qs_less_water')),
+                      subtitle: Text(l10n.t('settings_qs_less_water_sub')),
+                      trailing: const Icon(Icons.add_circle_outline_rounded),
+                      onTap: () => _addQuickSettingsTile(
+                        DaylogQuickTileType.lessWater,
+                      ),
+                    ),
+                    ListTile(
+                      leading: ExpressiveIconBadge(
+                        icon: Icons.bedtime_rounded,
+                        backgroundColor:
+                            SectionColors.sleep(theme.brightness).container,
+                        foregroundColor:
+                            SectionColors.sleep(theme.brightness).onContainer,
+                      ),
+                      title: Text(l10n.t('settings_qs_add_sleep')),
+                      subtitle: Text(l10n.t('settings_qs_add_sleep_sub')),
+                      trailing: const Icon(Icons.add_circle_outline_rounded),
+                      onTap: () => _addQuickSettingsTile(
+                        DaylogQuickTileType.addSleep,
+                      ),
+                    ),
+                    ListTile(
+                      leading: const ExpressiveIconBadge(
+                        icon: Icons.add_box_outlined,
+                      ),
+                      title: Text(l10n.t('settings_qs_quick_log')),
+                      subtitle: Text(l10n.t('settings_qs_quick_log_sub')),
+                      trailing: const Icon(Icons.add_circle_outline_rounded),
+                      onTap: () => _addQuickSettingsTile(
+                        DaylogQuickTileType.quickLog,
+                      ),
+                    ),
+                    ListTile(
+                      leading: ExpressiveIconBadge(
+                        icon: Icons.directions_walk_rounded,
+                        backgroundColor:
+                            SectionColors.activity(theme.brightness).container,
+                        foregroundColor:
+                            SectionColors.activity(theme.brightness)
+                                .onContainer,
+                      ),
+                      title: Text(l10n.t('settings_qs_steps')),
+                      subtitle: Text(l10n.t('settings_qs_steps_sub')),
+                      trailing: const Icon(Icons.add_circle_outline_rounded),
+                      onTap: () => _addQuickSettingsTile(
+                        DaylogQuickTileType.steps,
+                      ),
                     ),
                   ],
                 ),

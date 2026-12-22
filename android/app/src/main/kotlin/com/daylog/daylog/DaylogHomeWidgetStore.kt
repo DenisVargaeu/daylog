@@ -30,6 +30,8 @@ object DaylogHomeWidgetStore {
     private const val KEY_MOOD_SCORE = "mood_score"
     private const val KEY_MOOD_TEXT = "mood_text"
     private const val KEY_ACTIVITY_TEXT = "activity_text"
+    private const val KEY_SLEEP_TEXT = "sleep_text"
+    private const val KEY_STEPS_TEXT = "steps_text"
     private const val KEY_HABITS_TEXT = "habits_text"
     private const val KEY_INTAKE_TEXT = "intake_text"
     private const val KEY_BURN_TEXT = "burn_text"
@@ -65,6 +67,8 @@ object DaylogHomeWidgetStore {
         val moodScore: Int,
         val moodValue: String,
         val activityValue: String,
+        val sleepValue: String,
+        val stepsValue: String,
         val habitsValue: String,
         val intakeValue: String,
         val burnValue: String,
@@ -132,6 +136,8 @@ object DaylogHomeWidgetStore {
         (data["moodScore"] as? Number)?.let { editor.putInt(KEY_MOOD_SCORE, it.toInt().coerceIn(0, 5)) }
         (data["moodText"] as? String)?.let { editor.putString(KEY_MOOD_TEXT, it) }
         (data["activityText"] as? String)?.let { editor.putString(KEY_ACTIVITY_TEXT, it) }
+        (data["sleepText"] as? String)?.let { editor.putString(KEY_SLEEP_TEXT, it) }
+        (data["stepsText"] as? String)?.let { editor.putString(KEY_STEPS_TEXT, it) }
         (data["habitsText"] as? String)?.let { editor.putString(KEY_HABITS_TEXT, it) }
         (data["intakeText"] as? String)?.let { editor.putString(KEY_INTAKE_TEXT, it) }
         (data["burnText"] as? String)?.let { editor.putString(KEY_BURN_TEXT, it) }
@@ -184,6 +190,33 @@ object DaylogHomeWidgetStore {
     }
 
     @Synchronized
+    fun decrementPendingWater(context: Context): Boolean {
+        val p = prefs(context)
+        val today = todayDateKey()
+        val smallStep = p.getInt(KEY_WATER_STEP_ML, 250).coerceIn(50, 1000)
+
+        val storedDate = p.getString(KEY_DATE_KEY, null)
+        val isToday = storedDate == today
+        val baseTodayMl = if (isToday) p.getInt(KEY_BASE_WATER_ML, 0) else 0
+        val pendingDate = p.getString(KEY_PENDING_WATER_DATE, null)
+        val currentPending = if (pendingDate == today) p.getInt(KEY_PENDING_WATER_ML, 0) else 0
+        val currentTotal = (baseTodayMl + currentPending).coerceAtLeast(0)
+        if (currentTotal <= 0) return false
+
+        val appliedDelta = -smallStep.coerceAtMost(currentTotal)
+        val nextPending = currentPending + appliedDelta
+
+        val editor = p.edit()
+        if (!isToday) {
+            resetForNewDay(editor, today)
+        }
+        editor.putString(KEY_PENDING_WATER_DATE, today)
+        editor.putInt(KEY_PENDING_WATER_ML, nextPending)
+        editor.apply()
+        return true
+    }
+
+    @Synchronized
     fun setPendingMood(context: Context, score: Int) {
         if (score !in 1..5) return
         val p = prefs(context)
@@ -208,14 +241,17 @@ object DaylogHomeWidgetStore {
         val p = prefs(context)
         val pendingDate = p.getString(KEY_PENDING_WATER_DATE, null) ?: return null
         val pendingMl = p.getInt(KEY_PENDING_WATER_ML, 0)
-        if (pendingMl <= 0) return null
+        if (pendingMl == 0) return null
 
         val storedDate = p.getString(KEY_DATE_KEY, null)
         val editor = p.edit()
         if (storedDate == pendingDate) {
             val baseWater = p.getInt(KEY_BASE_WATER_ML, 0)
-            editor.putInt(KEY_BASE_WATER_ML, (baseWater + pendingMl).coerceAtMost(20000))
-            editor.putBoolean(KEY_HAS_ENTRY, true)
+            val updated = (baseWater + pendingMl).coerceIn(0, 20000)
+            editor.putInt(KEY_BASE_WATER_ML, updated)
+            if (updated > 0) {
+                editor.putBoolean(KEY_HAS_ENTRY, true)
+            }
         }
         editor.putInt(KEY_PENDING_WATER_ML, 0)
         editor.remove(KEY_PENDING_WATER_DATE)
@@ -249,6 +285,8 @@ object DaylogHomeWidgetStore {
         editor.putInt(KEY_MOOD_SCORE, 0)
         editor.putString(KEY_MOOD_TEXT, "—")
         editor.putString(KEY_ACTIVITY_TEXT, "—")
+        editor.putString(KEY_SLEEP_TEXT, "—")
+        editor.putString(KEY_STEPS_TEXT, "—")
         editor.putString(KEY_HABITS_TEXT, "—")
         editor.putString(KEY_INTAKE_TEXT, "—")
         editor.putString(KEY_BURN_TEXT, "—")
@@ -289,7 +327,7 @@ object DaylogHomeWidgetStore {
         val pendingDate = p.getString(KEY_PENDING_WATER_DATE, null)
         val pendingTodayMl = if (pendingDate == today) p.getInt(KEY_PENDING_WATER_ML, 0) else 0
         val baseTodayMl = if (isToday) p.getInt(KEY_BASE_WATER_ML, 0) else 0
-        val totalWaterMl = (baseTodayMl + pendingTodayMl).coerceAtMost(20000)
+        val totalWaterMl = (baseTodayMl + pendingTodayMl).coerceIn(0, 20000)
 
         val pendingMoodDate = p.getString(KEY_PENDING_MOOD_DATE, null)
         val effectiveMoodScore = when {
@@ -311,6 +349,8 @@ object DaylogHomeWidgetStore {
                 moodScore = 0,
                 moodValue = "•••",
                 activityValue = "•••",
+                sleepValue = "•••",
+                stepsValue = "•••",
                 habitsValue = "•••",
                 intakeValue = "•••",
                 burnValue = "•••",
@@ -341,6 +381,8 @@ object DaylogHomeWidgetStore {
             "—"
         }
         val activityValue = if (isToday) (p.getString(KEY_ACTIVITY_TEXT, "—") ?: "—") else "—"
+        val sleepValue = if (isToday) (p.getString(KEY_SLEEP_TEXT, "—") ?: "—") else "—"
+        val stepsValue = if (isToday) (p.getString(KEY_STEPS_TEXT, "—") ?: "—") else "—"
         val habitsValue = if (isToday) (p.getString(KEY_HABITS_TEXT, "—") ?: "—") else "—"
         val intakeValue = if (isToday) (p.getString(KEY_INTAKE_TEXT, "—") ?: "—") else "—"
         val burnValue = if (isToday) (p.getString(KEY_BURN_TEXT, "—") ?: "—") else "—"
@@ -352,6 +394,8 @@ object DaylogHomeWidgetStore {
             moodScore = effectiveMoodScore,
             moodValue = moodValue,
             activityValue = activityValue,
+            sleepValue = sleepValue,
+            stepsValue = stepsValue,
             habitsValue = habitsValue,
             intakeValue = intakeValue,
             burnValue = burnValue,

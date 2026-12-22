@@ -8,4 +8,9 @@
     <string name="widget_mood_description">Log your mood in one tap right from your Android home screen — 100% offline.</string>
     <string name="widget_energy_label">Daylog · Energy &amp; Habits</string>
     <string name="widget_energy_description">Glance at today\'s rough food intake, activity burn, and habits with quick Activity Ideas access.</string>
+    <string name="qs_add_water_label">+ Water</string>
+    <string name="qs_less_water_label">− Water</string>
+    <string name="qs_add_sleep_label">Add Sleep</string>
+    <string name="qs_quick_log_label">Daylog Entry</string>
+    <string name="qs_steps_label">Daylog Steps</string>
 </resources>
