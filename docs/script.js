@@ -8,7 +8,7 @@
       title: 'Home Overview',
       src: 'assets/screenshots/home.png',
       alt: 'Daylog Home overview screen with one-tap quick logging and 2x2 bento summary',
-      caption: 'One-tap +250 ml water, + Food, and + Activity buttons, wavy completion progress, and an interactive 7-day rhythm strip.'
+      caption: 'One-tap +250 ml water, + Food, and + Activity buttons, daily target rings, medications, currently reading, and 7-day rhythm strip.'
     },
     {
       key: 'journal',
@@ -16,15 +16,15 @@
       title: 'Daily Journal',
       src: 'assets/screenshots/journal.png',
       alt: 'Daily Journal with focused category tabs and semantic colors',
-      caption: 'Focused tabs for Check-in, Food, Activity, and Habits & Notes — every field optional and color-coded.'
+      caption: 'Centered + Add to journal tab with color-coded sections for Mood, Sleep, Water, Food, Activity, Books, Medications, Habits, Body & BMI, and Notes.'
     },
     {
       key: 'ideas',
       badge: 'Ideas',
-      title: 'Activity Ideas (v1.5.0)',
+      title: 'Activity Ideas',
       src: 'assets/screenshots/ideas.png',
       alt: 'Activity Ideas suggesting approximate movement options',
-      caption: 'Approximate sport & duration suggestions based on logged food minus already-logged sports, with effort filters and 1-tap logging.'
+      caption: 'Optional rough sport & duration ideas comparing logged food minus already-logged sports, with effort filters and 1-tap logging.'
     },
     {
       key: 'history',
@@ -32,7 +32,7 @@
       title: 'History & Calendar',
       src: 'assets/screenshots/history.png',
       alt: 'History calendar with monthly highlights and daily summary',
-      caption: 'Expressive monthly calendar with squircle day selection, mood markers, and daily energy overview.'
+      caption: 'Interactive monthly calendar highlighting logged days with full structured day reports, adult-only BMI info, and edit/delete controls.'
     },
     {
       key: 'analytics',
@@ -40,15 +40,15 @@
       title: 'Analytics Overview',
       src: 'assets/screenshots/analytics.png',
       alt: 'Analytics overview with color-coded tiles and range picker',
-      caption: 'Week, Month, 90D, and Year views with category filters and honest missing-day gaps.'
+      caption: 'Week, Month, 90D, and Year views with period average rings, dashed target lines, reading progress, and honest missing-day gaps.'
     },
     {
       key: 'settings',
       badge: 'Settings',
-      title: 'Settings & Themes',
+      title: 'Settings & Appearance Studio',
       src: 'assets/screenshots/settings.png',
-      alt: 'Settings with Monet dynamic color, units, and offline backup',
-      caption: 'Monet Dynamic Color, metric/imperial units, Activity Ideas modes, and JSON / SQLite local backups.'
+      alt: 'Settings with Appearance Studio, units, widgets, and offline backup',
+      caption: '8 color themes, Monet Dynamic Color, AMOLED black, corner styles, text size, PIN & biometric lock, 4 widgets, and JSON / SQLite backups.'
     },
     {
       key: 'report',
@@ -72,7 +72,7 @@
       title: 'Activity & Energy Charts',
       src: 'assets/screenshots/charts-energy.png',
       alt: 'Physical activity bar chart and energy estimates summary',
-      caption: 'Active minutes and rough food intake vs. activity burn comparison with clear non-medical disclaimer.'
+      caption: 'Active minutes with target reference line and rough food intake vs. activity burn comparison with clear non-medical disclaimer.'
     },
     {
       key: 'charts-mood',
@@ -96,24 +96,232 @@
       title: 'About Daylog',
       src: 'assets/screenshots/about.png',
       alt: 'About Daylog screen with version diagnostics and credits',
-      caption: 'App version info, local database diagnostics, open-source licenses, and creator credits.'
+      caption: 'App version info, local database diagnostics, open-source MIT license, and creator credits.'
     }
   ];
 
-  // Theme Toggle (persisted across all pages)
   const root = document.documentElement;
-  const themeToggle = document.getElementById('theme-toggle');
 
+  function safeSetStorage(key, value) {
+    try {
+      localStorage.setItem(key, value);
+    } catch (_) {
+      // Ignore private browsing storage errors.
+    }
+  }
+
+  function safeGetStorage(key) {
+    try {
+      return localStorage.getItem(key);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  // Restore saved palette, AMOLED, and corner style across all pages
+  const savedPalette = safeGetStorage('daylog-palette') || 'forest';
+  const savedAmoled = safeGetStorage('daylog-amoled') === 'true';
+  const savedCorners = safeGetStorage('daylog-corners') || 'balanced';
+  root.setAttribute('data-palette', savedPalette);
+  root.setAttribute('data-amoled', String(savedAmoled));
+  root.setAttribute('data-corners', savedCorners);
+
+  function syncStudioControls() {
+    const curTheme = root.getAttribute('data-theme') || 'light';
+    const curAmoled = root.getAttribute('data-amoled') === 'true';
+    const curPalette = root.getAttribute('data-palette') || 'forest';
+    const curCorners = root.getAttribute('data-corners') || 'balanced';
+
+    document.querySelectorAll('[data-set-palette]').forEach((btn) => {
+      const active = btn.dataset.setPalette === curPalette;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+
+    const activeMode = curTheme === 'dark' ? (curAmoled ? 'amoled' : 'dark') : 'light';
+    document.querySelectorAll('[data-set-mode]').forEach((btn) => {
+      const active = btn.dataset.setMode === activeMode;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+
+    document.querySelectorAll('[data-set-corners]').forEach((btn) => {
+      const active = btn.dataset.setCorners === curCorners;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+  }
+
+  // Header Theme Toggle
+  const themeToggle = document.getElementById('theme-toggle');
   if (themeToggle) {
     themeToggle.addEventListener('click', () => {
       const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
-      try {
-        localStorage.setItem('daylog-theme', next);
-      } catch (_) {
-        // Ignore storage errors in private browsing.
-      }
+      safeSetStorage('daylog-theme', next);
+      syncStudioControls();
     });
+  }
+
+  // Live Appearance Studio Controls (Home page)
+  document.querySelectorAll('[data-set-palette]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const palette = btn.dataset.setPalette || 'forest';
+      root.setAttribute('data-palette', palette);
+      safeSetStorage('daylog-palette', palette);
+      syncStudioControls();
+    });
+  });
+
+  document.querySelectorAll('[data-set-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mode = btn.dataset.setMode || 'light';
+      if (mode === 'light') {
+        root.setAttribute('data-theme', 'light');
+        root.setAttribute('data-amoled', 'false');
+        safeSetStorage('daylog-theme', 'light');
+        safeSetStorage('daylog-amoled', 'false');
+      } else if (mode === 'dark') {
+        root.setAttribute('data-theme', 'dark');
+        root.setAttribute('data-amoled', 'false');
+        safeSetStorage('daylog-theme', 'dark');
+        safeSetStorage('daylog-amoled', 'false');
+      } else {
+        root.setAttribute('data-theme', 'dark');
+        root.setAttribute('data-amoled', 'true');
+        safeSetStorage('daylog-theme', 'dark');
+        safeSetStorage('daylog-amoled', 'true');
+      }
+      syncStudioControls();
+    });
+  });
+
+  document.querySelectorAll('[data-set-corners]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const corners = btn.dataset.setCorners || 'balanced';
+      root.setAttribute('data-corners', corners);
+      safeSetStorage('daylog-corners', corners);
+      syncStudioControls();
+    });
+  });
+
+  syncStudioControls();
+
+  // Header scroll shadow
+  const header = document.querySelector('.site-header');
+  if (header) {
+    const updateScroll = () => {
+      header.classList.toggle('is-scrolled', window.scrollY > 12);
+    };
+    updateScroll();
+    window.addEventListener('scroll', updateScroll, { passive: true });
+  }
+
+  // Smooth scroll-triggered reveals
+  const revealEls = document.querySelectorAll('.reveal');
+  if (revealEls.length > 0 && 'IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.05 }
+    );
+    revealEls.forEach((el) => revealObserver.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  // Interactive Concentric Daily Target Rings Studio (Home page)
+  const ringsDemo = document.getElementById('rings-demo');
+  if (ringsDemo) {
+    const state = { water: 1500, sleep: 450, activity: 20 };
+    const targets = { water: 2000, sleep: 480, activity: 30 };
+
+    const waterArc = document.getElementById('ring-arc-water');
+    const sleepArc = document.getElementById('ring-arc-sleep');
+    const actArc = document.getElementById('ring-arc-activity');
+    const closedCountEl = document.getElementById('rings-closed-count');
+    const waterValEl = document.getElementById('ring-val-water');
+    const sleepValEl = document.getElementById('ring-val-sleep');
+    const actValEl = document.getElementById('ring-val-activity');
+    const waterPctEl = document.getElementById('ring-pct-water');
+    const sleepPctEl = document.getElementById('ring-pct-sleep');
+    const actPctEl = document.getElementById('ring-pct-activity');
+
+    function setArc(el, ratio) {
+      if (!el) return;
+      const r = Number(el.getAttribute('r')) || 60;
+      const circ = 2 * Math.PI * r;
+      el.style.strokeDasharray = `${circ}`;
+      const clamped = Math.max(0, Math.min(1, ratio));
+      el.style.strokeDashoffset = `${circ * (1 - clamped)}`;
+    }
+
+    function fmtSleep(mins) {
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      return m === 0 ? `${h}h` : `${h}h ${m}m`;
+    }
+
+    function fmtWater(ml) {
+      return ml >= 1000 ? `${(ml / 1000).toFixed(2).replace(/\.?0+$/, '')} L` : `${ml} ml`;
+    }
+
+    function renderRings() {
+      const wr = state.water / targets.water;
+      const sr = state.sleep / targets.sleep;
+      const ar = state.activity / targets.activity;
+
+      setArc(waterArc, wr);
+      setArc(sleepArc, sr);
+      setArc(actArc, ar);
+
+      const closed = (wr >= 1 ? 1 : 0) + (sr >= 1 ? 1 : 0) + (ar >= 1 ? 1 : 0);
+      if (closedCountEl) closedCountEl.textContent = `${closed}/3`;
+
+      if (waterValEl) waterValEl.textContent = `${fmtWater(state.water)} / 2 L`;
+      if (sleepValEl) sleepValEl.textContent = `${fmtSleep(state.sleep)} / 8h`;
+      if (actValEl) actValEl.textContent = `${state.activity}m / 30m`;
+
+      const wp = Math.round(wr * 100);
+      const sp = Math.round(sr * 100);
+      const ap = Math.round(ar * 100);
+
+      if (waterPctEl) {
+        waterPctEl.textContent = wr >= 1 ? `✓ ${wp}%` : `${wp}%`;
+        waterPctEl.classList.toggle('is-done', wr >= 1);
+      }
+      if (sleepPctEl) {
+        sleepPctEl.textContent = sr >= 1 ? `✓ ${sp}%` : `${sp}%`;
+        sleepPctEl.classList.toggle('is-done', sr >= 1);
+      }
+      if (actPctEl) {
+        actPctEl.textContent = ar >= 1 ? `✓ ${ap}%` : `${ap}%`;
+        actPctEl.classList.toggle('is-done', ar >= 1);
+      }
+    }
+
+    ringsDemo.querySelectorAll('[data-ring-action]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const action = btn.dataset.ringAction;
+        if (action === 'water') state.water = Math.min(3500, state.water + 250);
+        if (action === 'sleep') state.sleep = Math.min(600, state.sleep + 30);
+        if (action === 'activity') state.activity = Math.min(120, state.activity + 10);
+        if (action === 'reset') {
+          state.water = 750;
+          state.sleep = 390;
+          state.activity = 10;
+        }
+        renderRings();
+      });
+    });
+
+    renderRings();
   }
 
   // Mobile Menu

@@ -14,14 +14,18 @@
   <script>
     (function () {
       try {
+        var r = document.documentElement;
         var saved = localStorage.getItem('daylog-theme');
         if (saved === 'dark' || saved === 'light') {
-          document.documentElement.setAttribute('data-theme', saved);
+          r.setAttribute('data-theme', saved);
         } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          document.documentElement.setAttribute('data-theme', 'dark');
+          r.setAttribute('data-theme', 'dark');
         } else {
-          document.documentElement.setAttribute('data-theme', 'light');
+          r.setAttribute('data-theme', 'light');
         }
+        r.setAttribute('data-palette', localStorage.getItem('daylog-palette') || 'forest');
+        r.setAttribute('data-amoled', localStorage.getItem('daylog-amoled') === 'true' ? 'true' : 'false');
+        r.setAttribute('data-corners', localStorage.getItem('daylog-corners') || 'balanced');
       } catch (e) {
         document.documentElement.setAttribute('data-theme', 'light');
       }

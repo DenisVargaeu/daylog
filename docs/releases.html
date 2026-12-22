@@ -14,14 +14,18 @@
   <script>
     (function () {
       try {
+        var r = document.documentElement;
         var saved = localStorage.getItem('daylog-theme');
         if (saved === 'dark' || saved === 'light') {
-          document.documentElement.setAttribute('data-theme', saved);
+          r.setAttribute('data-theme', saved);
         } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          document.documentElement.setAttribute('data-theme', 'dark');
+          r.setAttribute('data-theme', 'dark');
         } else {
-          document.documentElement.setAttribute('data-theme', 'light');
+          r.setAttribute('data-theme', 'light');
         }
+        r.setAttribute('data-palette', localStorage.getItem('daylog-palette') || 'forest');
+        r.setAttribute('data-amoled', localStorage.getItem('daylog-amoled') === 'true' ? 'true' : 'false');
+        r.setAttribute('data-corners', localStorage.getItem('daylog-corners') || 'balanced');
       } catch (e) {
         document.documentElement.setAttribute('data-theme', 'light');
       }
@@ -166,6 +170,57 @@
                 <span>100% reproducible build from open source including SQLite <code>3.52.0</code> compiled via Android NDK</span>
               </li>
             </ul>
+          </div>
+        </div>
+
+        <!-- Per-ABI & Universal APK Variants Matrix -->
+        <div class="abi-grid" aria-label="APK architecture variants">
+          <div class="abi-card is-recommended">
+            <div class="abi-card-head">
+              <h4>ARM64 (<code>arm64-v8a</code>)</h4>
+              <span class="pill pill-primary">Recommended</span>
+            </div>
+            <span class="abi-meta">24.4 MB &middot; <code>versionCode 2030</code> &middot; Modern 64-bit Android phones</span>
+            <div class="abi-actions">
+              <a class="btn btn-primary btn-sm" href="https://github.com/DenisVargaeu/daylog/releases/download/v2.13.0/daylog-v2.13.0-arm64-v8a.apk">Download APK</a>
+              <button type="button" class="copy-btn" data-copy="5352da89650ae90dc9504202e50daf7600bf4f787bea0dc82c388798d01ec0da">Copy SHA-256</button>
+            </div>
+          </div>
+
+          <div class="abi-card">
+            <div class="abi-card-head">
+              <h4>ARMv7 (<code>armeabi-v7a</code>)</h4>
+              <span class="pill pill-surface">32-bit ARM</span>
+            </div>
+            <span class="abi-meta">22.2 MB &middot; <code>versionCode 1030</code> &middot; Older 32-bit Android devices</span>
+            <div class="abi-actions">
+              <a class="btn btn-outlined btn-sm" href="https://github.com/DenisVargaeu/daylog/releases/download/v2.13.0/daylog-v2.13.0-armeabi-v7a.apk">Download APK</a>
+              <button type="button" class="copy-btn" data-copy="537bab6d427b045b5a998035086f8b9ee38b17ffabd136de37966f87b6a3cd4f">Copy SHA-256</button>
+            </div>
+          </div>
+
+          <div class="abi-card">
+            <div class="abi-card-head">
+              <h4>x86_64 (<code>x86_64</code>)</h4>
+              <span class="pill pill-surface">x86 / Emulators</span>
+            </div>
+            <span class="abi-meta">25.9 MB &middot; <code>versionCode 4030</code> &middot; Chromebooks &amp; x86_64 emulators</span>
+            <div class="abi-actions">
+              <a class="btn btn-outlined btn-sm" href="https://github.com/DenisVargaeu/daylog/releases/download/v2.13.0/daylog-v2.13.0-x86_64.apk">Download APK</a>
+              <button type="button" class="copy-btn" data-copy="195372e8c1f114e1ae0be20590f4e0360eba0d62404fcf45886e870f12349686">Copy SHA-256</button>
+            </div>
+          </div>
+
+          <div class="abi-card">
+            <div class="abi-card-head">
+              <h4>Universal APK (all ABIs)</h4>
+              <span class="pill pill-surface">All devices</span>
+            </div>
+            <span class="abi-meta">69.5 MB &middot; <code>versionCode 30</code> &middot; Works on any Android architecture</span>
+            <div class="abi-actions">
+              <a class="btn btn-outlined btn-sm" href="https://github.com/DenisVargaeu/daylog/releases/download/v2.13.0/daylog-v2.13.0-android.apk">Download APK</a>
+              <button type="button" class="copy-btn" data-copy="21d5ccfb818ba8b1233942f536e0b1fe56b9549e9b7fa79d9fbb0ba400c30ad9">Copy SHA-256</button>
+            </div>
           </div>
         </div>
       </div>

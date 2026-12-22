@@ -6,14 +6,14 @@
   <title>Daylog — Offline-First Daily Health &amp; Lifestyle Journal for Android</title>
   <meta
     name="description"
-    content="A calm, privacy-first, offline-first daily health and lifestyle journal for Android. Built with Flutter, Material 3 Expressive, and local SQLite — zero accounts, zero tracking, zero internet permission."
+    content="A calm, privacy-first, offline-first daily health and lifestyle journal for Android. Daily target rings, medications &amp; offline reminders, book tracking, 8 Material 3 themes, 4 Android widgets, and local SQLite — zero accounts, zero tracking, zero internet permission."
   />
   <meta name="theme-color" content="#2B6A58" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0F1512" media="(prefers-color-scheme: dark)" />
   <meta property="og:title" content="Daylog — Offline-First Health &amp; Lifestyle Journal for Android" />
   <meta
     property="og:description"
-    content="Record sleep, hydration, food, physical activity, habits, mood, and notes privately on your device. Material 3 Expressive. 100% offline SQLite. Open source under MIT."
+    content="Daily target rings, sleep, hydration, food, activity, medications, books, habits, mood, and notes privately on your phone. Material 3 Expressive. 100% offline SQLite. MIT Open Source."
   />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://denisvargaeu.github.io/daylog/" />
@@ -22,14 +22,18 @@
   <script>
     (function () {
       try {
+        var r = document.documentElement;
         var saved = localStorage.getItem('daylog-theme');
         if (saved === 'dark' || saved === 'light') {
-          document.documentElement.setAttribute('data-theme', saved);
+          r.setAttribute('data-theme', saved);
         } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          document.documentElement.setAttribute('data-theme', 'dark');
+          r.setAttribute('data-theme', 'dark');
         } else {
-          document.documentElement.setAttribute('data-theme', 'light');
+          r.setAttribute('data-theme', 'light');
         }
+        r.setAttribute('data-palette', localStorage.getItem('daylog-palette') || 'forest');
+        r.setAttribute('data-amoled', localStorage.getItem('daylog-amoled') === 'true' ? 'true' : 'false');
+        r.setAttribute('data-corners', localStorage.getItem('daylog-corners') || 'balanced');
       } catch (e) {
         document.documentElement.setAttribute('data-theme', 'light');
       }
@@ -110,7 +114,7 @@
         class="btn btn-primary mobile-download"
         href="https://github.com/DenisVargaeu/daylog/releases/download/v2.13.0/daylog-v2.13.0-arm64-v8a.apk"
       >
-        Download APK (v2.13.0)
+        Download APK (v2.13.0 · 24.4 MB)
       </a>
     </nav>
   </header>
@@ -126,6 +130,7 @@
               v2.13.0 · Android 7.0+
             </span>
             <span class="pill pill-surface">100% Offline</span>
+            <span class="pill pill-surface">EN · SK · DE</span>
             <span class="pill pill-surface">MIT Open Source</span>
           </div>
 
@@ -134,10 +139,10 @@
           </h1>
 
           <p class="hero-lead">
-            Daylog is a calm, offline-first personal health and lifestyle journal for Android.
-            Log sleep, hydration, food &amp; snacks, movement, habits, mood, and notes in a
-            native <strong>Material 3 Expressive</strong> interface — with zero accounts,
-            zero ads, and strictly zero internet permission.
+            Daylog is a calm, offline-first personal health &amp; lifestyle journal for Android.
+            Track daily target rings, sleep, hydration, meals, movement, medications &amp; offline reminders,
+            books, habits, and mood in a native <strong>Material 3 Expressive</strong> interface —
+            with zero accounts, zero ads, and strictly zero internet permission.
           </p>
 
           <div class="hero-cta">
@@ -150,11 +155,11 @@
                 <path d="m7 10 5 5 5-5"></path>
                 <path d="M5 20h14"></path>
               </svg>
-              <span>Download APK · v2.13.0</span>
+              <span>Download APK · 24.4 MB</span>
             </a>
 
-            <a class="btn btn-tonal btn-lg" href="docs.html">
-              Read Documentation
+            <a class="btn btn-tonal btn-lg" href="#interactive-studio">
+              Try Live Studio
             </a>
 
             <a
@@ -168,7 +173,7 @@
           </div>
 
           <p class="hero-subnote">
-            Distributed directly via signed <a href="releases.html">GitHub Releases</a> (compatible with <strong>Obtainium</strong> for automatic updates). Not listed on F-Droid.
+            Compact signed <code>arm64-v8a</code> APK (~24.4 MB) · <code>armeabi-v7a</code>, <code>x86_64</code> &amp; Universal also on <a href="releases.html">Releases</a> · Auto-updates with <strong>Obtainium</strong>.
           </p>
 
           <dl class="hero-stats" aria-label="Core technical guarantees">
@@ -177,16 +182,16 @@
               <dd>0</dd>
             </div>
             <div class="stat-pill">
+              <dt>Color themes</dt>
+              <dd>8 + Monet</dd>
+            </div>
+            <div class="stat-pill">
+              <dt>Native widgets</dt>
+              <dd>4</dd>
+            </div>
+            <div class="stat-pill">
               <dt>Local storage</dt>
               <dd>SQLite</dd>
-            </div>
-            <div class="stat-pill">
-              <dt>Trackers &amp; ads</dt>
-              <dd>None</dd>
-            </div>
-            <div class="stat-pill">
-              <dt>License</dt>
-              <dd>MIT</dd>
             </div>
           </dl>
         </div>
@@ -196,6 +201,21 @@
           <div class="showcase-backdrop" aria-hidden="true"></div>
 
           <div class="phone-stage">
+            <div class="hero-float-badges" aria-hidden="true">
+              <span class="float-chip">
+                <span class="dot" style="background: var(--cat-hydration-accent);"></span>
+                Daily Rings
+              </span>
+              <span class="float-chip">
+                <span class="dot" style="background: var(--cat-activity-accent);"></span>
+                0 Internet Permission
+              </span>
+              <span class="float-chip">
+                <span class="dot" style="background: var(--cat-sleep-accent);"></span>
+                PIN &amp; Biometrics
+              </span>
+            </div>
+
             <div class="phone-frame hero-phone">
               <div class="phone-bezel">
                 <div class="phone-camera" aria-hidden="true"></div>
@@ -222,7 +242,7 @@
                 </button>
               </div>
               <p id="hero-screen-desc">
-                One-tap +250 ml water, + Food, and + Activity buttons, wavy completion progress, and an interactive 7-day rhythm strip.
+                One-tap +250 ml water, + Food, and + Activity buttons, daily target rings, medications, currently reading, and 7-day rhythm strip.
               </p>
             </div>
 
@@ -245,230 +265,330 @@
       </svg>
     </div>
 
-    <!-- Explore Pages Hub -->
-    <section class="section section-tight" aria-labelledby="explore-heading">
+    <!-- Interactive Live Playground: Daily Target Rings + 8-Theme Appearance Studio -->
+    <section class="section section-tinted" id="interactive-studio" aria-labelledby="studio-heading">
       <div class="container">
-        <div class="section-header-inline">
+        <div class="section-header-inline reveal">
           <div>
-            <span class="eyebrow">Explore Daylog</span>
-            <h2 id="explore-heading">Dive deeper into screens, docs, and releases</h2>
+            <span class="eyebrow">Interactive preview · New in v2.12–v2.13</span>
+            <h2 id="studio-heading">Experience Daylog's tactile Material 3 craft right here</h2>
           </div>
           <p class="section-side-copy">
-            Everything you need — from a full 12-screen visual tour to technical SQLite build docs and SHA-256 release verification.
+            Close the concentric daily rings or re-theme this entire website live using Daylog's real 8 palettes, AMOLED mode, and corner styles.
           </p>
         </div>
 
-        <div class="hub-grid">
-          <a class="hub-card" href="gallery.html">
-            <div class="feature-icon cat-mood" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="18" height="18" rx="4"></rect>
-                <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                <path d="m21 15-5-5L5 21"></path>
-              </svg>
+        <div class="playground-grid">
+          <!-- Left: Interactive Concentric Daily Target Rings -->
+          <div class="studio-card reveal" id="rings-demo">
+            <div class="studio-head">
+              <div>
+                <h3>Concentric Daily Target Rings</h3>
+                <p>Tap quick-log buttons below to animate Hydration, Sleep, and Activity rings live.</p>
+              </div>
+              <span class="pill pill-primary">Optional</span>
             </div>
-            <h3>Screenshot Gallery</h3>
-            <p>Browse all 12 real Android screens — Home, Journal, Activity Ideas, Calendar, Charts, Search, and Settings — with full-screen lightbox inspection.</p>
-            <span class="hub-link">Open Gallery (12 screens) &rarr;</span>
-          </a>
 
-          <a class="hub-card" href="docs.html">
-            <div class="feature-icon cat-habits" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
-              </svg>
-            </div>
-            <h3>Detailed Documentation</h3>
-            <p>Complete user &amp; developer guide: journal fields, Activity Ideas modes, JSON/SQLite backups, Drift database schema, and from-source NDK builds.</p>
-            <span class="hub-link">Read Full Docs &rarr;</span>
-          </a>
+            <div class="rings-demo-stage">
+              <div class="rings-svg-wrap" aria-label="Interactive concentric target rings">
+                <svg class="rings-svg" viewBox="0 0 160 160" aria-hidden="true">
+                  <!-- Outer: Hydration -->
+                  <circle class="ring-track" cx="80" cy="80" r="66" style="stroke: var(--cat-hydration-accent);"></circle>
+                  <circle class="ring-arc" id="ring-arc-water" cx="80" cy="80" r="66" style="stroke: var(--cat-hydration-accent);"></circle>
+                  <!-- Middle: Sleep -->
+                  <circle class="ring-track" cx="80" cy="80" r="48" style="stroke: var(--cat-sleep-accent);"></circle>
+                  <circle class="ring-arc" id="ring-arc-sleep" cx="80" cy="80" r="48" style="stroke: var(--cat-sleep-accent);"></circle>
+                  <!-- Inner: Activity -->
+                  <circle class="ring-track" cx="80" cy="80" r="30" style="stroke: var(--cat-activity-accent);"></circle>
+                  <circle class="ring-arc" id="ring-arc-activity" cx="80" cy="80" r="30" style="stroke: var(--cat-activity-accent);"></circle>
+                </svg>
+                <div class="rings-center">
+                  <strong id="rings-closed-count">0/3</strong>
+                  <span>reached</span>
+                </div>
+              </div>
 
-          <a class="hub-card" href="releases.html">
-            <div class="feature-icon cat-hydration" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 3v12"></path>
-                <path d="m7 10 5 5 5-5"></path>
-                <path d="M5 20h14"></path>
-              </svg>
+              <div class="rings-legend">
+                <div class="ring-row">
+                  <div class="ring-row-left">
+                    <span class="ring-dot" style="background: var(--cat-hydration-accent);"></span>
+                    <div>
+                      <span class="ring-row-label">Hydration</span>
+                      <span class="ring-row-val" id="ring-val-water">1.5 L / 2 L</span>
+                    </div>
+                  </div>
+                  <span class="ring-pct" id="ring-pct-water">75%</span>
+                </div>
+
+                <div class="ring-row">
+                  <div class="ring-row-left">
+                    <span class="ring-dot" style="background: var(--cat-sleep-accent);"></span>
+                    <div>
+                      <span class="ring-row-label">Sleep</span>
+                      <span class="ring-row-val" id="ring-val-sleep">7h 30m / 8h</span>
+                    </div>
+                  </div>
+                  <span class="ring-pct" id="ring-pct-sleep">94%</span>
+                </div>
+
+                <div class="ring-row">
+                  <div class="ring-row-left">
+                    <span class="ring-dot" style="background: var(--cat-activity-accent);"></span>
+                    <div>
+                      <span class="ring-row-label">Activity</span>
+                      <span class="ring-row-val" id="ring-val-activity">20m / 30m</span>
+                    </div>
+                  </div>
+                  <span class="ring-pct" id="ring-pct-activity">67%</span>
+                </div>
+              </div>
             </div>
-            <h3>Releases &amp; Downloads</h3>
-            <p>Download the signed <code>v2.13.0</code> APK, verify SHA-256 &amp; signing certificate, set up automatic updates with Obtainium, and browse release notes.</p>
-            <span class="hub-link">View Releases &amp; Checksums &rarr;</span>
-          </a>
+
+            <div class="rings-controls">
+              <button type="button" class="ring-action-btn" data-ring-action="water">+250 ml Water</button>
+              <button type="button" class="ring-action-btn" data-ring-action="sleep">+30m Sleep</button>
+              <button type="button" class="ring-action-btn" data-ring-action="activity">+10m Activity</button>
+              <button type="button" class="ring-action-btn" data-ring-action="reset">Reset</button>
+            </div>
+          </div>
+
+          <!-- Right: Live 8-Palette Appearance Studio -->
+          <div class="studio-card reveal">
+            <div class="studio-head">
+              <div>
+                <h3>Live Appearance Studio</h3>
+                <p>Click any palette, mode, or corner style — this entire website updates live.</p>
+              </div>
+              <span class="pill pill-primary">8 Palettes</span>
+            </div>
+
+            <div class="palette-grid" role="group" aria-label="Choose Daylog color palette">
+              <button type="button" class="swatch-btn is-active" data-set-palette="forest" aria-pressed="true">
+                <span class="swatch-circle" style="--sw-a: #2B6A58; --sw-b: #52B788;"></span>
+                <span>Forest</span>
+              </button>
+              <button type="button" class="swatch-btn" data-set-palette="ocean" aria-pressed="false">
+                <span class="swatch-circle" style="--sw-a: #1B658E; --sw-b: #56A8D8;"></span>
+                <span>Ocean</span>
+              </button>
+              <button type="button" class="swatch-btn" data-set-palette="terracotta" aria-pressed="false">
+                <span class="swatch-circle" style="--sw-a: #B5533C; --sw-b: #E08B6D;"></span>
+                <span>Terracotta</span>
+              </button>
+              <button type="button" class="swatch-btn" data-set-palette="indigo" aria-pressed="false">
+                <span class="swatch-circle" style="--sw-a: #4355B9; --sw-b: #8393E8;"></span>
+                <span>Indigo</span>
+              </button>
+              <button type="button" class="swatch-btn" data-set-palette="sage" aria-pressed="false">
+                <span class="swatch-circle" style="--sw-a: #4E7A51; --sw-b: #8BB88E;"></span>
+                <span>Sage</span>
+              </button>
+              <button type="button" class="swatch-btn" data-set-palette="amber" aria-pressed="false">
+                <span class="swatch-circle" style="--sw-a: #9C6514; --sw-b: #DBA44B;"></span>
+                <span>Amber</span>
+              </button>
+              <button type="button" class="swatch-btn" data-set-palette="rose" aria-pressed="false">
+                <span class="swatch-circle" style="--sw-a: #A94366; --sw-b: #E689A8;"></span>
+                <span>Rose</span>
+              </button>
+              <button type="button" class="swatch-btn" data-set-palette="slate" aria-pressed="false">
+                <span class="swatch-circle" style="--sw-a: #475B6B; --sw-b: #8AA4B8;"></span>
+                <span>Slate</span>
+              </button>
+            </div>
+
+            <div class="studio-control-row">
+              <span>Surface mode</span>
+              <div class="segmented-pills" role="group" aria-label="Surface mode">
+                <button type="button" class="seg-pill" data-set-mode="light">Light</button>
+                <button type="button" class="seg-pill" data-set-mode="dark">Dark</button>
+                <button type="button" class="seg-pill" data-set-mode="amoled">AMOLED</button>
+              </div>
+            </div>
+
+            <div class="studio-control-row">
+              <span>Corner style</span>
+              <div class="segmented-pills" role="group" aria-label="Corner roundness">
+                <button type="button" class="seg-pill" data-set-corners="soft">Soft</button>
+                <button type="button" class="seg-pill is-active" data-set-corners="balanced">Balanced</button>
+                <button type="button" class="seg-pill" data-set-corners="crisp">Crisp</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Semantic Color Language -->
-    <section class="section section-tinted" aria-labelledby="color-language-heading">
+    <!-- 4 Native Android Widgets Showcase -->
+    <section class="section" aria-labelledby="widgets-heading">
       <div class="container">
-        <div class="section-header-inline">
+        <div class="section-header-inline reveal">
           <div>
-            <span class="eyebrow">Color-coded at a glance</span>
-            <h2 id="color-language-heading">Every category has its own calm identity</h2>
+            <span class="eyebrow">Home screen craft</span>
+            <h2 id="widgets-heading">4 native Material 3 Android widgets</h2>
           </div>
           <p class="section-side-copy">
-            Distinct tonal palettes tuned for both Light and Dark Material 3 themes — plus full Android Monet Dynamic Color support.
+            Log water or mood right from your launcher with instant SQLite sync, Monet wallpaper tinting, and optional App Lock privacy masking.
           </p>
         </div>
 
-        <div class="category-grid">
-          <div class="category-chip cat-hydration">
-            <span class="cat-dot" aria-hidden="true"></span>
-            <div>
-              <strong>Hydration</strong>
-              <span>+250 ml / +8 fl oz presets</span>
+        <div class="widgets-grid">
+          <article class="widget-mock reveal">
+            <div class="widget-mock-head">
+              <strong>Today Summary</strong>
+              <span class="widget-size-tag">4&times;2</span>
             </div>
-          </div>
-          <div class="category-chip cat-activity">
-            <span class="cat-dot" aria-hidden="true"></span>
-            <div>
-              <strong>Sport &amp; Activity</strong>
-              <span>10 types · effort &amp; burn est.</span>
+            <div class="widget-preview-box">
+              <div class="widget-pill-row">
+                <span class="widget-mini-pill">7h 45m</span>
+                <span class="widget-mini-pill">1.75 L</span>
+                <span class="widget-mini-pill">35 min</span>
+              </div>
+              <span style="font-size:0.78rem;color:var(--on-surface-variant);">Today &middot; 4/5 habits &middot; Good mood</span>
             </div>
-          </div>
-          <div class="category-chip cat-food">
-            <span class="cat-dot" aria-hidden="true"></span>
-            <div>
-              <strong>Food &amp; Snacks</strong>
-              <span>Offline catalog + custom items</span>
+            <p>At-a-glance snapshot of today's sleep, hydration, movement, and quick journal launch.</p>
+          </article>
+
+          <article class="widget-mock reveal">
+            <div class="widget-mock-head">
+              <strong>Quick Hydration</strong>
+              <span class="widget-size-tag">2&times;2</span>
             </div>
-          </div>
-          <div class="category-chip cat-sleep">
-            <span class="cat-dot" aria-hidden="true"></span>
-            <div>
-              <strong>Sleep</strong>
-              <span>15-min steps &amp; 1–5 quality</span>
+            <div class="widget-preview-box">
+              <strong style="font-size:1.15rem;color:var(--cat-hydration-accent);">1,750 ml</strong>
+              <div class="widget-pill-row">
+                <span class="widget-mini-pill" style="background:var(--cat-hydration-bg);color:var(--cat-hydration-fg);">+250 ml</span>
+                <span class="widget-mini-pill" style="background:var(--cat-hydration-bg);color:var(--cat-hydration-fg);">+500 ml</span>
+              </div>
             </div>
-          </div>
-          <div class="category-chip cat-habits">
-            <span class="cat-dot" aria-hidden="true"></span>
-            <div>
-              <strong>Daily Habits</strong>
-              <span>Custom &amp; archivable checklists</span>
+            <p>One-tap water buttons that write directly to your local database without opening the app.</p>
+          </article>
+
+          <article class="widget-mock reveal">
+            <div class="widget-mock-head">
+              <strong>Quick Mood</strong>
+              <span class="widget-size-tag">4&times;1</span>
             </div>
-          </div>
-          <div class="category-chip cat-mood">
-            <span class="cat-dot" aria-hidden="true"></span>
-            <div>
-              <strong>Mood</strong>
-              <span>Neutral 5-point reflection</span>
+            <div class="widget-preview-box">
+              <div class="widget-pill-row" style="justify-content:space-between;">
+                <span class="widget-mini-pill" style="background:var(--surface-container);color:var(--on-surface-variant);">1</span>
+                <span class="widget-mini-pill" style="background:var(--surface-container);color:var(--on-surface-variant);">2</span>
+                <span class="widget-mini-pill" style="background:var(--surface-container);color:var(--on-surface-variant);">3</span>
+                <span class="widget-mini-pill" style="background:var(--cat-mood-bg);color:var(--cat-mood-fg);">4 &#10003;</span>
+                <span class="widget-mini-pill" style="background:var(--surface-container);color:var(--on-surface-variant);">5</span>
+              </div>
             </div>
-          </div>
-          <div class="category-chip cat-body">
-            <span class="cat-dot" aria-hidden="true"></span>
-            <div>
-              <strong>Body Log</strong>
-              <span>Optional weight &amp; height</span>
+            <p>Record today's 5-point mood reflection in a single tap from your Android home screen.</p>
+          </article>
+
+          <article class="widget-mock reveal">
+            <div class="widget-mock-head">
+              <strong>Energy &amp; Habits</strong>
+              <span class="widget-size-tag">4&times;2</span>
             </div>
-          </div>
-          <div class="category-chip cat-notes">
-            <span class="cat-dot" aria-hidden="true"></span>
-            <div>
-              <strong>Personal Notes</strong>
-              <span>Freeform daily reflection</span>
+            <div class="widget-preview-box">
+              <div class="widget-pill-row">
+                <span class="widget-mini-pill" style="background:var(--cat-food-bg);color:var(--cat-food-fg);">~1,850 in</span>
+                <span class="widget-mini-pill" style="background:var(--cat-activity-bg);color:var(--cat-activity-fg);">~420 out</span>
+              </div>
+              <span style="font-size:0.78rem;color:var(--on-surface-variant);">Habits: 4/5 completed today</span>
             </div>
-          </div>
+            <p>Tracks rough intake vs. activity burn estimates and daily habit completion live.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Feature Highlights Bento -->
-    <section class="section" aria-labelledby="features-heading">
+    <!-- Feature Highlights Bento (Updated for v2.13.0) -->
+    <section class="section section-tinted" aria-labelledby="features-heading">
       <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">Thoughtful features</span>
-          <h2 id="features-heading">Everything you need for daily reflection — nothing pushing you</h2>
+        <div class="section-header reveal">
+          <span class="eyebrow">Complete v2.13.0 feature set</span>
+          <h2 id="features-heading">Everything for calm daily awareness — nothing pushing you</h2>
           <p class="section-lead">
-            Every field is optional. Record a full day or tap one water preset and close the app.
+            Every single field is optional. Log a full day or tap one water preset and close the app.
           </p>
         </div>
 
         <div class="bento-grid">
-          <article class="bento-card bento-wide">
-            <div class="feature-icon cat-activity" aria-hidden="true">
+          <article class="bento-card bento-wide reveal">
+            <div class="feature-icon cat-habits" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path>
+                <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"></path>
+                <path d="m8.5 8.5 7 7"></path>
               </svg>
             </div>
             <div class="bento-top-row">
-              <h3>Activity Ideas &amp; Energy Estimates</h3>
-              <span class="pill pill-primary">v1.5.0+</span>
+              <h3>Medications, Temporary Courses &amp; Offline Reminders</h3>
+              <span class="pill pill-primary">100% Offline</span>
             </div>
             <p>
-              Log meals or snacks from the offline 24-item food catalog (or add custom foods) and see approximate movement options — sport, effort level, and rounded duration — automatically subtracting activities you already logged today.
+              Schedule regular supplements or short-term illness/antibiotic courses (3, 5, 7, 10, or 14 days — auto-completes when done) with multiple daily times, weekday filters, 1-tap check-offs, and local Android <code>AlarmManager</code> pre-dose notifications (default 20 min before) that survive device reboots.
             </p>
-            <ul class="feature-bullets">
-              <li><strong>Balance</strong> mode (~0 net), <strong>Extra active</strong> (-100 / -200 / -300 kcal), or <strong>Off</strong> (hides the Ideas tab completely)</li>
-              <li>Filter by effort level and tap <strong>Log</strong> to save any suggestion directly into today's entry</li>
-              <li>Clear non-medical disclaimer everywhere — numbers are rough estimates only</li>
-            </ul>
           </article>
 
-          <article class="bento-card">
-            <div class="feature-icon cat-hydration" aria-hidden="true">
+          <article class="bento-card reveal">
+            <div class="feature-icon cat-food" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
               </svg>
             </div>
-            <h3>One-Tap Quick Logging</h3>
+            <h3>Book Reading Tracker</h3>
             <p>
-              Tap <strong>+250 ml</strong> (or <strong>+8 fl oz</strong>), <strong>+ Food</strong>, or <strong>+ Activity</strong> straight from Home. Writes directly to SQLite and syncs live with Daily Journal.
+              Track books with total pages, log today's page, view wavy progress bars and daily page charts — with a neat collapsible drawer when tracking more than 3 books.
             </p>
           </article>
 
-          <article class="bento-card">
+          <article class="bento-card reveal">
             <div class="feature-icon cat-sleep" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M3 3v18h18"></path>
                 <path d="m7 14 4-4 3 3 5-6"></path>
               </svg>
             </div>
-            <h3>Honest Analytics</h3>
+            <h3>Honest Charts &amp; Informational BMI</h3>
             <p>
-              Week, Month, 90D, and Year charts powered by <code>fl_chart</code>. Unrecorded days stay genuinely blank — never silently turned into zero.
+              Week, Month, 90D, and Year charts with dashed target lines that never turn unlogged days into zero — plus optional adult-only BMI reference info with a clear non-medical warning.
             </p>
           </article>
 
-          <article class="bento-card">
-            <div class="feature-icon cat-habits" aria-hidden="true">
+          <article class="bento-card reveal">
+            <div class="feature-icon cat-activity" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4" width="18" height="18" rx="4"></rect>
-                <path d="M16 2v4M8 2v4M3 10h18"></path>
+                <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path>
               </svg>
             </div>
-            <h3>Calendar History &amp; Search</h3>
+            <h3>Activity Ideas &amp; Food Catalog</h3>
             <p>
-              Browse past records on a squircle monthly calendar, view structured day reports, and search across notes, moods, foods, and sports.
+              Offline food catalog + optional rough movement suggestions comparing today's logged food and activity (Balance, Extra active, or Off with one toggle).
             </p>
           </article>
 
-          <article class="bento-card bento-wide">
+          <article class="bento-card bento-wide reveal">
             <div class="feature-icon cat-body" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
+                <rect x="3" y="11" width="18" height="11" rx="3"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
               </svg>
             </div>
             <div class="bento-top-row">
-              <h3>4 Native Material 3 Android Widgets &amp; Custom Themes</h3>
-              <span class="pill pill-primary">New in v2.13.0</span>
+              <h3>PIN + Biometric Lock, 6-Step Setup &amp; Full Backups</h3>
+              <span class="pill pill-primary">v2.13.0</span>
             </div>
             <p>
-              Pin <strong>4 offline Material 3 Android widgets</strong> — Today Overview (<code>4×2</code>), Quick Hydration (<code>2×2</code> with <code>+250/+500 ml</code>), Quick Mood (<code>4×1</code> 1-tap check-in), and Energy &amp; Habits (<code>4×2</code>) — with Monet wallpaper colors, cross-widget sync, <strong>6 custom themes + AMOLED Pure Black</strong>, PIN &amp; Biometric App Lock, and complete <strong>EN / SK / DE</strong> localization.
+              Protect your journal locally with a salted SHA-256 <strong>4-digit PIN + Fingerprint/Face unlock</strong>, switch live between <strong>English, Slovenčina, and Deutsch</strong>, personalize everything in the 6-step Setup Guide, and export/import versioned <strong>JSON (v4)</strong> or raw <strong><code>.sqlite</code></strong> files anytime.
             </p>
           </article>
         </div>
 
         <!-- Neutral Health Philosophy -->
-        <div class="philosophy-card" role="region" aria-labelledby="philosophy-heading">
+        <div class="philosophy-card reveal" role="region" aria-labelledby="philosophy-heading">
           <div class="philosophy-intro">
             <span class="eyebrow">Neutral health philosophy</span>
             <h3 id="philosophy-heading">Built for calm awareness, never guilt</h3>
             <p>
               Daylog is a neutral personal journal — not a medical tool, diet coach, or social leaderboard.
-              All calorie intake and activity burn numbers are rough approximations only and are never exact.
+              All calorie estimates, activity burn numbers, and adult-only BMI categories are rough reference information only.
             </p>
           </div>
           <div class="philosophy-compare">
@@ -478,16 +598,16 @@
                 <li>Keeps every single journal field optional</li>
                 <li>Uses factual, non-judgmental copy everywhere</li>
                 <li>Renders honest gaps for unlogged days</li>
-                <li>Lets you disable Activity Ideas with one toggle</li>
+                <li>Lets you disable Rings &amp; Activity Ideas anytime</li>
               </ul>
             </div>
             <div class="compare-col compare-no">
               <h4>What Daylog never does</h4>
               <ul>
-                <li>No body-shaming or ideal-weight / BMI verdicts</li>
-                <li>No calorie restriction advice or red warning guilt</li>
+                <li>No body-shaming or medical diagnoses</li>
+                <li>No calorie restriction pressure or red guilt badges</li>
                 <li>No mandatory accounts, subscriptions, or paywalls</li>
-                <li>No ads, analytics SDKs, or silent background sync</li>
+                <li>No ads, analytics SDKs, or cloud uploads</li>
               </ul>
             </div>
           </div>
@@ -495,10 +615,64 @@
       </div>
     </section>
 
+    <!-- Explore Pages Hub -->
+    <section class="section section-tight" aria-labelledby="explore-heading">
+      <div class="container">
+        <div class="section-header-inline reveal">
+          <div>
+            <span class="eyebrow">Explore Daylog</span>
+            <h2 id="explore-heading">Dive deeper into screens, docs, and releases</h2>
+          </div>
+          <p class="section-side-copy">
+            Everything you need — from a 12-screen visual tour to technical SQLite NDK build docs and SHA-256 release verification.
+          </p>
+        </div>
+
+        <div class="hub-grid">
+          <a class="hub-card reveal" href="gallery.html">
+            <div class="feature-icon cat-mood" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <path d="m21 15-5-5L5 21"></path>
+              </svg>
+            </div>
+            <h3>Screenshot Gallery</h3>
+            <p>Browse 12 real Android screens — Home, Journal, Activity Ideas, Calendar, Charts, Search, and Settings — with full-screen lightbox inspection.</p>
+            <span class="hub-link">Open Gallery (12 screens) &rarr;</span>
+          </a>
+
+          <a class="hub-card reveal" href="docs.html">
+            <div class="feature-icon cat-habits" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+              </svg>
+            </div>
+            <h3>Detailed Documentation</h3>
+            <p>Complete user &amp; developer guide: journal fields, rings, medications, JSON/SQLite backups, Drift database schema, and from-source NDK builds.</p>
+            <span class="hub-link">Read Full Docs &rarr;</span>
+          </a>
+
+          <a class="hub-card reveal" href="releases.html">
+            <div class="feature-icon cat-hydration" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v12"></path>
+                <path d="m7 10 5 5 5-5"></path>
+                <path d="M5 20h14"></path>
+              </svg>
+            </div>
+            <h3>Releases &amp; Downloads</h3>
+            <p>Download compact signed <code>v2.13.0</code> per-ABI or universal APKs, verify SHA-256 &amp; signing certificate, and set up Obtainium auto-updates.</p>
+            <span class="hub-link">View Releases &amp; Checksums &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- Bottom Download CTA -->
     <section class="section section-tinted" aria-labelledby="home-cta-heading">
       <div class="container">
-        <div class="download-layout">
+        <div class="download-layout reveal">
           <div class="download-card">
             <div class="download-card-top">
               <img src="assets/daylog-icon.svg" alt="Daylog icon" width="58" height="58" class="download-icon" />
@@ -508,17 +682,17 @@
               </div>
             </div>
             <p class="download-desc">
-              Android 7.0+ (API 24–35) · Signed universal APK · Zero internet permission. Installs cleanly over any previous GitHub release without losing data.
+              Android 7.0+ (API 24–35) · Compact signed <code>arm64-v8a</code> APK (24.4 MB) · Zero internet permission. Installs cleanly over any previous GitHub release without losing data.
             </p>
             <div class="download-actions">
               <a
                 class="btn btn-primary btn-lg"
                 href="https://github.com/DenisVargaeu/daylog/releases/download/v2.13.0/daylog-v2.13.0-arm64-v8a.apk"
               >
-                Download APK (v2.13.0)
+                Download APK (v2.13.0 · 24.4 MB)
               </a>
               <a class="btn btn-outlined btn-lg" href="releases.html">
-                Checksums &amp; Changelog
+                All Architectures &amp; Checksums
               </a>
             </div>
           </div>
@@ -530,7 +704,7 @@
               Daylog is distributed directly through signed GitHub Releases — <strong>not on F-Droid or Google Play</strong>.
             </p>
             <ul class="status-steps">
-              <li><span class="step-badge step-done">Verified</span><span>Every APK ships with SHA-256 digest &amp; consistent signing certificate</span></li>
+              <li><span class="step-badge step-done">Verified</span><span>Per-ABI (~22–26 MB) &amp; Universal APKs with SHA-256 digests</span></li>
               <li><span class="step-badge step-done">Auto-update</span><span>Add <code>github.com/DenisVargaeu/daylog</code> in <strong>Obtainium</strong> for automatic updates</span></li>
             </ul>
             <a class="text-link" href="releases.html#distribution">
