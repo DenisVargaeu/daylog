@@ -1,0 +1,10 @@
+Daylog ist ein ruhiges, 100 % offline arbeitendes Gesundheits- und Alltagstagebuch für Android im Material-3-Expressive-Design.
+
+Alle Einträge bleiben lokal in einer SQLite-Datenbank auf deinem Gerät — ohne Internetberechtigung, ohne Konto, ohne Cloud, ohne Werbung und ohne Tracking.
+
+Funktionen:
+- Tagesziel-Ringe: Optionale konzentrische Ringe (Wasser, Schlaf, Bewegung) auf dem Startbildschirm und in den Analysen mit anpassbaren Zielen und gestrichelten Richtlinien in Diagrammen.
+- Tagebuch: Stimmung, Schlafdauer & -qualität, Wasser, Mahlzeiten & Snacks, Bewegung, Lesefortschritt für Bücher, Medikamente & Nahrungsergänzungsmittel, tägliche Gewohnheiten, Gewicht & Größe mit informativem BMI-Hinweis für Erwachsene sowie Notizen.
+- Medikamente & temporäre Kuren: Flexible Zeitpläne, zeitlich begrenzte Kuren (z. B. Antibiotika) und 100 % lokale Offline-Erinnerungen vor der Einnahme.
+- Verlauf & ehrliche Analysen: Monatskalender, durchsuchbare Liste sowie Wochen-, Monats-, 90-Tage- und Jahresdiagramme ohne erfundene Nullwerte.
+- 4 native Android-Widgets, 6 Farbthemen + AMOLED-Schwarz + Monet, lokale PIN- & Biometrie-Sperre sowie Offline-Backups (JSON & SQLite).

@@ -1,0 +1,5 @@
+Novinky vo v2.12.0:
+- Vlastné denné ciele a sústredné krúžky pokroku (Voda, Spánok, Pohyb) na Domove aj v Analytike
+- Prerušované cieľové čiary v grafoch Spánku, Pohybu a Vody
+- Editor cieľov v Nastaveniach s možnosťou krúžky kedykoľvek vypnúť
+- Rozbaľovacia roletka pri viac ako 3 sledovaných knihách

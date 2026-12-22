@@ -1,0 +1,11 @@
+Daylog je pokojný, 100 % offline osobný denník zdravia a životného štýlu pre Android v dizajne Material 3 Expressive.
+
+Všetky dáta zostávajú výhradne lokálne v SQLite databáze v telefóne — bez povolenia na internet, bez účtov, bez cloudu, bez reklám a bez sledovania.
+
+Hlavné funkcie:
+- Denné krúžky cieľov: Voliteľné sústredné krúžky (Voda, Spánok, Pohyb) na Domovskej obrazovke aj v Analytike s vlastnými cieľmi a referenčnými čiarami v grafoch.
+- Denný záznam: Nálada, spánok a jeho kvalita, pitný režim, jedlá a snacky, pohybové aktivity, čítanie kníh, lieky a doplnky, vlastné denné návyky, váha a výška s orientačným BMI pre dospelých a poznámky. Každé pole je voliteľné.
+- Lieky a doplnky: Rozvrhy podľa dní v týždni, režim dočasnej kúry (napr. antibiotiká) a 100 % offline pripomienky pred dávkou.
+- Čítanie kníh: Sledovanie rozčítaných aj dočítaných kníh, denné zápisy strán a grafy pokroku.
+- História a poctivá Analytika: Mesačný kalendár, vyhľadávanie a interaktívne grafy (Týždeň / Mesiac / 90 dní / Rok), ktoré nikdy nevymýšľajú chýbajúce dni ako nuly.
+- 4 natívne Android widgety na domovskú obrazovku, 6 farebných tém + AMOLED čierna + Monet, lokálny zámok (PIN + biometria) a offline zálohy JSON / SQLite.

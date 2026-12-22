@@ -1,0 +1,6 @@
+New in v2.12.0:
+- Personal Daily Targets & Concentric Progress Rings (Hydration, Sleep, Activity) on Home and Analytics
+- Dashed target reference lines on Sleep, Activity, and Hydration charts
+- Customizable targets editor (ml/fl oz, sleep, activity) with toggle to hide rings anytime
+- Collapsible book drawer when tracking more than 3 books
+- Full English, Slovak, and German translations

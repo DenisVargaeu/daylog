@@ -1,13 +1,19 @@
-Daylog is a calm, privacy-first daily health and lifestyle journal built offline-first for Android with Material 3 Expressive design.
+Daylog is a calm, 100% offline personal daily health and lifestyle journal for Android built with Material 3 Expressive design.
+
+Everything stays locally on your device in an open SQLite database — with strictly zero internet permission, zero accounts, zero cloud sync, zero ads, and zero telemetry.
 
 Features:
-- Home overview with today's journal status, one-tap hydration logging, 7-day summary, highlights, and recent entries.
-- Daily Journal with optional fields for mood, sleep duration and quality, hydration, multi-session physical activity, customizable daily habits, optional weight and height measurements, and personal notes.
-- History with an interactive monthly calendar highlighting recorded days, full day details, edit and delete support, and a searchable list view.
-- Analytics with interactive weekly, monthly, 90-day, and yearly charts that never invent missing data or treat unrecorded days as zero.
-- Settings with System/Light/Dark themes, Android Monet dynamic color toggle, configurable metric and imperial units, habit management, versioned JSON export/import, and SQLite database backup/restore.
+- Daily Target Rings: Optional concentric progress rings (Hydration, Sleep, Activity) on Home and Analytics with customizable personal targets and dashed chart reference lines.
+- Daily Journal: Log mood, sleep duration and quality, hydration (expressive wavy sliders + quick-add), food & snacks with rough calorie estimates, physical activity sessions (MET estimates), book reading progress, medications & supplements, customizable daily habits, body measurements with informational adult-only BMI, and free-form notes. Every field is optional.
+- Medications & Supplements: Flexible daily or weekday schedules, Temporary Course Mode for short-term illness/antibiotic courses (auto-completes), and 100% offline pre-dose Android reminders via AlarmManager.
+- Book Reading Tracker: Track multiple books with total pages, daily page logs, reading progress bars, and daily pages charts.
+- Activity Ideas: Optional rough movement suggestions comparing today's logged food and activity (can be disabled with one toggle).
+- History & Honest Analytics: Monthly calendar view, searchable chronological list, and Week / Month / 90D / Year interactive charts that never invent missing data or turn unlogged days into zero.
+- 4 Native Android Widgets: Today Summary (4x2), Quick Hydration (2x2), Quick Mood (4x1), and Energy & Habits (4x2) with optional App Lock privacy masking.
+- Personalization & Security: 6 handcrafted Material 3 color themes, Monet Dynamic Color, AMOLED Pure Black dark mode, local 4-digit PIN (salted SHA-256) + Fingerprint/Face biometric lock, and English, Slovak, and German languages.
+- Full Data Portability: Offline versioned JSON export/import and raw SQLite (.sqlite) backup/restore.
 
-Privacy & philosophy:
-- 100% offline-first with local SQLite storage.
-- No account, no internet permission, no telemetry, and no tracking.
-- Neutral personal journaling without ideal-weight targets, BMI judgments, or calorie-restriction prompts.
+Privacy & neutral philosophy:
+- Strictly zero android.permission.INTERNET and allowBackup="false".
+- SQLite 3.52.0 compiled 100% from public-domain C source via Android NDK.
+- Calm, non-judgmental personal tracking — never medical advice, never calorie pressure, never body shaming.

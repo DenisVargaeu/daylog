@@ -1,1 +1,1 @@
-Private, offline-first daily health and lifestyle journal.
+Offline daily health & lifestyle journal with rings, meds, books & widgets.

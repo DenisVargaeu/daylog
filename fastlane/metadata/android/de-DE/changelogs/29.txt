@@ -1,0 +1,5 @@
+Neu in v2.12.0:
+- Persönliche Tagesziele & konzentrische Fortschrittsringe (Wasser, Schlaf, Bewegung) auf Start und in den Analysen
+- Gestrichelte Ziellinien in Schlaf-, Bewegungs- und Wasserdiagrammen
+- Anpassbarer Ziel-Editor in den Einstellungen (jederzeit ausblendbar)
+- Aufklappbare Bücherliste ab mehr als 3 Büchern
