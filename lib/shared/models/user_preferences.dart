@@ -37,6 +37,18 @@ enum AppColorTheme {
     'Amber',
     Color(0xFF9C6514),
     Color(0xFFDBA44B),
+  ),
+  rose(
+    'rose',
+    'Rose',
+    Color(0xFFA94366),
+    Color(0xFFE689A8),
+  ),
+  slate(
+    'slate',
+    'Slate',
+    Color(0xFF475B6B),
+    Color(0xFF8AA4B8),
   );
 
   const AppColorTheme(
@@ -130,6 +142,54 @@ enum ActivitySuggestionMode {
   }
 }
 
+/// Optional corner roundness style for Material 3 surfaces and controls.
+enum AppCornerStyle {
+  soft('soft', 24.0, 20.0),
+  rounded('rounded', 18.0, 16.0),
+  compact('compact', 11.0, 10.0);
+
+  const AppCornerStyle(this.key, this.containerRadius, this.inputRadius);
+
+  final String key;
+  final double containerRadius;
+  final double inputRadius;
+
+  static AppCornerStyle fromKey(String? key) {
+    return values.firstWhere((e) => e.key == key, orElse: () => rounded);
+  }
+}
+
+/// Optional in-app text scale multiplier layered cleanly on top of system font scale.
+enum AppTextScale {
+  compact('compact', 0.92),
+  normal('normal', 1.0),
+  comfortable('comfortable', 1.08),
+  large('large', 1.16);
+
+  const AppTextScale(this.key, this.factor);
+
+  final String key;
+  final double factor;
+
+  static AppTextScale fromKey(String? key) {
+    return values.firstWhere((e) => e.key == key, orElse: () => normal);
+  }
+}
+
+/// Optional UI layout density controlling padding and tap target compactness.
+enum AppLayoutDensity {
+  comfortable('comfortable'),
+  compact('compact');
+
+  const AppLayoutDensity(this.key);
+
+  final String key;
+
+  static AppLayoutDensity fromKey(String? key) {
+    return values.firstWhere((e) => e.key == key, orElse: () => comfortable);
+  }
+}
+
 /// Optional user gender preference set during onboarding or in Settings.
 enum UserGender {
   preferNotToSay('prefer_not_to_say'),
@@ -168,6 +228,10 @@ class UserPreferences {
     this.targetHydrationMl = defaultTargetHydrationMl,
     this.targetSleepMinutes = defaultTargetSleepMinutes,
     this.targetActivityMinutes = defaultTargetActivityMinutes,
+    this.cornerStyle = AppCornerStyle.rounded,
+    this.textScale = AppTextScale.normal,
+    this.layoutDensity = AppLayoutDensity.comfortable,
+    this.highContrastBorders = false,
   });
 
   static const int defaultTargetHydrationMl = 2000;
@@ -193,6 +257,10 @@ class UserPreferences {
   final int targetHydrationMl;
   final int targetSleepMinutes;
   final int targetActivityMinutes;
+  final AppCornerStyle cornerStyle;
+  final AppTextScale textScale;
+  final AppLayoutDensity layoutDensity;
+  final bool highContrastBorders;
 
   String? get trimmedUserName {
     final trimmed = userName?.trim();
@@ -220,6 +288,10 @@ class UserPreferences {
     int? targetHydrationMl,
     int? targetSleepMinutes,
     int? targetActivityMinutes,
+    AppCornerStyle? cornerStyle,
+    AppTextScale? textScale,
+    AppLayoutDensity? layoutDensity,
+    bool? highContrastBorders,
   }) {
     return UserPreferences(
       language: language ?? this.language,
@@ -245,6 +317,10 @@ class UserPreferences {
       targetSleepMinutes: targetSleepMinutes ?? this.targetSleepMinutes,
       targetActivityMinutes:
           targetActivityMinutes ?? this.targetActivityMinutes,
+      cornerStyle: cornerStyle ?? this.cornerStyle,
+      textScale: textScale ?? this.textScale,
+      layoutDensity: layoutDensity ?? this.layoutDensity,
+      highContrastBorders: highContrastBorders ?? this.highContrastBorders,
     );
   }
 
@@ -270,11 +346,15 @@ class UserPreferences {
             dailyTargetsEnabled == other.dailyTargetsEnabled &&
             targetHydrationMl == other.targetHydrationMl &&
             targetSleepMinutes == other.targetSleepMinutes &&
-            targetActivityMinutes == other.targetActivityMinutes;
+            targetActivityMinutes == other.targetActivityMinutes &&
+            cornerStyle == other.cornerStyle &&
+            textScale == other.textScale &&
+            layoutDensity == other.layoutDensity &&
+            highContrastBorders == other.highContrastBorders;
   }
 
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
         language,
         themeMode,
         useDynamicColor,
@@ -294,5 +374,9 @@ class UserPreferences {
         targetHydrationMl,
         targetSleepMinutes,
         targetActivityMinutes,
-      );
+        cornerStyle,
+        textScale,
+        layoutDensity,
+        highContrastBorders,
+      ]);
 }

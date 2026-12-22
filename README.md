@@ -11,7 +11,7 @@
 <br /><br />
 
 <p>
-  <a href="https://github.com/DenisVargaeu/daylog/releases/download/v2.12.0/daylog-v2.12.0-android.apk"><img src="https://img.shields.io/badge/Download_APK-v2.12.0-2B6A58?style=for-the-badge&logo=android&logoColor=white" alt="Download Daylog v2.12.0 APK" /></a>
+  <a href="https://github.com/DenisVargaeu/daylog/releases/download/v2.13.0/daylog-v2.13.0-arm64-v8a.apk"><img src="https://img.shields.io/badge/Download_APK-v2.13.0-2B6A58?style=for-the-badge&logo=android&logoColor=white" alt="Download Daylog v2.13.0 APK" /></a>
   <a href="https://denisvargaeu.github.io/daylog/"><img src="https://img.shields.io/badge/Website-Docs_%26_Gallery-357F6A?style=for-the-badge&logo=githubpages&logoColor=white" alt="Daylog Website" /></a>
   <a href="https://github.com/DenisVargaeu/daylog/releases"><img src="https://img.shields.io/badge/Releases-GitHub_%2B_Obtainium-215546?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Releases" /></a>
   <a href="PRIVACY_POLICY.txt"><img src="https://img.shields.io/badge/Internet_Permission-Zero-0D4E73?style=for-the-badge&logo=shield&logoColor=white" alt="Zero Internet Permission" /></a>
@@ -68,9 +68,9 @@ Most health apps turn everyday life into a noisy leaderboard — demanding accou
 
 | Detail | Value |
 | --- | --- |
-| **Latest Release** | [**`v2.12.0`** (`versionCode 29`)](https://github.com/DenisVargaeu/daylog/releases/tag/v2.12.0) |
-| **Direct Signed APK** | [`daylog-v2.12.0-android.apk`](https://github.com/DenisVargaeu/daylog/releases/download/v2.12.0/daylog-v2.12.0-android.apk) *(Android 7.0+ · API 24–35)* |
-| **APK SHA-256** | `ed845ed0be386101adb3e1bc966a4b89c2f6e8b21702acbc6a9af2dcaf2020f5` |
+| **Latest Release** | [**`v2.13.0`** (`versionCode 30` / split `2030`)](https://github.com/DenisVargaeu/daylog/releases/tag/v2.13.0) |
+| **Direct Signed APK** | [`daylog-v2.13.0-arm64-v8a.apk`](https://github.com/DenisVargaeu/daylog/releases/download/v2.13.0/daylog-v2.13.0-arm64-v8a.apk) *(24.4 MB · `armeabi-v7a` & `x86_64` also on GitHub Releases)* |
+| **APK SHA-256 (`arm64-v8a`)** | `5352da89650ae90dc9504202e50daf7600bf4f787bea0dc82c388798d01ec0da` |
 | **Signing Cert SHA-256** | `0a6257a0a0381b150e848353bdc3fd534c636304036d190bad98fe3737d9f1db` |
 | **Website & Full Docs** | [denisvargaeu.github.io/daylog](https://denisvargaeu.github.io/daylog/) |
 | **Distribution** | Signed **GitHub Releases**, **Obtainium**, and open-source self-builds *(not on F-Droid or Google Play)* |
@@ -371,7 +371,7 @@ flutter build apk --release
 
 ## Community & License
 
-- **[CHANGELOG.md](CHANGELOG.md)** — Full version history from `v1.0.0` to `v2.12.0`
+- **[CHANGELOG.md](CHANGELOG.md)** — Full version history from `v1.0.0` to `v2.13.0`
 - **[PRIVACY_POLICY.txt](PRIVACY_POLICY.txt)** — Plain-English zero-collection privacy policy
 - **[CONTRIBUTING.md](CONTRIBUTING.md)** — Architecture guidelines and PR workflow
 - **[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)** — Contributor Covenant v2.1

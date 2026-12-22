@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../core/theme/app_shapes.dart';
+import '../../core/theme/app_theme.dart';
 
 /// Clean flat hairline divider used to separate canvas-level sections instead
 /// of wrapping every block inside a boxed card.
@@ -18,13 +18,14 @@ class FlatSectionDivider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final style = DaylogVisualStyle.of(context);
     return Divider(
       height: height,
       thickness: 1,
       indent: indent,
       endIndent: endIndent,
       color: Theme.of(context).colorScheme.outlineVariant.withValues(
-            alpha: 0.28,
+            alpha: style.highContrastBorders ? 0.55 : 0.28,
           ),
     );
   }
@@ -142,7 +143,10 @@ class ExpressiveGroup extends StatelessWidget {
   Widget build(BuildContext context) {
     if (children.isEmpty) return const SizedBox.shrink();
     final scheme = Theme.of(context).colorScheme;
-    final dividerColor = scheme.outlineVariant.withValues(alpha: 0.25);
+    final style = DaylogVisualStyle.of(context);
+    final dividerColor = scheme.outlineVariant.withValues(
+      alpha: style.highContrastBorders ? 0.52 : 0.25,
+    );
 
     final content = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -153,6 +157,8 @@ class ExpressiveGroup extends StatelessWidget {
             Divider(
               height: 1,
               thickness: 1,
+              indent: surfaceColor != null ? 16 : 0,
+              endIndent: surfaceColor != null ? 16 : 0,
               color: dividerColor,
             ),
         ],
@@ -166,7 +172,15 @@ class ExpressiveGroup extends StatelessWidget {
     return Material(
       color: surfaceColor,
       elevation: 0,
-      borderRadius: AppShapes.containerBorderRadius,
+      shape: RoundedRectangleBorder(
+        borderRadius: style.containerBorderRadius,
+        side: BorderSide(
+          color: scheme.outlineVariant.withValues(
+            alpha: style.highContrastBorders ? 0.68 : 0.24,
+          ),
+          width: 1,
+        ),
+      ),
       clipBehavior: Clip.antiAlias,
       child: content,
     );
@@ -182,7 +196,7 @@ class ExpressiveSurface extends StatelessWidget {
     required this.child,
     this.color,
     this.padding = const EdgeInsets.symmetric(vertical: 8),
-    this.radius = AppShapes.containerRadius,
+    this.radius,
     this.onTap,
     this.showBorder = false,
   });
@@ -190,16 +204,19 @@ class ExpressiveSurface extends StatelessWidget {
   final Widget child;
   final Color? color;
   final EdgeInsetsGeometry padding;
-  final double radius;
+  final double? radius;
   final VoidCallback? onTap;
   final bool showBorder;
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final borderRadius = BorderRadius.circular(radius);
+    final style = DaylogVisualStyle.of(context);
+    final borderRadius = BorderRadius.circular(radius ?? style.containerRadius);
+    final effectiveShowBorder =
+        showBorder || (color != null && style.highContrastBorders);
 
-    if (color == null && !showBorder) {
+    if (color == null && !effectiveShowBorder) {
       return onTap != null
           ? InkWell(
               onTap: onTap,
@@ -214,9 +231,11 @@ class ExpressiveSurface extends StatelessWidget {
       elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: borderRadius,
-        side: showBorder
+        side: effectiveShowBorder
             ? BorderSide(
-                color: scheme.outlineVariant.withValues(alpha: 0.26),
+                color: scheme.outlineVariant.withValues(
+                  alpha: style.highContrastBorders ? 0.68 : 0.26,
+                ),
                 width: 1,
               )
             : BorderSide.none,

@@ -95,6 +95,26 @@ class AppLocalizations {
         AppColorTheme.indigo => t('color_theme_indigo'),
         AppColorTheme.sage => t('color_theme_sage'),
         AppColorTheme.amber => t('color_theme_amber'),
+        AppColorTheme.rose => t('color_theme_rose'),
+        AppColorTheme.slate => t('color_theme_slate'),
+      };
+
+  String cornerStyleLabel(AppCornerStyle style) => switch (style) {
+        AppCornerStyle.soft => t('appearance_corner_soft'),
+        AppCornerStyle.rounded => t('appearance_corner_balanced'),
+        AppCornerStyle.compact => t('appearance_corner_crisp'),
+      };
+
+  String textScaleLabel(AppTextScale scale) => switch (scale) {
+        AppTextScale.compact => t('appearance_text_small'),
+        AppTextScale.normal => t('appearance_text_default'),
+        AppTextScale.comfortable => t('appearance_text_large'),
+        AppTextScale.large => t('appearance_text_xl'),
+      };
+
+  String layoutDensityLabel(AppLayoutDensity density) => switch (density) {
+        AppLayoutDensity.comfortable => t('appearance_density_airy'),
+        AppLayoutDensity.compact => t('appearance_density_compact'),
       };
 
   String suggestionModeLabel(ActivitySuggestionMode mode) => switch (mode) {

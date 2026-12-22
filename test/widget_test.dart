@@ -148,19 +148,19 @@ void main() {
 
     // Step 1: Welcome
     expect(find.text('Welcome to Daylog'), findsOneWidget);
-    expect(find.text('Step 1 of 5'), findsOneWidget);
+    expect(find.text('Step 1 of 6'), findsOneWidget);
 
     // Step 2: Profile (optional)
     await tester.tap(find.text('Continue'));
     await tester.pumpAndSettle();
     expect(find.text('About you (optional)'), findsOneWidget);
-    expect(find.text('Step 2 of 5'), findsOneWidget);
+    expect(find.text('Step 2 of 6'), findsOneWidget);
 
     // Step 3: Look & units
     await tester.tap(find.text('Continue'));
     await tester.pumpAndSettle();
     expect(find.text('Make it yours'), findsOneWidget);
-    expect(find.text('Step 3 of 5'), findsOneWidget);
+    expect(find.text('Step 3 of 6'), findsOneWidget);
 
     await tester.scrollUntilVisible(
       find.text('fl oz'),
@@ -174,20 +174,26 @@ void main() {
     await tester.tap(find.text('fl oz'));
     await tester.pumpAndSettle();
 
-    // Step 4: Activity ideas
+    // Step 4: Daily targets & rings
+    await tester.tap(find.text('Continue'));
+    await tester.pumpAndSettle();
+    expect(find.text('Set your daily rings'), findsOneWidget);
+    expect(find.text('Step 4 of 6'), findsOneWidget);
+
+    // Step 5: Activity ideas
     await tester.tap(find.text('Continue'));
     await tester.pumpAndSettle();
     expect(find.text('Activity ideas'), findsOneWidget);
-    expect(find.text('Step 4 of 5'), findsOneWidget);
+    expect(find.text('Step 5 of 6'), findsOneWidget);
 
     await tester.tap(find.text('Extra active'));
     await tester.pumpAndSettle();
 
-    // Step 5: Starter habits
+    // Step 6: Starter habits
     await tester.tap(find.text('Continue'));
     await tester.pumpAndSettle();
     expect(find.text('Pick your daily habits'), findsOneWidget);
-    expect(find.text('Step 5 of 5'), findsOneWidget);
+    expect(find.text('Step 6 of 6'), findsOneWidget);
 
     // Finish onboarding -> lands on Home and persists preferences
     await tester.tap(find.text('Start journaling'));
@@ -223,14 +229,14 @@ void main() {
 
     // Defaults to English on fresh start
     expect(find.text('Welcome to Daylog'), findsOneWidget);
-    expect(find.text('Step 1 of 5'), findsOneWidget);
+    expect(find.text('Step 1 of 6'), findsOneWidget);
 
     // Switch live to Slovak in Step 1 (visible above the fold)
     await tester.tap(find.text('Slovenčina'));
     await tester.pumpAndSettle();
 
     expect(find.text('Vitajte v Daylogu'), findsOneWidget);
-    expect(find.text('Krok 1 z 5'), findsOneWidget);
+    expect(find.text('Krok 1 z 6'), findsOneWidget);
     expect(prefs.getString('daylog_language'), 'sk');
 
     // Skip to Home -> verify Slovak 4-tab navigation labels

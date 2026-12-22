@@ -639,6 +639,37 @@ const Map<String, String> translationsDe = {
   'targets_chart_line': 'Ziel {value}',
   'targets_customize': 'Ziele anpassen',
 
+  // Expanded Appearance & Organized More Hub & Setup Goals (v2.13.0)
+  'color_theme_rose': 'Rosé',
+  'color_theme_slate': 'Schiefer',
+  'appearance_corner_style': 'Eckenstil',
+  'appearance_corner_style_sub': 'Rundung von Karten, Menüs und Eingabefeldern',
+  'appearance_corner_soft': 'Weich',
+  'appearance_corner_balanced': 'Ausgewogen',
+  'appearance_corner_crisp': 'Kantig',
+  'appearance_text_size': 'Schriftgröße',
+  'appearance_text_size_sub': 'Textgröße in der gesamten App skalieren',
+  'appearance_text_small': 'Klein',
+  'appearance_text_default': 'Normal',
+  'appearance_text_large': 'Groß',
+  'appearance_text_xl': 'XL',
+  'appearance_density': 'Layout-Dichte',
+  'appearance_density_sub': 'Luftige Abstände oder kompakte Listen',
+  'appearance_density_airy': 'Luftig',
+  'appearance_density_compact': 'Kompakt',
+  'appearance_high_contrast': 'Klare Konturen',
+  'appearance_high_contrast_sub':
+      'Deutlichere feine Rahmen um Karten und Gruppen anzeigen',
+  'more_quick_tools': 'Werkzeuge & Tracking',
+  'more_catalogs_section': 'Kataloge & Einrichtung',
+  'more_hero_offline_badge': '100 % offline',
+  'more_hero_lock_on': 'PIN-Sperre aktiv',
+  'more_setup_replay_sub':
+      'Sprache, Design, Ziele & Gewohnheiten erneut öffnen',
+  'setup_goals_title': 'Deine Tagesringe',
+  'setup_goals_body':
+      'Optionale Richtwerte für Wasser, Schlaf und Bewegung. Du kannst sie jederzeit ändern oder ausblenden.',
+
   // Expressive Sliders for Hydration & Body Measurements (v2.4.0)
   'journal_water_not_logged': 'Noch kein Wasser erfasst',
   'journal_log_water': 'Wasser erfassen',

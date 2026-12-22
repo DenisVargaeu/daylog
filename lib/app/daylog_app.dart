@@ -11,6 +11,7 @@ import '../features/medications/presentation/medication_reminder_sync_gate.dart'
 import '../features/security/presentation/app_lock_screen.dart';
 import '../features/settings/data/preferences_repository.dart';
 import '../features/widget/presentation/home_widget_sync_gate.dart';
+import '../shared/models/user_preferences.dart';
 import '../shared/widgets/expressive_loading_screen.dart';
 
 /// Root widget wiring Material 3 Expressive themes, Android Monet dynamic color,
@@ -31,12 +32,18 @@ class DaylogApp extends ConsumerWidget {
           brightness: Brightness.light,
           dynamicScheme: prefs.useDynamicColor ? lightDynamic : null,
           colorTheme: prefs.colorTheme,
+          cornerStyle: prefs.cornerStyle,
+          layoutDensity: prefs.layoutDensity,
+          highContrastBorders: prefs.highContrastBorders,
         );
         final darkTheme = AppTheme.build(
           brightness: Brightness.dark,
           dynamicScheme: prefs.useDynamicColor ? darkDynamic : null,
           colorTheme: prefs.colorTheme,
           amoledDark: prefs.amoledDark,
+          cornerStyle: prefs.cornerStyle,
+          layoutDensity: prefs.layoutDensity,
+          highContrastBorders: prefs.highContrastBorders,
         );
 
         return MaterialApp.router(
@@ -54,15 +61,26 @@ class DaylogApp extends ConsumerWidget {
           darkTheme: darkTheme,
           themeMode: prefs.themeMode,
           routerConfig: router,
-          builder: (context, child) => DaylogLaunchOverlay(
-            child: AppLockGate(
-              child: HomeWidgetSyncGate(
-                child: MedicationReminderSyncGate(
-                  child: child ?? const SizedBox.shrink(),
+          builder: (context, child) {
+            final wrapped = DaylogLaunchOverlay(
+              child: AppLockGate(
+                child: HomeWidgetSyncGate(
+                  child: MedicationReminderSyncGate(
+                    child: child ?? const SizedBox.shrink(),
+                  ),
                 ),
               ),
-            ),
-          ),
+            );
+            if (prefs.textScale == AppTextScale.normal) return wrapped;
+            final mq = MediaQuery.of(context);
+            final combinedScale =
+                (mq.textScaler.scale(1.0) * prefs.textScale.factor)
+                    .clamp(0.85, 1.6);
+            return MediaQuery(
+              data: mq.copyWith(textScaler: TextScaler.linear(combinedScale)),
+              child: wrapped,
+            );
+          },
         );
       },
     );

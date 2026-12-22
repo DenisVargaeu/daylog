@@ -1,0 +1,4 @@
+New in v2.13.0:
+- Expanded Appearance Studio: 8 color themes (added Rose & neutral Slate), Corner style (Soft/Balanced/Crisp), Text size scale, Layout density, and Crisp outlines
+- Redesigned More hub with Profile & status hero card, 2x2 Quick Tools grid, and organized grouped sections
+- Daily Goals & Rings step added to the 6-step First-Time Setup Guide

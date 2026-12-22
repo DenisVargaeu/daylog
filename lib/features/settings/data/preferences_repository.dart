@@ -29,6 +29,10 @@ class PreferencesRepository {
   static const _kTargetHydrationMl = 'daylog_target_hydration_ml';
   static const _kTargetSleepMinutes = 'daylog_target_sleep_minutes';
   static const _kTargetActivityMinutes = 'daylog_target_activity_minutes';
+  static const _kCornerStyle = 'daylog_corner_style';
+  static const _kTextScale = 'daylog_text_scale';
+  static const _kLayoutDensity = 'daylog_layout_density';
+  static const _kHighContrastBorders = 'daylog_high_contrast_borders';
 
   UserPreferences load() {
     final themeStr = _prefs.getString(_kThemeMode);
@@ -73,6 +77,11 @@ class PreferencesRepository {
       targetHydrationMl: targetHydration,
       targetSleepMinutes: targetSleep,
       targetActivityMinutes: targetActivity,
+      cornerStyle: AppCornerStyle.fromKey(_prefs.getString(_kCornerStyle)),
+      textScale: AppTextScale.fromKey(_prefs.getString(_kTextScale)),
+      layoutDensity:
+          AppLayoutDensity.fromKey(_prefs.getString(_kLayoutDensity)),
+      highContrastBorders: _prefs.getBool(_kHighContrastBorders) ?? false,
     );
   }
 
@@ -155,6 +164,22 @@ class PreferencesRepository {
 
   Future<void> setTargetActivityMinutes(int minutes) async {
     await _prefs.setInt(_kTargetActivityMinutes, minutes.clamp(10, 180));
+  }
+
+  Future<void> setCornerStyle(AppCornerStyle style) async {
+    await _prefs.setString(_kCornerStyle, style.key);
+  }
+
+  Future<void> setTextScale(AppTextScale scale) async {
+    await _prefs.setString(_kTextScale, scale.key);
+  }
+
+  Future<void> setLayoutDensity(AppLayoutDensity density) async {
+    await _prefs.setString(_kLayoutDensity, density.key);
+  }
+
+  Future<void> setHighContrastBorders(bool value) async {
+    await _prefs.setBool(_kHighContrastBorders, value);
   }
 }
 
@@ -289,6 +314,26 @@ class PreferencesNotifier extends StateNotifier<UserPreferences> {
       sleepMinutes: UserPreferences.defaultTargetSleepMinutes,
       activityMinutes: UserPreferences.defaultTargetActivityMinutes,
     );
+  }
+
+  Future<void> setCornerStyle(AppCornerStyle style) async {
+    state = state.copyWith(cornerStyle: style);
+    await _repo.setCornerStyle(style);
+  }
+
+  Future<void> setTextScale(AppTextScale scale) async {
+    state = state.copyWith(textScale: scale);
+    await _repo.setTextScale(scale);
+  }
+
+  Future<void> setLayoutDensity(AppLayoutDensity density) async {
+    state = state.copyWith(layoutDensity: density);
+    await _repo.setLayoutDensity(density);
+  }
+
+  Future<void> setHighContrastBorders(bool enabled) async {
+    state = state.copyWith(highContrastBorders: enabled);
+    await _repo.setHighContrastBorders(enabled);
   }
 }
 

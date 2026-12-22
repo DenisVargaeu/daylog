@@ -673,6 +673,169 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       value: prefs.amoledDark,
                       onChanged: prefsNotifier.setAmoledDark,
                     ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              const ExpressiveIconBadge(
+                                icon: Icons.rounded_corner_rounded,
+                                size: 34,
+                                iconSize: 18,
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      l10n.t('appearance_corner_style'),
+                                      style: theme.textTheme.titleSmall
+                                          ?.copyWith(color: scheme.onSurface),
+                                    ),
+                                    Text(
+                                      l10n.t('appearance_corner_style_sub'),
+                                      style: theme.textTheme.bodySmall,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 10),
+                          SizedBox(
+                            width: double.infinity,
+                            child: SegmentedButton<AppCornerStyle>(
+                              showSelectedIcon: false,
+                              segments: [
+                                for (final style in AppCornerStyle.values)
+                                  ButtonSegment(
+                                    value: style,
+                                    label: Text(l10n.cornerStyleLabel(style)),
+                                  ),
+                              ],
+                              selected: {prefs.cornerStyle},
+                              onSelectionChanged: (s) =>
+                                  prefsNotifier.setCornerStyle(s.first),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              const ExpressiveIconBadge(
+                                icon: Icons.format_size_rounded,
+                                size: 34,
+                                iconSize: 18,
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      l10n.t('appearance_text_size'),
+                                      style: theme.textTheme.titleSmall
+                                          ?.copyWith(color: scheme.onSurface),
+                                    ),
+                                    Text(
+                                      l10n.t('appearance_text_size_sub'),
+                                      style: theme.textTheme.bodySmall,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 10),
+                          SizedBox(
+                            width: double.infinity,
+                            child: SegmentedButton<AppTextScale>(
+                              showSelectedIcon: false,
+                              segments: [
+                                for (final scale in AppTextScale.values)
+                                  ButtonSegment(
+                                    value: scale,
+                                    label: Text(l10n.textScaleLabel(scale)),
+                                  ),
+                              ],
+                              selected: {prefs.textScale},
+                              onSelectionChanged: (s) =>
+                                  prefsNotifier.setTextScale(s.first),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              const ExpressiveIconBadge(
+                                icon: Icons.view_agenda_outlined,
+                                size: 34,
+                                iconSize: 18,
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      l10n.t('appearance_density'),
+                                      style: theme.textTheme.titleSmall
+                                          ?.copyWith(color: scheme.onSurface),
+                                    ),
+                                    Text(
+                                      l10n.t('appearance_density_sub'),
+                                      style: theme.textTheme.bodySmall,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 10),
+                          SizedBox(
+                            width: double.infinity,
+                            child: SegmentedButton<AppLayoutDensity>(
+                              showSelectedIcon: false,
+                              segments: [
+                                for (final density in AppLayoutDensity.values)
+                                  ButtonSegment(
+                                    value: density,
+                                    label:
+                                        Text(l10n.layoutDensityLabel(density)),
+                                  ),
+                              ],
+                              selected: {prefs.layoutDensity},
+                              onSelectionChanged: (s) =>
+                                  prefsNotifier.setLayoutDensity(s.first),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    SwitchListTile(
+                      secondary: const ExpressiveIconBadge(
+                        icon: Icons.border_style_rounded,
+                      ),
+                      title: Text(l10n.t('appearance_high_contrast')),
+                      subtitle: Text(l10n.t('appearance_high_contrast_sub')),
+                      value: prefs.highContrastBorders,
+                      onChanged: prefsNotifier.setHighContrastBorders,
+                    ),
                   ],
                 ),
                 SectionHeader(

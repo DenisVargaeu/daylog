@@ -6,7 +6,7 @@ import '../../../core/l10n/app_localizations.dart';
 import '../../../shared/models/user_preferences.dart';
 import '../data/preferences_repository.dart';
 
-/// Tactile Material 3 Expressive row of 6 handcrafted two-tone color swatches.
+/// Tactile Material 3 Expressive 4×2 grid of 8 handcrafted two-tone color swatches.
 ///
 /// Tapping any swatch immediately switches to that custom palette (and turns
 /// off Monet dynamic color automatically so the chosen color applies right away).
@@ -27,23 +27,36 @@ class ThemePalettePicker extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final l10n = context.l10n;
+    const palettes = AppColorTheme.values;
+    const perRow = 4;
 
-    return Row(
+    return Column(
+      mainAxisSize: MainAxisSize.min,
       children: [
-        for (final palette in AppColorTheme.values)
-          Expanded(
-            child: _PaletteSwatchItem(
-              palette: palette,
-              label: l10n.colorThemeLabel(palette),
-              selected: !isDynamicColorActive && selectedTheme == palette,
-              ringColor: scheme.primary,
-              labelStyle: theme.textTheme.labelSmall,
-              onTap: () {
-                HapticFeedback.selectionClick();
-                onSelectTheme(palette);
-              },
-            ),
+        for (var start = 0; start < palettes.length; start += perRow) ...[
+          if (start > 0) const SizedBox(height: 6),
+          Row(
+            children: [
+              for (var i = start; i < start + perRow; i++)
+                Expanded(
+                  child: i < palettes.length
+                      ? _PaletteSwatchItem(
+                          palette: palettes[i],
+                          label: l10n.colorThemeLabel(palettes[i]),
+                          selected: !isDynamicColorActive &&
+                              selectedTheme == palettes[i],
+                          ringColor: scheme.primary,
+                          labelStyle: theme.textTheme.labelSmall,
+                          onTap: () {
+                            HapticFeedback.selectionClick();
+                            onSelectTheme(palettes[i]);
+                          },
+                        )
+                      : const SizedBox.shrink(),
+                ),
+            ],
           ),
+        ],
       ],
     );
   }
@@ -325,6 +338,58 @@ class ThemeQuickPickerSheet extends ConsumerWidget {
             subtitle: Text(l10n.t('settings_amoled_dark_sub')),
             value: prefs.amoledDark,
             onChanged: prefsNotifier.setAmoledDark,
+          ),
+          const SizedBox(height: 12),
+          Text(
+            l10n.t('appearance_corner_style'),
+            style: theme.textTheme.labelLarge?.copyWith(
+              color: scheme.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(height: 8),
+          SizedBox(
+            width: double.infinity,
+            child: SegmentedButton<AppCornerStyle>(
+              showSelectedIcon: false,
+              segments: [
+                for (final style in AppCornerStyle.values)
+                  ButtonSegment(
+                    value: style,
+                    label: Text(l10n.cornerStyleLabel(style)),
+                  ),
+              ],
+              selected: {prefs.cornerStyle},
+              onSelectionChanged: (s) {
+                HapticFeedback.selectionClick();
+                prefsNotifier.setCornerStyle(s.first);
+              },
+            ),
+          ),
+          const SizedBox(height: 14),
+          Text(
+            l10n.t('appearance_text_size'),
+            style: theme.textTheme.labelLarge?.copyWith(
+              color: scheme.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(height: 8),
+          SizedBox(
+            width: double.infinity,
+            child: SegmentedButton<AppTextScale>(
+              showSelectedIcon: false,
+              segments: [
+                for (final scale in AppTextScale.values)
+                  ButtonSegment(
+                    value: scale,
+                    label: Text(l10n.textScaleLabel(scale)),
+                  ),
+              ],
+              selected: {prefs.textScale},
+              onSelectionChanged: (s) {
+                HapticFeedback.selectionClick();
+                prefsNotifier.setTextScale(s.first);
+              },
+            ),
           ),
         ],
       ),

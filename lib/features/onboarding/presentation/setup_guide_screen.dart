@@ -5,9 +5,12 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/theme/app_shapes.dart';
+import '../../../core/theme/app_typography.dart';
 import '../../../core/theme/section_colors.dart';
+import '../../../core/utils/unit_converter.dart';
 import '../../../shared/models/daily_record.dart';
 import '../../../shared/models/user_preferences.dart';
+import '../../../shared/widgets/daily_target_rings.dart';
 import '../../../shared/widgets/daylog_logo.dart';
 import '../../../shared/widgets/estimate_disclaimer_banner.dart';
 import '../../../shared/widgets/expressive_loading_screen.dart';
@@ -34,7 +37,7 @@ class SetupGuideScreen extends ConsumerStatefulWidget {
 }
 
 class _SetupGuideScreenState extends ConsumerState<SetupGuideScreen> {
-  static const int _totalSteps = 5;
+  static const int _totalSteps = 6;
 
   late final PageController _pageController;
   int _currentStep = 0;
@@ -188,6 +191,7 @@ class _SetupGuideScreenState extends ConsumerState<SetupGuideScreen> {
                       _WelcomeAndLanguageStep(prefs: prefs),
                       _ProfileStep(prefs: prefs),
                       _LookAndUnitsStep(prefs: prefs),
+                      _DailyGoalsStep(prefs: prefs),
                       _ActivityIdeasStep(prefs: prefs),
                       _StarterHabitsStep(onAddHabit: _promptAddHabit),
                     ],
@@ -846,6 +850,39 @@ class _LookAndUnitsStep extends ConsumerWidget {
                 notifier.setAmoledDark(value);
               },
             ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.t('appearance_corner_style'),
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      color: scheme.onSurface,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  SizedBox(
+                    width: double.infinity,
+                    child: SegmentedButton<AppCornerStyle>(
+                      showSelectedIcon: false,
+                      segments: [
+                        for (final style in AppCornerStyle.values)
+                          ButtonSegment(
+                            value: style,
+                            label: Text(l10n.cornerStyleLabel(style)),
+                          ),
+                      ],
+                      selected: {prefs.cornerStyle},
+                      onSelectionChanged: (s) {
+                        HapticFeedback.selectionClick();
+                        notifier.setCornerStyle(s.first);
+                      },
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ],
         ),
         SectionHeader(title: l10n.t('settings_section_units')),
@@ -968,6 +1005,233 @@ class _LiveThemeMiniPreview extends StatelessWidget {
                 ),
               ),
             ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _DailyGoalsStep extends ConsumerWidget {
+  const _DailyGoalsStep({required this.prefs});
+
+  final UserPreferences prefs;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final l10n = context.l10n;
+    final brightness = theme.brightness;
+    final notifier = ref.read(userPreferencesProvider.notifier);
+
+    final hydroTone = SectionColors.hydration(brightness);
+    final sleepTone = SectionColors.sleep(brightness);
+    final actTone = SectionColors.activity(brightness);
+
+    final previewRings = buildDailyTargetRings(
+      context: context,
+      prefs: prefs,
+      hydrationMl: (prefs.targetHydrationMl * 0.78).round(),
+      sleepMinutes: (prefs.targetSleepMinutes * 0.92).round(),
+      activityMinutes: prefs.targetActivityMinutes,
+    );
+
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+      children: [
+        _StepHeroBanner(
+          icon: Icons.track_changes_rounded,
+          title: l10n.t('setup_goals_title'),
+          subtitle: l10n.t('setup_goals_body'),
+          trailing: ConcentricProgressRings(
+            rings: previewRings,
+            size: 64,
+            strokeWidth: 6.0,
+            ringGap: 2.5,
+          ),
+        ),
+        const SizedBox(height: 16),
+        ExpressiveGroup(
+          surfaceColor: scheme.surfaceContainerLow,
+          children: [
+            SwitchListTile(
+              secondary: ExpressiveIconBadge(
+                icon: Icons.track_changes_rounded,
+                backgroundColor: hydroTone.container,
+                foregroundColor: hydroTone.onContainer,
+              ),
+              title: Text(l10n.t('targets_sheet_toggle')),
+              subtitle: Text(l10n.t('targets_sheet_toggle_sub')),
+              value: prefs.dailyTargetsEnabled,
+              onChanged: (value) {
+                HapticFeedback.selectionClick();
+                notifier.setDailyTargetsEnabled(value);
+              },
+            ),
+          ],
+        ),
+        const SizedBox(height: 14),
+        AnimatedOpacity(
+          opacity: prefs.dailyTargetsEnabled ? 1.0 : 0.45,
+          duration: const Duration(milliseconds: 200),
+          child: IgnorePointer(
+            ignoring: !prefs.dailyTargetsEnabled,
+            child: ExpressiveGroup(
+              surfaceColor: scheme.surfaceContainerLow,
+              children: [
+                _SetupGoalSliderTile(
+                  icon: Icons.water_drop_rounded,
+                  tone: hydroTone,
+                  label: l10n.t('targets_hydration_label'),
+                  valueLabel: UnitConverter.formatHydration(
+                    prefs.targetHydrationMl,
+                    prefs.hydrationUnit,
+                  ),
+                  value: prefs.targetHydrationMl.toDouble(),
+                  min: 500,
+                  max: 5000,
+                  divisions: 45,
+                  onChanged: (v) => notifier.setDailyTargets(
+                    hydrationMl: (v / 100).round() * 100,
+                  ),
+                ),
+                _SetupGoalSliderTile(
+                  icon: Icons.bedtime_rounded,
+                  tone: sleepTone,
+                  label: l10n.t('targets_sleep_label'),
+                  valueLabel: UnitConverter.formatSleepDuration(
+                    prefs.targetSleepMinutes,
+                  ),
+                  value: prefs.targetSleepMinutes.toDouble(),
+                  min: 240,
+                  max: 720,
+                  divisions: 32,
+                  onChanged: (v) => notifier.setDailyTargets(
+                    sleepMinutes: (v / 15).round() * 15,
+                  ),
+                ),
+                _SetupGoalSliderTile(
+                  icon: Icons.directions_run_rounded,
+                  tone: actTone,
+                  label: l10n.t('targets_activity_label'),
+                  valueLabel: UnitConverter.formatActivityDuration(
+                    prefs.targetActivityMinutes,
+                  ),
+                  value: prefs.targetActivityMinutes.toDouble(),
+                  min: 10,
+                  max: 180,
+                  divisions: 34,
+                  onChanged: (v) => notifier.setDailyTargets(
+                    activityMinutes: (v / 5).round() * 5,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 10),
+        Align(
+          alignment: Alignment.centerRight,
+          child: TextButton.icon(
+            onPressed: prefs.dailyTargetsEnabled
+                ? () {
+                    HapticFeedback.selectionClick();
+                    notifier.resetDailyTargets();
+                  }
+                : null,
+            icon: const Icon(Icons.restart_alt_rounded, size: 18),
+            label: Text(l10n.t('targets_reset_defaults')),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _SetupGoalSliderTile extends StatelessWidget {
+  const _SetupGoalSliderTile({
+    required this.icon,
+    required this.tone,
+    required this.label,
+    required this.valueLabel,
+    required this.value,
+    required this.min,
+    required this.max,
+    required this.divisions,
+    required this.onChanged,
+  });
+
+  final IconData icon;
+  final CategoryTone tone;
+  final String label;
+  final String valueLabel;
+  final double value;
+  final double min;
+  final double max;
+  final int divisions;
+  final ValueChanged<double> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              ExpressiveIconBadge(
+                icon: icon,
+                backgroundColor: tone.container,
+                foregroundColor: tone.onContainer,
+                size: 34,
+                iconSize: 18,
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  label,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                decoration: BoxDecoration(
+                  color: tone.container,
+                  borderRadius: BorderRadius.circular(999),
+                ),
+                child: Text(
+                  valueLabel,
+                  style: AppTypography.tabular(
+                    theme.textTheme.labelLarge?.copyWith(
+                      color: tone.onContainer,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          SliderTheme(
+            data: SliderTheme.of(context).copyWith(
+              activeTrackColor: tone.accent,
+              thumbColor: tone.accent,
+              inactiveTrackColor: tone.container.withValues(alpha: 0.7),
+              overlayColor: tone.accent.withValues(alpha: 0.14),
+            ),
+            child: Slider(
+              value: value.clamp(min, max),
+              min: min,
+              max: max,
+              divisions: divisions,
+              onChanged: onChanged,
+            ),
           ),
         ],
       ),

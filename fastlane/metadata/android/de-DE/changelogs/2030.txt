@@ -1,0 +1,4 @@
+Neu in v2.13.0:
+- Erweitertes Design-Studio: 8 Farbthemen (neu Rosé & Schiefer), Eckenstil, Schriftgröße, Layout-Dichte und klare Konturen
+- Neu organisierte Mehr-Seite mit Profil- & Statuskarte, 2x2 Werkzeug-Raster und klaren Gruppen
+- Neuer Schritt für Tagesziele & Ringe im 6-Schritte-Einrichtungsassistenten

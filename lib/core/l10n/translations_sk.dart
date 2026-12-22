@@ -632,6 +632,36 @@ const Map<String, String> translationsSk = {
   'targets_chart_line': 'Cieľ {value}',
   'targets_customize': 'Upraviť ciele',
 
+  // Expanded Appearance & Organized More Hub & Setup Goals (v2.13.0)
+  'color_theme_rose': 'Ružová',
+  'color_theme_slate': 'Bridlica',
+  'appearance_corner_style': 'Zaoblenie rohov',
+  'appearance_corner_style_sub': 'Upraví tvar kariet, sekcií a vstupných polí',
+  'appearance_corner_soft': 'Mäkké',
+  'appearance_corner_balanced': 'Vyvážené',
+  'appearance_corner_crisp': 'Ostré',
+  'appearance_text_size': 'Veľkosť písma',
+  'appearance_text_size_sub': 'Prispôsobí veľkosť textu v celej aplikácii',
+  'appearance_text_small': 'Malé',
+  'appearance_text_default': 'Stredné',
+  'appearance_text_large': 'Väčšie',
+  'appearance_text_xl': 'XL',
+  'appearance_density': 'Hustota rozloženia',
+  'appearance_density_sub': 'Vzdušnejšie rozostupy alebo kompaktnejšie zoznamy',
+  'appearance_density_airy': 'Vzdušné',
+  'appearance_density_compact': 'Kompaktné',
+  'appearance_high_contrast': 'Výraznejšie orámovanie',
+  'appearance_high_contrast_sub':
+      'Zvýrazní jemné okraje okolo kariet a skupín pre lepšiu prehľadnosť',
+  'more_quick_tools': 'Nástroje a sledovanie',
+  'more_catalogs_section': 'Katalógy a sprievodca',
+  'more_hero_offline_badge': '100 % offline',
+  'more_hero_lock_on': 'PIN zámok zapnutý',
+  'more_setup_replay_sub': 'Znova spustiť výber jazyka, témy, cieľov a návykov',
+  'setup_goals_title': 'Nastav si denné krúžky',
+  'setup_goals_body':
+      'Voliteľné orientačné ciele pre vodu, spánok a pohyb. Kedykoľvek ich môžeš zmeniť alebo skryť.',
+
   // Expressive Sliders for Hydration & Body Measurements (v2.4.0)
   'journal_water_not_logged': 'Voda ešte nie je zapísaná',
   'journal_log_water': 'Zapísať vodu',

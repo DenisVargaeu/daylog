@@ -1,0 +1,4 @@
+Novinky vo v2.13.0:
+- Rozšírené nastavenia vzhľadu: 8 farebných paliet (nové Ružová a Bridlica), zaoblenie rohov, veľkosť písma, hustota rozloženia a výraznejšie orámovanie
+- Prehľadnejšia stránka Viac s profilovou kartou, 2×2 mriežkou nástrojov a čistými skupinami
+- Nový krok Denné krúžky cieľov v 6-krokovom Sprievodcovi prvým spustením

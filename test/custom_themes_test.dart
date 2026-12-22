@@ -10,7 +10,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   group('Custom Color Themes & AMOLED Dark Mode', () {
-    test('builds distinct primary colors for all 6 handcrafted palettes', () {
+    test('builds distinct primary colors for all 8 handcrafted palettes', () {
+      expect(AppColorTheme.values.length, 8);
       final primaries = <Color>{};
       for (final palette in AppColorTheme.values) {
         final light = AppTheme.build(
@@ -21,6 +22,45 @@ void main() {
       }
       expect(primaries.length, AppColorTheme.values.length);
     });
+
+    test(
+      'applies corner style, layout density, and high-contrast borders to DaylogVisualStyle',
+      () {
+        final crisp = AppTheme.build(
+          brightness: Brightness.light,
+          cornerStyle: AppCornerStyle.compact,
+          layoutDensity: AppLayoutDensity.compact,
+          highContrastBorders: true,
+        );
+        final ext = crisp.extension<DaylogVisualStyle>();
+        expect(ext, isNotNull);
+        expect(ext!.containerRadius, AppCornerStyle.compact.containerRadius);
+        expect(ext.compactDensity, isTrue);
+        expect(ext.highContrastBorders, isTrue);
+        expect(crisp.visualDensity, VisualDensity.compact);
+      },
+    );
+
+    test(
+      'PreferencesNotifier persists corner style, text scale, density, and crisp outlines',
+      () async {
+        SharedPreferences.setMockInitialValues({});
+        final prefs = await SharedPreferences.getInstance();
+        final repo = PreferencesRepository(prefs);
+        final notifier = PreferencesNotifier(repo);
+
+        await notifier.setCornerStyle(AppCornerStyle.soft);
+        await notifier.setTextScale(AppTextScale.comfortable);
+        await notifier.setLayoutDensity(AppLayoutDensity.compact);
+        await notifier.setHighContrastBorders(true);
+
+        final reloaded = repo.load();
+        expect(reloaded.cornerStyle, AppCornerStyle.soft);
+        expect(reloaded.textScale, AppTextScale.comfortable);
+        expect(reloaded.layoutDensity, AppLayoutDensity.compact);
+        expect(reloaded.highContrastBorders, isTrue);
+      },
+    );
 
     test('applies pure black surfaces only in dark mode when amoledDark is on',
         () {

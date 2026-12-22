@@ -1,3 +1,5 @@
+import 'dart:ui' show lerpDouble;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -5,10 +7,66 @@ import '../../shared/models/user_preferences.dart';
 import 'app_shapes.dart';
 import 'app_typography.dart';
 
+/// Theme extension carrying user-configurable Material 3 visual style tokens
+/// (corner roundness, outline contrast, and density) across every screen.
+@immutable
+class DaylogVisualStyle extends ThemeExtension<DaylogVisualStyle> {
+  const DaylogVisualStyle({
+    this.containerRadius = 18.0,
+    this.inputRadius = 16.0,
+    this.highContrastBorders = false,
+    this.compactDensity = false,
+  });
+
+  final double containerRadius;
+  final double inputRadius;
+  final bool highContrastBorders;
+  final bool compactDensity;
+
+  BorderRadius get containerBorderRadius =>
+      BorderRadius.circular(containerRadius);
+
+  BorderRadius get inputBorderRadius => BorderRadius.circular(inputRadius);
+
+  static DaylogVisualStyle of(BuildContext context) {
+    return Theme.of(context).extension<DaylogVisualStyle>() ??
+        const DaylogVisualStyle();
+  }
+
+  @override
+  DaylogVisualStyle copyWith({
+    double? containerRadius,
+    double? inputRadius,
+    bool? highContrastBorders,
+    bool? compactDensity,
+  }) {
+    return DaylogVisualStyle(
+      containerRadius: containerRadius ?? this.containerRadius,
+      inputRadius: inputRadius ?? this.inputRadius,
+      highContrastBorders: highContrastBorders ?? this.highContrastBorders,
+      compactDensity: compactDensity ?? this.compactDensity,
+    );
+  }
+
+  @override
+  DaylogVisualStyle lerp(covariant DaylogVisualStyle? other, double t) {
+    if (other == null) return this;
+    return DaylogVisualStyle(
+      containerRadius:
+          lerpDouble(containerRadius, other.containerRadius, t) ?? 18.0,
+      inputRadius: lerpDouble(inputRadius, other.inputRadius, t) ?? 16.0,
+      highContrastBorders:
+          t < 0.5 ? highContrastBorders : other.highContrastBorders,
+      compactDensity: t < 0.5 ? compactDensity : other.compactDensity,
+    );
+  }
+}
+
 /// Builds the Material 3 Expressive light and dark themes for Daylog.
 ///
-/// Supports Android Monet dynamic color palettes, 6 curated custom palettes,
-/// and optional AMOLED pure-black dark mode surfaces.
+/// Supports Android Monet dynamic color palettes, 8 curated custom palettes,
+/// AMOLED pure-black dark mode surfaces, corner styles, layout density, and
+/// crisp high-contrast outlines.
 abstract final class AppTheme {
   /// Default calm botanical forest seed color.
   static const Color fallbackSeedColor = Color(0xFF2B6A58);
@@ -18,12 +76,18 @@ abstract final class AppTheme {
     ColorScheme? dynamicScheme,
     AppColorTheme colorTheme = AppColorTheme.forest,
     bool amoledDark = false,
+    AppCornerStyle cornerStyle = AppCornerStyle.rounded,
+    AppLayoutDensity layoutDensity = AppLayoutDensity.comfortable,
+    bool highContrastBorders = false,
   }) {
     final baseScheme = dynamicScheme != null
         ? _refineDynamicScheme(dynamicScheme, brightness)
         : ColorScheme.fromSeed(
             seedColor: colorTheme.seedColor,
             brightness: brightness,
+            dynamicSchemeVariant: colorTheme == AppColorTheme.slate
+                ? DynamicSchemeVariant.neutral
+                : DynamicSchemeVariant.tonalSpot,
           );
 
     final isDark = brightness == Brightness.dark;
@@ -38,15 +102,29 @@ abstract final class AppTheme {
           )
         : baseScheme;
 
+    final isCompact = layoutDensity == AppLayoutDensity.compact;
+    final visualStyle = DaylogVisualStyle(
+      containerRadius: cornerStyle.containerRadius,
+      inputRadius: cornerStyle.inputRadius,
+      highContrastBorders: highContrastBorders,
+      compactDensity: isCompact,
+    );
+    final outlineAlpha = highContrastBorders ? 0.68 : 0.30;
+
     final base = ThemeData(
       useMaterial3: true,
       brightness: brightness,
       colorScheme: colorScheme,
+      visualDensity: isCompact ? VisualDensity.compact : VisualDensity.standard,
     );
 
     final textTheme = AppTypography.buildTextTheme(base.textTheme, colorScheme);
+    final inputBorderRadius = BorderRadius.circular(cornerStyle.inputRadius);
+    final containerBorderRadius =
+        BorderRadius.circular(cornerStyle.containerRadius);
 
     return base.copyWith(
+      extensions: <ThemeExtension<dynamic>>[visualStyle],
       textTheme: textTheme,
       scaffoldBackgroundColor: colorScheme.surface,
       appBarTheme: AppBarTheme(
@@ -128,7 +206,10 @@ abstract final class AppTheme {
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
           shape: const StadiumBorder(),
           side: BorderSide(
-            color: colorScheme.outlineVariant.withValues(alpha: 0.5),
+            color: colorScheme.outlineVariant.withValues(
+              alpha: highContrastBorders ? 0.85 : 0.5,
+            ),
+            width: highContrastBorders ? 1.4 : 1.0,
           ),
           textStyle: textTheme.labelLarge,
         ),
@@ -201,28 +282,36 @@ abstract final class AppTheme {
         fillColor: colorScheme.surfaceContainerHighest.withValues(
           alpha: isDark ? 0.45 : 0.55,
         ),
-        contentPadding: const EdgeInsets.symmetric(
+        contentPadding: EdgeInsets.symmetric(
           horizontal: 16,
-          vertical: 16,
+          vertical: isCompact ? 12 : 16,
         ),
-        border: const OutlineInputBorder(
-          borderRadius: AppShapes.inputBorderRadius,
-          borderSide: BorderSide.none,
+        border: OutlineInputBorder(
+          borderRadius: inputBorderRadius,
+          borderSide: highContrastBorders
+              ? BorderSide(
+                  color: colorScheme.outlineVariant.withValues(alpha: 0.7),
+                )
+              : BorderSide.none,
         ),
-        enabledBorder: const OutlineInputBorder(
-          borderRadius: AppShapes.inputBorderRadius,
-          borderSide: BorderSide.none,
+        enabledBorder: OutlineInputBorder(
+          borderRadius: inputBorderRadius,
+          borderSide: highContrastBorders
+              ? BorderSide(
+                  color: colorScheme.outlineVariant.withValues(alpha: 0.7),
+                )
+              : BorderSide.none,
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: AppShapes.inputBorderRadius,
+          borderRadius: inputBorderRadius,
           borderSide: BorderSide(color: colorScheme.primary, width: 2),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: AppShapes.inputBorderRadius,
+          borderRadius: inputBorderRadius,
           borderSide: BorderSide(color: colorScheme.error, width: 1.5),
         ),
         focusedErrorBorder: OutlineInputBorder(
-          borderRadius: AppShapes.inputBorderRadius,
+          borderRadius: inputBorderRadius,
           borderSide: BorderSide(color: colorScheme.error, width: 2),
         ),
       ),
@@ -233,7 +322,7 @@ abstract final class AppTheme {
           color: colorScheme.onInverseSurface,
         ),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(cornerStyle.inputRadius),
         ),
       ),
       dialogTheme: DialogThemeData(
@@ -241,7 +330,9 @@ abstract final class AppTheme {
         backgroundColor: colorScheme.surfaceContainerHigh,
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppShapes.heroRadius),
+          borderRadius: BorderRadius.circular(
+            (cornerStyle.containerRadius + 6).clamp(16.0, 30.0),
+          ),
         ),
       ),
       bottomSheetTheme: BottomSheetThemeData(
@@ -249,19 +340,24 @@ abstract final class AppTheme {
         backgroundColor: colorScheme.surfaceContainerLow,
         surfaceTintColor: Colors.transparent,
         showDragHandle: true,
-        shape: const RoundedRectangleBorder(
+        shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(
-            top: Radius.circular(AppShapes.heroRadius),
+            top: Radius.circular(
+              (cornerStyle.containerRadius + 8).clamp(18.0, 32.0),
+            ),
           ),
         ),
       ),
       dividerTheme: DividerThemeData(
-        color: colorScheme.outlineVariant.withValues(alpha: 0.28),
+        color: colorScheme.outlineVariant.withValues(alpha: outlineAlpha),
         thickness: 1,
         space: 1,
       ),
       listTileTheme: ListTileThemeData(
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+        contentPadding: EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: isCompact ? 0 : 4,
+        ),
         titleTextStyle: textTheme.bodyLarge?.copyWith(
           fontWeight: FontWeight.w600,
           color: colorScheme.onSurface,
@@ -275,8 +371,14 @@ abstract final class AppTheme {
         color: colorScheme.surfaceContainerLow,
         surfaceTintColor: Colors.transparent,
         margin: EdgeInsets.zero,
-        shape: const RoundedRectangleBorder(
-          borderRadius: AppShapes.containerBorderRadius,
+        shape: RoundedRectangleBorder(
+          borderRadius: containerBorderRadius,
+          side: highContrastBorders
+              ? BorderSide(
+                  color: colorScheme.outlineVariant.withValues(alpha: 0.72),
+                  width: 1,
+                )
+              : BorderSide.none,
         ),
       ),
     );

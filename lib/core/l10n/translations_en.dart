@@ -628,6 +628,36 @@ const Map<String, String> translationsEn = {
   'targets_chart_line': 'Target {value}',
   'targets_customize': 'Edit targets',
 
+  // Expanded Appearance & Organized More Hub & Setup Goals (v2.13.0)
+  'color_theme_rose': 'Rose',
+  'color_theme_slate': 'Slate',
+  'appearance_corner_style': 'Corner style',
+  'appearance_corner_style_sub': 'Adjust roundness of cards, menus, and fields',
+  'appearance_corner_soft': 'Soft',
+  'appearance_corner_balanced': 'Balanced',
+  'appearance_corner_crisp': 'Crisp',
+  'appearance_text_size': 'Text size',
+  'appearance_text_size_sub': 'Scale app typography for easier reading',
+  'appearance_text_small': 'Small',
+  'appearance_text_default': 'Default',
+  'appearance_text_large': 'Large',
+  'appearance_text_xl': 'XL',
+  'appearance_density': 'Layout density',
+  'appearance_density_sub': 'Choose airy breathing room or compact lists',
+  'appearance_density_airy': 'Airy',
+  'appearance_density_compact': 'Compact',
+  'appearance_high_contrast': 'Crisp outlines',
+  'appearance_high_contrast_sub':
+      'Show clearer hairline borders around cards and groups',
+  'more_quick_tools': 'Tools & tracking',
+  'more_catalogs_section': 'Catalogs & setup',
+  'more_hero_offline_badge': '100% offline',
+  'more_hero_lock_on': 'PIN lock on',
+  'more_setup_replay_sub': 'Re-run language, theme, goals & habits setup',
+  'setup_goals_title': 'Set your daily rings',
+  'setup_goals_body':
+      'Optional personal reference targets for water, sleep, and movement. Adjust or hide them anytime.',
+
   // Expressive Sliders for Hydration & Body Measurements (v2.4.0)
   'journal_water_not_logged': 'Water not logged yet',
   'journal_log_water': 'Log water',

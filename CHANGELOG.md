@@ -4,6 +4,19 @@ All notable changes to **Daylog** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.13.0] - 2026-12-22
+
+### Added
+- **Expanded Appearance Studio (`Settings` & Quick Theme Picker):**
+  - Added **2 new Material 3 color palettes** (**Rose** and **Slate**, now 8 handcrafted palettes in a spacious 4×2 grid alongside Monet Dynamic Color and AMOLED Pure Black)
+  - Added live **Corner style** selector (`Soft`, `Balanced`, `Crisp`), **Text size** scale (`Small`, `Default`, `Large`, `XL`), **Layout density** (`Airy`, `Compact`), and **Crisp outlines** toggle via a unified `DaylogVisualStyle` theme extension applied across the entire app
+- **Daily Goals Step in First-Time Setup Guide:**
+  - Added a dedicated **Step 4: Set your daily rings** screen in the 6-step First-Time Setup Guide with live concentric rings preview, toggle, and unit-aware sliders for Hydration, Sleep, and Activity targets (plus Corner style customization in Step 3)
+
+### Changed
+- **Redesigned & Organized `More` Hub:**
+  - Replaced the plain vertical list with a structured Material 3 Expressive layout featuring a **Profile & Status Hero Card** (offline status, daily rings summary, PIN lock indicator, quick theme shortcut), a **2×2 Quick Tools Grid** (Medications, Activity Ideas, Daily Targets & Rings, Appearance), and crisp grouped **Catalogs & Setup** and **App & Preferences** containers
+
 ## [2.12.0] - 2026-12-21
 
 ### Added
