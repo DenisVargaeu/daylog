@@ -182,7 +182,7 @@
             <ul class="status-steps">
               <li>
                 <span class="step-badge step-done">Per-ABI</span>
-                <span>Compact per-architecture APKs (22–26 MB) tailored to your device's CPU</span>
+                <span>Compact per-architecture APKs (22–26 MB) plus a 70.0 MB universal fallback</span>
               </li>
               <li>
                 <span class="step-badge step-done">Obtainium</span>
@@ -233,6 +233,18 @@
               <button type="button" class="copy-btn" data-copy="566cdcca2421d11e76337499639b4630bb71e8475b50756bc425b5326aaa8964">Copy SHA-256</button>
             </div>
           </div>
+
+          <div class="abi-card">
+            <div class="abi-card-head">
+              <h4>Universal APK (all ABIs)</h4>
+              <span class="pill pill-surface">All devices</span>
+            </div>
+            <span class="abi-meta">70.0 MB &middot; <code>versionCode 32</code> &middot; Single file compatible with every Android CPU</span>
+            <div class="abi-actions">
+              <a class="btn btn-outlined btn-sm" href="https://github.com/DenisVargaeu/daylog/releases/download/v2.15.0/daylog-v2.15.0-android.apk">Download APK</a>
+              <button type="button" class="copy-btn" data-copy="a52fc4f036222c55a18d6eddc1266be81148229274de2f434577f3d275e73d70">Copy SHA-256</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -278,6 +290,7 @@
                 <button type="button" class="verify-tab is-active" role="tab" aria-selected="true" data-abi="arm64">arm64-v8a</button>
                 <button type="button" class="verify-tab" role="tab" aria-selected="false" data-abi="armv7">armeabi-v7a</button>
                 <button type="button" class="verify-tab" role="tab" aria-selected="false" data-abi="x86_64">x86_64</button>
+                <button type="button" class="verify-tab" role="tab" aria-selected="false" data-abi="universal">Universal</button>
               </div>
               <span class="pill pill-primary" id="verify-version-pill">v2.15.0 · versionCode 2032</span>
               <h3>Official Checksums</h3>
@@ -802,7 +815,7 @@
           <details class="faq-item" open>
             <summary>Which APK file should I download?</summary>
             <p>
-              Almost all modern Android phones use <strong><code>daylog-v2.15.0-arm64-v8a.apk</code> (24.6 MB)</strong>. If you have an older 32-bit phone, pick <code>armeabi-v7a</code> (22.4 MB), or choose <code>x86_64</code> (26.1 MB) for Chromebooks and Android emulators.
+              Almost all modern Android phones use <strong><code>daylog-v2.15.0-arm64-v8a.apk</code> (24.6 MB)</strong>. If you have an older 32-bit phone, pick <code>armeabi-v7a</code> (22.4 MB), or download the <code>Universal</code> APK (70.0 MB) if you aren't sure.
             </p>
           </details>
 
