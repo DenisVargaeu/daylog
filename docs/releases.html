@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Releases &amp; Download — Daylog for Android</title>
+  <title>Releases &amp; Changelog — Daylog for Android</title>
   <meta
     name="description"
-    content="Download signed Daylog Android APKs directly from GitHub Releases, verify SHA-256 checksums and signing certificate, set up automatic updates with Obtainium, and browse the complete changelog."
+    content="Download signed Daylog Android APKs directly from GitHub Releases, verify SHA-256 checksums and signing certificate across all architectures, set up Obtainium auto-updates, and search the complete version timeline."
   />
   <meta name="theme-color" content="#2B6A58" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0F1512" media="(prefers-color-scheme: dark)" />
@@ -85,45 +85,68 @@
       <a href="index.html">Home</a>
       <a href="gallery.html">Gallery (12 Screenshots)</a>
       <a href="docs.html">Documentation</a>
-      <a href="releases.html" aria-current="page">Releases &amp; Download</a>
+      <a href="releases.html" aria-current="page">Releases &amp; Changelog</a>
       <a class="btn btn-primary mobile-download" href="https://github.com/DenisVargaeu/daylog/releases/download/v2.13.0/daylog-v2.13.0-arm64-v8a.apk">
-        Download APK (v2.13.0)
+        Download APK (v2.13.0 · 24.4 MB)
       </a>
     </nav>
   </header>
 
   <main id="main-content">
-    <section class="page-hero">
-      <div class="container page-hero-inner">
-        <div>
-          <span class="eyebrow">Downloads, Checksums &amp; Changelog</span>
-          <h1>Releases &amp; Downloads</h1>
-          <p>
-            Download verified signed Android APKs directly from GitHub Releases, inspect cryptographic fingerprints, and set up automatic updates via Obtainium.
-          </p>
+    <!-- Elevated Releases Hero -->
+    <section class="page-hero releases-hero">
+      <div class="container">
+        <div class="page-hero-inner">
+          <div>
+            <span class="eyebrow">Signed Android Releases &amp; Version History</span>
+            <h1>Releases &amp; Changelog</h1>
+            <p>
+              Download verified signed APKs directly from GitHub Releases, inspect SHA-256 checksums for every architecture, and explore Daylog's complete evolution from <code>v1.0.0</code> to <code>v2.13.0</code>.
+            </p>
+          </div>
+          <div class="page-hero-actions">
+            <a class="btn btn-primary btn-sm" href="https://github.com/DenisVargaeu/daylog/releases/download/v2.13.0/daylog-v2.13.0-arm64-v8a.apk">Download v2.13.0 (24.4 MB)</a>
+            <a class="btn btn-tonal btn-sm" href="#changelog">Jump to Changelog</a>
+            <a class="btn btn-outlined btn-sm" href="https://github.com/DenisVargaeu/daylog/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
+          </div>
         </div>
-        <div class="page-hero-actions">
-          <a class="btn btn-primary btn-sm" href="https://github.com/DenisVargaeu/daylog/releases/download/v2.13.0/daylog-v2.13.0-arm64-v8a.apk">Download v2.13.0 APK</a>
-          <a class="btn btn-outlined btn-sm" href="https://github.com/DenisVargaeu/daylog/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
-        </div>
+
+        <dl class="releases-kpi-strip" aria-label="Release summary metrics">
+          <div class="kpi-tile">
+            <dt>Latest version</dt>
+            <dd>v2.13.0 <span style="font-size:0.78rem;color:var(--on-surface-variant);font-weight:700;">(build 30)</span></dd>
+          </div>
+          <div class="kpi-tile">
+            <dt>Compact ARM64 APK</dt>
+            <dd>24.4 MB</dd>
+          </div>
+          <div class="kpi-tile">
+            <dt>Signing key</dt>
+            <dd>Consistent since v1.0.1</dd>
+          </div>
+          <div class="kpi-tile">
+            <dt>Network access</dt>
+            <dd>0 Permissions</dd>
+          </div>
+        </dl>
       </div>
     </section>
 
-    <!-- Download & Distribution -->
+    <!-- Download & Architecture Selector -->
     <section class="section" id="download">
       <div class="container">
-        <div class="download-layout">
+        <div class="download-layout reveal">
           <div class="download-card">
             <div class="download-card-top">
               <img src="assets/daylog-icon.svg" alt="Daylog icon" width="60" height="60" class="download-icon" />
               <div>
-                <span class="pill pill-primary">Latest Release · v2.13.0 (build 30)</span>
+                <span class="pill pill-primary">Latest Release · v2.13.0 · 2026-12-22</span>
                 <h2>Daylog for Android</h2>
               </div>
             </div>
 
             <p class="download-desc">
-              Android 7.0+ (API 24–35) · Compact signed <code>arm64-v8a</code> APK (~24.4 MB; <code>armeabi-v7a</code> &amp; <code>x86_64</code> also available on GitHub Releases) · Zero <code>INTERNET</code> permission · <code>allowBackup="false"</code>. Signed with the same personal release key as <code>v1.0.1</code>–<code>v2.12.0</code> so you can update directly without losing local data.
+              Android 7.0+ (API 24–35) · Zero <code>INTERNET</code> permission · <code>allowBackup="false"</code>. Signed with Denis Varga's persistent release certificate (<code>0a6257a0…7d9f1db</code>) so upgrading over any previous version keeps all local journal entries intact.
             </p>
 
             <div class="download-actions">
@@ -136,7 +159,7 @@
                   <path d="m7 10 5 5 5-5"></path>
                   <path d="M5 20h14"></path>
                 </svg>
-                <span>Download daylog-v2.13.0-arm64-v8a.apk</span>
+                <span>Download arm64-v8a (24.4 MB)</span>
               </a>
 
               <a
@@ -145,42 +168,42 @@
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Release Notes on GitHub
+                View on GitHub
               </a>
             </div>
           </div>
 
           <div class="fdroid-status-card" id="distribution">
-            <span class="pill pill-primary">Direct Releases · Not on F-Droid</span>
+            <span class="pill pill-primary">Direct Releases · Obtainium Ready</span>
             <h3>Distribution &amp; Auto-Updates</h3>
             <p>
-              Daylog is published exclusively on <strong>GitHub Releases</strong> (and is <strong>not</strong> available on F-Droid or Google Play).
+              Daylog is published directly via signed <strong>GitHub Releases</strong> (not on F-Droid or Google Play).
             </p>
             <ul class="status-steps">
               <li>
-                <span class="step-badge step-done">Direct</span>
-                <span>Signed universal APKs with verifiable SHA-256 digests on every release</span>
+                <span class="step-badge step-done">Per-ABI</span>
+                <span>Compact per-architecture APKs (22–26 MB) plus a 69.5 MB universal fallback</span>
               </li>
               <li>
                 <span class="step-badge step-done">Obtainium</span>
-                <span>Add <code>https://github.com/DenisVargaeu/daylog</code> in Obtainium for effortless automatic Android updates</span>
+                <span>Add <code>https://github.com/DenisVargaeu/daylog</code> in Obtainium for automatic Android updates</span>
               </li>
               <li>
                 <span class="step-badge step-done">Source</span>
-                <span>100% reproducible build from open source including SQLite <code>3.52.0</code> compiled via Android NDK</span>
+                <span>100% open-source build including SQLite <code>3.52.0</code> compiled from C source via NDK</span>
               </li>
             </ul>
           </div>
         </div>
 
         <!-- Per-ABI & Universal APK Variants Matrix -->
-        <div class="abi-grid" aria-label="APK architecture variants">
+        <div class="abi-grid reveal" aria-label="APK architecture variants">
           <div class="abi-card is-recommended">
             <div class="abi-card-head">
               <h4>ARM64 (<code>arm64-v8a</code>)</h4>
               <span class="pill pill-primary">Recommended</span>
             </div>
-            <span class="abi-meta">24.4 MB &middot; <code>versionCode 2030</code> &middot; Modern 64-bit Android phones</span>
+            <span class="abi-meta">24.4 MB &middot; <code>versionCode 2030</code> &middot; Modern 64-bit Android phones (99% of devices)</span>
             <div class="abi-actions">
               <a class="btn btn-primary btn-sm" href="https://github.com/DenisVargaeu/daylog/releases/download/v2.13.0/daylog-v2.13.0-arm64-v8a.apk">Download APK</a>
               <button type="button" class="copy-btn" data-copy="5352da89650ae90dc9504202e50daf7600bf4f787bea0dc82c388798d01ec0da">Copy SHA-256</button>
@@ -192,7 +215,7 @@
               <h4>ARMv7 (<code>armeabi-v7a</code>)</h4>
               <span class="pill pill-surface">32-bit ARM</span>
             </div>
-            <span class="abi-meta">22.2 MB &middot; <code>versionCode 1030</code> &middot; Older 32-bit Android devices</span>
+            <span class="abi-meta">22.2 MB &middot; <code>versionCode 1030</code> &middot; Older 32-bit Android smartphones</span>
             <div class="abi-actions">
               <a class="btn btn-outlined btn-sm" href="https://github.com/DenisVargaeu/daylog/releases/download/v2.13.0/daylog-v2.13.0-armeabi-v7a.apk">Download APK</a>
               <button type="button" class="copy-btn" data-copy="537bab6d427b045b5a998035086f8b9ee38b17ffabd136de37966f87b6a3cd4f">Copy SHA-256</button>
@@ -204,7 +227,7 @@
               <h4>x86_64 (<code>x86_64</code>)</h4>
               <span class="pill pill-surface">x86 / Emulators</span>
             </div>
-            <span class="abi-meta">25.9 MB &middot; <code>versionCode 4030</code> &middot; Chromebooks &amp; x86_64 emulators</span>
+            <span class="abi-meta">25.9 MB &middot; <code>versionCode 4030</code> &middot; Chromebooks &amp; x86_64 Android emulators</span>
             <div class="abi-actions">
               <a class="btn btn-outlined btn-sm" href="https://github.com/DenisVargaeu/daylog/releases/download/v2.13.0/daylog-v2.13.0-x86_64.apk">Download APK</a>
               <button type="button" class="copy-btn" data-copy="195372e8c1f114e1ae0be20590f4e0360eba0d62404fcf45886e870f12349686">Copy SHA-256</button>
@@ -216,7 +239,7 @@
               <h4>Universal APK (all ABIs)</h4>
               <span class="pill pill-surface">All devices</span>
             </div>
-            <span class="abi-meta">69.5 MB &middot; <code>versionCode 30</code> &middot; Works on any Android architecture</span>
+            <span class="abi-meta">69.5 MB &middot; <code>versionCode 30</code> &middot; Single file compatible with every Android CPU</span>
             <div class="abi-actions">
               <a class="btn btn-outlined btn-sm" href="https://github.com/DenisVargaeu/daylog/releases/download/v2.13.0/daylog-v2.13.0-android.apk">Download APK</a>
               <button type="button" class="copy-btn" data-copy="21d5ccfb818ba8b1233942f536e0b1fe56b9549e9b7fa79d9fbb0ba400c30ad9">Copy SHA-256</button>
@@ -226,22 +249,22 @@
       </div>
     </section>
 
-    <!-- Cryptographic Verification -->
+    <!-- Cryptographic Verification with Interactive ABI Switcher -->
     <section class="section section-tinted" id="verify" aria-labelledby="verify-heading">
       <div class="container">
-        <div class="privacy-grid">
+        <div class="privacy-grid reveal">
           <div>
             <span class="eyebrow">Cryptographic integrity</span>
             <h2 id="verify-heading" style="margin: 0 0 12px; font-size: clamp(1.7rem, 3vw, 2.3rem); letter-spacing: -0.03em;">Verify your APK before installing</h2>
             <p class="section-lead" style="margin-bottom: 18px;">
-              Every official GitHub Release APK is signed locally with Denis Varga's RSA-4096 release keystore and ships with a verifiable SHA-256 digest.
+              Select your downloaded architecture on the right to inspect its exact SHA-256 digest and local verification commands.
             </p>
             <div class="privacy-pillars">
               <div class="pillar-item">
                 <div class="pillar-num">01</div>
                 <div>
                   <h3>Check file digest</h3>
-                  <p>Run <code>sha256sum daylog-v2.13.0-arm64-v8a.apk</code> and verify it matches the published digest on the right.</p>
+                  <p>Run <code id="verify-step-cmd">sha256sum daylog-v2.13.0-arm64-v8a.apk</code> and verify it matches the published digest.</p>
                 </div>
               </div>
               <div class="pillar-item">
@@ -255,7 +278,7 @@
                 <div class="pillar-num">03</div>
                 <div>
                   <h3>Inspect manifest permissions</h3>
-                  <p>Run <code>aapt2 dump badging</code> to verify zero <code>android.permission.INTERNET</code> declaration.</p>
+                  <p>Run <code>aapt2 dump permissions</code> to confirm zero <code>android.permission.INTERNET</code> declaration.</p>
                 </div>
               </div>
             </div>
@@ -263,17 +286,23 @@
 
           <aside class="verify-card" aria-label="Release verification hashes">
             <div class="verify-head">
-              <span class="pill pill-primary">v2.13.0 · versionCode 2030</span>
+              <div class="verify-tabs" role="tablist" aria-label="Choose APK variant to verify">
+                <button type="button" class="verify-tab is-active" role="tab" aria-selected="true" data-abi="arm64">arm64-v8a</button>
+                <button type="button" class="verify-tab" role="tab" aria-selected="false" data-abi="armv7">armeabi-v7a</button>
+                <button type="button" class="verify-tab" role="tab" aria-selected="false" data-abi="x86_64">x86_64</button>
+                <button type="button" class="verify-tab" role="tab" aria-selected="false" data-abi="universal">Universal</button>
+              </div>
+              <span class="pill pill-primary" id="verify-version-pill">v2.13.0 · versionCode 2030</span>
               <h3>Official Checksums</h3>
               <p>Package ID: <code>com.daylog.daylog</code></p>
             </div>
 
             <div class="hash-field">
               <div class="hash-label">
-                <span>APK SHA-256 (<code>daylog-v2.13.0-arm64-v8a.apk</code>)</span>
-                <button type="button" class="copy-btn" data-copy="5352da89650ae90dc9504202e50daf7600bf4f787bea0dc82c388798d01ec0da">Copy</button>
+                <span>APK SHA-256 (<code id="verify-file-label">daylog-v2.13.0-arm64-v8a.apk</code>)</span>
+                <button type="button" class="copy-btn" id="verify-sha-copy" data-copy="5352da89650ae90dc9504202e50daf7600bf4f787bea0dc82c388798d01ec0da">Copy</button>
               </div>
-              <code class="hash-value">5352da89650ae90dc9504202e50daf7600bf4f787bea0dc82c388798d01ec0da</code>
+              <code class="hash-value" id="verify-sha-value">5352da89650ae90dc9504202e50daf7600bf4f787bea0dc82c388798d01ec0da</code>
             </div>
 
             <div class="hash-field">
@@ -287,407 +316,446 @@
             <div class="hash-field">
               <div class="hash-label">
                 <span>Verify locally with <code>apksigner</code></span>
-                <button type="button" class="copy-btn" data-copy="apksigner verify --print-certs daylog-v2.13.0-arm64-v8a.apk">Copy</button>
+                <button type="button" class="copy-btn" id="verify-cmd-copy" data-copy="apksigner verify --print-certs daylog-v2.13.0-arm64-v8a.apk">Copy</button>
               </div>
-              <code class="hash-value">apksigner verify --print-certs daylog-v2.13.0-arm64-v8a.apk</code>
+              <code class="hash-value" id="verify-cmd-value">apksigner verify --print-certs daylog-v2.13.0-arm64-v8a.apk</code>
             </div>
           </aside>
         </div>
       </div>
     </section>
 
-    <!-- Full Changelog -->
+    <!-- Interactive Editorial Changelog Timeline -->
     <section class="section" id="changelog" aria-labelledby="changelog-heading">
       <div class="container">
-        <div class="section-header-inline">
+        <div class="section-header-inline reveal">
           <div>
-            <span class="eyebrow">Version history</span>
-            <h2 id="changelog-heading">Complete Changelog</h2>
+            <span class="eyebrow">Version history · v1.0.0 &rarr; v2.13.0</span>
+            <h2 id="changelog-heading">Interactive Changelog</h2>
           </div>
           <a class="text-link" href="https://github.com/DenisVargaeu/daylog/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">
-            View CHANGELOG.md on GitHub &rarr;
+            View raw CHANGELOG.md &rarr;
           </a>
         </div>
 
-        <div class="release-timeline">
-          <article class="release-entry">
-            <div class="release-entry-head">
-              <div class="release-meta">
-                <h3>v2.13.0</h3>
-                <span class="release-tag">Latest · build 30</span>
-                <span class="release-date">2026-12-22</span>
+        <!-- Search & Filter Toolbar -->
+        <div class="changelog-toolbar reveal" role="region" aria-label="Search and filter changelog">
+          <div class="changelog-search-wrap">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input
+              type="search"
+              id="changelog-search"
+              class="changelog-search"
+              placeholder="Search versions or features (e.g. rings, widgets, BMI, SQLite)…"
+              aria-label="Search changelog"
+            />
+          </div>
+
+          <div class="changelog-filters" role="group" aria-label="Filter releases">
+            <button type="button" class="cl-filter-btn is-active" data-cl-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="cl-filter-btn" data-cl-filter="v2" aria-pressed="false">v2.x</button>
+            <button type="button" class="cl-filter-btn" data-cl-filter="v1" aria-pressed="false">v1.x</button>
+            <button type="button" class="cl-filter-btn" data-cl-filter="feature" aria-pressed="false">Features</button>
+            <button type="button" class="cl-filter-btn" data-cl-filter="design" aria-pressed="false">Design &amp; UI</button>
+            <button type="button" class="cl-filter-btn" data-cl-filter="fix" aria-pressed="false">Fixes</button>
+          </div>
+        </div>
+
+        <div class="changelog-meta-bar">
+          <span id="changelog-count">Showing 24 of 24 releases</span>
+          <span>Semantic Versioning · Monotonic <code>versionCode</code></span>
+        </div>
+
+        <div class="changelog-empty" id="changelog-empty" hidden>
+          <strong>No matching releases found.</strong>
+          <p style="margin:6px 0 0;">Try clearing your search query or switching back to <em>All</em>.</p>
+        </div>
+
+        <div class="timeline-v2">
+          <!-- v2.13.0 -->
+          <article class="tl-item is-latest reveal" data-tags="v2 feature design">
+            <div class="tl-head">
+              <div class="tl-version-group">
+                <h3 class="tl-version">v2.13.0</h3>
+                <span class="release-tag">Latest</span>
+                <span class="tl-build">build 30</span>
+                <span class="tl-date">2026-12-22</span>
               </div>
-              <a class="text-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v2.13.0" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
+              <div class="tl-head-actions">
+                <a class="tl-gh-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v2.13.0" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
+              </div>
             </div>
-            <ul>
-              <li><strong>Expanded Appearance Studio:</strong> Added <strong>8 curated Material 3 color palettes</strong> (new <em>Rose</em> and neutral monochrome <em>Slate</em>) in a 4&times;2 grid, plus live <strong>Corner style</strong> (<em>Soft / Balanced / Crisp</em>), <strong>Text size</strong> scale, <strong>Layout density</strong>, and <strong>Crisp outlines</strong> controls across the entire app.</li>
-              <li><strong>Redesigned <code>More</code> Hub:</strong> Organized into a live Profile &amp; Status Hero card, a 2&times;2 Quick Tools grid (Medications, Activity Ideas, Daily Targets, Appearance), and crisp grouped Catalogs &amp; Preferences sections.</li>
-              <li><strong>Daily Goals in First-Time Setup Guide:</strong> Added a dedicated Step 4 to configure personal daily target rings right during onboarding (now a 6-step flow).</li>
+            <p class="tl-summary">Expanded Appearance Studio, reorganized More hub, and Daily Goals inside First-Time Setup.</p>
+            <ul class="tl-list">
+              <li><span class="chg-badge chg-design">Design</span><span><strong>Expanded Appearance Studio:</strong> 8 handcrafted Material 3 color palettes in a 4&times;2 grid (new <em>Rose</em> and neutral monochrome <em>Slate</em>), plus live <strong>Corner style</strong> (Soft / Balanced / Crisp), <strong>Text size</strong> scale, <strong>Layout density</strong>, and <strong>Crisp outlines</strong>.</span></li>
+              <li><span class="chg-badge chg-design">Design</span><span><strong>Redesigned <code>More</code> Hub:</strong> Profile &amp; Status Hero card, 2&times;2 Quick Tools grid (Medications, Activity Ideas, Daily Targets, Appearance), and cleanly grouped Catalogs &amp; Preferences sections.</span></li>
+              <li><span class="chg-badge chg-new">New</span><span><strong>Daily Goals in First-Time Setup Guide:</strong> Dedicated Step 4 to configure concentric target rings during onboarding (now a 6-step flow).</span></li>
             </ul>
           </article>
 
-          <article class="release-entry">
-            <div class="release-entry-head">
-              <div class="release-meta">
-                <h3>v2.12.0</h3>
-                <span class="release-date">build 29 · 2026-12-21</span>
+          <!-- v2.12.0 -->
+          <article class="tl-item reveal" data-tags="v2 feature design">
+            <div class="tl-head">
+              <div class="tl-version-group">
+                <h3 class="tl-version">v2.12.0</h3>
+                <span class="tl-build">build 29</span>
+                <span class="tl-date">2026-12-21</span>
               </div>
-              <a class="text-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v2.12.0" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
+              <a class="tl-gh-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v2.12.0" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
             </div>
-            <ul>
-              <li><strong>Personal Daily Targets &amp; Concentric Progress Rings:</strong> Added smooth animated 3-ring concentric progress rings (<strong>Hydration</strong>, <strong>Sleep</strong>, <strong>Activity</strong>) in Apple Health / Google Fit style on <strong>Home</strong> and <strong>Analytics</strong> (period averages across recorded days only), plus subtle dashed target reference lines in charts.</li>
-              <li><strong>Optional &amp; Customizable:</strong> Configure personal targets or turn rings off completely anytime via the tune button or <strong>Settings &rarr; Daily targets &amp; rings</strong> (with full <code>EN / SK / DE</code> localization and unit-aware <code>ml / fl oz</code> sliders).</li>
+            <p class="tl-summary">Optional personal daily targets with Apple Health / Google Fit style concentric progress rings.</p>
+            <ul class="tl-list">
+              <li><span class="chg-badge chg-new">New</span><span><strong>Concentric Daily Target Rings:</strong> Smooth animated 3-ring visualization (Hydration, Sleep, Activity) with <code>0/3</code>–<code>3/3</code> completion counter on <strong>Home</strong> and <strong>Analytics</strong> (averaged strictly across recorded days).</span></li>
+              <li><span class="chg-badge chg-design">Design</span><span><strong>Chart Reference Lines &amp; Targets Editor:</strong> Subtle dashed target lines on Sleep, Activity, and Hydration charts, plus a unit-aware editor sheet (<code>ml / fl oz</code>) with a master toggle to hide rings anytime (EN / SK / DE).</span></li>
             </ul>
           </article>
 
-          <article class="release-entry">
-            <div class="release-entry-head">
-              <div class="release-meta">
-                <h3>v2.11.1</h3>
-                <span class="release-date">build 28 · 2026-12-21</span>
+          <!-- v2.11.1 -->
+          <article class="tl-item reveal" data-tags="v2 fix design">
+            <div class="tl-head">
+              <div class="tl-version-group">
+                <h3 class="tl-version">v2.11.1</h3>
+                <span class="tl-build">build 28</span>
+                <span class="tl-date">2026-12-21</span>
               </div>
-              <a class="text-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v2.11.1" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
+              <a class="tl-gh-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v2.11.1" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
             </div>
-            <ul>
-              <li><strong>Collapsible Book List Drawer (&gt; 3 Books):</strong> When more than 3 books are tracked, <strong>Analytics &rarr; Reading</strong> and <strong>Daily Journal &rarr; Reading</strong> now show the top 3 most relevant books directly and tuck the rest into a smooth expandable dropdown drawer (with full <code>EN / SK / DE</code> localization).</li>
-              <li><strong>Smart Active-Book Ordering:</strong> Prioritizes actively reading / unfinished books first in <strong>Daily Journal</strong> and <strong>Home &rarr; Currently reading</strong> so large libraries stay clean and easy to browse.</li>
+            <ul class="tl-list">
+              <li><span class="chg-badge chg-fix">Fix</span><span><strong>Collapsible Book List Drawer (&gt; 3 Books):</strong> Large libraries in Analytics and Daily Journal now display the top 3 books directly and tuck the rest into an expandable dropdown drawer.</span></li>
+              <li><span class="chg-badge chg-design">Design</span><span><strong>Active-Book Priority:</strong> Unfinished and currently reading books automatically float to the top across Daily Journal and Home.</span></li>
             </ul>
           </article>
 
-          <article class="release-entry">
-            <div class="release-entry-head">
-              <div class="release-meta">
-                <h3>v2.11.0</h3>
-                <span class="release-date">build 27 · 2026-12-20</span>
+          <!-- v2.11.0 -->
+          <article class="tl-item reveal" data-tags="v2 design">
+            <div class="tl-head">
+              <div class="tl-version-group">
+                <h3 class="tl-version">v2.11.0</h3>
+                <span class="tl-build">build 27</span>
+                <span class="tl-date">2026-12-20</span>
               </div>
-              <a class="text-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v2.11.0" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
+              <a class="tl-gh-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v2.11.0" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
             </div>
-            <ul>
-              <li><strong>Center Circular <code>+</code> (&ldquo;Add to journal&rdquo;) Bottom Navigation Bar:</strong> Redesigned the bottom navigation bar around a prominent circular primary <strong><code>+</code></strong> button in the exact center labeled <strong>Add to journal</strong>, balanced by <strong>Home</strong> &amp; <strong>History</strong> on the left and <strong>Analytics</strong> &amp; <strong>More</strong> on the right.</li>
-              <li><strong>Streamlined <code>More</code> Hub:</strong> Promoted History back to a top-level destination and kept Activity Ideas, Medications &amp; Supplements, Catalogs, Theme, and Settings cleanly organized inside <strong>More</strong> with full <code>EN / SK / DE</code> localization.</li>
+            <ul class="tl-list">
+              <li><span class="chg-badge chg-design">Design</span><span><strong>Center Circular <code>+</code> Bottom Navigation Bar:</strong> Prominent circular <strong>Add to journal</strong> button centered between <em>Home &amp; History</em> (left) and <em>Analytics &amp; More</em> (right).</span></li>
             </ul>
           </article>
 
-          <article class="release-entry">
-            <div class="release-entry-head">
-              <div class="release-meta">
-                <h3>v2.10.0</h3>
-                <span class="release-date">build 26 · 2026-12-20</span>
+          <!-- v2.10.0 -->
+          <article class="tl-item reveal" data-tags="v2 feature">
+            <div class="tl-head">
+              <div class="tl-version-group">
+                <h3 class="tl-version">v2.10.0</h3>
+                <span class="tl-build">build 26</span>
+                <span class="tl-date">2026-12-20</span>
               </div>
-              <a class="text-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v2.10.0" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
+              <a class="tl-gh-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v2.10.0" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
             </div>
-            <ul>
-              <li><strong>Informational BMI Calculation with Adult Reference Categories:</strong> Automatically calculates BMI (<code>kg/m²</code>) and displays the rough adult-only reference scale (<code>&lt; 18.5</code> Underweight through <code>&ge; 40.0</code> Obesity class III) live in <strong>Daily Journal &rarr; Body Measurements</strong>, <strong>History</strong>, and <strong>Analytics</strong> whenever both weight and height are logged.</li>
-              <li><strong>Prominent Adults-Only Non-Medical Warning:</strong> Always paired with a clear warning in English, Slovak, and German that the scale is approximate, for adults only, not exact, and not medical information or advice.</li>
+            <ul class="tl-list">
+              <li><span class="chg-badge chg-new">New</span><span><strong>Informational Adult-Only BMI:</strong> Automatically computes BMI (<code>kg/m²</code>) and displays the 6 standard rough adult reference categories live in Journal, History, and Analytics whenever both weight and height are logged.</span></li>
+              <li><span class="chg-badge chg-privacy">Neutral</span><span><strong>Non-Medical Adults-Only Warning:</strong> Clearly labeled as approximate, for adults only, not exact, and not medical advice (EN / SK / DE).</span></li>
             </ul>
           </article>
 
-          <article class="release-entry">
-            <div class="release-entry-head">
-              <div class="release-meta">
-                <h3>v2.9.0</h3>
-                <span class="release-date">build 25 · 2026-12-19</span>
+          <!-- v2.9.0 -->
+          <article class="tl-item reveal" data-tags="v2 feature privacy">
+            <div class="tl-head">
+              <div class="tl-version-group">
+                <h3 class="tl-version">v2.9.0</h3>
+                <span class="tl-build">build 25</span>
+                <span class="tl-date">2026-12-19</span>
               </div>
-              <a class="text-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v2.9.0" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
+              <a class="tl-gh-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v2.9.0" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
             </div>
-            <ul>
-              <li><strong>Medications &amp; Supplements with Offline Pre-Dose Reminders:</strong> Schedule daily vitamins or tablets by time of day (Morning, Noon, Evening, Bedtime, or custom) and specific weekdays, with native offline Android notifications (default <strong>20 min before</strong> each dose, reboot-safe, zero internet permission).</li>
-              <li><strong>Temporary Course Mode &amp; Seamless Check-Offs:</strong> Toggle <strong>Temporary course</strong> for short-term illness or antibiotics (3, 5, 7, 10, 14 days or custom dates) so courses track progress (<code>Day X of Y</code>) and auto-stop after the end date — check off doses from <strong>More &rarr; Medications</strong>, <strong>Home</strong>, or <strong>Journal</strong>, with SQLite v4 &amp; JSON v4 backup support.</li>
+            <p class="tl-summary">Full Medications &amp; Supplements tracker with temporary illness courses and 100% offline Android reminders.</p>
+            <ul class="tl-list">
+              <li><span class="chg-badge chg-new">New</span><span><strong>Flexible Schedules &amp; Temporary Courses:</strong> Multi-time daily schedules, weekday filters, and <strong>Temporary course</strong> mode (3/5/7/10/14 days) that tracks <code>Day X of Y</code> and auto-completes.</span></li>
+              <li><span class="chg-badge chg-privacy">Offline</span><span><strong>Native <code>AlarmManager</code> Reminders:</strong> Reboot-safe offline pre-dose notifications (default 20 min before) with SQLite v4 &amp; JSON v4 backup support and strictly zero internet permission.</span></li>
             </ul>
           </article>
 
-          <article class="release-entry">
-            <div class="release-entry-head">
-              <div class="release-meta">
-                <h3>v2.8.0</h3>
-                <span class="release-date">build 24 · 2026-12-19</span>
+          <!-- v2.8.0 -->
+          <article class="tl-item reveal" data-tags="v2 feature">
+            <div class="tl-head">
+              <div class="tl-version-group">
+                <h3 class="tl-version">v2.8.0</h3>
+                <span class="tl-build">build 24</span>
+                <span class="tl-date">2026-12-19</span>
               </div>
-              <a class="text-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v2.8.0" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
+              <a class="tl-gh-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v2.8.0" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
             </div>
-            <ul>
-              <li><strong>Optional Profile Setup (Name &amp; Gender):</strong> Added a dedicated Step 2 during first-time setup and a <strong>Profile</strong> editor in Settings so users can optionally enter their name and gender — stored 100% locally on device.</li>
-              <li><strong>Personal Home Greeting &amp; Full Localization:</strong> Displays your name in the Home screen greeting when set, with complete English, Slovak, and German translations.</li>
+            <ul class="tl-list">
+              <li><span class="chg-badge chg-new">New</span><span><strong>Optional Local Profile (Name &amp; Gender):</strong> Dedicated onboarding step, Settings profile editor, and personalized time-of-day Home greeting stored 100% locally.</span></li>
             </ul>
           </article>
 
-          <article class="release-entry">
-            <div class="release-entry-head">
-              <div class="release-meta">
-                <h3>v2.7.0</h3>
-                <span class="release-date">build 23 · 2026-12-19</span>
+          <!-- v2.7.0 -->
+          <article class="tl-item reveal" data-tags="v2 design">
+            <div class="tl-head">
+              <div class="tl-version-group">
+                <h3 class="tl-version">v2.7.0</h3>
+                <span class="tl-build">build 23</span>
+                <span class="tl-date">2026-12-19</span>
               </div>
-              <a class="text-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v2.7.0" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
+              <a class="tl-gh-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v2.7.0" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
             </div>
-            <ul>
-              <li><strong>Streamlined 4-Tab Bottom Navigation Bar:</strong> Simplified the bottom dock from 6 crowded items down to 4 clean, spacious destinations: <strong>Home</strong>, <strong>Journal</strong>, <strong>Analytics</strong>, and <strong>More</strong>.</li>
-              <li><strong>Dedicated Flat <code>More</code> Hub:</strong> Organized History &amp; Calendar, Activity Ideas, Daily Habits, Food &amp; Snack Database, Quick Theme Switcher, Settings, Privacy, and About into one clean hairline-divided menu with smooth slide navigation and full <code>EN / SK / DE</code> translations.</li>
+            <ul class="tl-list">
+              <li><span class="chg-badge chg-design">Design</span><span><strong>Streamlined Navigation &amp; Dedicated <code>More</code> Hub:</strong> Decluttered the bottom dock and introduced a dedicated flat <strong>More</strong> menu for secondary tools and catalogs.</span></li>
             </ul>
           </article>
 
-          <article class="release-entry">
-            <div class="release-entry-head">
-              <div class="release-meta">
-                <h3>v2.6.0</h3>
-                <span class="release-date">build 22 · 2026-12-19</span>
+          <!-- v2.6.0 -->
+          <article class="tl-item reveal" data-tags="v2 design">
+            <div class="tl-head">
+              <div class="tl-version-group">
+                <h3 class="tl-version">v2.6.0</h3>
+                <span class="tl-build">build 22</span>
+                <span class="tl-date">2026-12-19</span>
               </div>
-              <a class="text-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v2.6.0" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
+              <a class="tl-gh-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v2.6.0" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
             </div>
-            <ul>
-              <li><strong>True-Flat Canvas Redesign Across Every Screen:</strong> Eliminated gray card-on-card stacks across the entire app — sections and list groups now sit directly on the clean canvas separated by crisp <code>1px</code> hairline dividers (<code>FlatSectionDivider</code>) with zero drop shadows.</li>
-              <li><strong>Rebuilt Home, Journal, Ideas, History, Analytics &amp; Settings:</strong> Features a cross-divided 2&times;2 hairline metrics grid (<code>FlatCrossGrid</code>), circular 7-day timeline dots, a full-width distraction-free Daily Journal notebook with edge-to-edge Android 16 wavy sliders, full-width canvas charts, and flush-aligned flat Settings rows.</li>
+            <ul class="tl-list">
+              <li><span class="chg-badge chg-design">Design</span><span><strong>True-Flat Canvas Redesign:</strong> Eliminated card-on-card clutter across every screen using crisp <code>1px</code> hairline dividers (<code>FlatSectionDivider</code>, <code>FlatCrossGrid</code>) and full-width charts.</span></li>
             </ul>
           </article>
 
-          <article class="release-entry">
-            <div class="release-entry-head">
-              <div class="release-meta">
-                <h3>v2.5.0</h3>
-                <span class="release-date">build 21 · 2026-12-17</span>
+          <!-- v2.5.0 -->
+          <article class="tl-item reveal" data-tags="v2 design">
+            <div class="tl-head">
+              <div class="tl-version-group">
+                <h3 class="tl-version">v2.5.0</h3>
+                <span class="tl-build">build 21</span>
+                <span class="tl-date">2026-12-17</span>
               </div>
-              <a class="text-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v2.5.0" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
+              <a class="tl-gh-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v2.5.0" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
             </div>
-            <ul>
-              <li><strong>App-Wide Flat Material 3 Expressive Layout Overhaul:</strong> Removed heavy card borders, drop shadows, and nested inner boxes across every screen — introducing borderless zero-elevation tonal surfaces (<code>ExpressiveSurface</code>), unified inset-divider grouped lists (<code>ExpressiveGroup</code>), borderless tonal chips, and a sleek edge-to-edge flat bottom navigation bar.</li>
-              <li><strong>Cleaner, More Scannable Screens:</strong> Streamlined Home, Daily Journal, Activity Ideas, History, Analytics, Settings, and First-Time Setup with tighter vertical rhythm, cleaner editorial headers, and calmer visual hierarchy across Light, Dark, and AMOLED Pure Black modes.</li>
+            <ul class="tl-list">
+              <li><span class="chg-badge chg-design">Design</span><span><strong>Flat Material 3 Expressive Overhaul:</strong> Zero-elevation tonal surfaces, unified grouped lists, borderless chips, and calmer vertical rhythm across Light, Dark, and AMOLED modes.</span></li>
             </ul>
           </article>
 
-          <article class="release-entry">
-            <div class="release-entry-head">
-              <div class="release-meta">
-                <h3>v2.4.2</h3>
-                <span class="release-date">build 20 · 2026-12-16</span>
+          <!-- v2.4.2 -->
+          <article class="tl-item reveal" data-tags="v2 design feature fix">
+            <div class="tl-head">
+              <div class="tl-version-group">
+                <h3 class="tl-version">v2.4.2</h3>
+                <span class="tl-build">build 20</span>
+                <span class="tl-date">2026-12-16</span>
               </div>
-              <a class="text-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v2.4.2" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
+              <a class="tl-gh-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v2.4.2" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
             </div>
-            <ul>
-              <li><strong>Material 3 Expressive Wavy Sliders (Android 16 Style):</strong> Upgraded all 4 Daily Journal sliders (<strong>Sleep</strong>, <strong>Hydration</strong>, <strong>Weight</strong>, and <strong>Height</strong>) with organic sine-wave active tracks, vertical pill handle thumbs, clean breathing gaps, straight inactive tracks with end-stop dots, fine <code>-</code> / <code>+</code> buttons, quick preset chips, and tap-to-type exact value dialogs.</li>
-              <li><strong>Smart Previous-Day Weight &amp; Height Defaults:</strong> When you record your weight or height on a previous day, the sliders on the next day automatically rest at your last recorded value with a 1-tap confirmation pill while strictly keeping unlogged days blank until you interact (<strong>EN / SK / DE</strong>).</li>
+            <ul class="tl-list">
+              <li><span class="chg-badge chg-design">Design</span><span><strong>Android 16 Wavy Sliders:</strong> Upgraded Sleep, Hydration, Weight, and Height sliders with organic sine-wave active tracks, pill thumbs, fine <code>-</code> / <code>+</code> buttons, and exact-value dialogs.</span></li>
+              <li><span class="chg-badge chg-new">New</span><span><strong>Smart Previous-Day Defaults:</strong> Weight and height sliders automatically rest at your last recorded value without inventing unlogged entries.</span></li>
             </ul>
           </article>
 
-          <article class="release-entry">
-            <div class="release-entry-head">
-              <div class="release-meta">
-                <h3>v2.3.0</h3>
-                <span class="release-date">build 17 · 2026-12-14</span>
+          <!-- v2.3.0 -->
+          <article class="tl-item reveal" data-tags="v2 feature design">
+            <div class="tl-head">
+              <div class="tl-version-group">
+                <h3 class="tl-version">v2.3.0</h3>
+                <span class="tl-build">build 17</span>
+                <span class="tl-date">2026-12-14</span>
               </div>
-              <a class="text-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v2.3.0" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
+              <a class="tl-gh-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v2.3.0" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
             </div>
-            <ul>
-              <li><strong>Book Reading Tracker (SQLite v3 &amp; JSON v3 Backup):</strong> Add books with title and total pages right inside the Daily Journal, log your daily page with live wavy progress preview &amp; quick <code>+10/+25</code> bumps, and view per-book progress bars, pages-read-per-day bar charts, and page progression curves in <strong>Analytics</strong> — plus a compact <em>Currently reading</em> card on Home and book search in History (<strong>EN / SK / DE</strong>).</li>
-              <li><strong>Smooth Material 3 Expressive Sliding Animations:</strong> Added directional horizontal slide + fade transitions across all bottom navigation tabs (<code>AnimatedBranchContainer</code>), Shared-Axis slide transitions for pushed detail/settings screens, and smooth directional card switching inside Journal, Analytics, and History.</li>
+            <ul class="tl-list">
+              <li><span class="chg-badge chg-new">New</span><span><strong>Book Reading Tracker (SQLite v3 &amp; JSON v3):</strong> Track multiple books, daily page logs, quick <code>+10/+25</code> bumps, wavy progress bars, daily pages bar charts, and page progression curves.</span></li>
+              <li><span class="chg-badge chg-design">Design</span><span><strong>Directional Sliding Transitions:</strong> Added Material 3 Expressive slide + fade animations across bottom tabs and detail screens.</span></li>
             </ul>
           </article>
 
-          <article class="release-entry">
-            <div class="release-entry-head">
-              <div class="release-meta">
-                <h3>v2.2.0</h3>
-                <span class="release-date">build 16 · 2026-12-14</span>
+          <!-- v2.2.0 -->
+          <article class="tl-item reveal" data-tags="v2 design fix">
+            <div class="tl-head">
+              <div class="tl-version-group">
+                <h3 class="tl-version">v2.2.0</h3>
+                <span class="tl-build">build 16</span>
+                <span class="tl-date">2026-12-14</span>
               </div>
-              <a class="text-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v2.2.0" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
+              <a class="tl-gh-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v2.2.0" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
             </div>
-            <ul>
-              <li><strong>Material 3 Expressive First-Time Setup Redesign:</strong> Completely reimagined the 4-step onboarding with organic painted hero banners, animated multi-pill step indicators + wavy progress bar, a floating rounded action dock, tactile <code>EN / SK / DE</code> language cards, a live real-time theme &amp; AMOLED mini-preview, spring-pressable Activity Ideas cards, and icon-badged starter habits.</li>
-              <li><strong>Fixed Empty Color Theme Swatches:</strong> Replaced zero-width flex boxes in <code>ThemePalettePicker</code> with a custom diagonal two-tone circular painter (<code>CustomPaint</code>) with active pill highlight and elevated checkmark badge across Settings, Quick Theme Sheet, and Setup.</li>
+            <ul class="tl-list">
+              <li><span class="chg-badge chg-design">Design</span><span><strong>Expressive First-Time Setup Redesign:</strong> Organic painted hero banners, wavy step progress, live theme preview, and tactile language cards.</span></li>
+              <li><span class="chg-badge chg-fix">Fix</span><span><strong>Two-Tone Color Swatch Painter:</strong> Fixed empty theme swatches using custom circular diagonal painting.</span></li>
             </ul>
           </article>
 
-          <article class="release-entry">
-            <div class="release-entry-head">
-              <div class="release-meta">
-                <h3>v2.1.0</h3>
-                <span class="release-date">build 15 · 2026-12-14</span>
+          <!-- v2.1.0 -->
+          <article class="tl-item reveal" data-tags="v2 feature">
+            <div class="tl-head">
+              <div class="tl-version-group">
+                <h3 class="tl-version">v2.1.0</h3>
+                <span class="tl-build">build 15</span>
+                <span class="tl-date">2026-12-14</span>
               </div>
-              <a class="text-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v2.1.0" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
+              <a class="tl-gh-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v2.1.0" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
             </div>
-            <ul>
-              <li><strong>4-Widget Material 3 Android Suite:</strong> Added 3 new native home screen widgets alongside Today Summary (<code>4&times;2</code>) — <strong>Quick Hydration (<code>2&times;2</code>)</strong> with instant offline <code>+250 ml</code> &amp; <code>+500 ml</code> buttons, <strong>Quick Mood (<code>4&times;1</code>)</strong> with 1-tap offline 5-level mood logging, and <strong>Energy &amp; Habits (<code>4&times;2</code>)</strong> with rough intake, burn, habits, and an Activity Ideas shortcut.</li>
-              <li><strong>Cross-Widget Live Sync &amp; 1-Tap Pinning:</strong> Tapping water or mood on any widget updates all placed Daylog widgets immediately and syncs cleanly into SQLite; <em>Settings &rarr; Home screen widget</em> now offers 1-tap pinning for each of the 4 widgets across <strong>EN / SK / DE</strong>.</li>
+            <ul class="tl-list">
+              <li><span class="chg-badge chg-new">New</span><span><strong>4-Widget Material 3 Android Suite:</strong> Added Quick Hydration (<code>2&times;2</code>), Quick Mood (<code>4&times;1</code>), and Energy &amp; Habits (<code>4&times;2</code>) alongside Today Summary (<code>4&times;2</code>) with cross-widget sync and 1-tap pinning.</span></li>
             </ul>
           </article>
 
-          <article class="release-entry">
-            <div class="release-entry-head">
-              <div class="release-meta">
-                <h3>v2.0.0</h3>
-                <span class="release-date">Major · build 14 · 2026-12-13</span>
+          <!-- v2.0.0 -->
+          <article class="tl-item is-major reveal" data-tags="v2 feature privacy fix">
+            <div class="tl-head">
+              <div class="tl-version-group">
+                <h3 class="tl-version">v2.0.0</h3>
+                <span class="release-tag" style="background:var(--cat-mood-bg);color:var(--cat-mood-fg);">Major Milestone</span>
+                <span class="tl-build">build 14</span>
+                <span class="tl-date">2026-12-13</span>
               </div>
-              <a class="text-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v2.0.0" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
+              <a class="tl-gh-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v2.0.0" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
             </div>
-            <ul>
-              <li><strong>Daylog 2.0 Milestone:</strong> Consolidates the full Material 3 Expressive experience — 6 custom color themes + AMOLED Pure Black dark mode, native Android Home Screen Widget, PIN &amp; Biometric App Lock, weight-adjusted MET estimates, offline <strong>EN / SK / DE</strong> localization, Activity Ideas, 4-step Setup Guide, and from-source SQLite 3.52.0.</li>
-              <li><strong>Zero-Cloud Android Auto Backup Protection:</strong> Explicitly set <code>android:allowBackup="false"</code> &amp; <code>android:fullBackupContent="false"</code> so your local SQLite journal and salted PIN hash never leave your device.</li>
-              <li><strong>Unsaved Edit Guard &amp; Crash-Safe Atomic Restore:</strong> Switching dates or navigating back with unsaved journal edits now asks before discarding; SQLite validation runs on a temp copy and restores atomically via a staged file swap.</li>
-              <li><strong>Widget Midnight Sync &amp; 100% Localization:</strong> Resuming Daylog past midnight automatically refreshes the Home Screen Widget for the new day, and all remaining Backup/Import/Restore, Journal, Habits, and Food dialogs are fully localized in <strong>EN / SK / DE</strong>.</li>
+            <p class="tl-summary">Daylog 2.0 platform milestone hardening privacy, crash-safe atomic backups, and full EN/SK/DE polish.</p>
+            <ul class="tl-list">
+              <li><span class="chg-badge chg-privacy">Privacy</span><span><strong>Zero-Cloud Auto Backup Guard:</strong> Explicitly enforced <code>android:allowBackup="false"</code> &amp; <code>android:fullBackupContent="false"</code>.</span></li>
+              <li><span class="chg-badge chg-fix">Fix</span><span><strong>Unsaved Edit Guard &amp; Atomic SQLite Restore:</strong> Protects unsaved journal drafts and validates SQLite backups on an isolated temp copy before swapping.</span></li>
+              <li><span class="chg-badge chg-core">Core</span><span><strong>Widget Midnight Sync &amp; 100% Localization:</strong> Automatic new-day widget refresh and full EN / SK / DE coverage across all dialogs.</span></li>
             </ul>
           </article>
 
-          <article class="release-entry">
-            <div class="release-entry-head">
-              <div class="release-meta">
-                <h3>v1.10.0</h3>
-                <span class="release-date">build 13 · 2026-12-13</span>
+          <!-- v1.10.0 -->
+          <article class="tl-item reveal" data-tags="v1 design feature">
+            <div class="tl-head">
+              <div class="tl-version-group">
+                <h3 class="tl-version">v1.10.0</h3>
+                <span class="tl-build">build 13</span>
+                <span class="tl-date">2026-12-13</span>
               </div>
-              <a class="text-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v1.10.0" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
+              <a class="tl-gh-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v1.10.0" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
             </div>
-            <ul>
-              <li><strong>6 Custom Material 3 Expressive Color Themes:</strong> Choose from <strong>Forest</strong>, <strong>Ocean</strong>, <strong>Clay (Terracotta)</strong>, <strong>Indigo</strong>, <strong>Sage</strong>, and <strong>Amber</strong> via a tactile two-tone swatch picker in Settings, First-Time Setup, and a 1-tap Quick Theme Sheet right in the Home header.</li>
-              <li><strong>AMOLED Pure Black Dark Mode:</strong> Optional true <code>#000000</code> OLED dark background with subtle elevated tonal cards under <em>Settings &rarr; Appearance</em>.</li>
-              <li><strong>1-Tap Home Mood Check-In &amp; Quick-Jump Settings:</strong> Log today's mood in a single tap directly on Home, jump to any Settings section via top quick-jump pills, and enjoy a cleaner, softer floating dock and typography polish across all screens.</li>
+            <ul class="tl-list">
+              <li><span class="chg-badge chg-design">Design</span><span><strong>6 Custom Themes &amp; AMOLED Pure Black:</strong> Added Forest, Ocean, Terracotta, Indigo, Sage, and Amber palettes, Quick Theme Sheet, and true <code>#000000</code> dark mode.</span></li>
+              <li><span class="chg-badge chg-new">New</span><span><strong>1-Tap Home Mood Check-In &amp; Settings Quick-Jump Pills.</strong></span></li>
             </ul>
           </article>
 
-          <article class="release-entry">
-            <div class="release-entry-head">
-              <div class="release-meta">
-                <h3>v1.9.0</h3>
-                <span class="release-date">build 12 · 2026-12-13</span>
+          <!-- v1.9.0 -->
+          <article class="tl-item reveal" data-tags="v1 feature">
+            <div class="tl-head">
+              <div class="tl-version-group">
+                <h3 class="tl-version">v1.9.0</h3>
+                <span class="tl-build">build 12</span>
+                <span class="tl-date">2026-12-13</span>
               </div>
-              <a class="text-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v1.9.0" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
+              <a class="tl-gh-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v1.9.0" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
             </div>
-            <ul>
-              <li><strong>Android Home Screen Widget (Material 3 Expressive + Monet Dynamic Color):</strong> Native resizable home screen widget showing today's hydration, mood, activity duration, and habit progress — adapting automatically to Android 12+ Material You wallpaper colors (with Daylog Forest Green light/dark theme on Android 7–11).</li>
-              <li><strong>One-Tap Offline Water Logging &amp; Deep Link:</strong> Tap <strong><code>+250 ml</code></strong> (or <strong><code>+8 fl oz</code></strong>) right from the home screen even while Daylog is closed — updates instantly and syncs into local SQLite on next launch, while <strong>Log today</strong> jumps straight to today's Daily Journal (still protected by App Lock).</li>
-              <li><strong>Settings Widget Controls:</strong> Added <em>Settings &rarr; Home screen widget</em> with one-tap launcher pinning (Android 8+) and a <strong>Hide details when App Lock is on</strong> privacy toggle across <strong>EN / SK / DE</strong>.</li>
+            <ul class="tl-list">
+              <li><span class="chg-badge chg-new">New</span><span><strong>First Native Android Home Screen Widget:</strong> Material You Monet-aware summary widget with offline <code>+250 ml</code> quick water logging and App Lock privacy masking.</span></li>
             </ul>
           </article>
 
-          <article class="release-entry">
-            <div class="release-entry-head">
-              <div class="release-meta">
-                <h3>v1.8.0</h3>
-                <span class="release-date">build 11 · 2026-12-12</span>
+          <!-- v1.8.0 -->
+          <article class="tl-item reveal" data-tags="v1 feature privacy">
+            <div class="tl-head">
+              <div class="tl-version-group">
+                <h3 class="tl-version">v1.8.0</h3>
+                <span class="tl-build">build 11</span>
+                <span class="tl-date">2026-12-12</span>
               </div>
-              <a class="text-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v1.8.0" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
+              <a class="tl-gh-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v1.8.0" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
             </div>
-            <ul>
-              <li><strong>App Lock (4-Digit PIN + Biometrics):</strong> Protect your private Daylog journal locally with a 4-digit PIN (stored strictly offline as a randomly salted SHA-256 hash — never plaintext) and optional Fingerprint/Face unlock. Auto-locks on launch and background transitions, configurable under <em>Settings &rarr; Security</em>.</li>
-              <li><strong>Weight-Adjusted Activity Burn Estimates (Neutral MET Scaling):</strong> Rough physical activity burn estimates and Activity Ideas durations optionally scale with your latest logged body weight (<code>MET &times; weight_kg</code>, toggleable under <em>Settings &rarr; Journal</em>), preserving Daylog's neutral, non-medical philosophy.</li>
+            <ul class="tl-list">
+              <li><span class="chg-badge chg-privacy">Privacy</span><span><strong>App Lock (4-Digit Salted SHA-256 PIN + Biometrics):</strong> Local PIN and Fingerprint/Face lock with automatic background relocking.</span></li>
+              <li><span class="chg-badge chg-new">New</span><span><strong>Weight-Adjusted MET Activity Burn Estimates:</strong> Optional linear body-weight scaling toggle under Settings.</span></li>
             </ul>
           </article>
 
-          <article class="release-entry">
-            <div class="release-entry-head">
-              <div class="release-meta">
-                <h3>v1.7.0</h3>
-                <span class="release-date">build 10 · 2026-12-12</span>
+          <!-- v1.7.0 -->
+          <article class="tl-item reveal" data-tags="v1 feature">
+            <div class="tl-head">
+              <div class="tl-version-group">
+                <h3 class="tl-version">v1.7.0</h3>
+                <span class="tl-build">build 10</span>
+                <span class="tl-date">2026-12-12</span>
               </div>
-              <a class="text-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v1.7.0" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
+              <a class="tl-gh-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v1.7.0" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
             </div>
-            <ul>
-              <li><strong>Multi-Language Translation System (<code>EN</code> / <code>SK</code> / <code>DE</code>):</strong> Built-in offline localization supporting <strong>English</strong> (default), <strong>Slovenčina</strong> (Slovak), and <strong>Deutsch</strong> (German) across all screens, navigation, calendar/dates, and native Material widgets.</li>
-              <li><strong>First-Time Setup Language Picker:</strong> Step 1 of the onboarding wizard asks for your language (default English) and translates the setup guide live on tap.</li>
-              <li><strong>Settings Language Switcher:</strong> Switch freely between English, Slovak, and German anytime under <em>Settings &rarr; Appearance &amp; language</em>.</li>
+            <ul class="tl-list">
+              <li><span class="chg-badge chg-new">New</span><span><strong>Multi-Language Translation System (<code>EN</code> / <code>SK</code> / <code>DE</code>):</strong> Complete offline English, Slovak, and German localization across every screen, calendar, and widget.</span></li>
             </ul>
           </article>
 
-          <article class="release-entry">
-            <div class="release-entry-head">
-              <div class="release-meta">
-                <h3>v1.6.0</h3>
-                <span class="release-date">build 9 · 2026-12-12</span>
+          <!-- v1.6.0 -->
+          <article class="tl-item reveal" data-tags="v1 feature design">
+            <div class="tl-head">
+              <div class="tl-version-group">
+                <h3 class="tl-version">v1.6.0</h3>
+                <span class="tl-build">build 9</span>
+                <span class="tl-date">2026-12-12</span>
               </div>
-              <a class="text-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v1.6.0" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
+              <a class="tl-gh-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v1.6.0" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
             </div>
-            <ul>
-              <li><strong>First-Time Setup Guide (<code>SetupGuideScreen</code>):</strong> Interactive 4-step Material 3 Expressive onboarding wizard on first launch (with one-tap <strong>Skip</strong> and wavy progress) to configure Theme &amp; Monet Dynamic Color, units (<code>kg/lb</code>, <code>cm/ft &amp; in</code>, <code>ml/fl oz</code>), Activity Ideas mode (<code>Balance</code>, <code>Extra active</code>, or <code>Off</code>), and starter/custom daily habits.</li>
-              <li><strong>Replay Anytime in Settings:</strong> Added <strong>First-time setup guide</strong> under <em>Privacy &amp; app info</em> in Settings so you can revisit setup anytime.</li>
+            <ul class="tl-list">
+              <li><span class="chg-badge chg-new">New</span><span><strong>First-Time Setup Guide:</strong> Interactive onboarding wizard for themes, units, Activity Ideas mode, and starter habits (replayable anytime in Settings).</span></li>
             </ul>
           </article>
 
-          <article class="release-entry">
-            <div class="release-entry-head">
-              <div class="release-meta">
-                <h3>v1.5.0</h3>
-                <span class="release-date">build 8 · 2026-12-12</span>
+          <!-- v1.5.0 -->
+          <article class="tl-item reveal" data-tags="v1 feature">
+            <div class="tl-head">
+              <div class="tl-version-group">
+                <h3 class="tl-version">v1.5.0</h3>
+                <span class="tl-build">build 8</span>
+                <span class="tl-date">2026-12-12</span>
               </div>
-              <a class="text-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v1.5.0" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
+              <a class="tl-gh-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v1.5.0" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
             </div>
-            <ul>
-              <li><strong>Activity Ideas Navigation Tab (<code>Ideas</code>):</strong> Suggests approximate sport options (type, effort level, and 5-min rounded duration) based on today's logged food &amp; snacks while automatically subtracting already-logged sports.</li>
-              <li><strong>Configurable Modes in Settings:</strong> Choose <strong>Balance</strong> (~0 net), <strong>Extra active</strong> (-100 / -200 / -300 kcal margin), or <strong>Off</strong> (hides the Ideas tab completely).</li>
-              <li><strong>Effort Filters &amp; 1-Tap Log:</strong> Filter by effort and tap <strong>Log</strong> to prefill and save directly into today's journal, with clear non-medical approximate disclaimer.</li>
+            <ul class="tl-list">
+              <li><span class="chg-badge chg-new">New</span><span><strong>Activity Ideas:</strong> Approximate sport &amp; duration ideas comparing logged food vs. logged movement (Balance / Extra active / Off modes, effort filters, 1-tap logging).</span></li>
             </ul>
           </article>
 
-          <article class="release-entry">
-            <div class="release-entry-head">
-              <div class="release-meta">
-                <h3>v1.4.0</h3>
-                <span class="release-date">build 7 · 2026-12-12</span>
+          <!-- v1.4.0 – v1.2.0 -->
+          <article class="tl-item reveal" data-tags="v1 design">
+            <div class="tl-head">
+              <div class="tl-version-group">
+                <h3 class="tl-version">v1.2.0 – v1.4.0</h3>
+                <span class="tl-build">builds 5–7</span>
+                <span class="tl-date">2026-12-12</span>
               </div>
-              <a class="text-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v1.4.0" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
+              <a class="tl-gh-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v1.4.0" target="_blank" rel="noopener noreferrer">GitHub Releases &rarr;</a>
             </div>
-            <ul>
-              <li><strong>Distinct Semantic Category Colors (<code>SectionColors</code>):</strong> Harmonious light &amp; dark Material 3 identities for Hydration (blue), Activity (green), Food (warm orange), Sleep (indigo), Mood (amber), Habits (teal), Body (slate), and Notes (rose) across every screen and chart.</li>
+            <ul class="tl-list">
+              <li><span class="chg-badge chg-design">Design</span><span><strong>Semantic Category Colors (<code>v1.4.0</code>):</strong> Distinct light/dark palettes for Water, Activity, Food, Sleep, Mood, Habits, Body, and Notes.</span></li>
+              <li><span class="chg-badge chg-design">Design</span><span><strong>Material 3 Expressive Redesign (<code>v1.3.0</code>) &amp; Clarity Overhaul (<code>v1.2.0</code>):</strong> Launch overlay, wavy progress bars, 1-tap quick logging, 7-day rhythm strip, and structured chapter tabs.</span></li>
             </ul>
           </article>
 
-          <article class="release-entry">
-            <div class="release-entry-head">
-              <div class="release-meta">
-                <h3>v1.3.0</h3>
-                <span class="release-date">build 6 · 2026-12-12</span>
+          <!-- v1.1.1 & v1.1.0 -->
+          <article class="tl-item reveal" data-tags="v1 feature fix">
+            <div class="tl-head">
+              <div class="tl-version-group">
+                <h3 class="tl-version">v1.1.0 – v1.1.1</h3>
+                <span class="tl-build">builds 3–4</span>
+                <span class="tl-date">2026-12-12</span>
               </div>
-              <a class="text-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v1.3.0" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
+              <a class="tl-gh-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v1.1.1" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
             </div>
-            <ul>
-              <li><strong>Material 3 Expressive Redesign:</strong> Animated startup loading overlay (<code>DaylogLaunchOverlay</code>), morphing scalloped loading indicator, wavy progress bars, floating pill navigation dock, Home 1-tap quick logging (<code>+250 ml</code>, <code>+ Food</code>, <code>+ Activity</code>), 2×2 bento overview, interactive 7-day rhythm strip, and focused Daily Journal category tabs.</li>
+            <ul class="tl-list">
+              <li><span class="chg-badge chg-new">New</span><span><strong>Offline Food &amp; Snack Database:</strong> 24-item local SQLite catalog, custom food CRUD (<code>schemaVersion 2</code>), Energy Estimates chart, and JSON v2 backups.</span></li>
+              <li><span class="chg-badge chg-fix">Fix</span><span><strong>Dialog Lifecycle Fix (<code>v1.1.1</code>):</strong> Resolved <code>TextEditingController</code> disposal crash during keyboard exit animations.</span></li>
             </ul>
           </article>
 
-          <article class="release-entry">
-            <div class="release-entry-head">
-              <div class="release-meta">
-                <h3>v1.2.0</h3>
-                <span class="release-date">build 5 · 2026-12-12</span>
+          <!-- v1.0.0 & v1.0.1 -->
+          <article class="tl-item reveal" data-tags="v1 core privacy">
+            <div class="tl-head">
+              <div class="tl-version-group">
+                <h3 class="tl-version">v1.0.0 – v1.0.1</h3>
+                <span class="tl-build">builds 1–2</span>
+                <span class="tl-date">2026-12-10</span>
               </div>
-              <a class="text-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v1.2.0" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
+              <a class="tl-gh-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v1.0.1" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
             </div>
-            <ul>
-              <li><strong>UI Clarity &amp; Visual Hierarchy Overhaul:</strong> Consistent tinted icon badges, hairline surface borders, organized Daily Journal chapters with live summary strip, structured History food &amp; activity rows with food search, and Analytics category filter chips.</li>
-            </ul>
-          </article>
-
-          <article class="release-entry">
-            <div class="release-entry-head">
-              <div class="release-meta">
-                <h3>v1.1.1 &amp; v1.1.0</h3>
-                <span class="release-date">build 4 · 2026-12-12</span>
-              </div>
-              <a class="text-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v1.1.1" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
-            </div>
-            <ul>
-              <li><strong>Offline Food &amp; Snack Database:</strong> Seeded 24-item local SQLite catalog with custom CRUD (<code>schemaVersion = 2</code>), daily food logging, activity burn estimates, Energy Estimates analytics chart, non-medical disclaimers, and JSON backup v2 support.</li>
-              <li><strong>v1.1.1 Fix:</strong> Resolved a <code>TextEditingController</code> disposal lifecycle issue during Android dialog exit and keyboard animations.</li>
-            </ul>
-          </article>
-
-          <article class="release-entry">
-            <div class="release-entry-head">
-              <div class="release-meta">
-                <h3>v1.0.1</h3>
-                <span class="release-date">build 2 · 2026-12-11</span>
-              </div>
-              <a class="text-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v1.0.1" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
-            </div>
-            <ul>
-              <li><strong>From-Source Build Architecture:</strong> Removed prebuilt <code>sqlite3_flutter_libs</code> and compiled unmodified Public Domain SQLite <code>3.52.0</code> from C source via Android NDK; upgraded to Gradle 9.1.0, AGP 9.0.1, Kotlin 2.3.20; disabled Google Play <code>dependenciesInfo</code>.</li>
-            </ul>
-          </article>
-
-          <article class="release-entry">
-            <div class="release-entry-head">
-              <div class="release-meta">
-                <h3>v1.0.0</h3>
-                <span class="release-date">build 1 · 2026-12-10</span>
-              </div>
-              <a class="text-link" href="https://github.com/DenisVargaeu/daylog/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">GitHub Release &rarr;</a>
-            </div>
-            <ul>
-              <li>Initial public release of Daylog: Home, Daily Journal, Calendar History, Honest Analytics (<code>fl_chart</code>), Settings, Android Monet Dynamic Color, JSON &amp; SQLite backup/restore, Privacy &amp; About screens.</li>
+            <ul class="tl-list">
+              <li><span class="chg-badge chg-core">Core</span><span><strong>From-Source SQLite 3.52.0 (<code>v1.0.1</code>):</strong> Compiled unmodified Public Domain SQLite from C source via Android NDK and disabled Google Play <code>dependenciesInfo</code>.</span></li>
+              <li><span class="chg-badge chg-new">New</span><span><strong>Initial Public Release (<code>v1.0.0</code>):</strong> Home, Daily Journal, Calendar History, Honest Analytics, Monet Dynamic Color, JSON &amp; SQLite backup/restore, zero internet permission.</span></li>
             </ul>
           </article>
         </div>
@@ -696,7 +764,7 @@
 
     <!-- FAQ -->
     <section class="section section-tinted" id="faq" aria-labelledby="faq-heading">
-      <div class="container faq-container">
+      <div class="container faq-container reveal">
         <div class="section-header">
           <span class="eyebrow">Questions &amp; answers</span>
           <h2 id="faq-heading">Frequently asked questions</h2>
@@ -704,9 +772,9 @@
 
         <div class="faq-list">
           <details class="faq-item" open>
-            <summary>Is Daylog available on F-Droid or Google Play?</summary>
+            <summary>Which APK file should I download?</summary>
             <p>
-              No. Daylog is distributed directly via signed <a href="https://github.com/DenisVargaeu/daylog/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a> and will not be listed on F-Droid or Google Play. For automatic updates on Android, add <code>https://github.com/DenisVargaeu/daylog</code> to <strong>Obtainium</strong>, or build the APK yourself from source.
+              Almost all modern Android phones use <strong><code>daylog-v2.13.0-arm64-v8a.apk</code> (24.4 MB)</strong>. If you have an older 32-bit phone, pick <code>armeabi-v7a</code> (22.2 MB), or download the <code>Universal</code> APK (69.5 MB) if you aren't sure.
             </p>
           </details>
 
@@ -718,16 +786,16 @@
           </details>
 
           <details class="faq-item">
-            <summary>Are calorie and Activity Ideas values medically exact?</summary>
+            <summary>Is Daylog available on F-Droid or Google Play?</summary>
             <p>
-              No. All calorie intake and exercise burn numbers are rough approximations for personal reflection only, never medical or nutritional advice. You can turn Activity Ideas completely <strong>Off</strong> in Settings anytime.
+              Currently Daylog is distributed directly via signed <a href="https://github.com/DenisVargaeu/daylog/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>. For automatic Android updates, add <code>https://github.com/DenisVargaeu/daylog</code> to <strong>Obtainium</strong>, or build the APK yourself from source.
             </p>
           </details>
 
           <details class="faq-item">
             <summary>Does Daylog connect to the internet at all?</summary>
             <p>
-              Never. Daylog does not even declare the Android <code>INTERNET</code> permission. All journal entries live locally in <code>daylog.sqlite</code> on your phone.
+              Never. Daylog does not even declare the Android <code>INTERNET</code> permission. All journal entries, medications, books, and settings live strictly locally on your phone.
             </p>
           </details>
         </div>
@@ -756,7 +824,7 @@
             <li><a href="index.html">Home</a></li>
             <li><a href="gallery.html">Screenshot Gallery</a></li>
             <li><a href="docs.html">Documentation</a></li>
-            <li><a href="releases.html">Releases &amp; Downloads</a></li>
+            <li><a href="releases.html">Releases &amp; Changelog</a></li>
           </ul>
         </div>
         <div>

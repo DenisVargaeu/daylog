@@ -473,6 +473,111 @@
     if (e.key === 'ArrowRight') renderLightbox(currentShot + 1);
   });
 
+  // Interactive Verify Checksum ABI Switcher (Releases page)
+  const verifyTabs = document.querySelectorAll('.verify-tab[data-abi]');
+  if (verifyTabs.length > 0) {
+    const ABI_DATA = {
+      arm64: {
+        pill: 'v2.13.0 · versionCode 2030',
+        file: 'daylog-v2.13.0-arm64-v8a.apk',
+        sha256: '5352da89650ae90dc9504202e50daf7600bf4f787bea0dc82c388798d01ec0da'
+      },
+      armv7: {
+        pill: 'v2.13.0 · versionCode 1030',
+        file: 'daylog-v2.13.0-armeabi-v7a.apk',
+        sha256: '537bab6d427b045b5a998035086f8b9ee38b17ffabd136de37966f87b6a3cd4f'
+      },
+      x86_64: {
+        pill: 'v2.13.0 · versionCode 4030',
+        file: 'daylog-v2.13.0-x86_64.apk',
+        sha256: '195372e8c1f114e1ae0be20590f4e0360eba0d62404fcf45886e870f12349686'
+      },
+      universal: {
+        pill: 'v2.13.0 · versionCode 30',
+        file: 'daylog-v2.13.0-android.apk',
+        sha256: '21d5ccfb818ba8b1233942f536e0b1fe56b9549e9b7fa79d9fbb0ba400c30ad9'
+      }
+    };
+
+    const pillEl = document.getElementById('verify-version-pill');
+    const fileLabelEl = document.getElementById('verify-file-label');
+    const shaValEl = document.getElementById('verify-sha-value');
+    const shaCopyEl = document.getElementById('verify-sha-copy');
+    const cmdValEl = document.getElementById('verify-cmd-value');
+    const cmdCopyEl = document.getElementById('verify-cmd-copy');
+    const stepFileEl = document.getElementById('verify-step-cmd');
+
+    verifyTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const info = ABI_DATA[tab.dataset.abi];
+        if (!info) return;
+        verifyTabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        if (pillEl) pillEl.textContent = info.pill;
+        if (fileLabelEl) fileLabelEl.textContent = info.file;
+        if (shaValEl) shaValEl.textContent = info.sha256;
+        if (shaCopyEl) shaCopyEl.dataset.copy = info.sha256;
+        const cmd = `apksigner verify --print-certs ${info.file}`;
+        if (cmdValEl) cmdValEl.textContent = cmd;
+        if (cmdCopyEl) cmdCopyEl.dataset.copy = cmd;
+        if (stepFileEl) stepFileEl.textContent = `sha256sum ${info.file}`;
+      });
+    });
+  }
+
+  // Interactive Changelog Search & Category Filters (Releases page)
+  const changelogSearch = document.getElementById('changelog-search');
+  const changelogFilterBtns = document.querySelectorAll('.cl-filter-btn[data-cl-filter]');
+  const timelineItems = document.querySelectorAll('.tl-item[data-tags]');
+  const changelogCount = document.getElementById('changelog-count');
+  const changelogEmpty = document.getElementById('changelog-empty');
+
+  if (timelineItems.length > 0) {
+    let activeFilter = 'all';
+
+    function applyChangelogFilter() {
+      const q = (changelogSearch ? changelogSearch.value : '').trim().toLowerCase();
+      let shown = 0;
+
+      timelineItems.forEach((item) => {
+        const tags = (item.dataset.tags || '').split(' ');
+        const matchesTag = activeFilter === 'all' || tags.includes(activeFilter);
+        const matchesQuery = !q || item.textContent.toLowerCase().includes(q);
+        const visible = matchesTag && matchesQuery;
+        item.hidden = !visible;
+        if (visible) shown += 1;
+      });
+
+      if (changelogCount) {
+        changelogCount.textContent = `Showing ${shown} of ${timelineItems.length} releases`;
+      }
+      if (changelogEmpty) {
+        changelogEmpty.hidden = shown > 0;
+      }
+    }
+
+    changelogFilterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.clFilter || 'all';
+        changelogFilterBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        applyChangelogFilter();
+      });
+    });
+
+    if (changelogSearch) {
+      changelogSearch.addEventListener('input', applyChangelogFilter);
+    }
+
+    applyChangelogFilter();
+  }
+
   // Docs Sidebar TOC Scroll-Spy (Docs page)
   const tocLinks = document.querySelectorAll('.docs-toc a[href^="#"]');
   if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
