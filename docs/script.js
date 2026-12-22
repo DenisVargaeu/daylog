@@ -491,6 +491,11 @@
         pill: 'v2.17.0 · versionCode 4034',
         file: 'daylog-v2.17.0-x86_64.apk',
         sha256: 'd7e065ef53bc350dd79e6575cda8adc387ca479b33296bf9b4111cd81bdcd87d'
+      },
+      universal: {
+        pill: 'v2.17.0 · versionCode 34',
+        file: 'daylog-v2.17.0-universal.apk',
+        sha256: '0864264bed851bc63c8cdc2086a473cd14b4d1df068e826066b3afd482fe3c9b'
       }
     };
 

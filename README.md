@@ -69,8 +69,9 @@ Most health apps turn everyday life into a noisy leaderboard — demanding accou
 | Detail | Value |
 | --- | --- |
 | **Latest Release** | [**`v2.17.0`** (`versionCode 34` / split `2034`)](https://github.com/DenisVargaeu/daylog/releases/tag/v2.17.0) |
-| **Direct Signed APK** | [`daylog-v2.17.0-arm64-v8a.apk`](https://github.com/DenisVargaeu/daylog/releases/download/v2.17.0/daylog-v2.17.0-arm64-v8a.apk) *(24.6 MB · `armeabi-v7a` & `x86_64` also on GitHub Releases)* |
+| **Direct Signed APK** | [`daylog-v2.17.0-arm64-v8a.apk`](https://github.com/DenisVargaeu/daylog/releases/download/v2.17.0/daylog-v2.17.0-arm64-v8a.apk) *(24.6 MB · `armeabi-v7a`, `x86_64` & [Universal `70.2 MB`](https://github.com/DenisVargaeu/daylog/releases/download/v2.17.0/daylog-v2.17.0-universal.apk) on GitHub Releases)* |
 | **APK SHA-256 (`arm64-v8a`)** | `96d135b4992683210692146c94ca4140adc1c1b822b8740fb0e68a591b75739e` |
+| **APK SHA-256 (`universal`)** | `0864264bed851bc63c8cdc2086a473cd14b4d1df068e826066b3afd482fe3c9b` |
 | **Signing Cert SHA-256** | `0a6257a0a0381b150e848353bdc3fd534c636304036d190bad98fe3737d9f1db` |
 | **Website & Full Docs** | [denisvargaeu.github.io/daylog](https://denisvargaeu.github.io/daylog/) |
 | **Distribution** | Signed **GitHub Releases**, **Obtainium**, and open-source self-builds *(not on F-Droid or Google Play)* |

@@ -182,7 +182,7 @@
             <ul class="status-steps">
               <li>
                 <span class="step-badge step-done">Per-ABI</span>
-                <span>Compact per-architecture APKs (22–26 MB) tailored to your device's CPU</span>
+                <span>Compact per-architecture APKs (22–26 MB) plus a 70.2 MB Universal APK</span>
               </li>
               <li>
                 <span class="step-badge step-done">Obtainium</span>
@@ -233,6 +233,18 @@
               <button type="button" class="copy-btn" data-copy="d7e065ef53bc350dd79e6575cda8adc387ca479b33296bf9b4111cd81bdcd87d">Copy SHA-256</button>
             </div>
           </div>
+
+          <div class="abi-card">
+            <div class="abi-card-head">
+              <h4>Universal (<code>all ABIs</code>)</h4>
+              <span class="pill pill-surface">All Devices</span>
+            </div>
+            <span class="abi-meta">70.2 MB &middot; <code>versionCode 34</code> &middot; Single fat APK if you are unsure of your CPU</span>
+            <div class="abi-actions">
+              <a class="btn btn-outlined btn-sm" href="https://github.com/DenisVargaeu/daylog/releases/download/v2.17.0/daylog-v2.17.0-universal.apk">Download APK</a>
+              <button type="button" class="copy-btn" data-copy="0864264bed851bc63c8cdc2086a473cd14b4d1df068e826066b3afd482fe3c9b">Copy SHA-256</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -278,6 +290,7 @@
                 <button type="button" class="verify-tab is-active" role="tab" aria-selected="true" data-abi="arm64">arm64-v8a</button>
                 <button type="button" class="verify-tab" role="tab" aria-selected="false" data-abi="armv7">armeabi-v7a</button>
                 <button type="button" class="verify-tab" role="tab" aria-selected="false" data-abi="x86_64">x86_64</button>
+                <button type="button" class="verify-tab" role="tab" aria-selected="false" data-abi="universal">Universal</button>
               </div>
               <span class="pill pill-primary" id="verify-version-pill">v2.17.0 · versionCode 2034</span>
               <h3>Official Checksums</h3>
