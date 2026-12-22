@@ -153,6 +153,14 @@ class RecordDetailPanel extends StatelessWidget {
                   backgroundColor: waterTone.container,
                   foregroundColor: waterTone.onContainer,
                 ),
+              if (r.steps != null && r.steps! > 0)
+                MetricPill(
+                  icon: Icons.directions_walk_rounded,
+                  label:
+                      '${UnitConverter.formatStepsCount(r.steps!)} ${l10n.t('steps_unit')}',
+                  backgroundColor: activityTone.container,
+                  foregroundColor: activityTone.onContainer,
+                ),
               if (r.weightKg != null)
                 MetricPill(
                   icon: Icons.monitor_weight_outlined,

@@ -15,6 +15,9 @@ abstract final class DaylogValidators {
   static const int minHydrationMl = 0;
   static const int maxHydrationMl = 15000;
 
+  static const int minSteps = 0;
+  static const int maxSteps = 250000;
+
   static const int minActivityMinutes = 1;
   static const int maxActivityMinutes = 24 * 60;
 
@@ -212,6 +215,9 @@ abstract final class DaylogValidators {
 
   static bool isValidHydrationMl(int? ml) =>
       ml == null || (ml >= minHydrationMl && ml <= maxHydrationMl);
+
+  static bool isValidSteps(int? steps) =>
+      steps == null || (steps >= minSteps && steps <= maxSteps);
 
   static String? validateBookTitle(String? raw) {
     final trimmed = raw?.trim() ?? '';

@@ -770,6 +770,45 @@ const Map<String, String> translationsSk = {
   'bmi_disclaimer':
       'Orientačná kategória platná iba pre dospelých — nie je presná a nie je to lekárska informácia ani rada. Neplatí pre deti/tínedžerov a nezohľadňuje svalovú hmotu, stavbu tela ani celkové zdravie.',
 
+  // Steps (Hardware Pedometer)
+  'steps_title': 'Kroky',
+  'steps_unit': 'krokov',
+  'steps_today_label': 'Dnešné kroky',
+  'steps_sync_now': 'Synchronizovať kroky',
+  'steps_synced_msg': 'Kroky uložené do dnešného dňa',
+  'steps_more_sub': 'Automatický krokomer z mobilu',
+  'steps_more_active_sub': '{steps} / {goal} dnes · Senzor mobilu',
+  'steps_phone_only_title': 'Kroky sa počítajú iba s mobilom',
+  'steps_phone_only_warning':
+      'Kroky sa započítavajú len vtedy, keď máš telefón pri sebe. Kroky bez mobilu (napr. so smart hodinkami alebo keď mobil necháš na stole) sa nezapočítavajú.',
+  'steps_auto_saved_note':
+      'Automaticky sa ukladajú do záznamu každého dňa — 100 % offline v zariadení.',
+  'steps_journal_auto_note': 'Automaticky z mobilu · Ťukni pre detaily',
+  'steps_controls_section': 'Automatické počítanie',
+  'steps_auto_toggle_title': 'Počítať kroky automaticky',
+  'steps_auto_toggle_sub':
+      'Využíva vstavaný krokomer telefónu a automaticky ukladá každý deň',
+  'steps_grant_permission': 'Povoliť senzor pohybu',
+  'steps_open_settings': 'Nastavenia appky',
+  'steps_daily_goal_label': 'Denný cieľ krokov (voliteľný)',
+  'steps_status_active': 'Aktívne',
+  'steps_status_paused': 'Pozastavené',
+  'steps_status_permission': 'Chýba povolenie',
+  'steps_status_no_sensor': 'Bez senzora krokov',
+  'steps_tracking_enabled_msg': 'Automatické počítanie krokov zapnuté',
+  'steps_tracking_paused_msg': 'Automatické počítanie krokov pozastavené',
+  'steps_permission_denied_msg':
+      'Na počítanie krokov je potrebné povolenie rozpoznávania aktivity',
+  'steps_sensor_unavailable_msg':
+      'Toto zariadenie nemá hardvérový senzor krokomera',
+  'steps_7d_avg_chip': '7d priemer: {avg}',
+  'steps_last_7_days': 'Posledných 7 dní',
+  'steps_chart_honest_note':
+      'Zobrazujú sa len dni so zaznamenanými krokmi — chýbajúce dni sa nevymýšľajú.',
+  'steps_history_section': 'História denných krokov',
+  'steps_history_empty':
+      'Zapni automatické počítanie krokov vyššie a prejdi sa s mobilom, aby sa začali ukladať denné záznamy.',
+
   // Plural helpers
   'entry_one': '{n} záznam',
   'entry_many': '{n} záznamov',

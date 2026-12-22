@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -21,6 +23,7 @@ import '../../settings/presentation/daily_targets_sheet.dart';
 import '../../settings/presentation/food_catalog_sheet.dart';
 import '../../settings/presentation/habits_management_sheet.dart';
 import '../../settings/presentation/theme_picker_widgets.dart';
+import '../../steps/data/step_counter_service.dart';
 import '../../suggestions/domain/activity_suggestion_engine.dart';
 
 /// Organized Material 3 Expressive hub for secondary tools, catalogs,
@@ -42,6 +45,7 @@ class MoreScreen extends ConsumerWidget {
     final foodsAsync = ref.watch(activeFoodItemsProvider);
     final medsAsync = ref.watch(activeMedicationsProvider);
     final todayAsync = ref.watch(todayRecordProvider);
+    final stepStatus = ref.watch(stepCounterProvider);
     final latestWeight = ref.watch(latestWeightProvider);
     final versionInfo =
         ref.watch(appVersionProvider).valueOrNull ?? AppVersionInfo.fallback;
@@ -56,6 +60,15 @@ class MoreScreen extends ConsumerWidget {
 
     final today = DaylogDateUtils.today();
     final todayRecord = todayAsync.valueOrNull;
+    final todaySteps = math.max(todayRecord?.steps ?? 0, stepStatus.todaySteps);
+    final stepsSubtitle = stepStatus.isActivelyTracking
+        ? l10n.tf('steps_more_active_sub', {
+            'steps': UnitConverter.formatStepsCount(todaySteps),
+            'goal': UnitConverter.formatStepsCount(prefs.targetDailySteps),
+          })
+        : (todaySteps > 0
+            ? '${UnitConverter.formatStepsCount(todaySteps)} ${l10n.t('steps_unit')}'
+            : l10n.t('steps_more_sub'));
     final activeMeds = medsAsync.valueOrNull ?? const [];
     var todayMedTotal = 0;
     var todayMedTaken = 0;
@@ -237,13 +250,103 @@ class MoreScreen extends ConsumerWidget {
             ),
           ),
 
-          // 2. Quick Tools 2x2 Visual Hub Grid
+          // 2. Quick Tools Visual Hub
           SectionHeader(
             title: l10n.t('more_quick_tools'),
             padding: const EdgeInsets.fromLTRB(4, 22, 4, 10),
           ),
           DaylogStaggeredReveal(
             index: 1,
+            child: DaylogSpringPress(
+              onTap: () => context.go('/more/steps'),
+              child: Material(
+                color: scheme.surfaceContainerLow,
+                shape: RoundedRectangleBorder(
+                  borderRadius:
+                      BorderRadius.circular(visualStyle.containerRadius),
+                  side: BorderSide(
+                    color: visualStyle.highContrastBorders
+                        ? scheme.outline.withValues(alpha: 0.45)
+                        : scheme.outlineVariant.withValues(alpha: 0.55),
+                  ),
+                ),
+                clipBehavior: Clip.antiAlias,
+                child: InkWell(
+                  onTap: () => context.go('/more/steps'),
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Row(
+                      children: [
+                        ExpressiveIconBadge(
+                          icon: Icons.directions_walk_rounded,
+                          backgroundColor: activityTone.container,
+                          foregroundColor: activityTone.onContainer,
+                        ),
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  Text(
+                                    l10n.t('steps_title'),
+                                    style: theme.textTheme.titleSmall?.copyWith(
+                                      fontWeight: FontWeight.w800,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 8),
+                                  if (stepStatus.isActivelyTracking)
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 8,
+                                        vertical: 2,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: activityTone.container,
+                                        borderRadius:
+                                            BorderRadius.circular(999),
+                                      ),
+                                      child: Text(
+                                        UnitConverter.formatStepsCount(
+                                          todaySteps,
+                                        ),
+                                        style: AppTypography.tabular(
+                                          theme.textTheme.labelSmall?.copyWith(
+                                            color: activityTone.onContainer,
+                                            fontWeight: FontWeight.w800,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                ],
+                              ),
+                              const SizedBox(height: 2),
+                              Text(
+                                stepsSubtitle,
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  color: scheme.onSurfaceVariant,
+                                ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ],
+                          ),
+                        ),
+                        Icon(
+                          Icons.chevron_right_rounded,
+                          color: scheme.onSurfaceVariant,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          DaylogStaggeredReveal(
+            index: 2,
             child: IntrinsicHeight(
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.stretch,

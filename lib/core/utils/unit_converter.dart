@@ -131,6 +131,47 @@ abstract final class UnitConverter {
     return '${hours}h ${mins}m';
   }
 
+  // Steps & rough walking distance (strictly approximate)
+  static const double _kmPerMile = 1.609344;
+
+  /// Rough walking distance in kilometers estimated from step count and
+  /// optional height (defaults to ~0.75 m stride when height is unavailable).
+  static double estimateStepDistanceKm(int steps, {double? heightCm}) {
+    if (steps <= 0) return 0;
+    final strideMeters =
+        (heightCm != null && heightCm > 0) ? (heightCm * 0.414 / 100.0) : 0.75;
+    return (steps * strideMeters) / 1000.0;
+  }
+
+  static String formatStepDistance(
+    int steps,
+    HeightUnit unit, {
+    double? heightCm,
+  }) {
+    final km = estimateStepDistanceKm(steps, heightCm: heightCm);
+    return switch (unit) {
+      HeightUnit.cm => '${km.toStringAsFixed(km >= 10 ? 1 : 2)} km',
+      HeightUnit.ftIn => () {
+          final miles = km / _kmPerMile;
+          return '${miles.toStringAsFixed(miles >= 10 ? 1 : 2)} mi';
+        }(),
+    };
+  }
+
+  /// Formats an integer step count with clean thin-space thousands grouping.
+  static String formatStepsCount(int steps) {
+    final s = steps.abs().toString();
+    final buf = StringBuffer();
+    for (var i = 0; i < s.length; i++) {
+      final remaining = s.length - i;
+      if (i > 0 && remaining % 3 == 0) {
+        buf.write('\u2009');
+      }
+      buf.write(s[i]);
+    }
+    return steps < 0 ? '-${buf.toString()}' : buf.toString();
+  }
+
   /// Pure mathematical Body Mass Index (`weightKg / (heightMeters^2)`).
   ///
   /// Returns `null` when either weight or height is missing or non-positive.

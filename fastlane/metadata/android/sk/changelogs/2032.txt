@@ -1,0 +1,5 @@
+Novinky vo v2.15.0 (Offline krokomer):
+- Vlastná obrazovka Kroky pod Viac s natívnym hardvérovým krokomerom telefónu (100 % offline, bez internetu)
+- Automaticky započítava a ukladá kroky do každého dňa (SQLite aj JSON v5 zálohy)
+- Jasné upozornenie, že kroky sa počítajú iba keď máš mobil pri sebe
+- Animovaný krúžok krokov, orientačná vzdialenosť, denný cieľ, 7-dňový graf a zobrazenie na Home, v Denníku a Histórii

@@ -1,22 +1,32 @@
 package com.daylog.daylog
 
 import android.Manifest
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.hardware.Sensor
+import android.hardware.SensorEvent
+import android.hardware.SensorEventListener
+import android.hardware.SensorManager
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.provider.Settings
 import androidx.core.app.ActivityCompat
 import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
-class MainActivity : FlutterFragmentActivity() {
+class MainActivity : FlutterFragmentActivity(), SensorEventListener {
     private var widgetChannel: MethodChannel? = null
     private var reminderChannel: MethodChannel? = null
+    private var stepChannel: MethodChannel? = null
     private var pendingLaunchRoute: String? = null
     private var pendingNotifPermissionResult: MethodChannel.Result? = null
+    private var pendingStepPermissionResult: MethodChannel.Result? = null
+    private var isListeningSteps: Boolean = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -142,7 +152,122 @@ class MainActivity : FlutterFragmentActivity() {
                 else -> result.notImplemented()
             }
         }
+
+        val stepsCh = MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            STEP_CHANNEL_NAME,
+        )
+        stepChannel = stepsCh
+        stepsCh.setMethodCallHandler { call, result ->
+            when (call.method) {
+                "getStatus" -> {
+                    StepCounterManager.captureOneShotReading(this) { status ->
+                        mainHandler.post { result.success(status) }
+                    }
+                }
+
+                "syncNow" -> {
+                    StepCounterManager.captureOneShotReading(this) { status ->
+                        mainHandler.post { result.success(status) }
+                    }
+                }
+
+                "setEnabled" -> {
+                    val enabled = (call.arguments as? Boolean) ?: false
+                    StepCounterManager.setEnabled(this, enabled)
+                    if (enabled) {
+                        startForegroundStepListener()
+                    } else {
+                        stopForegroundStepListener()
+                    }
+                    StepCounterManager.captureOneShotReading(this) { status ->
+                        mainHandler.post { result.success(status) }
+                    }
+                }
+
+                "requestPermission" -> {
+                    if (StepCounterManager.hasPermission(this)) {
+                        result.success(true)
+                    } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                        pendingStepPermissionResult?.success(false)
+                        pendingStepPermissionResult = result
+                        ActivityCompat.requestPermissions(
+                            this,
+                            arrayOf(Manifest.permission.ACTIVITY_RECOGNITION),
+                            REQ_CODE_ACTIVITY_RECOGNITION,
+                        )
+                    } else {
+                        result.success(true)
+                    }
+                }
+
+                "openAppSettings" -> {
+                    try {
+                        val intent = Intent(
+                            Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                            Uri.fromParts("package", packageName, null),
+                        )
+                        startActivity(intent)
+                        result.success(true)
+                    } catch (_: Exception) {
+                        result.success(false)
+                    }
+                }
+
+                else -> result.notImplemented()
+            }
+        }
     }
+
+    override fun onResume() {
+        super.onResume()
+        startForegroundStepListener()
+    }
+
+    override fun onPause() {
+        stopForegroundStepListener()
+        super.onPause()
+    }
+
+    private fun startForegroundStepListener() {
+        if (isListeningSteps) return
+        if (!StepCounterManager.isEnabled(this) ||
+            !StepCounterManager.hasPermission(this) ||
+            !StepCounterManager.isSensorAvailable(this)
+        ) {
+            return
+        }
+        val sm = getSystemService(Context.SENSOR_SERVICE) as? SensorManager ?: return
+        val sensor = sm.getDefaultSensor(Sensor.TYPE_STEP_COUNTER) ?: return
+        try {
+            if (sm.registerListener(this, sensor, SensorManager.SENSOR_DELAY_UI)) {
+                isListeningSteps = true
+            }
+        } catch (_: Exception) {
+        }
+    }
+
+    private fun stopForegroundStepListener() {
+        if (!isListeningSteps) return
+        val sm = getSystemService(Context.SENSOR_SERVICE) as? SensorManager
+        try {
+            sm?.unregisterListener(this)
+        } catch (_: Exception) {
+        }
+        isListeningSteps = false
+    }
+
+    override fun onSensorChanged(event: SensorEvent?) {
+        if (event?.sensor?.type != Sensor.TYPE_STEP_COUNTER) return
+        val rawTotal = event.values.firstOrNull()?.toLong() ?: return
+        StepCounterManager.recordSensorReading(this, rawTotal)
+        val status = StepCounterManager.buildStatusMap(this)
+        mainHandler.post {
+            stepChannel?.invokeMethod("onStepsUpdated", status)
+        }
+    }
+
+    override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
 
     override fun onRequestPermissionsResult(
         requestCode: Int,
@@ -159,10 +284,22 @@ class MainActivity : FlutterFragmentActivity() {
             }
             return
         }
+        if (requestCode == REQ_CODE_ACTIVITY_RECOGNITION) {
+            val granted = grantResults.isNotEmpty() &&
+                grantResults[0] == PackageManager.PERMISSION_GRANTED
+            pendingStepPermissionResult?.success(granted)
+            pendingStepPermissionResult = null
+            if (granted && StepCounterManager.isEnabled(this)) {
+                StepCounterManager.scheduleSnapshots(this)
+                startForegroundStepListener()
+            }
+            return
+        }
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
     }
 
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        stopForegroundStepListener()
         if (activeChannel === widgetChannel) {
             activeChannel = null
         }
@@ -170,6 +307,8 @@ class MainActivity : FlutterFragmentActivity() {
         widgetChannel = null
         reminderChannel?.setMethodCallHandler(null)
         reminderChannel = null
+        stepChannel?.setMethodCallHandler(null)
+        stepChannel = null
         super.cleanUpFlutterEngine(flutterEngine)
     }
 
@@ -178,7 +317,8 @@ class MainActivity : FlutterFragmentActivity() {
         if (route == "/home" ||
             route == "/journal" ||
             route == "/ideas" ||
-            route == "/more/medications"
+            route == "/more/medications" ||
+            route == "/more/steps"
         ) {
             pendingLaunchRoute = route
             return route
@@ -189,7 +329,9 @@ class MainActivity : FlutterFragmentActivity() {
     companion object {
         private const val CHANNEL_NAME = "com.daylog.daylog/home_widget"
         private const val REMINDER_CHANNEL_NAME = "com.daylog.daylog/med_reminders"
+        private const val STEP_CHANNEL_NAME = "com.daylog.daylog/steps"
         private const val REQ_CODE_POST_NOTIFICATIONS = 4201
+        private const val REQ_CODE_ACTIVITY_RECOGNITION = 4202
         private val mainHandler = Handler(Looper.getMainLooper())
 
         @Volatile

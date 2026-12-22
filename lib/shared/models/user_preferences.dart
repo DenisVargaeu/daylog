@@ -228,6 +228,8 @@ class UserPreferences {
     this.targetHydrationMl = defaultTargetHydrationMl,
     this.targetSleepMinutes = defaultTargetSleepMinutes,
     this.targetActivityMinutes = defaultTargetActivityMinutes,
+    this.stepTrackingEnabled = false,
+    this.targetDailySteps = defaultTargetDailySteps,
     this.cornerStyle = AppCornerStyle.rounded,
     this.textScale = AppTextScale.normal,
     this.layoutDensity = AppLayoutDensity.comfortable,
@@ -237,6 +239,7 @@ class UserPreferences {
   static const int defaultTargetHydrationMl = 2000;
   static const int defaultTargetSleepMinutes = 480; // 8h 0m
   static const int defaultTargetActivityMinutes = 30;
+  static const int defaultTargetDailySteps = 8000;
 
   final AppLanguage language;
   final ThemeMode themeMode;
@@ -257,6 +260,8 @@ class UserPreferences {
   final int targetHydrationMl;
   final int targetSleepMinutes;
   final int targetActivityMinutes;
+  final bool stepTrackingEnabled;
+  final int targetDailySteps;
   final AppCornerStyle cornerStyle;
   final AppTextScale textScale;
   final AppLayoutDensity layoutDensity;
@@ -288,6 +293,8 @@ class UserPreferences {
     int? targetHydrationMl,
     int? targetSleepMinutes,
     int? targetActivityMinutes,
+    bool? stepTrackingEnabled,
+    int? targetDailySteps,
     AppCornerStyle? cornerStyle,
     AppTextScale? textScale,
     AppLayoutDensity? layoutDensity,
@@ -317,6 +324,8 @@ class UserPreferences {
       targetSleepMinutes: targetSleepMinutes ?? this.targetSleepMinutes,
       targetActivityMinutes:
           targetActivityMinutes ?? this.targetActivityMinutes,
+      stepTrackingEnabled: stepTrackingEnabled ?? this.stepTrackingEnabled,
+      targetDailySteps: targetDailySteps ?? this.targetDailySteps,
       cornerStyle: cornerStyle ?? this.cornerStyle,
       textScale: textScale ?? this.textScale,
       layoutDensity: layoutDensity ?? this.layoutDensity,
@@ -347,6 +356,8 @@ class UserPreferences {
             targetHydrationMl == other.targetHydrationMl &&
             targetSleepMinutes == other.targetSleepMinutes &&
             targetActivityMinutes == other.targetActivityMinutes &&
+            stepTrackingEnabled == other.stepTrackingEnabled &&
+            targetDailySteps == other.targetDailySteps &&
             cornerStyle == other.cornerStyle &&
             textScale == other.textScale &&
             layoutDensity == other.layoutDensity &&
@@ -374,6 +385,8 @@ class UserPreferences {
         targetHydrationMl,
         targetSleepMinutes,
         targetActivityMinutes,
+        stepTrackingEnabled,
+        targetDailySteps,
         cornerStyle,
         textScale,
         layoutDensity,

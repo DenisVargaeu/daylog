@@ -148,6 +148,7 @@ class DailyRecord {
     this.sleepMinutes,
     this.sleepQuality,
     this.hydrationMl,
+    this.steps,
     this.mood,
     this.notes,
     this.activities = const [],
@@ -166,6 +167,7 @@ class DailyRecord {
   final int? sleepMinutes;
   final SleepQuality? sleepQuality;
   final int? hydrationMl;
+  final int? steps;
   final MoodLevel? mood;
   final String? notes;
   final List<ActivityItem> activities;
@@ -210,6 +212,7 @@ class DailyRecord {
       sleepMinutes != null ||
       sleepQuality != null ||
       hydrationMl != null ||
+      (steps != null && steps! > 0) ||
       mood != null ||
       (notes != null && notes!.trim().isNotEmpty) ||
       activities.isNotEmpty ||
@@ -224,6 +227,7 @@ class DailyRecord {
     if (mood != null) count++;
     if (sleepMinutes != null || sleepQuality != null) count++;
     if (hydrationMl != null && hydrationMl! > 0) count++;
+    if (steps != null && steps! > 0) count++;
     if (foodLogs.isNotEmpty) count++;
     if (activities.isNotEmpty) count++;
     if (completedHabitIds.isNotEmpty) count++;
@@ -247,6 +251,8 @@ class DailyRecord {
     bool clearSleepQuality = false,
     int? hydrationMl,
     bool clearHydration = false,
+    int? steps,
+    bool clearSteps = false,
     MoodLevel? mood,
     bool clearMood = false,
     String? notes,
@@ -269,6 +275,7 @@ class DailyRecord {
       sleepQuality:
           clearSleepQuality ? null : (sleepQuality ?? this.sleepQuality),
       hydrationMl: clearHydration ? null : (hydrationMl ?? this.hydrationMl),
+      steps: clearSteps ? null : (steps ?? this.steps),
       mood: clearMood ? null : (mood ?? this.mood),
       notes: clearNotes ? null : (notes ?? this.notes),
       activities: activities ?? this.activities,

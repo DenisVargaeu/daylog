@@ -157,10 +157,10 @@ void main() {
       expect(record?.medicationLogs.length, 1);
       expect(record?.medicationLogs.first.scheduledTime, '08:00');
 
-      // JSON v4 backup round-trip into a fresh DB
+      // JSON backup round-trip into a fresh DB
       final jsonText = await backup.buildJsonExport();
       final parsed = backup.parseJsonExport(jsonText);
-      expect(parsed.schemaVersion, 4);
+      expect(parsed.schemaVersion, BackupService.currentExportVersion);
       expect(parsed.medications.length, 1);
       expect(parsed.medications.first.isTemporary, isTrue);
       expect(parsed.medications.first.reminderMinutesBefore, 20);

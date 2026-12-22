@@ -1,0 +1,5 @@
+New in v2.15.0 (Offline Step Counter):
+- Dedicated Steps screen under More powered by your phone's hardware pedometer (100% offline, zero internet)
+- Automatically records daily steps into each day's journal entry (SQLite & JSON v5 backups)
+- Prominent phone-only warning clarifying steps are counted only while carrying your phone
+- Animated step ring, approximate distance, optional step goal, 7-day chart & Home/Journal/History integration

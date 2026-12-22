@@ -765,6 +765,45 @@ const Map<String, String> translationsEn = {
   'bmi_disclaimer':
       'Rough reference for adults only — not exact and not medical information or advice. Not suitable for children/teens and does not account for muscle mass, body composition, or overall health.',
 
+  // Steps (Hardware Pedometer)
+  'steps_title': 'Steps',
+  'steps_unit': 'steps',
+  'steps_today_label': 'Today\'s steps',
+  'steps_sync_now': 'Sync steps now',
+  'steps_synced_msg': 'Steps synced with today\'s journal',
+  'steps_more_sub': 'Automatic phone step counter',
+  'steps_more_active_sub': '{steps} / {goal} today · Phone sensor',
+  'steps_phone_only_title': 'Phone-only step counting',
+  'steps_phone_only_warning':
+      'Steps are counted only while carrying your phone. Steps taken without your phone (for example on a smartwatch or when your phone is on a desk) are not included.',
+  'steps_auto_saved_note':
+      'Automatically saved to each day\'s journal entry — 100% offline on device.',
+  'steps_journal_auto_note': 'Auto-counted with phone · Tap for details',
+  'steps_controls_section': 'Automatic tracking',
+  'steps_auto_toggle_title': 'Count steps automatically',
+  'steps_auto_toggle_sub':
+      'Uses your phone\'s built-in step sensor and saves each day automatically',
+  'steps_grant_permission': 'Allow activity sensor',
+  'steps_open_settings': 'App settings',
+  'steps_daily_goal_label': 'Daily step goal (optional)',
+  'steps_status_active': 'Counting',
+  'steps_status_paused': 'Paused',
+  'steps_status_permission': 'Permission needed',
+  'steps_status_no_sensor': 'No step sensor',
+  'steps_tracking_enabled_msg': 'Automatic step counting enabled',
+  'steps_tracking_paused_msg': 'Automatic step counting paused',
+  'steps_permission_denied_msg':
+      'Activity recognition permission is needed to count steps',
+  'steps_sensor_unavailable_msg':
+      'This device does not report a hardware step counter sensor',
+  'steps_7d_avg_chip': '7d avg: {avg}',
+  'steps_last_7_days': 'Last 7 days',
+  'steps_chart_honest_note':
+      'Only days with recorded steps are shown — unrecorded days are never faked.',
+  'steps_history_section': 'Daily step history',
+  'steps_history_empty':
+      'Enable automatic step counting above and walk with your phone to start recording daily steps.',
+
   // Plural helpers
   'entry_one': '{n} entry',
   'entry_many': '{n} entries',

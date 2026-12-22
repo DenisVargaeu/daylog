@@ -777,6 +777,45 @@ const Map<String, String> translationsDe = {
   'bmi_disclaimer':
       'Grobe Orientierung nur für Erwachsene — nicht exakt und keine medizinische Auskunft oder Beratung. Nicht für Kinder/Jugendliche geeignet und berücksichtigt weder Muskelmasse, Körperbau noch die allgemeine Gesundheit.',
 
+  // Steps (Hardware Pedometer)
+  'steps_title': 'Schritte',
+  'steps_unit': 'Schritte',
+  'steps_today_label': 'Heutige Schritte',
+  'steps_sync_now': 'Schritte synchronisieren',
+  'steps_synced_msg': 'Schritte im heutigen Tagebuch gespeichert',
+  'steps_more_sub': 'Automatischer Handy-Schrittzähler',
+  'steps_more_active_sub': '{steps} / {goal} heute · Handy-Sensor',
+  'steps_phone_only_title': 'Zählung nur mit dem Smartphone',
+  'steps_phone_only_warning':
+      'Schritte werden nur gezählt, wenn du dein Smartphone bei dir trägst. Schritte ohne Handy (z. B. mit einer Smartwatch oder wenn das Gerät auf dem Tisch liegt) werden nicht erfasst.',
+  'steps_auto_saved_note':
+      'Wird automatisch im Eintrag jedes Tages gespeichert — 100 % offline auf dem Gerät.',
+  'steps_journal_auto_note': 'Automatisch vom Handy · Tippen für Details',
+  'steps_controls_section': 'Automatisches Zählen',
+  'steps_auto_toggle_title': 'Schritte automatisch zählen',
+  'steps_auto_toggle_sub':
+      'Nutzt den integrierten Schritt-Sensor und speichert jeden Tag automatisch',
+  'steps_grant_permission': 'Bewegungssensor erlauben',
+  'steps_open_settings': 'App-Einstellungen',
+  'steps_daily_goal_label': 'Tagesziel Schritte (optional)',
+  'steps_status_active': 'Aktiv',
+  'steps_status_paused': 'Pausiert',
+  'steps_status_permission': 'Berechtigung nötig',
+  'steps_status_no_sensor': 'Kein Schrittsensor',
+  'steps_tracking_enabled_msg': 'Automatischer Schrittzähler aktiviert',
+  'steps_tracking_paused_msg': 'Automatischer Schrittzähler pausiert',
+  'steps_permission_denied_msg':
+      'Für den Schrittzähler wird die Berechtigung für körperliche Aktivität benötigt',
+  'steps_sensor_unavailable_msg':
+      'Dieses Gerät meldet keinen Hardware-Schrittzähler-Sensor',
+  'steps_7d_avg_chip': '7T-Schnitt: {avg}',
+  'steps_last_7_days': 'Letzte 7 Tage',
+  'steps_chart_honest_note':
+      'Es werden nur Tage mit erfassten Schritten angezeigt — fehlende Tage werden nie erfunden.',
+  'steps_history_section': 'Täglicher Schrittverlauf',
+  'steps_history_empty':
+      'Aktiviere oben das automatische Zählen und geh mit deinem Smartphone los, um tägliche Schritte aufzuzeichnen.',
+
   // Plural helpers
   'entry_one': '{n} Eintrag',
   'entry_many': '{n} Einträge',

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -27,6 +29,7 @@ import '../../journal/presentation/widgets/food_picker_sheet.dart';
 import '../../settings/data/preferences_repository.dart';
 import '../../settings/presentation/daily_targets_sheet.dart';
 import '../../settings/presentation/theme_picker_widgets.dart';
+import '../../steps/data/step_counter_service.dart';
 import '../domain/dashboard_summary.dart';
 
 class DashboardScreen extends ConsumerWidget {
@@ -254,6 +257,117 @@ class DashboardScreen extends ConsumerWidget {
                           ),
                         ),
                       ],
+
+                      // Compact Today's Steps strip (shown when active or steps recorded)
+                      Builder(
+                        builder: (context) {
+                          final stepStatus = ref.watch(stepCounterProvider);
+                          final todaySteps = math.max(
+                            summary.todayRecord?.steps ?? 0,
+                            stepStatus.todaySteps,
+                          );
+                          if (todaySteps <= 0 &&
+                              !stepStatus.isActivelyTracking) {
+                            return const SizedBox.shrink();
+                          }
+                          final activityTone = SectionColors.activity(
+                            Theme.of(context).brightness,
+                          );
+                          final scheme = Theme.of(context).colorScheme;
+                          final theme = Theme.of(context);
+                          final progress = prefs.targetDailySteps > 0
+                              ? (todaySteps / prefs.targetDailySteps)
+                                  .clamp(0.0, 1.0)
+                              : 0.0;
+                          return Column(
+                            children: [
+                              const FlatSectionDivider(height: 24),
+                              DaylogStaggeredReveal(
+                                index: 4,
+                                child: DaylogSpringPress(
+                                  onTap: () => context.go('/more/steps'),
+                                  child: ExpressiveSurface(
+                                    color: scheme.surfaceContainerLow,
+                                    showBorder: true,
+                                    padding: const EdgeInsets.all(14),
+                                    child: Row(
+                                      children: [
+                                        ExpressiveIconBadge(
+                                          icon: Icons.directions_walk_rounded,
+                                          backgroundColor:
+                                              activityTone.container,
+                                          foregroundColor:
+                                              activityTone.onContainer,
+                                        ),
+                                        const SizedBox(width: 12),
+                                        Expanded(
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              Row(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment
+                                                        .spaceBetween,
+                                                children: [
+                                                  Text(
+                                                    l10n.t('steps_today_label'),
+                                                    style: theme
+                                                        .textTheme.labelLarge
+                                                        ?.copyWith(
+                                                      fontWeight:
+                                                          FontWeight.w700,
+                                                    ),
+                                                  ),
+                                                  DaylogAnimatedMetricText(
+                                                    text:
+                                                        '${UnitConverter.formatStepsCount(todaySteps)} / ${UnitConverter.formatStepsCount(prefs.targetDailySteps)}',
+                                                    style:
+                                                        AppTypography.tabular(
+                                                      theme.textTheme.labelLarge
+                                                          ?.copyWith(
+                                                        fontWeight:
+                                                            FontWeight.w800,
+                                                        color:
+                                                            activityTone.accent,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                              const SizedBox(height: 8),
+                                              ClipRRect(
+                                                borderRadius:
+                                                    BorderRadius.circular(999),
+                                                child: LinearProgressIndicator(
+                                                  value: progress,
+                                                  minHeight: 7,
+                                                  backgroundColor: activityTone
+                                                      .container
+                                                      .withValues(alpha: 0.55),
+                                                  valueColor:
+                                                      AlwaysStoppedAnimation(
+                                                    activityTone.accent,
+                                                  ),
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                        const SizedBox(width: 8),
+                                        Icon(
+                                          Icons.chevron_right_rounded,
+                                          color: scheme.onSurfaceVariant,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          );
+                        },
+                      ),
 
                       // Compact Today's Medications section directly on canvas
                       Builder(

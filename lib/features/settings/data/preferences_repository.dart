@@ -29,6 +29,8 @@ class PreferencesRepository {
   static const _kTargetHydrationMl = 'daylog_target_hydration_ml';
   static const _kTargetSleepMinutes = 'daylog_target_sleep_minutes';
   static const _kTargetActivityMinutes = 'daylog_target_activity_minutes';
+  static const _kStepTrackingEnabled = 'daylog_step_tracking_enabled';
+  static const _kTargetDailySteps = 'daylog_target_daily_steps';
   static const _kCornerStyle = 'daylog_corner_style';
   static const _kTextScale = 'daylog_text_scale';
   static const _kLayoutDensity = 'daylog_layout_density';
@@ -55,6 +57,9 @@ class PreferencesRepository {
     final targetActivity = (_prefs.getInt(_kTargetActivityMinutes) ??
             UserPreferences.defaultTargetActivityMinutes)
         .clamp(10, 180);
+    final targetSteps = (_prefs.getInt(_kTargetDailySteps) ??
+            UserPreferences.defaultTargetDailySteps)
+        .clamp(1000, 50000);
 
     return UserPreferences(
       language: AppLanguage.fromCode(_prefs.getString(_kLanguage)),
@@ -77,6 +82,8 @@ class PreferencesRepository {
       targetHydrationMl: targetHydration,
       targetSleepMinutes: targetSleep,
       targetActivityMinutes: targetActivity,
+      stepTrackingEnabled: _prefs.getBool(_kStepTrackingEnabled) ?? false,
+      targetDailySteps: targetSteps,
       cornerStyle: AppCornerStyle.fromKey(_prefs.getString(_kCornerStyle)),
       textScale: AppTextScale.fromKey(_prefs.getString(_kTextScale)),
       layoutDensity:
@@ -164,6 +171,14 @@ class PreferencesRepository {
 
   Future<void> setTargetActivityMinutes(int minutes) async {
     await _prefs.setInt(_kTargetActivityMinutes, minutes.clamp(10, 180));
+  }
+
+  Future<void> setStepTrackingEnabled(bool value) async {
+    await _prefs.setBool(_kStepTrackingEnabled, value);
+  }
+
+  Future<void> setTargetDailySteps(int steps) async {
+    await _prefs.setInt(_kTargetDailySteps, steps.clamp(1000, 50000));
   }
 
   Future<void> setCornerStyle(AppCornerStyle style) async {
@@ -334,6 +349,17 @@ class PreferencesNotifier extends StateNotifier<UserPreferences> {
   Future<void> setHighContrastBorders(bool enabled) async {
     state = state.copyWith(highContrastBorders: enabled);
     await _repo.setHighContrastBorders(enabled);
+  }
+
+  Future<void> setStepTrackingEnabled(bool enabled) async {
+    state = state.copyWith(stepTrackingEnabled: enabled);
+    await _repo.setStepTrackingEnabled(enabled);
+  }
+
+  Future<void> setTargetDailySteps(int steps) async {
+    final safe = steps.clamp(1000, 50000);
+    state = state.copyWith(targetDailySteps: safe);
+    await _repo.setTargetDailySteps(safe);
   }
 }
 

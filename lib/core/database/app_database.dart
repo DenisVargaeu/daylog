@@ -16,6 +16,7 @@ class DailyEntries extends Table {
   IntColumn get sleepMinutes => integer().nullable()();
   IntColumn get sleepQuality => integer().nullable()();
   IntColumn get hydrationMl => integer().nullable()();
+  IntColumn get steps => integer().nullable()();
   IntColumn get moodScore => integer().nullable()();
   TextColumn get notes => text().nullable()();
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
@@ -213,7 +214,7 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -236,6 +237,9 @@ class AppDatabase extends _$AppDatabase {
           if (from < 4) {
             await m.createTable(medicationItems);
             await m.createTable(medicationLogs);
+          }
+          if (from < 5) {
+            await m.addColumn(dailyEntries, dailyEntries.steps);
           }
         },
         beforeOpen: (OpeningDetails details) async {

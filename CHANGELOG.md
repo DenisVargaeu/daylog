@@ -4,6 +4,18 @@ All notable changes to **Daylog** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.15.0] - 2026-12-22
+
+### Added
+- **Offline Hardware Step Counter (`More → Steps`):**
+  - Added a dedicated **Steps** screen under **More** (`/more/steps`) powered by Android's native hardware pedometer (`Sensor.TYPE_STEP_COUNTER`) with zero external dependencies and strictly zero `INTERNET` permission
+  - Automatically counts steps and syncs each day's step total directly into that day's SQLite journal entry (`DailyEntries.steps`) on launch, resume, live foreground walking, and lightweight background periodic / pre-midnight snapshots (`AlarmManager` + `BOOT_COMPLETED`)
+  - Includes a prominent **phone-only counting warning** clearly explaining that steps are only counted while carrying the phone (steps taken without the phone or on a separate watch are not included)
+  - Features an animated daily step ring, approximate distance estimate (`km` / `mi`), optional daily step goal slider, honest 7-day bar chart (never fabricating unrecorded days), and 30-day step history list
+  - Integrated automatically into **Home** (compact Today's Steps bar), **Daily Journal** (Activity section), and **History** day details
+  - **SQLite Schema v5 & JSON Backup v5:** Added `DailyEntries.steps` with seamless v1–v4 migration and full JSON export/import round-trip support
+  - **Full Localization:** Complete English, Slovak, and German translations
+
 ## [2.14.0] - 2026-12-22
 
 ### Added

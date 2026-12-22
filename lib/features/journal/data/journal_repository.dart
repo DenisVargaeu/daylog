@@ -198,6 +198,7 @@ class JournalRepository {
           sleepMinutes: entry.sleepMinutes,
           sleepQuality: SleepQuality.fromScore(entry.sleepQuality),
           hydrationMl: entry.hydrationMl,
+          steps: entry.steps,
           mood: MoodLevel.fromScore(entry.moodScore),
           notes: entry.notes,
           activities:
@@ -257,6 +258,7 @@ class JournalRepository {
       sleepMinutes: entry.sleepMinutes,
       sleepQuality: SleepQuality.fromScore(entry.sleepQuality),
       hydrationMl: entry.hydrationMl,
+      steps: entry.steps,
       mood: MoodLevel.fromScore(entry.moodScore),
       notes: entry.notes,
       activities: [
@@ -347,6 +349,7 @@ class JournalRepository {
                 sleepMinutes: Value(record.sleepMinutes),
                 sleepQuality: Value(record.sleepQuality?.score),
                 hydrationMl: Value(record.hydrationMl),
+                steps: Value(record.steps),
                 moodScore: Value(record.mood?.score),
                 notes: Value(trimmedNotes),
                 createdAt: Value(now),
@@ -363,6 +366,7 @@ class JournalRepository {
             sleepMinutes: Value(record.sleepMinutes),
             sleepQuality: Value(record.sleepQuality?.score),
             hydrationMl: Value(record.hydrationMl),
+            steps: Value(record.steps),
             moodScore: Value(record.mood?.score),
             notes: Value(trimmedNotes),
             updatedAt: Value(now),
@@ -1204,6 +1208,11 @@ class JournalRepository {
         'Hydration must be between 0 ml and 15,000 ml.',
       );
     }
+    if (!DaylogValidators.isValidSteps(record.steps)) {
+      throw const JournalValidationException(
+        'Steps must be between 0 and 250,000.',
+      );
+    }
     final notesError = DaylogValidators.validateNotes(record.notes);
     if (notesError != null) {
       throw JournalValidationException(notesError);
@@ -1253,6 +1262,94 @@ class JournalRepository {
         );
       }
     }
+  }
+
+  /// Automatically syncs hardware-counted daily steps (`YYYY-MM-DD -> steps`)
+  /// into SQLite [DailyEntries], preserving any higher existing step count and
+  /// never inventing entries for zero-step days.
+  Future<int> syncDailySteps(Map<String, int> dailyStepsByDateKey) async {
+    if (dailyStepsByDateKey.isEmpty) return 0;
+    final now = DateTime.now();
+    var updatedCount = 0;
+
+    await _db.transaction(() async {
+      for (final entry in dailyStepsByDateKey.entries) {
+        final dateKey = entry.key;
+        final steps = entry.value;
+        if (DaylogDateUtils.tryParseDateKey(dateKey) == null) continue;
+        if (steps <= 0 || !DaylogValidators.isValidSteps(steps)) continue;
+
+        final existing = await (_db.select(_db.dailyEntries)
+              ..where((t) => t.dateKey.equals(dateKey)))
+            .getSingleOrNull();
+
+        if (existing == null) {
+          await _db.into(_db.dailyEntries).insert(
+                DailyEntriesCompanion.insert(
+                  dateKey: dateKey,
+                  steps: Value(steps),
+                  createdAt: Value(now),
+                  updatedAt: Value(now),
+                ),
+              );
+          updatedCount++;
+        } else {
+          final current = existing.steps ?? 0;
+          if (steps > current) {
+            await (_db.update(_db.dailyEntries)
+                  ..where((t) => t.id.equals(existing.id)))
+                .write(
+              DailyEntriesCompanion(
+                steps: Value(steps),
+                updatedAt: Value(now),
+              ),
+            );
+            updatedCount++;
+          }
+        }
+      }
+    });
+
+    return updatedCount;
+  }
+
+  /// Sets or clears steps for a specific `YYYY-MM-DD` day cleanly.
+  Future<void> setStepsForDate(String dateKey, int? steps) async {
+    if (DaylogDateUtils.tryParseDateKey(dateKey) == null) {
+      throw JournalValidationException('Invalid date key: $dateKey');
+    }
+    if (!DaylogValidators.isValidSteps(steps)) {
+      throw const JournalValidationException(
+        'Steps must be between 0 and 250,000.',
+      );
+    }
+    final normalized = (steps != null && steps <= 0) ? null : steps;
+    final now = DateTime.now();
+    await _db.transaction(() async {
+      final existing = await (_db.select(_db.dailyEntries)
+            ..where((t) => t.dateKey.equals(dateKey)))
+          .getSingleOrNull();
+      if (existing == null) {
+        if (normalized == null) return;
+        await _db.into(_db.dailyEntries).insert(
+              DailyEntriesCompanion.insert(
+                dateKey: dateKey,
+                steps: Value(normalized),
+                createdAt: Value(now),
+                updatedAt: Value(now),
+              ),
+            );
+      } else {
+        await (_db.update(_db.dailyEntries)
+              ..where((t) => t.id.equals(existing.id)))
+            .write(
+          DailyEntriesCompanion(
+            steps: Value(normalized),
+            updatedAt: Value(now),
+          ),
+        );
+      }
+    });
   }
 }
 

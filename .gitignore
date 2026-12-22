@@ -46,3 +46,4 @@ app.*.map.json
 .kdenlive-mcp/
 android/build/
 AGENTS.md
+.env.ftp

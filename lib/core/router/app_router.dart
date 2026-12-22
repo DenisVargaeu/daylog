@@ -13,6 +13,7 @@ import '../../features/settings/data/preferences_repository.dart';
 import '../../features/settings/presentation/about_screen.dart';
 import '../../features/settings/presentation/privacy_info_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
+import '../../features/steps/presentation/steps_screen.dart';
 import '../../features/suggestions/presentation/suggestions_screen.dart';
 import '../../shared/widgets/expressive_transitions.dart';
 import '../motion/daylog_motion.dart';
@@ -107,6 +108,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                     ),
                   ),
                   GoRoute(
+                    path: 'steps',
+                    pageBuilder: (context, state) => buildExpressiveSlidePage(
+                      key: state.pageKey,
+                      child: const StepsScreen(),
+                    ),
+                  ),
+                  GoRoute(
                     path: 'settings',
                     pageBuilder: (context, state) => buildExpressiveSlidePage(
                       key: state.pageKey,
@@ -131,6 +139,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/medications',
         redirect: (context, state) => '/more/medications',
+      ),
+      GoRoute(
+        path: '/steps',
+        redirect: (context, state) => '/more/steps',
       ),
       GoRoute(
         path: '/settings',

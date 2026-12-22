@@ -1,6 +1,9 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/motion/daylog_motion.dart';
@@ -24,6 +27,7 @@ import '../../../shared/widgets/metric_pill.dart';
 import '../data/journal_repository.dart';
 import '../../medications/presentation/medication_editor_sheet.dart';
 import '../../settings/data/preferences_repository.dart';
+import '../../steps/data/step_counter_service.dart';
 import 'widgets/activity_editor_sheet.dart';
 import 'widgets/body_measurements_section.dart';
 import 'widgets/food_picker_sheet.dart';
@@ -80,6 +84,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
   int? _sleepMinutes;
   SleepQuality? _sleepQuality;
   int? _hydrationMl;
+  int? _steps;
   double? _weightKg;
   double? _heightCm;
   List<ActivityItem> _activities = [];
@@ -144,6 +149,8 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
     _hydrationMl = (record?.hydrationMl != null && record!.hydrationMl! > 0)
         ? record.hydrationMl
         : null;
+    _steps =
+        (record?.steps != null && record!.steps! > 0) ? record.steps : null;
     _weightKg = record?.weightKg;
     _heightCm = record?.heightCm;
     _activities = List<ActivityItem>.from(record?.activities ?? const []);
@@ -371,6 +378,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
       sleepQuality: _sleepQuality,
       hydrationMl:
           (_hydrationMl != null && _hydrationMl! > 0) ? _hydrationMl : null,
+      steps: (_steps != null && _steps! > 0) ? _steps : _existingRecord?.steps,
       mood: _mood,
       notes: _notesController.text.trim().isEmpty
           ? null
@@ -1142,6 +1150,94 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                             ],
                                           )
                                         : const SizedBox.shrink(),
+                                  ),
+                                  Builder(
+                                    builder: (context) {
+                                      final stepStatus =
+                                          ref.watch(stepCounterProvider);
+                                      final isToday = DaylogDateUtils.isToday(
+                                        _selectedDate,
+                                      );
+                                      final displaySteps = isToday
+                                          ? math.max(
+                                              _steps ?? 0,
+                                              stepStatus.todaySteps,
+                                            )
+                                          : (_steps ?? 0);
+                                      if (displaySteps <= 0 &&
+                                          !(isToday &&
+                                              stepStatus.isActivelyTracking)) {
+                                        return const SizedBox.shrink();
+                                      }
+                                      return Padding(
+                                        padding: const EdgeInsets.only(top: 12),
+                                        child: InkWell(
+                                          borderRadius:
+                                              BorderRadius.circular(14),
+                                          onTap: () =>
+                                              context.go('/more/steps'),
+                                          child: Container(
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 12,
+                                              vertical: 10,
+                                            ),
+                                            decoration: BoxDecoration(
+                                              color:
+                                                  scheme.surfaceContainerHigh,
+                                              borderRadius:
+                                                  BorderRadius.circular(14),
+                                            ),
+                                            child: Row(
+                                              children: [
+                                                Icon(
+                                                  Icons.directions_walk_rounded,
+                                                  size: 18,
+                                                  color: activityTone.accent,
+                                                ),
+                                                const SizedBox(width: 10),
+                                                Expanded(
+                                                  child: Column(
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .start,
+                                                    children: [
+                                                      Text(
+                                                        '${UnitConverter.formatStepsCount(displaySteps)} ${l10n.t('steps_unit')}',
+                                                        style: AppTypography
+                                                            .tabular(
+                                                          theme.textTheme
+                                                              .labelLarge
+                                                              ?.copyWith(
+                                                            fontWeight:
+                                                                FontWeight.w700,
+                                                          ),
+                                                        ),
+                                                      ),
+                                                      Text(
+                                                        l10n.t(
+                                                            'steps_journal_auto_note'),
+                                                        style: theme.textTheme
+                                                            .labelSmall
+                                                            ?.copyWith(
+                                                          color: scheme
+                                                              .onSurfaceVariant,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                                Icon(
+                                                  Icons.chevron_right_rounded,
+                                                  size: 18,
+                                                  color:
+                                                      scheme.onSurfaceVariant,
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                      );
+                                    },
                                   ),
                                 ],
                               ),

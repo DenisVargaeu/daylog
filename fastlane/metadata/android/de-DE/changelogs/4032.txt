@@ -1,0 +1,5 @@
+Neu in v2.15.0 (Offline-Schrittzähler):
+- Eigener Bereich Schritte unter Mehr mit Hardware-Schrittzähler des Handys (100 % offline, ohne Internet)
+- Speichert tägliche Schritte automatisch im Eintrag jedes Tages (SQLite & JSON v5 Backups)
+- Klarer Hinweis, dass Schritte nur gezählt werden, wenn das Smartphone mitgeführt wird
+- Animierter Schrittring, ungefähre Distanz, optionales Tagesziel, 7-Tage-Diagramm & Anzeige in Home, Tagebuch und Verlauf
