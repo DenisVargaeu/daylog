@@ -1,0 +1,6 @@
+Anpassbare Startseite (v2.18.0):
+• Wähle deine Tagesstatistiken aus 9 Kennzahlen: Stimmung, Schlaf, Wasser, Energie, Aktivität, Gewohnheiten, Gewicht, Schritte & Bildschirmzeit.
+• Blende alle 12 Startseiten-Bereiche ein/aus und sortiere sie per Ziehen.
+• 4 Schnellvorlagen (Alle, Minimal, Aktiv, Wohlbefinden) + Zurücksetzen.
+• Direkt über das Startseiten-Symbol oder Einstellungen → Startseite anpassen.
+• 100% offline ohne Internetberechtigung.

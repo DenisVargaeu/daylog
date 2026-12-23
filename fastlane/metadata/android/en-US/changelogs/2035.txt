@@ -1,0 +1,6 @@
+Customizable Dashboard (v2.18.0):
+• Pick which stats appear on Home from 9 metrics: Mood, Sleep, Water, Energy, Activity, Habits, Weight, Steps & Screen time.
+• Show/hide any of the 12 Home sections and drag-to-reorder them freely.
+• 4 one-tap Quick Presets (All, Minimal, Active, Wellness) + Reset anytime.
+• Open directly from the Home header icon or Settings → Customize dashboard.
+• 100% offline with zero internet permission.

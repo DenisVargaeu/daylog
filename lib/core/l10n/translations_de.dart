@@ -897,6 +897,77 @@ const Map<String, String> translationsDe = {
   'settings_qs_manual_hint':
       'Ziehe die Android-Statusleiste herunter, tippe auf Bearbeiten und füge die Daylog-Kacheln hinzu.',
 
+  // Customizable Dashboard
+  'common_reset': 'Zurücksetzen',
+  'targets_goal_prefix': 'Ziel',
+  'dashboard_customize_title': 'Startseite anpassen',
+  'dashboard_customize_subtitle':
+      'Wähle, welche Statistiken und Bereiche auf der Startseite erscheinen, und ordne sie per Ziehen neu.',
+  'dashboard_customize_action': 'Startseite anpassen',
+  'dashboard_customize_settings_sub':
+      '{sections} von {total} Bereichen · {stats} Statistiken',
+  'dashboard_presets_title': 'Schnellvorlagen',
+  'dashboard_preset_balanced': 'Alle (Standard)',
+  'dashboard_preset_minimal': 'Minimal',
+  'dashboard_preset_active': 'Aktiv',
+  'dashboard_preset_wellness': 'Wohlbefinden',
+  'dashboard_stats_picker_title': 'Heutige Statistiken',
+  'dashboard_stats_picker_sub':
+      'Wähle die Kennzahlen für deine heutige Statistik-Übersicht.',
+  'dashboard_stats_hidden_hint':
+      'Aktiviere unten „Heutige Statistiken“, um diese Kacheln anzuzeigen.',
+  'dashboard_sections_title': 'Bereiche & Reihenfolge',
+  'dashboard_sections_sub':
+      'Blende Bereiche ein oder aus und ziehe am Griff zum Sortieren.',
+  'dashboard_all_hidden_title': 'Deine Startseite ist aufgeräumt',
+  'dashboard_all_hidden_body':
+      'Alle Bereiche sind derzeit ausgeblendet. Aktiviere jederzeit die gewünschten Bereiche.',
+  'dashboard_stat_mood': 'Stimmung',
+  'dashboard_stat_sleep': 'Schlaf',
+  'dashboard_stat_water': 'Wasser',
+  'dashboard_stat_energy': 'Energie',
+  'dashboard_stat_activity': 'Aktivität',
+  'dashboard_stat_habits': 'Gewohnheiten',
+  'dashboard_stat_weight': 'Gewicht',
+  'dashboard_stat_steps': 'Schritte',
+  'dashboard_stat_screen_time': 'Bildschirmzeit',
+  'dashboard_sec_today_summary': 'Tagesübersicht',
+  'dashboard_sec_today_summary_sub':
+      'Tagesfortschritt und Knopf zum heutigen Tagebuch',
+  'dashboard_sec_quick_actions': 'Schnelleinträge',
+  'dashboard_sec_quick_actions_sub':
+      'Ein-Tipp-Buttons für + Wasser, + Essen und + Aktivität',
+  'dashboard_sec_daily_rings': 'Tagesziel-Ringe',
+  'dashboard_sec_daily_rings_sub':
+      'Konzentrische Ringe für Wasser, Schlaf und Aktivität',
+  'dashboard_sec_quick_mood': 'Schneller Stimmungs-Check',
+  'dashboard_sec_quick_mood_sub':
+      '5-Symbole-Abfrage, wenn heute noch keine Stimmung erfasst ist',
+  'dashboard_sec_today_stats': 'Heutige Statistiken',
+  'dashboard_sec_today_stats_sub':
+      'Übersicht deiner gewählten Tages-Kennzahlen',
+  'dashboard_sec_steps': 'Schritte-Balken',
+  'dashboard_sec_steps_sub': 'Aktuelle Schrittzahl und Zielfortschritt',
+  'dashboard_sec_screen_time': 'Bildschirmzeit-Balken',
+  'dashboard_sec_screen_time_sub':
+      'Lokale Handynutzung im Vergleich zum Tagesziel',
+  'dashboard_sec_medications': 'Heutige Medikamente',
+  'dashboard_sec_medications_sub':
+      'Geplante Einnahmen zum Abhaken mit einem Tipp',
+  'dashboard_sec_reading': 'Aktuelle Lektüre',
+  'dashboard_sec_reading_sub': 'Aktive Bücher und Lesefortschritt',
+  'dashboard_sec_weekly_rhythm': '7-Tage-Rhythmus',
+  'dashboard_sec_weekly_rhythm_sub':
+      'Wochenübersicht mit Schlaf- und Aktivitätsdurchschnitt',
+  'dashboard_sec_highlights': '30-Tage-Highlights',
+  'dashboard_sec_highlights_sub':
+      'Längster Schlaf, häufigste Stimmung und Einträge gesamt',
+  'dashboard_sec_recent_entries': 'Letzte Einträge',
+  'dashboard_sec_recent_entries_sub':
+      'Schnellliste deiner letzten Tagebucheinträge',
+  'dashboard_reset_done': 'Startseiten-Layout auf Standard zurückgesetzt',
+  'dashboard_stat_last_recorded': 'Zuletzt ({date})',
+
   // Plural helpers
   'entry_one': '{n} Eintrag',
   'entry_many': '{n} Einträge',

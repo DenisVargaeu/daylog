@@ -21,6 +21,7 @@ class DashboardSummary {
     required this.mostFrequentMood30d,
     required this.mood30dSampleCount,
     required this.activeDays30d,
+    this.latestWeightRecord,
   });
 
   final DailyRecord? todayRecord;
@@ -35,6 +36,7 @@ class DashboardSummary {
   final MoodLevel? mostFrequentMood30d;
   final int mood30dSampleCount;
   final int activeDays30d;
+  final ({double weightKg, String dateKey})? latestWeightRecord;
 
   factory DashboardSummary.fromRecords(
     List<DailyRecord> allRecords, {
@@ -83,11 +85,18 @@ class DashboardSummary {
 
     // Historical highlight: longest sleep recorded across history (or last 90 days).
     ({int minutes, String dateKey})? longestSleep;
+    ({double weightKg, String dateKey})? latestWeight;
     for (final r in allRecords) {
       final sleep = r.sleepMinutes;
       if (sleep != null &&
           (longestSleep == null || sleep > longestSleep.minutes)) {
         longestSleep = (minutes: sleep, dateKey: r.dateKey);
+      }
+      final w = r.weightKg;
+      if (w != null &&
+          (latestWeight == null ||
+              r.dateKey.compareTo(latestWeight.dateKey) > 0)) {
+        latestWeight = (weightKg: w, dateKey: r.dateKey);
       }
     }
 
@@ -125,6 +134,7 @@ class DashboardSummary {
       mostFrequentMood30d: topMood,
       mood30dSampleCount: moodCounts.values.fold(0, (a, b) => a + b),
       activeDays30d: activeDays30,
+      latestWeightRecord: latestWeight,
     );
   }
 }

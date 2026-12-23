@@ -887,6 +887,75 @@ const Map<String, String> translationsSk = {
   'settings_qs_manual_hint':
       'Stiahni hornú lištu Androidu, ťukni na Upraviť (ceruzka) a pretiahni dlaždice Daylog nahor.',
 
+  // Customizable Dashboard
+  'common_reset': 'Obnoviť',
+  'targets_goal_prefix': 'Cieľ',
+  'dashboard_customize_title': 'Prispôsobiť prehľad',
+  'dashboard_customize_subtitle':
+      'Vyber si, ktoré štatistiky a sekcie chceš vidieť na úvode, a presuň ich do vlastného poradia.',
+  'dashboard_customize_action': 'Prispôsobiť prehľad',
+  'dashboard_customize_settings_sub':
+      '{sections} z {total} sekcií · {stats} štatistík',
+  'dashboard_presets_title': 'Rýchle rozloženia',
+  'dashboard_preset_balanced': 'Všetko',
+  'dashboard_preset_minimal': 'Minimalistický',
+  'dashboard_preset_active': 'Pohyb',
+  'dashboard_preset_wellness': 'Pohoda',
+  'dashboard_stats_picker_title': 'Dnešné štatistiky',
+  'dashboard_stats_picker_sub':
+      'Vyber si metriky, ktoré sa zobrazia v mriežke dnešných štatistík.',
+  'dashboard_stats_hidden_hint':
+      'Zapni sekciu „Dnešné štatistiky“ nižšie, aby sa tieto dlaždice zobrazili na úvode.',
+  'dashboard_sections_title': 'Sekcie na úvode a poradie',
+  'dashboard_sections_sub':
+      'Zapínaj alebo vypínaj sekcie a ťahaním úchytu zmeň ich poradie.',
+  'dashboard_all_hidden_title': 'Úvodná obrazovka je čistá',
+  'dashboard_all_hidden_body':
+      'Všetky sekcie prehľadu sú momentálne skryté. Kedykoľvek si zapni tie, ktoré chceš vidieť.',
+  'dashboard_stat_mood': 'Nálada',
+  'dashboard_stat_sleep': 'Spánok',
+  'dashboard_stat_water': 'Voda',
+  'dashboard_stat_energy': 'Energia',
+  'dashboard_stat_activity': 'Aktivita',
+  'dashboard_stat_habits': 'Návyky',
+  'dashboard_stat_weight': 'Hmotnosť',
+  'dashboard_stat_steps': 'Kroky',
+  'dashboard_stat_screen_time': 'Čas obrazovky',
+  'dashboard_sec_today_summary': 'Dnešný prehľad',
+  'dashboard_sec_today_summary_sub':
+      'Pokrok dnešného dňa a tlačidlo na otvorenie denníka',
+  'dashboard_sec_quick_actions': 'Rýchle akcie',
+  'dashboard_sec_quick_actions_sub':
+      'Jedným ťuknutím + voda, + jedlo a + aktivita',
+  'dashboard_sec_daily_rings': 'Denné kruhy cieľov',
+  'dashboard_sec_daily_rings_sub':
+      'Sústredné kruhy pre vodu, spánok a aktivitu',
+  'dashboard_sec_quick_mood': 'Rýchly zápis nálady',
+  'dashboard_sec_quick_mood_sub':
+      '5 ikon na rýchly zápis nálady, ak dnes ešte chýba',
+  'dashboard_sec_today_stats': 'Dnešné štatistiky',
+  'dashboard_sec_today_stats_sub': 'Mriežka tvojich vybraných dnešných metrík',
+  'dashboard_sec_steps': 'Pásik krokov',
+  'dashboard_sec_steps_sub': 'Živý počet dnešných krokov a plnenie cieľa',
+  'dashboard_sec_screen_time': 'Čas pred obrazovkou',
+  'dashboard_sec_screen_time_sub':
+      'Lokálny čas používania mobilu oproti dennému cieľu',
+  'dashboard_sec_medications': 'Dnešné lieky',
+  'dashboard_sec_medications_sub':
+      'Naplánované dávky s odškrtnutím jedným ťuknutím',
+  'dashboard_sec_reading': 'Práve čítam',
+  'dashboard_sec_reading_sub': 'Aktívne knihy a ukazovatele pokroku čítania',
+  'dashboard_sec_weekly_rhythm': '7-dňový rytmus',
+  'dashboard_sec_weekly_rhythm_sub':
+      'Týždenný pásik s priemerným spánkom a pohybom',
+  'dashboard_sec_highlights': 'Zaujímavosti (30 dní)',
+  'dashboard_sec_highlights_sub':
+      'Najdlhší spánok, najčastejšia nálada a počet záznamov',
+  'dashboard_sec_recent_entries': 'Posledné záznamy',
+  'dashboard_sec_recent_entries_sub': 'Rýchly zoznam posledných dní v denníku',
+  'dashboard_reset_done': 'Rozloženie prehľadu bolo obnovené na predvolené',
+  'dashboard_stat_last_recorded': 'Naposledy ({date})',
+
   // Plural helpers
   'entry_one': '{n} záznam',
   'entry_many': '{n} záznamov',

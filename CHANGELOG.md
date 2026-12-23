@@ -4,6 +4,16 @@ All notable changes to **Daylog** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.18.0] - 2026-12-23
+
+### Added
+- **Customizable Dashboard (`Home`):**
+  - Every user can now choose exactly which **statistics** appear in the Home **Today's stats grid** from **9 metrics**: **Mood**, **Sleep**, **Water**, **Energy**, **Activity**, **Habits**, **Weight** (today's or latest recorded), **Steps**, and **Screen time** — rendered in a clean, adaptive flat 2-column grid
+  - Toggle any of the **12 Home sections** on or off (Today's overview, Quick log buttons, Daily target rings, Quick mood check-in, Today's stats grid, Steps bar, Screen time bar, Today's medications, Currently reading, 7-day rhythm, 30-day highlights, and Recent entries) and **drag-to-reorder** them freely
+  - Added **4 one-tap Quick Presets** (*All (Default)*, *Minimal*, *Active*, *Wellness*) plus one-tap **Reset** to restore the default layout anytime
+  - Accessible directly from the new **Customize dashboard** icon button in the Home header, from the bottom of Home, and from **Settings → Customize dashboard**
+  - Fully persisted locally offline via `SharedPreferences` and localized in **English, Slovenčina, and Deutsch**
+
 ## [2.17.0] - 2026-12-22
 
 ### Added

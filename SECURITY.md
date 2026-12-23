@@ -6,8 +6,8 @@ Security, privacy, and data-integrity updates are provided for the latest offici
 
 | Version | Supported |
 | --- | --- |
-| `2.17.x` (Latest) | ✅ Yes |
-| `< 2.17.0` | ❌ No — please update to the latest release |
+| `2.18.x` (Latest) | ✅ Yes |
+| `< 2.18.0` | ❌ No — please update to the latest release |
 
 Official releases are published exclusively on [GitHub Releases](https://github.com/DenisVargaeu/daylog/releases) (and can be auto-updated via [Obtainium](https://github.com/ImranR98/Obtainium)).
 
@@ -39,10 +39,10 @@ Before installing, you can verify both the APK checksum and signing certificate 
 
 ```bash
 # 1. Verify file SHA-256 matches the checksum published on GitHub Releases / docs
-sha256sum daylog-v2.17.0-arm64-v8a.apk
+sha256sum daylog-v2.18.0-arm64-v8a.apk
 
 # 2. Verify APK signing certificate
-apksigner verify --print-certs daylog-v2.17.0-arm64-v8a.apk
+apksigner verify --print-certs daylog-v2.18.0-arm64-v8a.apk
 ```
 
 Expected **Signing Certificate SHA-256**:
@@ -54,7 +54,7 @@ Expected **Signing Certificate SHA-256**:
 You can also confirm that the APK requests zero internet permission:
 
 ```bash
-aapt2 dump permissions daylog-v2.17.0-arm64-v8a.apk
+aapt2 dump permissions daylog-v2.18.0-arm64-v8a.apk
 ```
 
 ---

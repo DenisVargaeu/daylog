@@ -1,0 +1,6 @@
+Prispôsobiteľný Dashboard (v2.18.0):
+• Vyber si, ktoré štatistiky chceš na úvode z 9 metrík: Nálada, Spánok, Voda, Energia, Aktivita, Návyky, Hmotnosť, Kroky a Čas obrazovky.
+• Zapínaj/vypínaj ktorúkoľvek z 12 sekcií Home a ťahaním zmeň ich poradie.
+• 4 rýchle predvoľby (Všetko, Minimalistický, Pohyb, Pohoda) + Obnoviť.
+• Otvor priamo z hlavičky úvodu alebo Nastavenia → Prispôsobiť prehľad.
+• 100% offline bez povolenia na internet.

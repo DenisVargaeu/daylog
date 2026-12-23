@@ -37,6 +37,51 @@ class PreferencesRepository {
   static const _kTextScale = 'daylog_text_scale';
   static const _kLayoutDensity = 'daylog_layout_density';
   static const _kHighContrastBorders = 'daylog_high_contrast_borders';
+  static const _kDashboardSectionOrder = 'daylog_dashboard_section_order';
+  static const _kDashboardHiddenSections = 'daylog_dashboard_hidden_sections';
+  static const _kDashboardStats = 'daylog_dashboard_stats';
+
+  static List<DashboardSectionId> _parseSectionOrder(List<String>? raw) {
+    final result = <DashboardSectionId>[];
+    final seen = <DashboardSectionId>{};
+    if (raw != null) {
+      for (final key in raw) {
+        final id = DashboardSectionId.tryFromKey(key);
+        if (id != null && seen.add(id)) {
+          result.add(id);
+        }
+      }
+    }
+    for (final id in DashboardSectionId.values) {
+      if (seen.add(id)) {
+        result.add(id);
+      }
+    }
+    return List.unmodifiable(result);
+  }
+
+  static Set<DashboardSectionId> _parseHiddenSections(List<String>? raw) {
+    if (raw == null || raw.isEmpty) return const <DashboardSectionId>{};
+    final result = <DashboardSectionId>{};
+    for (final key in raw) {
+      final id = DashboardSectionId.tryFromKey(key);
+      if (id != null) result.add(id);
+    }
+    return Set.unmodifiable(result);
+  }
+
+  static List<DashboardStatId> _parseDashboardStats(List<String>? raw) {
+    if (raw == null) return UserPreferences.defaultDashboardStats;
+    final result = <DashboardStatId>[];
+    final seen = <DashboardStatId>{};
+    for (final key in raw) {
+      final id = DashboardStatId.tryFromKey(key);
+      if (id != null && seen.add(id)) {
+        result.add(id);
+      }
+    }
+    return List.unmodifiable(result);
+  }
 
   UserPreferences load() {
     final themeStr = _prefs.getString(_kThemeMode);
@@ -96,6 +141,12 @@ class PreferencesRepository {
       layoutDensity:
           AppLayoutDensity.fromKey(_prefs.getString(_kLayoutDensity)),
       highContrastBorders: _prefs.getBool(_kHighContrastBorders) ?? false,
+      dashboardSectionOrder:
+          _parseSectionOrder(_prefs.getStringList(_kDashboardSectionOrder)),
+      hiddenDashboardSections:
+          _parseHiddenSections(_prefs.getStringList(_kDashboardHiddenSections)),
+      dashboardStats:
+          _parseDashboardStats(_prefs.getStringList(_kDashboardStats)),
     );
   }
 
@@ -210,6 +261,29 @@ class PreferencesRepository {
 
   Future<void> setHighContrastBorders(bool value) async {
     await _prefs.setBool(_kHighContrastBorders, value);
+  }
+
+  Future<void> setDashboardSectionOrder(List<DashboardSectionId> order) async {
+    await _prefs.setStringList(
+      _kDashboardSectionOrder,
+      order.map((e) => e.key).toList(),
+    );
+  }
+
+  Future<void> setHiddenDashboardSections(
+    Set<DashboardSectionId> hidden,
+  ) async {
+    await _prefs.setStringList(
+      _kDashboardHiddenSections,
+      hidden.map((e) => e.key).toList(),
+    );
+  }
+
+  Future<void> setDashboardStats(List<DashboardStatId> stats) async {
+    await _prefs.setStringList(
+      _kDashboardStats,
+      stats.map((e) => e.key).toList(),
+    );
   }
 }
 
@@ -386,6 +460,155 @@ class PreferencesNotifier extends StateNotifier<UserPreferences> {
     final safe = minutes.clamp(30, 720);
     state = state.copyWith(targetScreenTimeMinutes: safe);
     await _repo.setTargetScreenTimeMinutes(safe);
+  }
+
+  Future<void> setDashboardSectionVisible(
+    DashboardSectionId section,
+    bool visible,
+  ) async {
+    final next = Set<DashboardSectionId>.from(state.hiddenDashboardSections);
+    if (visible) {
+      next.remove(section);
+    } else {
+      next.add(section);
+    }
+    final frozen = Set<DashboardSectionId>.unmodifiable(next);
+    state = state.copyWith(hiddenDashboardSections: frozen);
+    await _repo.setHiddenDashboardSections(frozen);
+  }
+
+  Future<void> reorderDashboardSections(int oldIndex, int newIndex) async {
+    final next = List<DashboardSectionId>.from(state.dashboardSectionOrder);
+    if (oldIndex < 0 || oldIndex >= next.length) return;
+    final targetIndex = newIndex.clamp(0, next.length - 1);
+    if (oldIndex == targetIndex) return;
+    final moved = next.removeAt(oldIndex);
+    next.insert(targetIndex, moved);
+    final frozen = List<DashboardSectionId>.unmodifiable(next);
+    state = state.copyWith(dashboardSectionOrder: frozen);
+    await _repo.setDashboardSectionOrder(frozen);
+  }
+
+  Future<void> toggleDashboardStat(DashboardStatId stat, bool enabled) async {
+    final next = List<DashboardStatId>.from(state.dashboardStats);
+    if (enabled) {
+      if (!next.contains(stat)) next.add(stat);
+    } else {
+      next.remove(stat);
+    }
+    final frozen = List<DashboardStatId>.unmodifiable(next);
+    state = state.copyWith(dashboardStats: frozen);
+    await _repo.setDashboardStats(frozen);
+  }
+
+  Future<void> applyDashboardPreset(DashboardPreset preset) async {
+    late final List<DashboardSectionId> order;
+    late final Set<DashboardSectionId> hidden;
+    late final List<DashboardStatId> stats;
+
+    switch (preset) {
+      case DashboardPreset.balanced:
+        order = UserPreferences.defaultDashboardSectionOrder;
+        hidden = const <DashboardSectionId>{};
+        stats = UserPreferences.defaultDashboardStats;
+      case DashboardPreset.minimal:
+        order = const [
+          DashboardSectionId.todaySummary,
+          DashboardSectionId.quickActions,
+          DashboardSectionId.todayStats,
+          DashboardSectionId.recentEntries,
+          DashboardSectionId.dailyRings,
+          DashboardSectionId.quickMood,
+          DashboardSectionId.steps,
+          DashboardSectionId.screenTime,
+          DashboardSectionId.medications,
+          DashboardSectionId.reading,
+          DashboardSectionId.weeklyRhythm,
+          DashboardSectionId.highlights,
+        ];
+        hidden = const {
+          DashboardSectionId.dailyRings,
+          DashboardSectionId.quickMood,
+          DashboardSectionId.steps,
+          DashboardSectionId.screenTime,
+          DashboardSectionId.medications,
+          DashboardSectionId.reading,
+          DashboardSectionId.weeklyRhythm,
+          DashboardSectionId.highlights,
+        };
+        stats = const [
+          DashboardStatId.mood,
+          DashboardStatId.sleep,
+          DashboardStatId.water,
+        ];
+      case DashboardPreset.active:
+        order = const [
+          DashboardSectionId.dailyRings,
+          DashboardSectionId.quickActions,
+          DashboardSectionId.todayStats,
+          DashboardSectionId.steps,
+          DashboardSectionId.weeklyRhythm,
+          DashboardSectionId.todaySummary,
+          DashboardSectionId.recentEntries,
+          DashboardSectionId.highlights,
+          DashboardSectionId.quickMood,
+          DashboardSectionId.medications,
+          DashboardSectionId.reading,
+          DashboardSectionId.screenTime,
+        ];
+        hidden = const {
+          DashboardSectionId.medications,
+          DashboardSectionId.reading,
+          DashboardSectionId.screenTime,
+        };
+        stats = const [
+          DashboardStatId.activity,
+          DashboardStatId.steps,
+          DashboardStatId.energy,
+          DashboardStatId.water,
+          DashboardStatId.sleep,
+        ];
+      case DashboardPreset.wellness:
+        order = const [
+          DashboardSectionId.todaySummary,
+          DashboardSectionId.quickMood,
+          DashboardSectionId.todayStats,
+          DashboardSectionId.medications,
+          DashboardSectionId.reading,
+          DashboardSectionId.screenTime,
+          DashboardSectionId.weeklyRhythm,
+          DashboardSectionId.highlights,
+          DashboardSectionId.recentEntries,
+          DashboardSectionId.quickActions,
+          DashboardSectionId.dailyRings,
+          DashboardSectionId.steps,
+        ];
+        hidden = const {
+          DashboardSectionId.quickActions,
+          DashboardSectionId.steps,
+        };
+        stats = const [
+          DashboardStatId.mood,
+          DashboardStatId.sleep,
+          DashboardStatId.water,
+          DashboardStatId.habits,
+          DashboardStatId.weight,
+          DashboardStatId.screenTime,
+        ];
+    }
+
+    state = state.copyWith(
+      dashboardSectionOrder: order,
+      hiddenDashboardSections: hidden,
+      dashboardStats: stats,
+    );
+    await _repo.setDashboardSectionOrder(order);
+    await _repo.setHiddenDashboardSections(hidden);
+    await _repo.setDashboardStats(stats);
+  }
+
+  Future<void> resetDashboardLayout() async {
+    await applyDashboardPreset(DashboardPreset.balanced);
   }
 }
 

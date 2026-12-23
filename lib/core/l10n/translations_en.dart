@@ -885,6 +885,74 @@ const Map<String, String> translationsEn = {
   'settings_qs_manual_hint':
       'Pull down Android Quick Settings, tap Edit (pencil), and drag Daylog tiles into your panel.',
 
+  // Customizable Dashboard
+  'common_reset': 'Reset',
+  'targets_goal_prefix': 'Goal',
+  'dashboard_customize_title': 'Customize dashboard',
+  'dashboard_customize_subtitle':
+      'Choose which stats and sections appear on Home, and drag to reorder.',
+  'dashboard_customize_action': 'Customize dashboard',
+  'dashboard_customize_settings_sub':
+      '{sections} of {total} sections · {stats} stats',
+  'dashboard_presets_title': 'Quick presets',
+  'dashboard_preset_balanced': 'All (Default)',
+  'dashboard_preset_minimal': 'Minimal',
+  'dashboard_preset_active': 'Active',
+  'dashboard_preset_wellness': 'Wellness',
+  'dashboard_stats_picker_title': 'Today\'s stats',
+  'dashboard_stats_picker_sub':
+      'Pick the metrics shown in your Home stats grid.',
+  'dashboard_stats_hidden_hint':
+      'Turn on "Today\'s stats grid" below to display these tiles on Home.',
+  'dashboard_sections_title': 'Home sections & order',
+  'dashboard_sections_sub':
+      'Toggle sections on or off and drag the handle to reorder.',
+  'dashboard_all_hidden_title': 'Your Home screen is clean',
+  'dashboard_all_hidden_body':
+      'All dashboard sections are currently hidden. Turn on the ones you want to see anytime.',
+  'dashboard_stat_mood': 'Mood',
+  'dashboard_stat_sleep': 'Sleep',
+  'dashboard_stat_water': 'Water',
+  'dashboard_stat_energy': 'Energy',
+  'dashboard_stat_activity': 'Activity',
+  'dashboard_stat_habits': 'Habits',
+  'dashboard_stat_weight': 'Weight',
+  'dashboard_stat_steps': 'Steps',
+  'dashboard_stat_screen_time': 'Screen time',
+  'dashboard_sec_today_summary': 'Today\'s overview',
+  'dashboard_sec_today_summary_sub':
+      'Daily progress bar and button to open today\'s journal',
+  'dashboard_sec_quick_actions': 'Quick log buttons',
+  'dashboard_sec_quick_actions_sub':
+      'One-tap + water, + food, and + activity buttons',
+  'dashboard_sec_daily_rings': 'Daily target rings',
+  'dashboard_sec_daily_rings_sub':
+      'Concentric water, sleep, and activity goal rings',
+  'dashboard_sec_quick_mood': 'Quick mood check-in',
+  'dashboard_sec_quick_mood_sub':
+      '5-icon prompt when today\'s mood isn\'t logged yet',
+  'dashboard_sec_today_stats': 'Today\'s stats grid',
+  'dashboard_sec_today_stats_sub': 'Your chosen metrics grid for today',
+  'dashboard_sec_steps': 'Steps bar',
+  'dashboard_sec_steps_sub': 'Live daily step count and goal progress',
+  'dashboard_sec_screen_time': 'Screen time bar',
+  'dashboard_sec_screen_time_sub':
+      'Local phone usage against your daily target',
+  'dashboard_sec_medications': 'Today\'s medications',
+  'dashboard_sec_medications_sub': 'Scheduled doses with one-tap check-off',
+  'dashboard_sec_reading': 'Currently reading',
+  'dashboard_sec_reading_sub': 'Active books and reading progress bars',
+  'dashboard_sec_weekly_rhythm': '7-day rhythm',
+  'dashboard_sec_weekly_rhythm_sub':
+      'Weekly strip with sleep and active time averages',
+  'dashboard_sec_highlights': '30-day highlights',
+  'dashboard_sec_highlights_sub':
+      'Longest sleep, top mood, and total logged entries',
+  'dashboard_sec_recent_entries': 'Recent entries',
+  'dashboard_sec_recent_entries_sub': 'Quick list of your latest journal days',
+  'dashboard_reset_done': 'Dashboard layout restored to default',
+  'dashboard_stat_last_recorded': 'Latest ({date})',
+
   // Plural helpers
   'entry_one': '{n} entry',
   'entry_many': '{n} entries',

@@ -32,6 +32,7 @@ import '../../settings/presentation/daily_targets_sheet.dart';
 import '../../settings/presentation/theme_picker_widgets.dart';
 import '../../steps/data/step_counter_service.dart';
 import '../domain/dashboard_summary.dart';
+import 'customize_dashboard_sheet.dart';
 
 class DashboardScreen extends ConsumerWidget {
   const DashboardScreen({super.key});
@@ -164,424 +165,335 @@ class DashboardScreen extends ConsumerWidget {
             final summary = DashboardSummary.fromRecords(records, now: now);
             final activeHabitCount = habitsAsync.valueOrNull?.length ?? 0;
             final recordsByKey = {for (final r in records) r.dateKey: r};
+            final stepStatus = ref.watch(stepCounterProvider);
+            final stStatus = ref.watch(screenTimeProvider);
+            final meds = ref.watch(activeMedicationsProvider).valueOrNull ??
+                const <MedicationItem>[];
+            final books = ref.watch(activeBooksProvider).valueOrNull ??
+                const <BookItem>[];
+            final latestPages = ref.watch(latestBookPagesProvider);
 
-            return CustomScrollView(
-              slivers: [
-                SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(20, 14, 20, 36),
-                  sliver: SliverList.list(
-                    children: [
-                      DaylogStaggeredReveal(
-                        index: 0,
-                        child: _ExpressiveHomeHeader(
-                          now: now,
-                          userName: prefs.trimmedUserName,
-                          onTapLogo: () => context.push('/settings/about'),
-                          onTapTheme: () => ThemeQuickPickerSheet.show(context),
-                        ),
-                      ),
-                      const FlatSectionDivider(height: 24),
+            final todaySteps = math.max(
+              summary.todayRecord?.steps ?? 0,
+              stepStatus.todaySteps,
+            );
+            final todayScreenTime = math.max(
+              summary.todayRecord?.screenTimeMinutes ?? 0,
+              stStatus.todayMinutes,
+            );
 
-                      // Compact flat Today status strip (directly on canvas)
-                      DaylogStaggeredReveal(
-                        index: 1,
-                        child: _TodayHeroCard(
-                          todayRecord: summary.todayRecord,
-                          activeHabitCount: activeHabitCount,
-                          onOpenTodayJournal: () => context.go('/journal'),
-                        ),
-                      ),
-                      const SizedBox(height: 16),
+            Widget? buildSectionWidget(DashboardSectionId section) {
+              if (!prefs.isDashboardSectionVisible(section)) return null;
 
-                      // One-tap quick logging bar
-                      DaylogStaggeredReveal(
-                        index: 2,
-                        child: _QuickActionsRow(
-                          waterLabel: UnitConverter.quickHydrationStepLabel(
-                            prefs.hydrationUnit,
+              switch (section) {
+                case DashboardSectionId.todaySummary:
+                  return _TodayHeroCard(
+                    todayRecord: summary.todayRecord,
+                    activeHabitCount: activeHabitCount,
+                    onOpenTodayJournal: () => context.go('/journal'),
+                  );
+
+                case DashboardSectionId.quickActions:
+                  return _QuickActionsRow(
+                    waterLabel: UnitConverter.quickHydrationStepLabel(
+                      prefs.hydrationUnit,
+                    ),
+                    onQuickWater: () =>
+                        _quickAddWater(context, ref, todayKey, prefs),
+                    onQuickFood: () => _quickAddFood(context, ref, todayKey),
+                    onQuickActivity: () =>
+                        _quickAddActivity(context, ref, todayKey),
+                  );
+
+                case DashboardSectionId.dailyRings:
+                  if (!prefs.dailyTargetsEnabled) return null;
+                  return DailyTargetsRingsSection(
+                    title: l10n.t('targets_title'),
+                    rings: buildDailyTargetRings(
+                      context: context,
+                      prefs: prefs,
+                      hydrationMl: summary.todayRecord?.hydrationMl,
+                      sleepMinutes: summary.todayRecord?.sleepMinutes,
+                      activityMinutes: summary.todayRecord != null &&
+                              summary.todayRecord!.activities.isNotEmpty
+                          ? summary.todayRecord!.totalActivityMinutes
+                          : null,
+                    ),
+                    onTap: () => context.go('/journal'),
+                    onEditTargets: () => DailyTargetsSheet.show(context),
+                  );
+
+                case DashboardSectionId.quickMood:
+                  if (summary.todayRecord?.mood != null) return null;
+                  return _QuickMoodCheckInCard(
+                    onSelectMood: (mood) =>
+                        _quickSetMood(context, ref, todayKey, mood),
+                  );
+
+                case DashboardSectionId.todayStats:
+                  if (prefs.dashboardStats.isEmpty) return null;
+                  final hasTodayData = summary.todayRecord != null &&
+                      summary.todayRecord!.hasAnyContent;
+                  final hasExtraMetricData = (prefs.dashboardStats
+                              .contains(DashboardStatId.steps) &&
+                          todaySteps > 0) ||
+                      (prefs.dashboardStats
+                              .contains(DashboardStatId.screenTime) &&
+                          todayScreenTime > 0) ||
+                      (prefs.dashboardStats.contains(DashboardStatId.weight) &&
+                          summary.latestWeightRecord != null);
+                  if (!hasTodayData &&
+                      !hasExtraMetricData &&
+                      !prefs.isDashboardCustomized) {
+                    return null;
+                  }
+                  return _TodayStatsGrid(
+                    selectedStats: prefs.dashboardStats,
+                    record: summary.todayRecord,
+                    summary: summary,
+                    prefs: prefs,
+                    activeHabitCount: activeHabitCount,
+                    todaySteps: todaySteps,
+                    todayScreenTimeMinutes: todayScreenTime,
+                    onOpenJournal: () => context.go('/journal'),
+                    onOpenSteps: () => context.go('/more/steps'),
+                    onOpenScreenTime: () => context.go('/more/screen-time'),
+                  );
+
+                case DashboardSectionId.steps:
+                  if (todaySteps <= 0 && !stepStatus.isActivelyTracking) {
+                    return null;
+                  }
+                  final activityTone = SectionColors.activity(
+                    Theme.of(context).brightness,
+                  );
+                  final scheme = Theme.of(context).colorScheme;
+                  final theme = Theme.of(context);
+                  final progress = prefs.targetDailySteps > 0
+                      ? (todaySteps / prefs.targetDailySteps).clamp(0.0, 1.0)
+                      : 0.0;
+                  return DaylogSpringPress(
+                    onTap: () => context.go('/more/steps'),
+                    child: ExpressiveSurface(
+                      color: scheme.surfaceContainerLow,
+                      showBorder: true,
+                      padding: const EdgeInsets.all(14),
+                      child: Row(
+                        children: [
+                          ExpressiveIconBadge(
+                            icon: Icons.directions_walk_rounded,
+                            backgroundColor: activityTone.container,
+                            foregroundColor: activityTone.onContainer,
                           ),
-                          onQuickWater: () =>
-                              _quickAddWater(context, ref, todayKey, prefs),
-                          onQuickFood: () =>
-                              _quickAddFood(context, ref, todayKey),
-                          onQuickActivity: () =>
-                              _quickAddActivity(context, ref, todayKey),
-                        ),
-                      ),
-
-                      // Concentric daily target rings (Apple Health / Google Fit style)
-                      if (prefs.dailyTargetsEnabled) ...[
-                        const FlatSectionDivider(height: 24),
-                        DaylogStaggeredReveal(
-                          index: 3,
-                          child: DailyTargetsRingsSection(
-                            title: l10n.t('targets_title'),
-                            rings: buildDailyTargetRings(
-                              context: context,
-                              prefs: prefs,
-                              hydrationMl: summary.todayRecord?.hydrationMl,
-                              sleepMinutes: summary.todayRecord?.sleepMinutes,
-                              activityMinutes: summary.todayRecord != null &&
-                                      summary.todayRecord!.activities.isNotEmpty
-                                  ? summary.todayRecord!.totalActivityMinutes
-                                  : null,
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text(
+                                      l10n.t('steps_today_label'),
+                                      style:
+                                          theme.textTheme.labelLarge?.copyWith(
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                    DaylogAnimatedMetricText(
+                                      text:
+                                          '${UnitConverter.formatStepsCount(todaySteps)} / ${UnitConverter.formatStepsCount(prefs.targetDailySteps)}',
+                                      style: AppTypography.tabular(
+                                        theme.textTheme.labelLarge?.copyWith(
+                                          fontWeight: FontWeight.w800,
+                                          color: activityTone.accent,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 8),
+                                ClipRRect(
+                                  borderRadius: BorderRadius.circular(999),
+                                  child: LinearProgressIndicator(
+                                    value: progress,
+                                    minHeight: 7,
+                                    backgroundColor: activityTone.container
+                                        .withValues(alpha: 0.55),
+                                    valueColor: AlwaysStoppedAnimation(
+                                      activityTone.accent,
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
-                            onTap: () => context.go('/journal'),
-                            onEditTargets: () =>
-                                DailyTargetsSheet.show(context),
                           ),
-                        ),
-                      ],
-
-                      // Inline 1-tap mood check-in directly on canvas
-                      if (summary.todayRecord?.mood == null) ...[
-                        const FlatSectionDivider(height: 28),
-                        DaylogStaggeredReveal(
-                          index: 4,
-                          child: _QuickMoodCheckInCard(
-                            onSelectMood: (mood) =>
-                                _quickSetMood(context, ref, todayKey, mood),
+                          const SizedBox(width: 8),
+                          Icon(
+                            Icons.chevron_right_rounded,
+                            color: scheme.onSurfaceVariant,
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
+                    ),
+                  );
 
-                      // Today's flat cross-divided 2x2 metric grid
-                      if (summary.todayRecord != null &&
-                          summary.todayRecord!.hasAnyContent) ...[
-                        const FlatSectionDivider(height: 28),
-                        DaylogStaggeredReveal(
-                          index: 4,
-                          child: _TodayBentoGrid(
-                            record: summary.todayRecord!,
-                            prefs: prefs,
-                            onOpenJournal: () => context.go('/journal'),
+                case DashboardSectionId.screenTime:
+                  if (todayScreenTime <= 0 && !stStatus.isActivelyTracking) {
+                    return null;
+                  }
+                  final stTone = SectionColors.sleep(
+                    Theme.of(context).brightness,
+                  );
+                  final scheme = Theme.of(context).colorScheme;
+                  final theme = Theme.of(context);
+                  final progress = prefs.targetScreenTimeMinutes > 0
+                      ? (todayScreenTime / prefs.targetScreenTimeMinutes)
+                          .clamp(0.0, 1.0)
+                      : 0.0;
+                  return DaylogSpringPress(
+                    onTap: () => context.go('/more/screen-time'),
+                    child: ExpressiveSurface(
+                      color: scheme.surfaceContainerLow,
+                      showBorder: true,
+                      padding: const EdgeInsets.all(14),
+                      child: Row(
+                        children: [
+                          ExpressiveIconBadge(
+                            icon: Icons.phone_android_rounded,
+                            backgroundColor: stTone.container,
+                            foregroundColor: stTone.onContainer,
                           ),
-                        ),
-                      ],
-
-                      // Compact Today's Steps strip (shown when active or steps recorded)
-                      Builder(
-                        builder: (context) {
-                          final stepStatus = ref.watch(stepCounterProvider);
-                          final todaySteps = math.max(
-                            summary.todayRecord?.steps ?? 0,
-                            stepStatus.todaySteps,
-                          );
-                          if (todaySteps <= 0 &&
-                              !stepStatus.isActivelyTracking) {
-                            return const SizedBox.shrink();
-                          }
-                          final activityTone = SectionColors.activity(
-                            Theme.of(context).brightness,
-                          );
-                          final scheme = Theme.of(context).colorScheme;
-                          final theme = Theme.of(context);
-                          final progress = prefs.targetDailySteps > 0
-                              ? (todaySteps / prefs.targetDailySteps)
-                                  .clamp(0.0, 1.0)
-                              : 0.0;
-                          return Column(
-                            children: [
-                              const FlatSectionDivider(height: 24),
-                              DaylogStaggeredReveal(
-                                index: 4,
-                                child: DaylogSpringPress(
-                                  onTap: () => context.go('/more/steps'),
-                                  child: ExpressiveSurface(
-                                    color: scheme.surfaceContainerLow,
-                                    showBorder: true,
-                                    padding: const EdgeInsets.all(14),
-                                    child: Row(
-                                      children: [
-                                        ExpressiveIconBadge(
-                                          icon: Icons.directions_walk_rounded,
-                                          backgroundColor:
-                                              activityTone.container,
-                                          foregroundColor:
-                                              activityTone.onContainer,
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text(
+                                      l10n.t('st_today_label'),
+                                      style:
+                                          theme.textTheme.labelLarge?.copyWith(
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                    DaylogAnimatedMetricText(
+                                      text: todayScreenTime > 0
+                                          ? UnitConverter.formatSleepDuration(
+                                              todayScreenTime,
+                                            )
+                                          : '0m',
+                                      style: AppTypography.tabular(
+                                        theme.textTheme.labelLarge?.copyWith(
+                                          fontWeight: FontWeight.w800,
+                                          color: stTone.accent,
                                         ),
-                                        const SizedBox(width: 12),
-                                        Expanded(
-                                          child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              Row(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
-                                                children: [
-                                                  Text(
-                                                    l10n.t('steps_today_label'),
-                                                    style: theme
-                                                        .textTheme.labelLarge
-                                                        ?.copyWith(
-                                                      fontWeight:
-                                                          FontWeight.w700,
-                                                    ),
-                                                  ),
-                                                  DaylogAnimatedMetricText(
-                                                    text:
-                                                        '${UnitConverter.formatStepsCount(todaySteps)} / ${UnitConverter.formatStepsCount(prefs.targetDailySteps)}',
-                                                    style:
-                                                        AppTypography.tabular(
-                                                      theme.textTheme.labelLarge
-                                                          ?.copyWith(
-                                                        fontWeight:
-                                                            FontWeight.w800,
-                                                        color:
-                                                            activityTone.accent,
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                              const SizedBox(height: 8),
-                                              ClipRRect(
-                                                borderRadius:
-                                                    BorderRadius.circular(999),
-                                                child: LinearProgressIndicator(
-                                                  value: progress,
-                                                  minHeight: 7,
-                                                  backgroundColor: activityTone
-                                                      .container
-                                                      .withValues(alpha: 0.55),
-                                                  valueColor:
-                                                      AlwaysStoppedAnimation(
-                                                    activityTone.accent,
-                                                  ),
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                        const SizedBox(width: 8),
-                                        Icon(
-                                          Icons.chevron_right_rounded,
-                                          color: scheme.onSurfaceVariant,
-                                        ),
-                                      ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 8),
+                                ClipRRect(
+                                  borderRadius: BorderRadius.circular(999),
+                                  child: LinearProgressIndicator(
+                                    value: progress,
+                                    minHeight: 7,
+                                    backgroundColor: stTone.container
+                                        .withValues(alpha: 0.55),
+                                    valueColor: AlwaysStoppedAnimation(
+                                      stTone.accent,
                                     ),
                                   ),
                                 ),
-                              ),
-                            ],
-                          );
-                        },
+                              ],
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Icon(
+                            Icons.chevron_right_rounded,
+                            color: scheme.onSurfaceVariant,
+                          ),
+                        ],
                       ),
+                    ),
+                  );
 
-                      // Compact Today's Screen Time strip (shown when active or recorded)
-                      Builder(
-                        builder: (context) {
-                          final stStatus = ref.watch(screenTimeProvider);
-                          final todayScreenTime = math.max(
-                            summary.todayRecord?.screenTimeMinutes ?? 0,
-                            stStatus.todayMinutes,
+                case DashboardSectionId.medications:
+                  final todayDay = DaylogDateUtils.dateOnly(now);
+                  final scheduledToday = [
+                    for (final m in meds)
+                      if (m.isScheduledForDate(todayDay))
+                        for (final t in m.scheduleTimes) (med: m, time: t),
+                  ]..sort((a, b) {
+                      final c = a.time.compareTo(b.time);
+                      return c != 0 ? c : a.med.name.compareTo(b.med.name);
+                    });
+                  if (scheduledToday.isEmpty) return null;
+                  final takenSlots = <String>{
+                    for (final log in summary.todayRecord?.medicationLogs ??
+                        const <MedicationLogItem>[])
+                      log.slotKey,
+                  };
+                  return _TodayMedicationsHomeCard(
+                    slots: scheduledToday,
+                    takenSlots: takenSlots,
+                    onToggle: (med, time) async {
+                      HapticFeedback.lightImpact();
+                      await ref
+                          .read(journalRepositoryProvider)
+                          .toggleMedicationDose(
+                            todayKey,
+                            med,
+                            time,
                           );
-                          if (todayScreenTime <= 0 &&
-                              !stStatus.isActivelyTracking) {
-                            return const SizedBox.shrink();
-                          }
-                          final stTone = SectionColors.sleep(
-                            Theme.of(context).brightness,
-                          );
-                          final scheme = Theme.of(context).colorScheme;
-                          final theme = Theme.of(context);
-                          final progress = prefs.targetScreenTimeMinutes > 0
-                              ? (todayScreenTime /
-                                      prefs.targetScreenTimeMinutes)
-                                  .clamp(0.0, 1.0)
-                              : 0.0;
-                          return Column(
-                            children: [
-                              const FlatSectionDivider(height: 20),
-                              DaylogStaggeredReveal(
-                                index: 4,
-                                child: DaylogSpringPress(
-                                  onTap: () => context.go('/more/screen-time'),
-                                  child: ExpressiveSurface(
-                                    color: scheme.surfaceContainerLow,
-                                    showBorder: true,
-                                    padding: const EdgeInsets.all(14),
-                                    child: Row(
-                                      children: [
-                                        ExpressiveIconBadge(
-                                          icon: Icons.phone_android_rounded,
-                                          backgroundColor: stTone.container,
-                                          foregroundColor: stTone.onContainer,
-                                        ),
-                                        const SizedBox(width: 12),
-                                        Expanded(
-                                          child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              Row(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
-                                                children: [
-                                                  Text(
-                                                    l10n.t('st_today_label'),
-                                                    style: theme
-                                                        .textTheme.labelLarge
-                                                        ?.copyWith(
-                                                      fontWeight:
-                                                          FontWeight.w700,
-                                                    ),
-                                                  ),
-                                                  DaylogAnimatedMetricText(
-                                                    text: todayScreenTime > 0
-                                                        ? UnitConverter
-                                                            .formatSleepDuration(
-                                                            todayScreenTime,
-                                                          )
-                                                        : '0m',
-                                                    style:
-                                                        AppTypography.tabular(
-                                                      theme.textTheme.labelLarge
-                                                          ?.copyWith(
-                                                        fontWeight:
-                                                            FontWeight.w800,
-                                                        color: stTone.accent,
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                              const SizedBox(height: 8),
-                                              ClipRRect(
-                                                borderRadius:
-                                                    BorderRadius.circular(999),
-                                                child: LinearProgressIndicator(
-                                                  value: progress,
-                                                  minHeight: 7,
-                                                  backgroundColor: stTone
-                                                      .container
-                                                      .withValues(alpha: 0.55),
-                                                  valueColor:
-                                                      AlwaysStoppedAnimation(
-                                                    stTone.accent,
-                                                  ),
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                        const SizedBox(width: 8),
-                                        Icon(
-                                          Icons.chevron_right_rounded,
-                                          color: scheme.onSurfaceVariant,
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          );
-                        },
+                    },
+                    onOpenMedications: () => context.go('/more/medications'),
+                  );
+
+                case DashboardSectionId.reading:
+                  if (books.isEmpty) return null;
+                  return _CurrentlyReadingHomeCard(
+                    books: books,
+                    latestPageByBook: latestPages,
+                    onOpenJournal: () => context.go('/journal'),
+                    onOpenAnalytics: () => context.go('/analytics'),
+                  );
+
+                case DashboardSectionId.weeklyRhythm:
+                  if (summary.totalEntriesCount <= 0) return null;
+                  return _WeeklyRhythmCard(
+                    today: DaylogDateUtils.dateOnly(now),
+                    recordsByKey: recordsByKey,
+                    summary: summary,
+                    onOpenDate: (dateKey) => context.push('/entry/$dateKey'),
+                  );
+
+                case DashboardSectionId.highlights:
+                  if (summary.totalEntriesCount <= 0) return null;
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SectionHeader(
+                        title: l10n.t('home_highlights'),
+                        subtitle: l10n.t('home_highlights_sub'),
+                        padding: const EdgeInsets.only(bottom: 6),
                       ),
-
-                      // Compact Today's Medications section directly on canvas
-                      Builder(
-                        builder: (context) {
-                          final meds = ref
-                                  .watch(activeMedicationsProvider)
-                                  .valueOrNull ??
-                              const <MedicationItem>[];
-                          final todayDay = DaylogDateUtils.dateOnly(now);
-                          final scheduledToday = [
-                            for (final m in meds)
-                              if (m.isScheduledForDate(todayDay))
-                                for (final t in m.scheduleTimes)
-                                  (med: m, time: t),
-                          ]..sort((a, b) {
-                              final c = a.time.compareTo(b.time);
-                              return c != 0
-                                  ? c
-                                  : a.med.name.compareTo(b.med.name);
-                            });
-                          if (scheduledToday.isEmpty) {
-                            return const SizedBox.shrink();
-                          }
-                          final takenSlots = <String>{
-                            for (final log
-                                in summary.todayRecord?.medicationLogs ??
-                                    const <MedicationLogItem>[])
-                              log.slotKey,
-                          };
-                          return Column(
-                            children: [
-                              const FlatSectionDivider(height: 28),
-                              _TodayMedicationsHomeCard(
-                                slots: scheduledToday,
-                                takenSlots: takenSlots,
-                                onToggle: (med, time) async {
-                                  HapticFeedback.lightImpact();
-                                  await ref
-                                      .read(journalRepositoryProvider)
-                                      .toggleMedicationDose(
-                                        todayKey,
-                                        med,
-                                        time,
-                                      );
-                                },
-                                onOpenMedications: () =>
-                                    context.go('/more/medications'),
-                              ),
-                            ],
-                          );
-                        },
+                      _HighlightsGroup(
+                        summary: summary,
+                        onOpenDate: (dateKey) =>
+                            context.push('/entry/$dateKey'),
                       ),
+                    ],
+                  );
 
-                      // Compact Currently Reading section directly on canvas
-                      Builder(
-                        builder: (context) {
-                          final books =
-                              ref.watch(activeBooksProvider).valueOrNull ??
-                                  const <BookItem>[];
-                          if (books.isEmpty) return const SizedBox.shrink();
-                          final latestPages =
-                              ref.watch(latestBookPagesProvider);
-                          return Column(
-                            children: [
-                              const FlatSectionDivider(height: 28),
-                              _CurrentlyReadingHomeCard(
-                                books: books,
-                                latestPageByBook: latestPages,
-                                onOpenJournal: () => context.go('/journal'),
-                                onOpenAnalytics: () => context.go('/analytics'),
-                              ),
-                            ],
-                          );
-                        },
-                      ),
-
-                      // Flat 7-day rhythm strip & highlights
-                      if (summary.totalEntriesCount > 0) ...[
-                        const FlatSectionDivider(height: 28),
-                        _WeeklyRhythmCard(
-                          today: DaylogDateUtils.dateOnly(now),
-                          recordsByKey: recordsByKey,
-                          summary: summary,
-                          onOpenDate: (dateKey) =>
-                              context.push('/entry/$dateKey'),
-                        ),
-                        const FlatSectionDivider(height: 28),
-                        SectionHeader(
-                          title: l10n.t('home_highlights'),
-                          subtitle: l10n.t('home_highlights_sub'),
-                          padding: const EdgeInsets.only(bottom: 6),
-                        ),
-                        _HighlightsGroup(
-                          summary: summary,
-                          onOpenDate: (dateKey) =>
-                              context.push('/entry/$dateKey'),
-                        ),
-                      ],
-
-                      const FlatSectionDivider(height: 28),
+                case DashboardSectionId.recentEntries:
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
                       SectionHeader(
                         title: l10n.t('home_recent_entries'),
                         padding: const EdgeInsets.only(bottom: 8),
@@ -614,7 +526,84 @@ class DashboardScreen extends ConsumerWidget {
                           ],
                         ),
                     ],
+                  );
+              }
+            }
+
+            final renderedSections = <(DashboardSectionId, Widget)>[];
+            for (final section in prefs.dashboardSectionOrder) {
+              final widget = buildSectionWidget(section);
+              if (widget != null) {
+                renderedSections.add((section, widget));
+              }
+            }
+
+            final children = <Widget>[
+              DaylogStaggeredReveal(
+                index: 0,
+                child: _ExpressiveHomeHeader(
+                  now: now,
+                  userName: prefs.trimmedUserName,
+                  onTapCustomize: () => CustomizeDashboardSheet.show(context),
+                  onTapLogo: () => context.push('/settings/about'),
+                  onTapTheme: () => ThemeQuickPickerSheet.show(context),
+                ),
+              ),
+            ];
+
+            if (renderedSections.isEmpty) {
+              children.add(const FlatSectionDivider(height: 24));
+              children.add(
+                EmptyStateView(
+                  icon: Icons.dashboard_customize_outlined,
+                  title: l10n.t('dashboard_all_hidden_title'),
+                  message: l10n.t('dashboard_all_hidden_body'),
+                  actionLabel: l10n.t('dashboard_customize_action'),
+                  onAction: () => CustomizeDashboardSheet.show(context),
+                  compact: true,
+                ),
+              );
+            } else {
+              for (var i = 0; i < renderedSections.length; i++) {
+                final (section, widget) = renderedSections[i];
+                final prevSection = i > 0 ? renderedSections[i - 1].$1 : null;
+                if (i == 0) {
+                  children.add(const FlatSectionDivider(height: 24));
+                } else if (prevSection == DashboardSectionId.todaySummary &&
+                    section == DashboardSectionId.quickActions) {
+                  children.add(const SizedBox(height: 16));
+                } else {
+                  children.add(const FlatSectionDivider(height: 26));
+                }
+                children.add(
+                  DaylogStaggeredReveal(
+                    index: math.min(i + 1, 5),
+                    child: widget,
                   ),
+                );
+              }
+
+              // Subtle bottom Customize Dashboard pill
+              children.add(const SizedBox(height: 24));
+              children.add(
+                Center(
+                  child: OutlinedButton.icon(
+                    onPressed: () => CustomizeDashboardSheet.show(context),
+                    icon: const Icon(
+                      Icons.dashboard_customize_outlined,
+                      size: 18,
+                    ),
+                    label: Text(l10n.t('dashboard_customize_action')),
+                  ),
+                ),
+              );
+            }
+
+            return CustomScrollView(
+              slivers: [
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(20, 14, 20, 36),
+                  sliver: SliverList.list(children: children),
                 ),
               ],
             );
@@ -629,12 +618,14 @@ class _ExpressiveHomeHeader extends StatelessWidget {
   const _ExpressiveHomeHeader({
     required this.now,
     this.userName,
+    required this.onTapCustomize,
     required this.onTapLogo,
     required this.onTapTheme,
   });
 
   final DateTime now;
   final String? userName;
+  final VoidCallback onTapCustomize;
   final VoidCallback onTapLogo;
   final VoidCallback onTapTheme;
 
@@ -673,6 +664,15 @@ class _ExpressiveHomeHeader extends StatelessWidget {
                   ),
                 ),
               ],
+            ),
+          ),
+          IconButton(
+            tooltip: context.l10n.t('dashboard_customize_title'),
+            onPressed: onTapCustomize,
+            icon: Icon(
+              Icons.dashboard_customize_outlined,
+              size: 22,
+              color: scheme.onSurfaceVariant,
             ),
           ),
           IconButton(
@@ -984,100 +984,288 @@ class _QuickActionChipTile extends StatelessWidget {
   }
 }
 
-class _TodayBentoGrid extends StatelessWidget {
-  const _TodayBentoGrid({
+class _TodayStatsGrid extends StatelessWidget {
+  const _TodayStatsGrid({
+    required this.selectedStats,
     required this.record,
+    required this.summary,
     required this.prefs,
+    required this.activeHabitCount,
+    required this.todaySteps,
+    required this.todayScreenTimeMinutes,
     required this.onOpenJournal,
+    required this.onOpenSteps,
+    required this.onOpenScreenTime,
   });
 
-  final DailyRecord record;
+  final List<DashboardStatId> selectedStats;
+  final DailyRecord? record;
+  final DashboardSummary summary;
   final UserPreferences prefs;
+  final int activeHabitCount;
+  final int todaySteps;
+  final int todayScreenTimeMinutes;
   final VoidCallback onOpenJournal;
+  final VoidCallback onOpenSteps;
+  final VoidCallback onOpenScreenTime;
 
-  @override
-  Widget build(BuildContext context) {
+  _BentoTile _buildTile(
+    BuildContext context,
+    DashboardStatId stat,
+    EdgeInsetsGeometry padding,
+  ) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final l10n = context.l10n;
     final brightness = theme.brightness;
-    final moodTone = SectionColors.mood(brightness);
-    final sleepTone = SectionColors.sleep(brightness);
-    final waterTone = SectionColors.hydration(brightness);
-    final foodTone = SectionColors.food(brightness);
-    final activityTone = SectionColors.activity(brightness);
-    final energyText = record.foodLogs.isNotEmpty
-        ? '~${record.totalFoodCalories} kcal'
-        : (record.totalActivityMinutes > 0
-            ? '~${record.totalActivityCalories} kcal'
-            : l10n.t('common_not_logged'));
-    final energySub = record.foodLogs.isNotEmpty && record.activities.isNotEmpty
-        ? '~${record.totalActivityCalories} kcal ${l10n.t('energy_burned').toLowerCase()}'
-        : (record.totalActivityMinutes > 0
-            ? UnitConverter.formatActivityDuration(record.totalActivityMinutes)
-            : l10n.t('journal_chapter_food_move'));
+    final rec = record;
 
-    return FlatCrossGrid(
-      topLeft: _BentoTile(
-        icon: record.mood?.icon ?? Icons.mood_outlined,
-        label: l10n.t('home_bento_mood'),
-        value: record.mood != null
-            ? l10n.moodLabel(record.mood!)
-            : l10n.t('common_not_logged'),
-        subtitle: record.mood != null
+    switch (stat) {
+      case DashboardStatId.mood:
+        final moodTone = SectionColors.mood(brightness);
+        return _BentoTile(
+          icon: rec?.mood?.icon ?? Icons.mood_outlined,
+          label: l10n.t('home_bento_mood'),
+          value: rec?.mood != null
+              ? l10n.moodLabel(rec!.mood!)
+              : l10n.t('common_not_logged'),
+          subtitle: rec?.mood != null
+              ? l10n.t('home_logged_today')
+              : l10n.t('common_optional'),
+          badgeBg: rec?.mood != null
+              ? rec!.mood!.accentColor(scheme).withValues(alpha: 0.16)
+              : moodTone.container,
+          badgeFg: rec?.mood?.accentColor(scheme) ?? moodTone.accent,
+          onTap: onOpenJournal,
+          padding: padding,
+        );
+
+      case DashboardStatId.sleep:
+        final sleepTone = SectionColors.sleep(brightness);
+        return _BentoTile(
+          icon: Icons.bedtime_rounded,
+          label: l10n.t('home_bento_sleep'),
+          value: rec?.sleepMinutes != null
+              ? UnitConverter.formatSleepDuration(rec!.sleepMinutes!)
+              : l10n.t('common_not_logged'),
+          subtitle: rec?.sleepQuality != null
+              ? l10n.sleepQualityLabel(rec!.sleepQuality!)
+              : l10n.t('journal_sleep_duration'),
+          badgeBg: sleepTone.container,
+          badgeFg: sleepTone.accent,
+          onTap: onOpenJournal,
+          padding: padding,
+        );
+
+      case DashboardStatId.water:
+        final waterTone = SectionColors.hydration(brightness);
+        return _BentoTile(
+          icon: Icons.water_drop_rounded,
+          label: l10n.t('home_bento_water'),
+          value: (rec?.hydrationMl != null && rec!.hydrationMl! > 0)
+              ? UnitConverter.formatHydration(
+                  rec.hydrationMl!,
+                  prefs.hydrationUnit,
+                )
+              : l10n.t('common_not_logged'),
+          subtitle:
+              '${l10n.t('targets_goal_prefix')} ${UnitConverter.formatHydration(prefs.targetHydrationMl, prefs.hydrationUnit)}',
+          badgeBg: waterTone.container,
+          badgeFg: waterTone.accent,
+          onTap: onOpenJournal,
+          padding: padding,
+        );
+
+      case DashboardStatId.energy:
+        final foodTone = SectionColors.food(brightness);
+        final activityTone = SectionColors.activity(brightness);
+        final hasFood = rec != null && rec.foodLogs.isNotEmpty;
+        final hasAct = rec != null && rec.totalActivityMinutes > 0;
+        final energyText = hasFood
+            ? '~${rec.totalFoodCalories} kcal'
+            : (hasAct
+                ? '~${rec.totalActivityCalories} kcal'
+                : l10n.t('common_not_logged'));
+        final energySub = hasFood && rec.activities.isNotEmpty
+            ? '~${rec.totalActivityCalories} kcal ${l10n.t('energy_burned').toLowerCase()}'
+            : (hasAct
+                ? UnitConverter.formatActivityDuration(rec.totalActivityMinutes)
+                : l10n.t('journal_chapter_food_move'));
+        return _BentoTile(
+          icon: hasFood
+              ? Icons.restaurant_rounded
+              : Icons.directions_walk_rounded,
+          label: l10n.t('home_bento_energy'),
+          value: energyText,
+          subtitle: energySub,
+          badgeBg: hasFood ? foodTone.container : activityTone.container,
+          badgeFg: hasFood ? foodTone.accent : activityTone.accent,
+          onTap: onOpenJournal,
+          padding: padding,
+        );
+
+      case DashboardStatId.activity:
+        final activityTone = SectionColors.activity(brightness);
+        final mins = rec?.totalActivityMinutes ?? 0;
+        final actCount = rec?.activities.length ?? 0;
+        return _BentoTile(
+          icon: Icons.fitness_center_rounded,
+          label: l10n.t('dashboard_stat_activity'),
+          value: mins > 0
+              ? UnitConverter.formatActivityDuration(mins)
+              : l10n.t('common_not_logged'),
+          subtitle: actCount > 0
+              ? '~${rec!.totalActivityCalories} kcal'
+              : '${l10n.t('targets_goal_prefix')} ${UnitConverter.formatActivityDuration(prefs.targetActivityMinutes)}',
+          badgeBg: activityTone.container,
+          badgeFg: activityTone.accent,
+          onTap: onOpenJournal,
+          padding: padding,
+        );
+
+      case DashboardStatId.habits:
+        final habitsTone = SectionColors.habits(brightness);
+        final done = rec?.completedHabitIds.length ?? 0;
+        return _BentoTile(
+          icon: Icons.task_alt_rounded,
+          label: l10n.t('dashboard_stat_habits'),
+          value: activeHabitCount > 0
+              ? '$done / $activeHabitCount'
+              : (done > 0 ? '$done' : l10n.t('common_not_logged')),
+          subtitle:
+              done > 0 ? l10n.habitsCount(done) : l10n.t('common_optional'),
+          badgeBg: habitsTone.container,
+          badgeFg: habitsTone.accent,
+          onTap: onOpenJournal,
+          padding: padding,
+        );
+
+      case DashboardStatId.weight:
+        final bodyTone = SectionColors.body(brightness);
+        final todayWeight = rec?.weightKg;
+        final latest = summary.latestWeightRecord;
+        final displayWeight = todayWeight ?? latest?.weightKg;
+        final weightSub = todayWeight != null
             ? l10n.t('home_logged_today')
-            : l10n.t('common_optional'),
-        badgeBg: record.mood != null
-            ? record.mood!.accentColor(scheme).withValues(alpha: 0.16)
-            : moodTone.container,
-        badgeFg: record.mood?.accentColor(scheme) ?? moodTone.accent,
-        onTap: onOpenJournal,
-        padding: const EdgeInsets.fromLTRB(0, 4, 14, 14),
-      ),
-      topRight: _BentoTile(
-        icon: Icons.bedtime_rounded,
-        label: l10n.t('home_bento_sleep'),
-        value: record.sleepMinutes != null
-            ? UnitConverter.formatSleepDuration(record.sleepMinutes!)
-            : l10n.t('common_not_logged'),
-        subtitle: record.sleepQuality != null
-            ? l10n.sleepQualityLabel(record.sleepQuality!)
-            : l10n.t('journal_sleep_duration'),
-        badgeBg: sleepTone.container,
-        badgeFg: sleepTone.accent,
-        onTap: onOpenJournal,
-        padding: const EdgeInsets.fromLTRB(14, 4, 0, 14),
-      ),
-      bottomLeft: _BentoTile(
-        icon: Icons.water_drop_rounded,
-        label: l10n.t('home_bento_water'),
-        value: (record.hydrationMl != null && record.hydrationMl! > 0)
-            ? UnitConverter.formatHydration(
-                record.hydrationMl!,
-                prefs.hydrationUnit,
-              )
-            : l10n.t('common_not_logged'),
-        subtitle: l10n.t('journal_section_hydration'),
-        badgeBg: waterTone.container,
-        badgeFg: waterTone.accent,
-        onTap: onOpenJournal,
-        padding: const EdgeInsets.fromLTRB(0, 14, 14, 4),
-      ),
-      bottomRight: _BentoTile(
-        icon: record.foodLogs.isNotEmpty
-            ? Icons.restaurant_rounded
-            : Icons.directions_walk_rounded,
-        label: l10n.t('home_bento_energy'),
-        value: energyText,
-        subtitle: energySub,
-        badgeBg: record.foodLogs.isNotEmpty
-            ? foodTone.container
-            : activityTone.container,
-        badgeFg:
-            record.foodLogs.isNotEmpty ? foodTone.accent : activityTone.accent,
-        onTap: onOpenJournal,
-        padding: const EdgeInsets.fromLTRB(14, 14, 0, 4),
-      ),
+            : (latest != null
+                ? l10n.tf('dashboard_stat_last_recorded', {
+                    'date': DaylogDateUtils.formatFriendlyDate(
+                      DaylogDateUtils.parseDateKey(latest.dateKey),
+                      todayLabel: l10n.t('common_today'),
+                      yesterdayLabel: l10n.t('common_yesterday'),
+                      locale: l10n.languageCode,
+                    ),
+                  })
+                : l10n.t('common_optional'));
+        return _BentoTile(
+          icon: Icons.monitor_weight_outlined,
+          label: l10n.t('dashboard_stat_weight'),
+          value: displayWeight != null
+              ? UnitConverter.formatWeight(displayWeight, prefs.weightUnit)
+              : l10n.t('common_not_logged'),
+          subtitle: weightSub,
+          badgeBg: bodyTone.container,
+          badgeFg: bodyTone.accent,
+          onTap: onOpenJournal,
+          padding: padding,
+        );
+
+      case DashboardStatId.steps:
+        final activityTone = SectionColors.activity(brightness);
+        final pct = prefs.targetDailySteps > 0
+            ? ((todaySteps / prefs.targetDailySteps) * 100).round()
+            : 0;
+        return _BentoTile(
+          icon: Icons.directions_walk_rounded,
+          label: l10n.t('dashboard_stat_steps'),
+          value: todaySteps > 0
+              ? UnitConverter.formatStepsCount(todaySteps)
+              : l10n.t('common_not_logged'),
+          subtitle: todaySteps > 0
+              ? '$pct% · ${UnitConverter.formatStepsCount(prefs.targetDailySteps)}'
+              : '${l10n.t('targets_goal_prefix')} ${UnitConverter.formatStepsCount(prefs.targetDailySteps)}',
+          badgeBg: activityTone.container,
+          badgeFg: activityTone.accent,
+          onTap: onOpenSteps,
+          padding: padding,
+        );
+
+      case DashboardStatId.screenTime:
+        final stTone = SectionColors.sleep(brightness);
+        return _BentoTile(
+          icon: Icons.phone_android_rounded,
+          label: l10n.t('dashboard_stat_screen_time'),
+          value: todayScreenTimeMinutes > 0
+              ? UnitConverter.formatSleepDuration(todayScreenTimeMinutes)
+              : l10n.t('common_not_logged'),
+          subtitle:
+              '${l10n.t('targets_goal_prefix')} ${UnitConverter.formatSleepDuration(prefs.targetScreenTimeMinutes)}',
+          badgeBg: stTone.container,
+          badgeFg: stTone.accent,
+          onTap: onOpenScreenTime,
+          padding: padding,
+        );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final lineColor =
+        Theme.of(context).colorScheme.outlineVariant.withValues(alpha: 0.26);
+    final rows = <Widget>[];
+    final totalRows = (selectedStats.length + 1) ~/ 2;
+
+    for (var rowIndex = 0; rowIndex < totalRows; rowIndex++) {
+      final firstIndex = rowIndex * 2;
+      final secondIndex = firstIndex + 1;
+      final isFirstRow = rowIndex == 0;
+      final isLastRow = rowIndex == totalRows - 1;
+      final topPad = isFirstRow ? 4.0 : 14.0;
+      final bottomPad = isLastRow ? 4.0 : 14.0;
+
+      if (rowIndex > 0) {
+        rows.add(Divider(height: 1, thickness: 1, color: lineColor));
+      }
+
+      if (secondIndex < selectedStats.length) {
+        rows.add(
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  child: _buildTile(
+                    context,
+                    selectedStats[firstIndex],
+                    EdgeInsets.fromLTRB(0, topPad, 14, bottomPad),
+                  ),
+                ),
+                VerticalDivider(width: 1, thickness: 1, color: lineColor),
+                Expanded(
+                  child: _buildTile(
+                    context,
+                    selectedStats[secondIndex],
+                    EdgeInsets.fromLTRB(14, topPad, 0, bottomPad),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      } else {
+        rows.add(
+          _buildTile(
+            context,
+            selectedStats[firstIndex],
+            EdgeInsets.fromLTRB(0, topPad, 0, bottomPad),
+          ),
+        );
+      }
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: rows,
     );
   }
 }

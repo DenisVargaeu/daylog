@@ -20,6 +20,7 @@ import '../../../shared/models/user_preferences.dart';
 import '../../../shared/widgets/daylog_logo.dart';
 import '../../../shared/widgets/expressive_loading_screen.dart';
 import '../../../shared/widgets/expressive_section.dart';
+import '../../dashboard/presentation/customize_dashboard_sheet.dart';
 import '../../journal/data/journal_repository.dart';
 import '../../security/data/app_lock_service.dart';
 import '../../security/presentation/pin_setup_sheet.dart';
@@ -942,6 +943,25 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       ),
                       trailing: const Icon(Icons.chevron_right_rounded),
                       onTap: () => DailyTargetsSheet.show(context),
+                    ),
+                    ListTile(
+                      leading: ExpressiveIconBadge(
+                        icon: Icons.dashboard_customize_rounded,
+                        backgroundColor: scheme.primaryContainer,
+                        foregroundColor: scheme.onPrimaryContainer,
+                      ),
+                      title: Text(l10n.t('dashboard_customize_title')),
+                      subtitle: Text(
+                        l10n.tf('dashboard_customize_settings_sub', {
+                          'sections': prefs.visibleDashboardSectionCount,
+                          'total': DashboardSectionId.values.length,
+                          'stats': prefs.dashboardStats.length,
+                        }),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: () => CustomizeDashboardSheet.show(context),
                     ),
                     ListTile(
                       leading: ExpressiveIconBadge(

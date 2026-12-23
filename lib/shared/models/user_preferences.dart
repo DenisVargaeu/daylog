@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 /// Handcrafted Material 3 Expressive color themes for Daylog.
@@ -206,6 +207,71 @@ enum UserGender {
   }
 }
 
+/// Configurable sections rendered on the Home dashboard.
+enum DashboardSectionId {
+  todaySummary('today_summary'),
+  quickActions('quick_actions'),
+  dailyRings('daily_rings'),
+  quickMood('quick_mood'),
+  todayStats('today_stats'),
+  steps('steps'),
+  screenTime('screen_time'),
+  medications('medications'),
+  reading('reading'),
+  weeklyRhythm('weekly_rhythm'),
+  highlights('highlights'),
+  recentEntries('recent_entries');
+
+  const DashboardSectionId(this.key);
+
+  final String key;
+
+  static DashboardSectionId? tryFromKey(String? key) {
+    if (key == null) return null;
+    for (final value in values) {
+      if (value.key == key) return value;
+    }
+    return null;
+  }
+}
+
+/// Individual stat tiles that users can pick for the Today's Stats grid.
+enum DashboardStatId {
+  mood('mood'),
+  sleep('sleep'),
+  water('water'),
+  energy('energy'),
+  activity('activity'),
+  habits('habits'),
+  weight('weight'),
+  steps('steps'),
+  screenTime('screen_time');
+
+  const DashboardStatId(this.key);
+
+  final String key;
+
+  static DashboardStatId? tryFromKey(String? key) {
+    if (key == null) return null;
+    for (final value in values) {
+      if (value.key == key) return value;
+    }
+    return null;
+  }
+}
+
+/// Curated one-tap dashboard layout presets.
+enum DashboardPreset {
+  balanced('balanced'),
+  minimal('minimal'),
+  active('active'),
+  wellness('wellness');
+
+  const DashboardPreset(this.key);
+
+  final String key;
+}
+
 @immutable
 class UserPreferences {
   const UserPreferences({
@@ -236,6 +302,9 @@ class UserPreferences {
     this.textScale = AppTextScale.normal,
     this.layoutDensity = AppLayoutDensity.comfortable,
     this.highContrastBorders = false,
+    this.dashboardSectionOrder = defaultDashboardSectionOrder,
+    this.hiddenDashboardSections = const <DashboardSectionId>{},
+    this.dashboardStats = defaultDashboardStats,
   });
 
   static const int defaultTargetHydrationMl = 2000;
@@ -243,6 +312,16 @@ class UserPreferences {
   static const int defaultTargetActivityMinutes = 30;
   static const int defaultTargetDailySteps = 8000;
   static const int defaultTargetScreenTimeMinutes = 180; // 3h 0m
+
+  static const List<DashboardSectionId> defaultDashboardSectionOrder =
+      DashboardSectionId.values;
+
+  static const List<DashboardStatId> defaultDashboardStats = [
+    DashboardStatId.mood,
+    DashboardStatId.sleep,
+    DashboardStatId.water,
+    DashboardStatId.energy,
+  ];
 
   final AppLanguage language;
   final ThemeMode themeMode;
@@ -271,11 +350,25 @@ class UserPreferences {
   final AppTextScale textScale;
   final AppLayoutDensity layoutDensity;
   final bool highContrastBorders;
+  final List<DashboardSectionId> dashboardSectionOrder;
+  final Set<DashboardSectionId> hiddenDashboardSections;
+  final List<DashboardStatId> dashboardStats;
 
   String? get trimmedUserName {
     final trimmed = userName?.trim();
     return (trimmed == null || trimmed.isEmpty) ? null : trimmed;
   }
+
+  bool isDashboardSectionVisible(DashboardSectionId id) =>
+      !hiddenDashboardSections.contains(id);
+
+  int get visibleDashboardSectionCount =>
+      DashboardSectionId.values.length - hiddenDashboardSections.length;
+
+  bool get isDashboardCustomized =>
+      hiddenDashboardSections.isNotEmpty ||
+      !listEquals(dashboardSectionOrder, defaultDashboardSectionOrder) ||
+      !listEquals(dashboardStats, defaultDashboardStats);
 
   UserPreferences copyWith({
     AppLanguage? language,
@@ -306,6 +399,9 @@ class UserPreferences {
     AppTextScale? textScale,
     AppLayoutDensity? layoutDensity,
     bool? highContrastBorders,
+    List<DashboardSectionId>? dashboardSectionOrder,
+    Set<DashboardSectionId>? hiddenDashboardSections,
+    List<DashboardStatId>? dashboardStats,
   }) {
     return UserPreferences(
       language: language ?? this.language,
@@ -340,6 +436,11 @@ class UserPreferences {
       textScale: textScale ?? this.textScale,
       layoutDensity: layoutDensity ?? this.layoutDensity,
       highContrastBorders: highContrastBorders ?? this.highContrastBorders,
+      dashboardSectionOrder:
+          dashboardSectionOrder ?? this.dashboardSectionOrder,
+      hiddenDashboardSections:
+          hiddenDashboardSections ?? this.hiddenDashboardSections,
+      dashboardStats: dashboardStats ?? this.dashboardStats,
     );
   }
 
@@ -373,7 +474,10 @@ class UserPreferences {
             cornerStyle == other.cornerStyle &&
             textScale == other.textScale &&
             layoutDensity == other.layoutDensity &&
-            highContrastBorders == other.highContrastBorders;
+            highContrastBorders == other.highContrastBorders &&
+            listEquals(dashboardSectionOrder, other.dashboardSectionOrder) &&
+            setEquals(hiddenDashboardSections, other.hiddenDashboardSections) &&
+            listEquals(dashboardStats, other.dashboardStats);
   }
 
   @override
@@ -405,5 +509,8 @@ class UserPreferences {
         textScale,
         layoutDensity,
         highContrastBorders,
+        Object.hashAll(dashboardSectionOrder),
+        Object.hashAllUnordered(hiddenDashboardSections),
+        Object.hashAll(dashboardStats),
       ]);
 }
