@@ -61,6 +61,9 @@ class _HomeWidgetSyncGateState extends ConsumerState<HomeWidgetSyncGate>
     if (state == AppLifecycleState.resumed) {
       _drainPendingWidgetData();
       final todayKey = DaylogDateUtils.toDateKey(DateTime.now());
+      if (ref.read(currentDateKeyProvider) != todayKey) {
+        ref.read(currentDateKeyProvider.notifier).state = todayKey;
+      }
       if (_lastPushedSnapshot != null &&
           _lastPushedSnapshot!.dateKey != todayKey &&
           mounted) {

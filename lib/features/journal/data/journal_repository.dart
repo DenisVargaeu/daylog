@@ -34,54 +34,66 @@ class JournalRepository {
 
   /// Watches all daily entries ordered newest-first, hydrated with activities
   /// and completed habit IDs. Reacts to changes across any related table.
+  ///
+  /// Coalesces bursts of Drift table notifications within a single microtask
+  /// and discards stale out-of-order reads via a monotonic generation counter
+  /// so a slower query can never overwrite a newer write.
   Stream<List<DailyRecord>> watchAllRecords() {
-    // Subscribe to the primary table plus child tables so updates to activities
-    // or habits immediately trigger a refreshed list.
     final controller = StreamController<List<DailyRecord>>.broadcast();
     final subscriptions = <StreamSubscription<dynamic>>[];
+    var generation = 0;
+    var emitScheduled = false;
 
-    Future<void> emitLatest() async {
-      if (controller.isClosed) return;
-      try {
-        final records = await getAllRecords();
-        if (!controller.isClosed) {
-          controller.add(records);
+    void scheduleEmit() {
+      if (controller.isClosed || emitScheduled) return;
+      emitScheduled = true;
+      scheduleMicrotask(() async {
+        emitScheduled = false;
+        if (controller.isClosed) return;
+        final myGen = ++generation;
+        try {
+          final records = await getAllRecords();
+          if (!controller.isClosed && myGen == generation) {
+            controller.add(records);
+          }
+        } catch (error, stackTrace) {
+          if (!controller.isClosed && myGen == generation) {
+            controller.addError(error, stackTrace);
+          }
         }
-      } catch (error, stackTrace) {
-        if (!controller.isClosed) {
-          controller.addError(error, stackTrace);
-        }
-      }
+      });
     }
 
     controller.onListen = () {
       subscriptions.add(
-        _db.select(_db.dailyEntries).watch().listen((_) => emitLatest()),
+        _db.select(_db.dailyEntries).watch().listen((_) => scheduleEmit()),
       );
       subscriptions.add(
-        _db.select(_db.activityLogs).watch().listen((_) => emitLatest()),
+        _db.select(_db.activityLogs).watch().listen((_) => scheduleEmit()),
       );
       subscriptions.add(
-        _db.select(_db.foodLogs).watch().listen((_) => emitLatest()),
+        _db.select(_db.foodLogs).watch().listen((_) => scheduleEmit()),
       );
       subscriptions.add(
-        _db.select(_db.habitLogs).watch().listen((_) => emitLatest()),
+        _db.select(_db.habitLogs).watch().listen((_) => scheduleEmit()),
       );
       subscriptions.add(
-        _db.select(_db.bookReadingLogs).watch().listen((_) => emitLatest()),
+        _db.select(_db.bookReadingLogs).watch().listen((_) => scheduleEmit()),
       );
       subscriptions.add(
-        _db.select(_db.books).watch().listen((_) => emitLatest()),
+        _db.select(_db.books).watch().listen((_) => scheduleEmit()),
       );
       subscriptions.add(
-        _db.select(_db.medicationLogs).watch().listen((_) => emitLatest()),
+        _db.select(_db.medicationLogs).watch().listen((_) => scheduleEmit()),
       );
       subscriptions.add(
-        _db.select(_db.medicationItems).watch().listen((_) => emitLatest()),
+        _db.select(_db.medicationItems).watch().listen((_) => scheduleEmit()),
       );
+      scheduleEmit();
     };
 
     controller.onCancel = () async {
+      generation++;
       for (final sub in subscriptions) {
         await sub.cancel();
       }
@@ -633,6 +645,60 @@ class JournalRepository {
         DailyRecord(
           dateKey: dateKey,
           foodLogs: [item],
+          createdAt: now,
+          updatedAt: now,
+        ),
+      );
+    }
+  }
+
+  /// Replaces all food & snack logs for [dateKey] immediately without altering
+  /// other fields on the day's entry.
+  Future<void> replaceFoodLogs(
+    String dateKey,
+    List<FoodLogItem> foodLogs,
+  ) async {
+    final existing = await getRecordByDateKey(dateKey);
+    final now = DateTime.now();
+    if (existing != null) {
+      await saveRecord(
+        existing.copyWith(
+          foodLogs: List.unmodifiable(foodLogs),
+          updatedAt: now,
+        ),
+      );
+    } else if (foodLogs.isNotEmpty) {
+      await saveRecord(
+        DailyRecord(
+          dateKey: dateKey,
+          foodLogs: List.unmodifiable(foodLogs),
+          createdAt: now,
+          updatedAt: now,
+        ),
+      );
+    }
+  }
+
+  /// Replaces all physical activity logs for [dateKey] immediately without
+  /// altering other fields on the day's entry.
+  Future<void> replaceActivities(
+    String dateKey,
+    List<ActivityItem> activities,
+  ) async {
+    final existing = await getRecordByDateKey(dateKey);
+    final now = DateTime.now();
+    if (existing != null) {
+      await saveRecord(
+        existing.copyWith(
+          activities: List.unmodifiable(activities),
+          updatedAt: now,
+        ),
+      );
+    } else if (activities.isNotEmpty) {
+      await saveRecord(
+        DailyRecord(
+          dateKey: dateKey,
+          activities: List.unmodifiable(activities),
           createdAt: now,
           updatedAt: now,
         ),
@@ -1422,13 +1488,29 @@ final journalRepositoryProvider = Provider<JournalRepository>((ref) {
   return JournalRepository(db);
 });
 
+/// Canonical `YYYY-MM-DD` date key representing "today". Updated on app resume
+/// and screen checks so midnight rollovers never leave [todayRecordProvider]
+/// stuck on a previous calendar day.
+final currentDateKeyProvider = StateProvider<String>((ref) {
+  return DaylogDateUtils.toDateKey(DaylogDateUtils.today());
+});
+
 final allRecordsProvider = StreamProvider<List<DailyRecord>>((ref) {
   return ref.watch(journalRepositoryProvider).watchAllRecords();
 });
 
-final todayRecordProvider = StreamProvider<DailyRecord?>((ref) {
-  final todayKey = DaylogDateUtils.toDateKey(DaylogDateUtils.today());
-  return ref.watch(journalRepositoryProvider).watchRecordByDateKey(todayKey);
+/// Reactive view of today's [DailyRecord] derived directly from
+/// [allRecordsProvider] + [currentDateKeyProvider] so Home, More, Medications,
+/// and Activity Ideas always share one synchronized source of truth.
+final todayRecordProvider = Provider<AsyncValue<DailyRecord?>>((ref) {
+  final todayKey = ref.watch(currentDateKeyProvider);
+  final allAsync = ref.watch(allRecordsProvider);
+  return allAsync.whenData((records) {
+    for (final record in records) {
+      if (record.dateKey == todayKey) return record;
+    }
+    return null;
+  });
 });
 
 final activeHabitsProvider = StreamProvider<List<HabitDefinition>>((ref) {

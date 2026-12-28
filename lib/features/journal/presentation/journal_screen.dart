@@ -226,30 +226,75 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
     await _loadDate(target);
   }
 
+  Future<void> _persistFoodLogsImmediately() async {
+    final dateKey = DaylogDateUtils.toDateKey(_selectedDate);
+    try {
+      final repo = ref.read(journalRepositoryProvider);
+      await repo.replaceFoodLogs(dateKey, List<FoodLogItem>.from(_foodLogs));
+      final saved = await repo.getRecordByDateKey(dateKey);
+      if (!mounted) return;
+      if (saved != null) {
+        _existingRecord = saved;
+        _loadedUpdatedAt = saved.updatedAt;
+      }
+    } catch (error) {
+      if (!mounted) return;
+      showDaylogFeedback(
+        context,
+        message: context.l10n.tf('journal_save_error', {'error': error}),
+        isError: true,
+      );
+    }
+  }
+
+  Future<void> _persistActivitiesImmediately() async {
+    final dateKey = DaylogDateUtils.toDateKey(_selectedDate);
+    try {
+      final repo = ref.read(journalRepositoryProvider);
+      await repo.replaceActivities(
+        dateKey,
+        List<ActivityItem>.from(_activities),
+      );
+      final saved = await repo.getRecordByDateKey(dateKey);
+      if (!mounted) return;
+      if (saved != null) {
+        _existingRecord = saved;
+        _loadedUpdatedAt = saved.updatedAt;
+      }
+    } catch (error) {
+      if (!mounted) return;
+      showDaylogFeedback(
+        context,
+        message: context.l10n.tf('journal_save_error', {'error': error}),
+        isError: true,
+      );
+    }
+  }
+
   Future<void> _addOrEditActivity({ActivityItem? existing, int? index}) async {
     final result = await ActivityEditorSheet.show(context, initial: existing);
     if (result == null) return;
     setState(() {
-      _hasUnsavedChanges = true;
       if (index != null) {
         _activities[index] = result;
       } else {
         _activities.add(result);
       }
     });
+    await _persistActivitiesImmediately();
   }
 
   Future<void> _addOrEditFoodLog({FoodLogItem? existing, int? index}) async {
     final result = await FoodPickerSheet.show(context, initial: existing);
     if (result == null) return;
     setState(() {
-      _hasUnsavedChanges = true;
       if (index != null) {
         _foodLogs[index] = result;
       } else {
         _foodLogs.add(result);
       }
     });
+    await _persistFoodLogsImmediately();
   }
 
   Future<void> _promptNewHabit() async {
@@ -1052,10 +1097,12 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                                     existing: _foodLogs[i],
                                                     index: i,
                                                   ),
-                                                  onRemove: () => setState(() {
-                                                    _hasUnsavedChanges = true;
-                                                    _foodLogs.removeAt(i);
-                                                  }),
+                                                  onRemove: () async {
+                                                    setState(() {
+                                                      _foodLogs.removeAt(i);
+                                                    });
+                                                    await _persistFoodLogsImmediately();
+                                                  },
                                                 ),
                                                 if (i < _foodLogs.length - 1)
                                                   const SizedBox(height: 8),
@@ -1148,10 +1195,12 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                                     existing: _activities[i],
                                                     index: i,
                                                   ),
-                                                  onRemove: () => setState(() {
-                                                    _hasUnsavedChanges = true;
-                                                    _activities.removeAt(i);
-                                                  }),
+                                                  onRemove: () async {
+                                                    setState(() {
+                                                      _activities.removeAt(i);
+                                                    });
+                                                    await _persistActivitiesImmediately();
+                                                  },
                                                 ),
                                                 if (i < _activities.length - 1)
                                                   const SizedBox(height: 8),

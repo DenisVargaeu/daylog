@@ -1,0 +1,5 @@
+Bug Fix Release (v2.18.1):
+• Fixed Activity Ideas not updating immediately after logging food.
+• Fixed stale date tracking after midnight rollover in todayRecordProvider.
+• Fixed a stream race condition when saving multiple journal tables together.
+• Food and activity logs added in Daily Journal now save immediately so Activity Ideas, Home, and History update right away.

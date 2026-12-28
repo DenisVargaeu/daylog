@@ -1,0 +1,5 @@
+Opravné vydanie (v2.18.1):
+• Opravené Nápady na pohyb, aby sa návrhy okamžite zobrazili a aktualizovali po zapísaní jedla.
+• Opravený zaseknutý dátum po polnoci v todayRecordProvider.
+• Opravená súbežná chyba streamu pri ukladaní do viacerých tabuliek SQLite naraz.
+• Jedlá a aktivity pridané v Denníku sa teraz ukladajú okamžite bez nutnosti dodatočne stlačiť Uložiť záznam.

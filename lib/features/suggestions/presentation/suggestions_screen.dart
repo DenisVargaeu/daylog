@@ -36,21 +36,32 @@ class _SuggestionsScreenState extends ConsumerState<SuggestionsScreen> {
 
   Future<void> _logFoodToday(String todayKey) async {
     final food = await FoodPickerSheet.show(context);
-    if (food == null) return;
-    await ref.read(journalRepositoryProvider).addFoodLog(todayKey, food);
-    if (mounted) {
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(
-          SnackBar(
-            content: Text(
-              context.l10n.tf('home_food_logged', {
-                'name': food.foodName,
-                'kcal': food.totalCalories,
-              }),
+    if (food == null || !mounted) return;
+    try {
+      if (ref.read(currentDateKeyProvider) != todayKey) {
+        ref.read(currentDateKeyProvider.notifier).state = todayKey;
+      }
+      await ref.read(journalRepositoryProvider).addFoodLog(todayKey, food);
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            SnackBar(
+              content: Text(
+                context.l10n.tf('home_food_logged', {
+                  'name': food.foodName,
+                  'kcal': food.totalCalories,
+                }),
+              ),
             ),
-          ),
-        );
+          );
+      }
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(SnackBar(content: Text(error.toString())));
+      }
     }
   }
 
@@ -62,24 +73,35 @@ class _SuggestionsScreenState extends ConsumerState<SuggestionsScreen> {
       context,
       initial: suggestion.toActivityItem(),
     );
-    if (activity == null) return;
-    await ref.read(journalRepositoryProvider).addActivity(todayKey, activity);
-    if (mounted) {
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(
-          SnackBar(
-            content: Text(
-              context.l10n.tf('ideas_logged_snack', {
-                'type': context.l10n.activityTypeLabel(activity.type),
-                'duration': UnitConverter.formatActivityDuration(
-                  activity.durationMinutes,
-                ),
-                'kcal': activity.effectiveCaloriesBurned,
-              }),
+    if (activity == null || !mounted) return;
+    try {
+      if (ref.read(currentDateKeyProvider) != todayKey) {
+        ref.read(currentDateKeyProvider.notifier).state = todayKey;
+      }
+      await ref.read(journalRepositoryProvider).addActivity(todayKey, activity);
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            SnackBar(
+              content: Text(
+                context.l10n.tf('ideas_logged_snack', {
+                  'type': context.l10n.activityTypeLabel(activity.type),
+                  'duration': UnitConverter.formatActivityDuration(
+                    activity.durationMinutes,
+                  ),
+                  'kcal': activity.effectiveCaloriesBurned,
+                }),
+              ),
             ),
-          ),
-        );
+          );
+      }
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(SnackBar(content: Text(error.toString())));
+      }
     }
   }
 
@@ -93,6 +115,15 @@ class _SuggestionsScreenState extends ConsumerState<SuggestionsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final todayKey = DaylogDateUtils.toDateKey(DaylogDateUtils.today());
+    if (ref.read(currentDateKeyProvider) != todayKey) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        if (ref.read(currentDateKeyProvider) != todayKey) {
+          ref.read(currentDateKeyProvider.notifier).state = todayKey;
+        }
+      });
+    }
     final todayAsync = ref.watch(todayRecordProvider);
     final prefs = ref.watch(userPreferencesProvider);
     final latestWeight = ref.watch(latestWeightProvider);
@@ -104,7 +135,6 @@ class _SuggestionsScreenState extends ConsumerState<SuggestionsScreen> {
     final brightness = theme.brightness;
     final foodTone = SectionColors.food(brightness);
     final activityTone = SectionColors.activity(brightness);
-    final todayKey = DaylogDateUtils.toDateKey(DaylogDateUtils.today());
 
     return Scaffold(
       appBar: AppBar(
@@ -128,7 +158,7 @@ class _SuggestionsScreenState extends ConsumerState<SuggestionsScreen> {
               title: l10n.t('ideas_error_title'),
               message: e.toString(),
               actionLabel: l10n.t('common_retry'),
-              onAction: () => ref.invalidate(todayRecordProvider),
+              onAction: () => ref.invalidate(allRecordsProvider),
             ),
           ),
         ),

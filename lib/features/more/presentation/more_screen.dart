@@ -61,6 +61,14 @@ class MoreScreen extends ConsumerWidget {
     final sleepTone = SectionColors.sleep(brightness);
 
     final today = DaylogDateUtils.today();
+    final todayKey = DaylogDateUtils.toDateKey(today);
+    if (ref.read(currentDateKeyProvider) != todayKey) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (ref.read(currentDateKeyProvider) != todayKey) {
+          ref.read(currentDateKeyProvider.notifier).state = todayKey;
+        }
+      });
+    }
     final todayRecord = todayAsync.valueOrNull;
     final todaySteps = math.max(todayRecord?.steps ?? 0, stepStatus.todaySteps);
     final stepsSubtitle = stepStatus.isActivelyTracking

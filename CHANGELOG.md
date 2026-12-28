@@ -4,6 +4,15 @@ All notable changes to **Daylog** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.18.1] - 2026-12-28
+
+### Fixed
+- **Activity Ideas (`More → Activity Ideas`) Live Updates after Logging Food:**
+  - Fixed `todayRecordProvider` keeping a stale calendar date key across midnight rollovers and running redundant parallel DB stream watchers — it now derives directly from `allRecordsProvider` + reactive `currentDateKeyProvider` (automatically refreshed on app resume and screen entry)
+  - Fixed a stream race condition in `JournalRepository.watchAllRecords()` where concurrent table notifications from a single SQLite transaction could emit out-of-order snapshots; added microtask coalescing and a monotonic generation counter
+  - Food & activity additions/edits/removals in **Daily Journal** (`Add to day` / `Add`) now persist immediately to SQLite so **Activity Ideas**, **Home**, and **History** update instantaneously even without tapping *Save entry* first (while preserving any other unsaved draft fields)
+  - Added error handling to Activity Ideas quick-log actions so write issues never fail silently
+
 ## [2.18.0] - 2026-12-23
 
 ### Added

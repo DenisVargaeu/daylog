@@ -1,0 +1,5 @@
+Fehlerbehebung (v2.18.1):
+• Bewegungs-Ideen aktualisieren sich jetzt sofort nach dem Eintragen von Mahlzeiten.
+• Veraltetes Datum nach Mitternacht in todayRecordProvider behoben.
+• Race-Condition beim gleichzeitigen Speichern mehrerer SQLite-Tabellen behoben.
+• Im Tagebuch eingetragene Mahlzeiten und Aktivitäten werden sofort gespeichert.
