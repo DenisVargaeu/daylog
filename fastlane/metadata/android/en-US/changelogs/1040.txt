@@ -1,0 +1,2 @@
+Daylog v3.1.1 — Floating Bottom Dock Navigation:
+• Redesigned the mobile bottom navigation bar into a detached floating rounded Liquid Glass capsule dock with ambient elevation, specular rim border, unified pill selection highlights, and glowing centered + Journal orb.

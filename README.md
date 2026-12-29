@@ -11,7 +11,7 @@
 <br /><br />
 
 <p>
-  <a href="https://github.com/DenisVargaeu/daylog/releases/download/v3.1.0/daylog-v3.1.0-arm64-v8a.apk"><img src="https://img.shields.io/badge/Download_APK-v3.1.0-2B6A58?style=for-the-badge&logo=android&logoColor=white" alt="Download Daylog v3.1.0 APK" /></a>
+  <a href="https://github.com/DenisVargaeu/daylog/releases/download/v3.1.1/daylog-v3.1.1-arm64-v8a.apk"><img src="https://img.shields.io/badge/Download_APK-v3.1.1-2B6A58?style=for-the-badge&logo=android&logoColor=white" alt="Download Daylog v3.1.1 APK" /></a>
   <a href="https://denisvargaeu.github.io/daylog/docs.html"><img src="https://img.shields.io/badge/Docs-5_Multi--Page_Guides-357F6A?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Daylog Multi-Page Documentation" /></a>
   <a href="https://github.com/DenisVargaeu/daylog/releases"><img src="https://img.shields.io/badge/Releases-GitHub_%2B_Obtainium-215546?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Releases" /></a>
   <a href="PRIVACY_POLICY.txt"><img src="https://img.shields.io/badge/Internet_Permission-Zero-0D4E73?style=for-the-badge&logo=shield&logoColor=white" alt="Zero Internet Permission" /></a>
@@ -69,14 +69,14 @@ Most health apps turn everyday life into a noisy leaderboard — demanding accou
 
 | Detail | Value |
 | --- | --- |
-| **Latest Release** | [**`v3.1.0`** (`versionCode 39` / split `2039`)](https://github.com/DenisVargaeu/daylog/releases/tag/v3.1.0) |
-| **Recommended APK (`arm64-v8a`)** | [`daylog-v3.1.0-arm64-v8a.apk`](https://github.com/DenisVargaeu/daylog/releases/download/v3.1.0/daylog-v3.1.0-arm64-v8a.apk) *(25.1 MB · modern 64-bit Android phones)* |
-| **Other Architectures** | [`armeabi-v7a` (`23.0 MB`)](https://github.com/DenisVargaeu/daylog/releases/download/v3.1.0/daylog-v3.1.0-armeabi-v7a.apk) · [`x86_64` (`26.7 MB`)](https://github.com/DenisVargaeu/daylog/releases/download/v3.1.0/daylog-v3.1.0-x86_64.apk) · [`universal` (`71.7 MB`)](https://github.com/DenisVargaeu/daylog/releases/download/v3.1.0/daylog-v3.1.0-universal.apk) |
-| **APK SHA-256 (`arm64-v8a`)** | `bb8fa2d15ee5ec0258c37b6777b51cba78ed90e084f212e2123f349bb56f99b3` |
-| **APK SHA-256 (`universal`)** | `6593857d0a90d41442fbe1d58acdc79de0ceefeb955744911af9adcfaf8e751d` |
+| **Latest Release** | [**`v3.1.1`** (`versionCode 40` / split `2040`)](https://github.com/DenisVargaeu/daylog/releases/tag/v3.1.1) |
+| **Recommended APK (`arm64-v8a`)** | [`daylog-v3.1.1-arm64-v8a.apk`](https://github.com/DenisVargaeu/daylog/releases/download/v3.1.1/daylog-v3.1.1-arm64-v8a.apk) *(25.1 MB · modern 64-bit Android phones)* |
+| **Other Architectures** | [`armeabi-v7a` (`23.0 MB`)](https://github.com/DenisVargaeu/daylog/releases/download/v3.1.1/daylog-v3.1.1-armeabi-v7a.apk) · [`x86_64` (`26.7 MB`)](https://github.com/DenisVargaeu/daylog/releases/download/v3.1.1/daylog-v3.1.1-x86_64.apk) · [`universal` (`71.7 MB`)](https://github.com/DenisVargaeu/daylog/releases/download/v3.1.1/daylog-v3.1.1-universal.apk) |
+| **APK SHA-256 (`arm64-v8a`)** | `3dfd5431a436ce082a006581baf5cfa8b06d4a9b8e6a0c1e63e82197b5d5afe5` |
+| **APK SHA-256 (`universal`)** | `1e1cea3221d5e92fa6a0e16ed82fd715506e1fd30cb5d88762a5554880146307` |
 | **Signing Cert SHA-256** | `0a6257a0a0381b150e848353bdc3fd534c636304036d190bad98fe3737d9f1db` |
 | **Website & Multi-Page Docs** | [denisvargaeu.github.io/daylog](https://denisvargaeu.github.io/daylog/) · [5-Guide Documentation Portal](https://denisvargaeu.github.io/daylog/docs.html) |
-| **Distribution** | Signed **GitHub Releases**, **Obtainium**, and open-source self-builds *(not on F-Droid or Google Play)* |
+| **Distribution** | Signed **GitHub Releases**, **Obtainium**, and open-source self-builds *(Google Play planned by end of 2027 · not on F-Droid)* |
 
 All releases from `v1.0.1` onward share the exact same release signing certificate and monotonic `versionCode`, so newer APKs install cleanly over older versions while Drift automatically migrates your local SQLite database (`v1 → v8`) with zero data loss.
 
@@ -290,9 +290,9 @@ Pin in 1 tap from **Settings → Quick Settings Tiles** (Android 13+) or via the
 Verify any downloaded APK yourself locally:
 
 ```bash
-sha256sum daylog-v3.1.0-arm64-v8a.apk
-apksigner verify --print-certs daylog-v3.1.0-arm64-v8a.apk
-aapt2 dump permissions daylog-v3.1.0-arm64-v8a.apk
+sha256sum daylog-v3.1.1-arm64-v8a.apk
+apksigner verify --print-certs daylog-v3.1.1-arm64-v8a.apk
+aapt2 dump permissions daylog-v3.1.1-arm64-v8a.apk
 ```
 
 Read the full plain-English [PRIVACY_POLICY.txt](PRIVACY_POLICY.txt).
@@ -330,7 +330,7 @@ lib/
 │   ├── router/                   # GoRouter + 5-slot center-plus AppShell & NavigationRail
 │   ├── theme/                    # AppTheme, AppShapes, SectionColors & DaylogMotion
 │   ├── utils/                    # DaylogDateUtils, UnitConverter, DaylogValidators, BMI calculator
-│   └── version/                  # Runtime PackageInfo + compile-time fallback (3.1.0+39)
+│   └── version/                  # Runtime PackageInfo + compile-time fallback (3.1.1+40)
 ├── features/
 │   ├── dashboard/                # Customizable Home (10 stats, 12 sections, 4 presets, Rings)
 │   ├── smart_log/                # Offline SK/EN/DE NLP parser (15/15 domains, < 2 ms) & sheet
@@ -440,7 +440,7 @@ Explore the full searchable **5-guide web documentation portal**:
   - [05 · Architecture, SQLite v8 Schema & Build From Source](https://denisvargaeu.github.io/daylog/docs-developer.html)
 
 Repository documents:
-- **[CHANGELOG.md](CHANGELOG.md)** — Full version history from `v1.0.0` to `v3.1.0`
+- **[CHANGELOG.md](CHANGELOG.md)** — Full version history from `v1.0.0` to `v3.1.1`
 - **[PRIVACY_POLICY.txt](PRIVACY_POLICY.txt)** — Plain-English zero-collection privacy policy
 - **[CONTRIBUTING.md](CONTRIBUTING.md)** — Architecture guidelines and PR workflow
 - **[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)** — Contributor Covenant v2.1
