@@ -1,0 +1,2 @@
+Daylog v3.1.2 — Native Tonal Floating Dock:
+• Re-styled the floating bottom dock to match Daylog's flat Material 3 Expressive design system: zero drop shadows, flat surfaceContainer tonal surface, live Corner Style, Crisp Outlines & Layout Density support, classic icon pills, and a clean flat primary + button.

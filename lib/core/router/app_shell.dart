@@ -6,6 +6,7 @@ import '../../shared/widgets/daylog_logo.dart';
 import '../../shared/widgets/daylog_motion_widgets.dart';
 import '../l10n/app_localizations.dart';
 import '../motion/daylog_motion.dart';
+import '../theme/app_theme.dart';
 
 typedef _NavDestination = ({
   int branchIndex,
@@ -188,73 +189,61 @@ class _FloatingBottomDock extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final isDark = theme.brightness == Brightness.dark;
-    const dockRadius = BorderRadius.all(Radius.circular(30));
+    final visualStyle = DaylogVisualStyle.of(context);
+    final dockRadius = BorderRadius.circular(
+      (visualStyle.containerRadius + 6).clamp(16.0, 28.0),
+    );
+    final borderColor = scheme.outlineVariant.withValues(
+      alpha: visualStyle.highContrastBorders ? 0.68 : 0.35,
+    );
+    final verticalPad = visualStyle.compactDensity ? 4.0 : 6.0;
 
     return SafeArea(
       top: false,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(14, 4, 14, 10),
+        padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
         child: Center(
           heightFactor: 1.0,
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 460),
-            child: DecoratedBox(
-              decoration: BoxDecoration(
+            constraints: const BoxConstraints(maxWidth: 480),
+            child: Material(
+              color: scheme.surfaceContainer,
+              surfaceTintColor: Colors.transparent,
+              elevation: 0,
+              shape: RoundedRectangleBorder(
                 borderRadius: dockRadius,
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: isDark ? 0.44 : 0.12),
-                    blurRadius: isDark ? 28 : 24,
-                    spreadRadius: -4,
-                    offset: const Offset(0, 10),
-                  ),
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: isDark ? 0.24 : 0.05),
-                    blurRadius: 6,
-                    offset: const Offset(0, 2),
-                  ),
-                ],
+                side: BorderSide(
+                  color: borderColor,
+                  width: visualStyle.highContrastBorders ? 1.3 : 1.0,
+                ),
               ),
-              child: DaylogLiquidGlassSurface(
-                borderRadius: dockRadius,
-                blurSigma: 20.0,
-                tintColor: isDark
-                    ? scheme.surfaceContainerHigh
-                    : scheme.surfaceContainerLowest,
-                opacity: isDark ? 0.88 : 0.92,
-                showTopBorder: false,
-                showAllBorders: true,
-                showSpecularHighlight: true,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 6,
-                  ),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      for (var i = 0; i < destinations.length; i++)
-                        Expanded(
-                          flex: destinations[i].isCenterAction ? 13 : 10,
-                          child: destinations[i].isCenterAction
-                              ? _CenterAddJournalDockItem(
-                                  label:
-                                      context.l10n.t(destinations[i].labelKey),
-                                  selected: i == selectedIndex,
-                                  onTap: () => onSelect(i),
-                                )
-                              : _NavDockItem(
-                                  label:
-                                      context.l10n.t(destinations[i].labelKey),
-                                  icon: destinations[i].icon,
-                                  selectedIcon: destinations[i].selectedIcon,
-                                  selected: i == selectedIndex,
-                                  onTap: () => onSelect(i),
-                                ),
-                        ),
-                    ],
-                  ),
+              clipBehavior: Clip.antiAlias,
+              child: Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: 6,
+                  vertical: verticalPad,
+                ),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    for (var i = 0; i < destinations.length; i++)
+                      Expanded(
+                        flex: destinations[i].isCenterAction ? 13 : 10,
+                        child: destinations[i].isCenterAction
+                            ? _CenterAddJournalDockItem(
+                                label: context.l10n.t(destinations[i].labelKey),
+                                selected: i == selectedIndex,
+                                onTap: () => onSelect(i),
+                              )
+                            : _NavDockItem(
+                                label: context.l10n.t(destinations[i].labelKey),
+                                icon: destinations[i].icon,
+                                selectedIcon: destinations[i].selectedIcon,
+                                selected: i == selectedIndex,
+                                onTap: () => onSelect(i),
+                              ),
+                      ),
+                  ],
                 ),
               ),
             ),
@@ -301,40 +290,17 @@ class _CenterAddJournalDockItem extends StatelessWidget {
               AnimatedContainer(
                 duration: duration,
                 curve: DaylogMotion.springFluid,
-                width: selected ? 46 : 42,
-                height: selected ? 46 : 42,
+                width: selected ? 44 : 42,
+                height: selected ? 44 : 42,
                 decoration: BoxDecoration(
                   color: scheme.primary,
                   shape: BoxShape.circle,
-                  boxShadow: [
-                    BoxShadow(
-                      color: scheme.primary.withValues(
-                        alpha: selected ? 0.42 : 0.28,
-                      ),
-                      blurRadius: selected ? 14 : 10,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
-                  gradient: LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [
-                      Color.alphaBlend(
-                        Colors.white.withValues(alpha: 0.22),
-                        scheme.primary,
-                      ),
-                      scheme.primary,
-                    ],
-                  ),
                   border: selected
                       ? Border.all(
                           color: scheme.primaryContainer,
-                          width: 2.5,
+                          width: 3,
                         )
-                      : Border.all(
-                          color: Colors.white.withValues(alpha: 0.22),
-                          width: 1,
-                        ),
+                      : null,
                 ),
                 child: AnimatedRotation(
                   turns: selected ? 0.125 : 0.0,
@@ -342,7 +308,7 @@ class _CenterAddJournalDockItem extends StatelessWidget {
                   curve: DaylogMotion.springFluid,
                   child: Icon(
                     Icons.add_rounded,
-                    size: 26,
+                    size: 25,
                     color: scheme.onPrimary,
                   ),
                 ),
@@ -399,29 +365,32 @@ class _NavDockItem extends StatelessWidget {
         onTap: onTap,
         pressedScale: 0.92,
         enableHaptics: false,
-        child: AnimatedContainer(
-          duration: duration,
-          curve: DaylogMotion.springFluid,
-          padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 4),
-          decoration: BoxDecoration(
-            color: selected
-                ? scheme.secondaryContainer.withValues(alpha: 0.86)
-                : Colors.transparent,
-            borderRadius: BorderRadius.circular(22),
-          ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 2),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              AnimatedScale(
-                scale: selected ? 1.08 : 1.0,
+              AnimatedContainer(
                 duration: duration,
-                curve: DaylogMotion.springPop,
-                child: Icon(
-                  selected ? selectedIcon : icon,
-                  size: 22,
-                  color: selected
-                      ? scheme.onSecondaryContainer
-                      : scheme.onSurfaceVariant,
+                curve: DaylogMotion.springFluid,
+                width: selected ? 52 : 34,
+                height: 30,
+                decoration: BoxDecoration(
+                  color:
+                      selected ? scheme.secondaryContainer : Colors.transparent,
+                  borderRadius: BorderRadius.circular(15),
+                ),
+                child: AnimatedScale(
+                  scale: selected ? 1.05 : 1.0,
+                  duration: duration,
+                  curve: DaylogMotion.springPop,
+                  child: Icon(
+                    selected ? selectedIcon : icon,
+                    size: 22,
+                    color: selected
+                        ? scheme.onSecondaryContainer
+                        : scheme.onSurfaceVariant,
+                  ),
                 ),
               ),
               const SizedBox(height: 3),
@@ -433,9 +402,8 @@ class _NavDockItem extends StatelessWidget {
                   style: (theme.textTheme.labelSmall ?? const TextStyle())
                       .copyWith(
                     fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                    color: selected
-                        ? scheme.onSecondaryContainer
-                        : scheme.onSurfaceVariant,
+                    color:
+                        selected ? scheme.onSurface : scheme.onSurfaceVariant,
                   ),
                   child: Text(label, maxLines: 1),
                 ),

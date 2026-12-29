@@ -4,6 +4,12 @@ All notable changes to **Daylog** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.2] - 2026-12-29
+
+### Changed
+- **Native Tonal Floating Dock (`AppShell`):**
+  - Re-styled the floating bottom dock to match Daylog's flat Material 3 Expressive design system: zero drop shadows, flat `surfaceContainer` tonal surface, subtle `outlineVariant` border, live alignment with user-selected Corner Style, Crisp Outlines & Layout Density (`DaylogVisualStyle`), classic StadiumBorder icon pills, and a clean flat primary `+` button
+
 ## [3.1.1] - 2026-12-29
 
 ### Changed
