@@ -1155,6 +1155,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         onTap: _changePin,
                       ),
                     ],
+                    ListTile(
+                      leading: const ExpressiveIconBadge(
+                        icon: Icons.info_outline_rounded,
+                      ),
+                      title: Text(l10n.t('settings_app_lock_scope_title')),
+                      subtitle: Text(l10n.t('settings_app_lock_scope_sub')),
+                    ),
                   ],
                 ),
                 SectionHeader(

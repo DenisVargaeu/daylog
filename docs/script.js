@@ -478,24 +478,24 @@
   if (verifyTabs.length > 0) {
     const ABI_DATA = {
       arm64: {
-        pill: 'v3.1.2 · versionCode 2041',
-        file: 'daylog-v3.1.2-arm64-v8a.apk',
-        sha256: 'd37c80a20a6cb6b79abb97142d82ef3be28cf0a858bf30ca6ba45bba2b1d7ff5'
+        pill: 'v3.1.3 · versionCode 2042',
+        file: 'daylog-v3.1.3-arm64-v8a.apk',
+        sha256: 'abed0b1275824ac716ecdeb1df98aa69bd4f82063f8064eb9e942476f9ee4677'
       },
       armv7: {
-        pill: 'v3.1.2 · versionCode 1041',
-        file: 'daylog-v3.1.2-armeabi-v7a.apk',
-        sha256: 'a763094e0f187b504f1dc3e5a8897a01319f9e1ab8673fa6d9a279e81badb5c1'
+        pill: 'v3.1.3 · versionCode 1042',
+        file: 'daylog-v3.1.3-armeabi-v7a.apk',
+        sha256: '9af02b7cc0307954120d369b6323c8982d96ae9eb0e2fdb147cf3f31c3fce2a8'
       },
       x86_64: {
-        pill: 'v3.1.2 · versionCode 4041',
-        file: 'daylog-v3.1.2-x86_64.apk',
-        sha256: '7461e865354a60515d099581e5ef3f0994caddaf6ad6986c44130bc464bfeea2'
+        pill: 'v3.1.3 · versionCode 4042',
+        file: 'daylog-v3.1.3-x86_64.apk',
+        sha256: 'aa6107bc0c292a9c77cf60e63054c296a509ea2d1efe2b95cb3ebbdfdea7cf83'
       },
       universal: {
-        pill: 'v3.1.2 · versionCode 41',
-        file: 'daylog-v3.1.2-universal.apk',
-        sha256: 'a3566ed7596182ccdddeba18e15bb067680582cdfbf51029c152a34b8c808947'
+        pill: 'v3.1.3 · versionCode 42',
+        file: 'daylog-v3.1.3-universal.apk',
+        sha256: '855cf9abb4a1d1048712b118068a54dd653cbd84c451edb7a63a1400a545eefb'
       }
     };
 
@@ -922,10 +922,10 @@
       },
       {
         guide: '04 · Privacy & Backups',
-        title: 'Local PIN & Biometric App Lock',
+        title: 'Local PIN & Biometric App Lock (PBKDF2-HMAC-SHA256)',
         href: 'docs-privacy-backup.html#app-lock',
-        desc: 'Salted SHA-256 4-digit PIN, constant-time check, Android BiometricPrompt, auto-lock, and widget/tile privacy masking.',
-        keywords: 'app lock pin biometric fingerprint face sha256 salt masking security'
+        desc: 'PBKDF2-HMAC-SHA256 (100k iterations) 4-digit PIN, failed-attempt cooldown, BiometricPrompt, widget masking, and App Lock vs. SQLite storage scope.',
+        keywords: 'app lock pin biometric fingerprint face pbkdf2 sha256 salt masking security encryption sqlite fbe'
       },
       {
         guide: '04 · Privacy & Backups',
@@ -971,10 +971,10 @@
       },
       {
         guide: '05 · Architecture & Build',
-        title: 'Pinned Toolchain (Flutter 3.47.7), Build Commands & 121 Tests',
+        title: 'Pinned Toolchain (Flutter 3.47.7), Build Commands & 124 Tests',
         href: 'docs-developer.html#build-from-source',
-        desc: 'Gradle 9.1.0, Java 21, build_runner, per-ABI & universal APK builds, and all 25 automated test suites.',
-        keywords: 'build from source flutter 3.47.7 gradle java 21 build_runner tests ci contribute'
+        desc: 'Gradle 9.1.0, Java 21, build_runner, per-ABI & universal APK builds, 25 automated test suites, and real-device matrix (CMF Phone 2 Pro & Samsung Galaxy A56, Android 16).',
+        keywords: 'build from source flutter 3.47.7 gradle java 21 build_runner tests ci contribute cmf phone 2 pro samsung galaxy a56 android 16 hardware'
       }
   ];
 

@@ -460,6 +460,12 @@ const Map<String, String> translationsSk = {
       'Na tomto zariadení nie je dostupná alebo nastavená biometria',
   'settings_change_pin': 'Zmeniť PIN',
   'settings_change_pin_sub': 'Nastaviť nový 4-miestny PIN kód',
+  'settings_app_lock_scope_title':
+      'Zamknutie aplikácie vs. šifrovanie databázy',
+  'settings_app_lock_scope_sub':
+      'App Lock je lokálna bariéra vstupu (PBKDF2-HMAC-SHA256, 100 000 iterácií + biometria). Samostatne nešifruje SQLite súbor — šifrovanie úložiska zabezpečuje systémové šifrovanie Androidu.',
+  'lock_cooldown_wait':
+      'Príliš veľa nesprávnych pokusov. Počkajte {seconds} s.',
   'lock_screen_title': 'Daylog je zamknutý',
   'lock_enter_pin': 'Zadajte svoj 4-miestny PIN',
   'lock_wrong_pin': 'Nesprávny PIN. Skúste to znova.',

@@ -4,6 +4,18 @@ All notable changes to **Daylog** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.3] - 2026-12-29
+
+### Security & Documentation
+- **Hardened App Lock PIN Derivation (PBKDF2-HMAC-SHA256):**
+  - Upgraded local 4-digit PIN storage from single-pass salted SHA-256 to RFC 2898 **PBKDF2-HMAC-SHA256** (`100,000` iterations, random 16-byte CSPRNG salt, 32-byte key, self-describing `pbkdf2_sha256$<iterations>$<hex>` format, constant-time verification)
+  - Existing pre-`v3.1.3` PIN hashes continue to unlock seamlessly and automatically upgrade in-place to PBKDF2-HMAC-SHA256 on first successful unlock
+  - Added persistent escalating failed-attempt cooldown on the lock screen (30 s after 5 wrong attempts, 60 s after 8, 5 min after 10)
+  - Added an explicit notice in **Settings → Security**, `SECURITY.md`, and docs clarifying that App Lock is a local UI access barrier and does not separately encrypt `daylog.sqlite` (storage encryption at rest relies on Android File-Based Encryption / FBE)
+- **Updated `SECURITY.md` & `CONTRIBUTING.md`:**
+  - Synced `SECURITY.md` to `v3.1.x`, SQLite/JSON schema `v8`, current per-ABI APK filenames, and explicit App Lock vs. database encryption disclosure
+  - Synced `CONTRIBUTING.md` to SQLite `schemaVersion 8` (11 tables), all 15 Flutter feature modules, 12 native Kotlin bridges, and 25 test suites
+
 ## [3.1.2] - 2026-12-29
 
 ### Changed

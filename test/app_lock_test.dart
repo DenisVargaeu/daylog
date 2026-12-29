@@ -4,7 +4,22 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   group('AppLockService', () {
-    test('stores salted SHA-256 hash and never plaintext PIN', () async {
+    test('matches RFC 6070 / RFC 7914 PBKDF2-HMAC-SHA256 test vectors', () {
+      // Standard RFC 7914 / NIST PBKDF2-HMAC-SHA256 test vectors (dkLen = 32):
+      // c = 1, password = "password", salt = "salt"
+      expect(
+        AppLockService.hashPin('password', 'salt', iterations: 1),
+        'pbkdf2_sha256\$1\$120fb6cffcf8b32c43e7225256c4f837a86548c92ccc35480805987cb70be17b',
+      );
+      // c = 2, password = "password", salt = "salt"
+      expect(
+        AppLockService.hashPin('password', 'salt', iterations: 2),
+        'pbkdf2_sha256\$2\$ae4d0c95af6b46d32d0adff928f06dd02a303f8ef3c251dfd6e2d85a95474c43',
+      );
+    });
+
+    test('stores PBKDF2-HMAC-SHA256 verifier (100k iters) and never plaintext',
+        () async {
       SharedPreferences.setMockInitialValues({});
       final prefs = await SharedPreferences.getInstance();
       final service = AppLockService(prefs);
@@ -16,6 +31,7 @@ void main() {
 
       expect(service.isEnabled, isTrue);
       expect(service.hasPinConfigured, isTrue);
+      expect(service.usesPbkdf2, isTrue);
 
       final salt1 = prefs.getString('daylog_lock_pin_salt');
       final hash1 = prefs.getString('daylog_lock_pin_hash');
@@ -23,7 +39,8 @@ void main() {
       expect(hash1, isNotNull);
       expect(hash1, isNot(contains('2468')));
       expect(salt1, isNot(contains('2468')));
-      expect(hash1!.length, 64); // SHA-256 hex digest length
+      expect(hash1, startsWith('pbkdf2_sha256\$100000\$'));
+      expect(hash1!.split('\$').last.length, 64); // 32-byte key hex length
 
       // Setting the same PIN again produces a fresh salt and distinct hash
       await service.setPinAndEnable('2468');
@@ -46,7 +63,71 @@ void main() {
       expect(service.verifyPin(''), isFalse);
     });
 
-    test('disableLock removes stored PIN hash, salt, and biometric flag',
+    test('transparently migrates legacy salted SHA-256 PIN to PBKDF2 on unlock',
+        () async {
+      const legacySalt = 'legacy-salt-16-bytes';
+      final legacyHash = AppLockService.legacyHashPin('2580', legacySalt);
+      SharedPreferences.setMockInitialValues({
+        'daylog_lock_enabled': true,
+        'daylog_lock_pin_salt': legacySalt,
+        'daylog_lock_pin_hash': legacyHash,
+      });
+      final prefs = await SharedPreferences.getInstance();
+      final service = AppLockService(prefs);
+
+      expect(service.isEnabled, isTrue);
+      expect(service.usesPbkdf2, isFalse);
+
+      // Wrong PIN still fails without upgrading
+      expect(service.verifyPin('0000'), isFalse);
+      expect(service.usesPbkdf2, isFalse);
+
+      // Correct PIN succeeds and upgrades in-place to PBKDF2-HMAC-SHA256
+      expect(service.verifyPin('2580'), isTrue);
+      await Future<void>.delayed(Duration.zero);
+
+      expect(service.usesPbkdf2, isTrue);
+      expect(
+        prefs.getString('daylog_lock_pin_hash'),
+        startsWith('pbkdf2_sha256\$100000\$'),
+      );
+      expect(prefs.getString('daylog_lock_pin_salt'), isNot(legacySalt));
+      expect(service.verifyPin('2580'), isTrue);
+    });
+
+    test('enforces escalating cooldown after 5 consecutive wrong PIN attempts',
+        () async {
+      var now = DateTime(2026, 12, 29, 20, 0, 0);
+      SharedPreferences.setMockInitialValues({});
+      final prefs = await SharedPreferences.getInstance();
+      final service = AppLockService(prefs, null, () => now);
+
+      await service.setPinAndEnable('7391');
+
+      for (var i = 0; i < 4; i++) {
+        expect(service.verifyPin('0000'), isFalse);
+        await Future<void>.delayed(Duration.zero);
+        expect(service.remainingLockoutSeconds(), 0);
+      }
+
+      // 5th failed attempt triggers 30-second cooldown
+      expect(service.verifyPin('0000'), isFalse);
+      await Future<void>.delayed(Duration.zero);
+      expect(service.isLockedOut, isTrue);
+      expect(service.remainingLockoutSeconds(), 30);
+
+      // Even the right PIN is blocked during active cooldown
+      expect(service.verifyPin('7391'), isFalse);
+
+      // After cooldown expires, right PIN succeeds and resets attempts
+      now = now.add(const Duration(seconds: 31));
+      expect(service.isLockedOut, isFalse);
+      expect(service.verifyPin('7391'), isTrue);
+      await Future<void>.delayed(Duration.zero);
+      expect(service.failedAttempts, 0);
+    });
+
+    test('disableLock removes stored PIN hash, salt, attempts, and biometric',
         () async {
       SharedPreferences.setMockInitialValues({});
       final prefs = await SharedPreferences.getInstance();

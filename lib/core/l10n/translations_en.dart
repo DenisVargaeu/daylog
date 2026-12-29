@@ -455,6 +455,10 @@ const Map<String, String> translationsEn = {
       'No biometric sensor or enrolled biometrics found on this device',
   'settings_change_pin': 'Change PIN',
   'settings_change_pin_sub': 'Update your 4-digit unlock PIN',
+  'settings_app_lock_scope_title': 'App lock vs. database storage',
+  'settings_app_lock_scope_sub':
+      'App lock is a local UI barrier (PBKDF2-HMAC-SHA256, 100k iterations + biometrics). It does not separately encrypt the SQLite file; storage encryption relies on Android device encryption.',
+  'lock_cooldown_wait': 'Too many wrong attempts. Wait {seconds}s.',
   'lock_screen_title': 'Daylog is locked',
   'lock_enter_pin': 'Enter your 4-digit PIN',
   'lock_wrong_pin': 'Incorrect PIN. Try again.',

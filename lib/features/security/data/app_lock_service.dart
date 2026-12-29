@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 
@@ -12,21 +13,45 @@ import '../../settings/data/preferences_repository.dart';
 
 /// Offline PIN & Biometric app-lock persistence and verification service.
 ///
-/// PINs are never stored in plaintext: each PIN is combined with a random
-/// 16-byte salt and hashed with SHA-256 before writing to SharedPreferences.
+/// Security scope:
+/// - App Lock is a **local UI access barrier** (protects against casual
+///   on-device access and masks widgets/tiles when enabled).
+/// - It does **not** separately encrypt the local SQLite database file
+///   (`daylog.sqlite`), which relies on Android File-Based Encryption (FBE)
+///   within the private app sandbox (`allowBackup="false"`).
+///
+/// PIN storage:
+/// - PINs are never stored in plaintext.
+/// - New and migrated PINs are derived with RFC 2898 **PBKDF2-HMAC-SHA256**
+///   ([pbkdf2Iterations] = 100,000 iterations, 16-byte CSPRNG salt, 32-byte key)
+///   and stored in self-describing format `pbkdf2_sha256$<iterations>$<hex>`.
+/// - Legacy pre-3.1.3 salted SHA-256 verifiers remain accepted for backward
+///   compatibility and are transparently upgraded in-place to PBKDF2-HMAC-SHA256
+///   on the first successful unlock.
 class AppLockService {
-  AppLockService(this._prefs, [LocalAuthentication? localAuth])
-      : _localAuth = localAuth ?? LocalAuthentication();
+  AppLockService(
+    this._prefs, [
+    LocalAuthentication? localAuth,
+    DateTime Function()? nowProvider,
+  ])  : _localAuth = localAuth ?? LocalAuthentication(),
+        _now = nowProvider ?? DateTime.now;
 
   final SharedPreferences _prefs;
   final LocalAuthentication _localAuth;
+  final DateTime Function() _now;
 
   static const _kLockEnabled = 'daylog_lock_enabled';
   static const _kPinHash = 'daylog_lock_pin_hash';
   static const _kPinSalt = 'daylog_lock_pin_salt';
   static const _kBiometricEnabled = 'daylog_lock_biometric';
+  static const _kFailedAttempts = 'daylog_lock_failed_attempts';
+  static const _kLockoutUntilMs = 'daylog_lock_lockout_until_ms';
 
   static const int pinLength = 4;
+  static const String pbkdf2SchemePrefix = 'pbkdf2_sha256';
+  static const int pbkdf2Iterations = 100000;
+  static const int pbkdf2KeyLengthBytes = 32;
+  static const int maxFailedAttemptsBeforeCooldown = 5;
 
   bool get isEnabled =>
       (_prefs.getBool(_kLockEnabled) ?? false) && hasPinConfigured;
@@ -38,15 +63,96 @@ class AppLockService {
   bool get isBiometricEnabled =>
       isEnabled && (_prefs.getBool(_kBiometricEnabled) ?? false);
 
+  /// Returns `true` when the stored verifier already uses PBKDF2-HMAC-SHA256.
+  bool get usesPbkdf2 =>
+      (_prefs.getString(_kPinHash) ?? '').startsWith('$pbkdf2SchemePrefix\$');
+
+  int get failedAttempts => _prefs.getInt(_kFailedAttempts) ?? 0;
+
+  /// Remaining cooldown seconds after repeated wrong PIN attempts (`0` if ready).
+  int remainingLockoutSeconds() {
+    final untilMs = _prefs.getInt(_kLockoutUntilMs);
+    if (untilMs == null) return 0;
+    final diffMs = untilMs - _now().millisecondsSinceEpoch;
+    if (diffMs <= 0) return 0;
+    return (diffMs / 1000).ceil();
+  }
+
+  bool get isLockedOut => remainingLockoutSeconds() > 0;
+
   static String generateSalt() {
     final rng = Random.secure();
     final bytes = List<int>.generate(16, (_) => rng.nextInt(256));
     return base64UrlEncode(bytes);
   }
 
-  static String hashPin(String pin, String salt) {
+  /// Derives a self-describing PBKDF2-HMAC-SHA256 verifier string
+  /// (`pbkdf2_sha256$<iterations>$<64-char-hex>`).
+  static String hashPin(
+    String pin,
+    String salt, {
+    int iterations = pbkdf2Iterations,
+  }) {
+    final derived = _pbkdf2HmacSha256(
+      password: utf8.encode(pin),
+      salt: utf8.encode(salt),
+      iterations: iterations,
+      keyLength: pbkdf2KeyLengthBytes,
+    );
+    return '$pbkdf2SchemePrefix\$$iterations\$${_bytesToHex(derived)}';
+  }
+
+  /// Legacy pre-3.1.3 single-pass salted SHA-256 format, retained strictly for
+  /// transparent one-time upgrade of existing user PINs on first unlock.
+  @visibleForTesting
+  static String legacyHashPin(String pin, String salt) {
     final digest = sha256.convert(utf8.encode('$salt:$pin'));
     return digest.toString();
+  }
+
+  /// Pure-Dart RFC 2898 PBKDF2-HMAC-SHA256 implementation using `package:crypto`.
+  static Uint8List _pbkdf2HmacSha256({
+    required List<int> password,
+    required List<int> salt,
+    required int iterations,
+    required int keyLength,
+  }) {
+    final hmac = Hmac(sha256, password);
+    const hashLen = 32;
+    final blockCount = (keyLength + hashLen - 1) ~/ hashLen;
+    final output = Uint8List(blockCount * hashLen);
+    final saltWithIndex = Uint8List(salt.length + 4)..setAll(0, salt);
+
+    for (var block = 1; block <= blockCount; block++) {
+      saltWithIndex[salt.length] = (block >> 24) & 0xff;
+      saltWithIndex[salt.length + 1] = (block >> 16) & 0xff;
+      saltWithIndex[salt.length + 2] = (block >> 8) & 0xff;
+      saltWithIndex[salt.length + 3] = block & 0xff;
+
+      var u = hmac.convert(saltWithIndex).bytes;
+      final t = Uint8List.fromList(u);
+
+      for (var i = 1; i < iterations; i++) {
+        u = hmac.convert(u).bytes;
+        for (var j = 0; j < hashLen; j++) {
+          t[j] ^= u[j];
+        }
+      }
+
+      output.setRange((block - 1) * hashLen, block * hashLen, t);
+    }
+
+    return Uint8List.sublistView(output, 0, keyLength);
+  }
+
+  static String _bytesToHex(List<int> bytes) {
+    const hexChars = '0123456789abcdef';
+    final buffer = StringBuffer();
+    for (final b in bytes) {
+      buffer.write(hexChars[(b >> 4) & 0x0f]);
+      buffer.write(hexChars[b & 0x0f]);
+    }
+    return buffer.toString();
   }
 
   static bool _constantTimeEquals(String a, String b) {
@@ -64,14 +170,77 @@ class AppLockService {
     await _prefs.setString(_kPinSalt, salt);
     await _prefs.setString(_kPinHash, hash);
     await _prefs.setBool(_kLockEnabled, true);
+    await _resetFailedAttempts();
   }
 
   bool verifyPin(String pin) {
+    if (isLockedOut) return false;
     final salt = _prefs.getString(_kPinSalt);
     final storedHash = _prefs.getString(_kPinHash);
     if (salt == null || storedHash == null) return false;
-    final candidate = hashPin(pin, salt);
-    return _constantTimeEquals(candidate, storedHash);
+
+    final matched = _verifyAgainstStored(pin, salt, storedHash);
+    if (matched) {
+      unawaited(_resetFailedAttempts());
+      // Transparently upgrade legacy SHA-256 or lower-iteration hashes in-place.
+      if (!_isCurrentPbkdf2Format(storedHash)) {
+        unawaited(_upgradePinVerifier(pin));
+      }
+      return true;
+    }
+
+    unawaited(_recordFailedAttempt());
+    return false;
+  }
+
+  static bool _isCurrentPbkdf2Format(String storedHash) {
+    final parts = storedHash.split('\$');
+    if (parts.length != 3 || parts[0] != pbkdf2SchemePrefix) return false;
+    final iters = int.tryParse(parts[1]);
+    return iters != null && iters >= pbkdf2Iterations;
+  }
+
+  static bool _verifyAgainstStored(String pin, String salt, String storedHash) {
+    if (storedHash.startsWith('$pbkdf2SchemePrefix\$')) {
+      final parts = storedHash.split('\$');
+      if (parts.length != 3) return false;
+      final iterations = int.tryParse(parts[1]);
+      if (iterations == null || iterations < 1000) return false;
+      final candidate = hashPin(pin, salt, iterations: iterations);
+      return _constantTimeEquals(candidate, storedHash);
+    }
+    // Legacy v1 single-pass salted SHA-256 fallback.
+    final legacyCandidate = legacyHashPin(pin, salt);
+    return _constantTimeEquals(legacyCandidate, storedHash);
+  }
+
+  Future<void> _upgradePinVerifier(String pin) async {
+    final newSalt = generateSalt();
+    final newHash = hashPin(pin, newSalt);
+    await _prefs.setString(_kPinSalt, newSalt);
+    await _prefs.setString(_kPinHash, newHash);
+  }
+
+  Future<void> _recordFailedAttempt() async {
+    final nextCount = failedAttempts + 1;
+    await _prefs.setInt(_kFailedAttempts, nextCount);
+    final cooldownSec = _cooldownSecondsForAttempts(nextCount);
+    if (cooldownSec > 0) {
+      final untilMs = _now().millisecondsSinceEpoch + cooldownSec * 1000;
+      await _prefs.setInt(_kLockoutUntilMs, untilMs);
+    }
+  }
+
+  static int _cooldownSecondsForAttempts(int attempts) {
+    if (attempts < maxFailedAttemptsBeforeCooldown) return 0;
+    if (attempts < 8) return 30;
+    if (attempts < 10) return 60;
+    return 300;
+  }
+
+  Future<void> _resetFailedAttempts() async {
+    await _prefs.remove(_kFailedAttempts);
+    await _prefs.remove(_kLockoutUntilMs);
   }
 
   Future<void> disableLock() async {
@@ -79,6 +248,7 @@ class AppLockService {
     await _prefs.setBool(_kBiometricEnabled, false);
     await _prefs.remove(_kPinHash);
     await _prefs.remove(_kPinSalt);
+    await _resetFailedAttempts();
   }
 
   Future<void> setBiometricEnabled(bool enabled) async {
@@ -103,13 +273,17 @@ class AppLockService {
 
   Future<bool> authenticateBiometric(String localizedReason) async {
     try {
-      return await _localAuth.authenticate(
+      final ok = await _localAuth.authenticate(
         localizedReason: localizedReason,
         options: const AuthenticationOptions(
           biometricOnly: true,
           stickyAuth: true,
         ),
       );
+      if (ok) {
+        await _resetFailedAttempts();
+      }
+      return ok;
     } on PlatformException {
       return false;
     } on MissingPluginException {
@@ -159,6 +333,8 @@ class AppLockNotifier extends StateNotifier<AppLockState> {
 
   final AppLockService _service;
   bool _biometricPromptInProgress = false;
+
+  int remainingLockoutSeconds() => _service.remainingLockoutSeconds();
 
   bool verifyPin(String pin) => _service.verifyPin(pin);
 

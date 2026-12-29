@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -69,12 +71,47 @@ class _AppLockScreenState extends ConsumerState<_AppLockScreen> {
   String _pin = '';
   bool _hasError = false;
   bool _biometricTriggered = false;
+  int _cooldownSeconds = 0;
+  Timer? _cooldownTimer;
 
   @override
   void initState() {
     super.initState();
+    _syncCooldown();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _maybePromptBiometrics();
+    });
+  }
+
+  @override
+  void dispose() {
+    _cooldownTimer?.cancel();
+    super.dispose();
+  }
+
+  void _syncCooldown() {
+    final remaining =
+        ref.read(appLockProvider.notifier).remainingLockoutSeconds();
+    if (remaining <= 0) {
+      _cooldownTimer?.cancel();
+      _cooldownTimer = null;
+      _cooldownSeconds = 0;
+      return;
+    }
+    _cooldownSeconds = remaining;
+    _cooldownTimer ??= Timer.periodic(const Duration(seconds: 1), (_) {
+      if (!mounted) {
+        _cooldownTimer?.cancel();
+        return;
+      }
+      final next = ref.read(appLockProvider.notifier).remainingLockoutSeconds();
+      setState(() {
+        _cooldownSeconds = next;
+        if (next <= 0) {
+          _cooldownTimer?.cancel();
+          _cooldownTimer = null;
+        }
+      });
     });
   }
 
@@ -92,7 +129,7 @@ class _AppLockScreenState extends ConsumerState<_AppLockScreen> {
   }
 
   void _onDigit(String digit) {
-    if (_pin.length >= AppLockService.pinLength) return;
+    if (_cooldownSeconds > 0 || _pin.length >= AppLockService.pinLength) return;
     HapticFeedback.lightImpact();
     setState(() {
       _hasError = false;
@@ -106,6 +143,7 @@ class _AppLockScreenState extends ConsumerState<_AppLockScreen> {
         setState(() {
           _hasError = true;
           _pin = '';
+          _syncCooldown();
         });
       }
     }
@@ -155,9 +193,14 @@ class _AppLockScreenState extends ConsumerState<_AppLockScreen> {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      _hasError
-                          ? l10n.t('lock_wrong_pin')
-                          : l10n.t('lock_enter_pin'),
+                      _cooldownSeconds > 0
+                          ? l10n.tf(
+                              'lock_cooldown_wait',
+                              {'seconds': '$_cooldownSeconds'},
+                            )
+                          : (_hasError
+                              ? l10n.t('lock_wrong_pin')
+                              : l10n.t('lock_enter_pin')),
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color:
                             _hasError ? scheme.error : scheme.onSurfaceVariant,

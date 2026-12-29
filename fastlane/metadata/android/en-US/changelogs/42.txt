@@ -1,0 +1,4 @@
+Daylog v3.1.3 — App Lock PBKDF2-HMAC-SHA256 & Security Hardening:
+• Upgraded 4-digit PIN derivation from salted SHA-256 to RFC 2898 PBKDF2-HMAC-SHA256 (100,000 iterations, random 16-byte salt, constant-time check) with transparent in-place upgrade for existing PINs.
+• Added escalating cooldown on repeated wrong PIN attempts (30s / 60s / 5m) and explicit UI clarity separating App Lock from Android FBE database storage.
+• Updated SECURITY.md, CONTRIBUTING.md, and real-device test matrix.

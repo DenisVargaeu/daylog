@@ -463,6 +463,10 @@ const Map<String, String> translationsDe = {
       'Auf diesem Gerät ist keine Biometrie verfügbar oder eingerichtet',
   'settings_change_pin': 'PIN ändern',
   'settings_change_pin_sub': 'Neue 4-stellige Entsperr-PIN festlegen',
+  'settings_app_lock_scope_title': 'App-Sperre vs. Datenbankverschlüsselung',
+  'settings_app_lock_scope_sub':
+      'Die App-Sperre schützt den UI-Zugang (PBKDF2-HMAC-SHA256, 100.000 Iterationen + Biometrie). Sie verschlüsselt die SQLite-Datei nicht separat; die Speicherverschlüsselung erfolgt durch Android.',
+  'lock_cooldown_wait': 'Zu viele Fehlversuche. Bitte {seconds} s warten.',
   'lock_screen_title': 'Daylog ist gesperrt',
   'lock_enter_pin': '4-stellige PIN eingeben',
   'lock_wrong_pin': 'Falsche PIN. Bitte erneut versuchen.',
