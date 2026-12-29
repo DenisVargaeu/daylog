@@ -1,135 +1,137 @@
 /* ==========================================================================
-   Daylog — Material 3 Expressive Multi-Page Website
-   Botanical Sage Seed (#2B6A58) + SectionColors semantic tones
-   Zero external fonts, zero glassmorphism, zero trackers.
+   Daylog — Professional Multi-Page Product Website
+   Crisp Neutral Surfaces + Refined Emerald Accent (#145A46)
+   Zero external fonts, zero trackers, high-craft editorial typography.
    ========================================================================== */
 
 :root {
-  --surface: #f5faf7;
-  --surface-low: #edf4ef;
-  --surface-container: #e4eee8;
-  --surface-high: #dae7df;
-  --surface-highest: #cfdfd6;
+  --surface: #ffffff;
+  --surface-low: #f8fafc;
+  --surface-container: #f1f5f9;
+  --surface-high: #e8eef4;
+  --surface-highest: #dce4ec;
   --surface-card: #ffffff;
-  --on-surface: #151e1a;
-  --on-surface-variant: #414f48;
-  --outline: #6c7c74;
-  --outline-variant: #c4d2ca;
+  --on-surface: #0b1220;
+  --on-surface-variant: #475569;
+  --outline: #94a3b8;
+  --outline-variant: #e2e8f0;
 
-  --primary: #2b6a58;
-  --primary-hover: #215546;
+  --primary: #145a46;
+  --primary-hover: #0e4435;
   --on-primary: #ffffff;
-  --primary-container: #b5eed9;
-  --on-primary-container: #062a20;
+  --primary-container: #eaf5f0;
+  --on-primary-container: #0f4536;
 
-  --secondary-container: #cfe8dc;
-  --on-secondary-container: #10261e;
+  --secondary-container: #f1f5f9;
+  --on-secondary-container: #0f172a;
 
-  --radius-sm: 14px;
-  --radius-md: 22px;
-  --radius-lg: 28px;
-  --radius-xl: 36px;
-  --radius-pill: 999px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-pill: 8px;
 
-  --spring: cubic-bezier(0.2, 0.9, 0.25, 1);
-  --font-sans: "Google Sans", "Roboto Flex", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
   --font-mono: ui-monospace, "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
 
-  /* SectionColors (Light) — matched to lib/core/theme/section_colors.dart */
-  --cat-hydration-accent: #0e74b8;
-  --cat-hydration-bg: #d6eeff;
-  --cat-hydration-fg: #003254;
+  /* Subtle Semantic Accents (Light) */
+  --cat-hydration-accent: #0284c7;
+  --cat-hydration-bg: #f0f9ff;
+  --cat-hydration-fg: #0c4a6e;
 
-  --cat-activity-accent: #1b8653;
-  --cat-activity-bg: #d2f5e1;
-  --cat-activity-fg: #034124;
+  --cat-activity-accent: #15803d;
+  --cat-activity-bg: #f0fdf4;
+  --cat-activity-fg: #14532d;
 
-  --cat-food-accent: #c85722;
-  --cat-food-bg: #ffe1d2;
-  --cat-food-fg: #531e05;
+  --cat-food-accent: #c2410c;
+  --cat-food-bg: #fff7ed;
+  --cat-food-fg: #7c2d12;
 
-  --cat-sleep-accent: #4b55b5;
-  --cat-sleep-bg: #e1e5ff;
-  --cat-sleep-fg: #1a2269;
+  --cat-sleep-accent: #4338ca;
+  --cat-sleep-bg: #eef2ff;
+  --cat-sleep-fg: #312e81;
 
-  --cat-habits-accent: #0c7c79;
-  --cat-habits-bg: #d0f2f1;
-  --cat-habits-fg: #003b39;
+  --cat-habits-accent: #0f766e;
+  --cat-habits-bg: #f0fdfa;
+  --cat-habits-fg: #134e4a;
 
-  --cat-mood-accent: #b77610;
-  --cat-mood-bg: #ffebc7;
-  --cat-mood-fg: #4e3000;
+  --cat-mood-accent: #b45309;
+  --cat-mood-bg: #fffbeb;
+  --cat-mood-fg: #78350f;
 
-  --cat-body-accent: #4f667a;
-  --cat-body-bg: #e0eaf2;
-  --cat-body-fg: #1d3040;
+  --cat-body-accent: #475569;
+  --cat-body-bg: #f8fafc;
+  --cat-body-fg: #1e293b;
 
-  --cat-notes-accent: #a3456b;
-  --cat-notes-bg: #ffdce8;
-  --cat-notes-fg: #4d152c;
+  --cat-notes-accent: #be185d;
+  --cat-notes-bg: #fdf2f8;
+  --cat-notes-fg: #831843;
 
-  --phone-frame: #161d1a;
-  --phone-ring: rgba(21, 30, 26, 0.14);
-  --shadow-phone: 0 24px 54px -20px rgba(15, 42, 34, 0.28);
+  --phone-frame: #0f172a;
+  --phone-ring: rgba(15, 23, 42, 0.14);
+  --shadow-phone: 0 28px 64px -22px rgba(15, 23, 42, 0.24), 0 4px 16px -4px rgba(15, 23, 42, 0.08);
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -18px rgba(15, 23, 42, 0.12);
 }
 
 [data-theme="dark"] {
-  --surface: #0f1512;
-  --surface-low: #161d1a;
-  --surface-container: #1b231f;
-  --surface-high: #232c28;
-  --surface-highest: #2c3732;
-  --surface-card: #171f1b;
-  --on-surface: #e2ebe6;
-  --on-surface-variant: #b3c4ba;
-  --outline: #7f9188;
-  --outline-variant: #35433c;
+  --surface: #090b0e;
+  --surface-low: #0e1116;
+  --surface-container: #141921;
+  --surface-high: #1c222d;
+  --surface-highest: #252d3b;
+  --surface-card: #10141b;
+  --on-surface: #f1f5f9;
+  --on-surface-variant: #94a3b8;
+  --outline: #475569;
+  --outline-variant: rgba(255, 255, 255, 0.09);
 
-  --primary: #8ad6bb;
-  --primary-hover: #a5e5ce;
-  --on-primary: #003829;
-  --primary-container: #104e3d;
-  --on-primary-container: #bdf5df;
+  --primary: #34d399;
+  --primary-hover: #4adeab;
+  --on-primary: #04251c;
+  --primary-container: rgba(52, 211, 153, 0.12);
+  --on-primary-container: #a7f3d0;
 
-  --secondary-container: #274339;
-  --on-secondary-container: #d2ece0;
+  --secondary-container: rgba(255, 255, 255, 0.07);
+  --on-secondary-container: #f1f5f9;
 
-  /* SectionColors (Dark) — matched to lib/core/theme/section_colors.dart */
-  --cat-hydration-accent: #6bc7ff;
-  --cat-hydration-bg: #103752;
-  --cat-hydration-fg: #cdeaff;
+  /* Subtle Semantic Accents (Dark) */
+  --cat-hydration-accent: #38bdf8;
+  --cat-hydration-bg: rgba(56, 189, 248, 0.11);
+  --cat-hydration-fg: #bae6fd;
 
-  --cat-activity-accent: #6ce0a3;
-  --cat-activity-bg: #123f2a;
-  --cat-activity-fg: #c7f7db;
+  --cat-activity-accent: #4ade80;
+  --cat-activity-bg: rgba(74, 222, 128, 0.11);
+  --cat-activity-fg: #bbf7d0;
 
-  --cat-food-accent: #ffa072;
-  --cat-food-bg: #4f2613;
-  --cat-food-fg: #ffdccb;
+  --cat-food-accent: #fb923c;
+  --cat-food-bg: rgba(251, 146, 60, 0.11);
+  --cat-food-fg: #fed7aa;
 
-  --cat-sleep-accent: #a8b3ff;
-  --cat-sleep-bg: #252b5c;
-  --cat-sleep-fg: #dfe3ff;
+  --cat-sleep-accent: #818cf8;
+  --cat-sleep-bg: rgba(129, 140, 248, 0.12);
+  --cat-sleep-fg: #c7d2fe;
 
-  --cat-habits-accent: #67d9d5;
-  --cat-habits-bg: #103e3d;
-  --cat-habits-fg: #c7f6f4;
+  --cat-habits-accent: #2dd4bf;
+  --cat-habits-bg: rgba(45, 212, 191, 0.11);
+  --cat-habits-fg: #99f6e4;
 
-  --cat-mood-accent: #f5bf5b;
-  --cat-mood-bg: #423112;
-  --cat-mood-fg: #ffdea6;
+  --cat-mood-accent: #fbbf24;
+  --cat-mood-bg: rgba(251, 191, 36, 0.11);
+  --cat-mood-fg: #fde68a;
 
-  --cat-body-accent: #a9c0d4;
-  --cat-body-bg: #243340;
-  --cat-body-fg: #dae7f2;
+  --cat-body-accent: #94a3b8;
+  --cat-body-bg: rgba(148, 163, 184, 0.11);
+  --cat-body-fg: #e2e8f0;
 
-  --cat-notes-accent: #f2a1c1;
-  --cat-notes-bg: #4a2134;
-  --cat-notes-fg: #ffd8e6;
+  --cat-notes-accent: #f472b6;
+  --cat-notes-bg: rgba(244, 114, 182, 0.11);
+  --cat-notes-fg: #fbcfe8;
 
-  --phone-frame: #080c0a;
-  --phone-ring: rgba(181, 238, 217, 0.16);
-  --shadow-phone: 0 28px 60px -20px rgba(0, 0, 0, 0.65);
+  --phone-frame: #050709;
+  --phone-ring: rgba(255, 255, 255, 0.12);
+  --shadow-phone: 0 32px 72px -20px rgba(0, 0, 0, 0.78);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.28);
 }
 
 *,
@@ -4637,4 +4639,532 @@ body.docs-wiki {
   .wiki-see-also ul {
     grid-template-columns: 1fr;
   }
+}
+
+/* ==========================================================================
+   Executive Product Polish Layer — Clean, Architectural, Less Material 3
+   ========================================================================== */
+
+body {
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Frosted Minimalist Sticky Header (no floating pill nav container) */
+.site-header {
+  background-color: rgba(255, 255, 255, 0.86);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+[data-theme="dark"] .site-header {
+  background-color: rgba(9, 11, 14, 0.82);
+}
+
+.header-inner {
+  min-height: 64px;
+}
+
+.brand-icon {
+  border-radius: 8px;
+}
+
+.brand-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.brand-version {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--surface-container);
+  color: var(--on-surface-variant);
+  border: 1px solid var(--outline-variant);
+}
+
+.site-nav {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  gap: 2px;
+}
+
+.site-nav a {
+  border-radius: 7px;
+  padding: 7px 13px;
+  font-size: 0.89rem;
+  font-weight: 500;
+  color: var(--on-surface-variant);
+}
+
+.site-nav a:hover {
+  background: var(--surface-container);
+  color: var(--on-surface);
+}
+
+.site-nav a[aria-current="page"] {
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font-weight: 600;
+}
+
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid var(--outline-variant);
+}
+
+.icon-btn:hover {
+  background: var(--surface-container);
+}
+
+/* Crisp SaaS Buttons & Subtle Badges */
+.btn {
+  border-radius: 8px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.btn-sm {
+  padding: 8px 14px;
+  font-size: 0.86rem;
+}
+
+.btn-lg {
+  padding: 12px 20px;
+  font-size: 0.94rem;
+}
+
+.btn-primary {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 4px 12px -4px rgba(20, 90, 70, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.btn-tonal {
+  background: var(--surface-container);
+  color: var(--on-surface);
+  border-color: var(--outline-variant);
+}
+
+.btn-tonal:hover {
+  background: var(--surface-high);
+}
+
+.btn-outlined {
+  background: var(--surface-card);
+  border-color: var(--outline-variant);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+
+.pill {
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.77rem;
+  font-weight: 600;
+  border: 1px solid var(--outline-variant);
+}
+
+.pill-primary {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-color: color-mix(in srgb, var(--primary) 22%, transparent);
+}
+
+.pill-surface {
+  background: var(--surface-card);
+  color: var(--on-surface-variant);
+}
+
+.pill-roadmap {
+  background: var(--cat-sleep-bg);
+  color: var(--cat-sleep-fg);
+  border-color: color-mix(in srgb, var(--cat-sleep-accent) 28%, transparent);
+}
+
+/* Subtle Architectural Hero & Page Hero Grid Texture */
+.hero,
+.page-hero {
+  position: relative;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--outline-variant) 42%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--outline-variant) 42%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.hero {
+  padding: 64px 0 72px;
+}
+
+.page-hero {
+  padding: 48px 0 42px;
+  background-color: var(--surface-low);
+}
+
+.hero::before,
+.page-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 70% at 50% 0%, transparent 0%, var(--surface) 78%);
+  pointer-events: none;
+}
+
+.page-hero::before {
+  background: radial-gradient(ellipse 85% 90% at 50% 0%, transparent 0%, var(--surface-low) 84%);
+}
+
+.hero > .container,
+.page-hero > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-title {
+  font-size: clamp(2.45rem, 4.6vw, 3.65rem);
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  line-height: 1.07;
+}
+
+.hero-lead {
+  font-size: 1.06rem;
+  line-height: 1.68;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+}
+
+.section-header h2,
+.section-header-inline h2,
+.page-hero h1 {
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+
+/* Replace playful wavy M3 divider with crisp architectural hairline */
+.wavy-divider {
+  width: 100%;
+  height: 1px;
+  background: var(--outline-variant);
+  opacity: 1;
+}
+
+.wavy-divider svg {
+  display: none;
+}
+
+/* Refined Hero Showcase & Stats */
+.stat-pill {
+  background: var(--surface-card);
+  border-radius: 10px;
+  padding: 13px 15px;
+  box-shadow: var(--shadow-card);
+}
+
+.stat-pill dd {
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+
+.showcase-backdrop {
+  inset: 16px 6px 32px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, var(--surface-low) 0%, var(--surface-container) 100%);
+  border: 1px solid var(--outline-variant);
+}
+
+.float-chip {
+  border-radius: 7px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  background: var(--surface-card);
+  border: 1px solid var(--outline-variant);
+  box-shadow: var(--shadow-card);
+}
+
+.phone-frame {
+  border-radius: 34px;
+  padding: 8px;
+}
+
+.phone-bezel {
+  border-radius: 27px;
+}
+
+.hero-caption-card {
+  border-radius: 10px;
+  box-shadow: var(--shadow-card);
+}
+
+.caption-badge {
+  border-radius: 5px;
+  font-size: 0.73rem;
+  font-weight: 600;
+}
+
+.dock-switcher {
+  border-radius: 9px;
+  padding: 4px;
+  background: var(--surface-card);
+  box-shadow: var(--shadow-card);
+}
+
+.dock-btn {
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 6px 11px;
+}
+
+.dock-btn.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+/* Crisp Architectural Cards across Home, Gallery, Releases & Docs */
+.bento-card,
+.hub-card,
+.download-card,
+.fdroid-status-card,
+.abi-card,
+.verify-card,
+.tl-item,
+.kpi-tile,
+.shot-card,
+.studio-card,
+.widget-preview-card,
+.philosophy-card,
+.faq-item {
+  border-radius: 12px;
+  background: var(--surface-card);
+  border: 1px solid var(--outline-variant);
+  box-shadow: var(--shadow-card);
+}
+
+.bento-card:hover,
+.hub-card:hover,
+.abi-card:hover,
+.shot-card:hover {
+  border-color: color-mix(in srgb, var(--primary) 42%, var(--outline-variant));
+}
+
+.abi-card.is-recommended {
+  border-color: color-mix(in srgb, var(--primary) 55%, var(--outline-variant));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--primary) 18%, transparent), var(--shadow-card);
+}
+
+/* Tone down pastel category chips into crisp bordered product tiles */
+.category-chip {
+  background: var(--surface-card);
+  color: var(--on-surface);
+  border: 1px solid var(--outline-variant);
+  border-radius: 10px;
+  box-shadow: var(--shadow-card);
+}
+
+.category-chip span {
+  color: var(--on-surface-variant);
+  opacity: 1;
+}
+
+.feature-icon {
+  border-radius: 9px;
+  border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+}
+
+.step-badge,
+.chg-badge,
+.release-tag,
+.tl-build,
+.filter-chip,
+.cl-filter-btn,
+.copy-btn,
+.docs-quick-chip,
+.verify-tab {
+  border-radius: 6px;
+}
+
+.step-roadmap {
+  background: var(--cat-sleep-bg);
+  color: var(--cat-sleep-fg);
+  border: 1px solid color-mix(in srgb, var(--cat-sleep-accent) 28%, transparent);
+}
+
+.changelog-search,
+.docs-search-input {
+  border-radius: 9px;
+}
+
+/* Clean Professional Wiki Polish (Linear × Notion × Stripe Docs) */
+.wiki-cover-strip {
+  height: 2px;
+  border-radius: 0;
+  opacity: 0.65;
+  margin-bottom: 16px;
+}
+
+.wiki-search-trigger,
+.wiki-rail-list a,
+.wiki-rail-meta,
+.notion-props,
+.wiki-infobox,
+.notion-callout,
+.notion-toggle,
+.wiki-see-also,
+.wiki-dir-row,
+.wiki-body .table-wrap,
+.wiki-cmd-dialog,
+.docs-pager-card,
+.code-block {
+  border-radius: 10px;
+}
+
+.wiki-infobox-head {
+  background: var(--surface-container);
+  color: var(--on-surface);
+  border-bottom: 1px solid var(--outline-variant);
+  font-weight: 700;
+}
+
+.wiki-rail-list a.is-current {
+  background: var(--surface-container);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.wiki-page-icon {
+  border-radius: 9px;
+}
+
+.wiki-mobile-guides a {
+  border-radius: 7px;
+}
+
+/* Keep Appearance Studio Palettes Crisp (accent-focused, no muddy page wash) */
+html:not([data-theme="dark"])[data-palette="ocean"] {
+  --surface: #ffffff;
+  --surface-low: #f8fafc;
+  --surface-container: #f1f5f9;
+  --outline-variant: #e2e8f0;
+  --primary: #0369a1;
+  --primary-hover: #075985;
+  --primary-container: #f0f9ff;
+  --on-primary-container: #0c4a6e;
+}
+
+html:not([data-theme="dark"])[data-palette="terracotta"] {
+  --surface: #ffffff;
+  --surface-low: #faf9f8;
+  --surface-container: #f4f1ee;
+  --outline-variant: #e7e2dd;
+  --primary: #b45309;
+  --primary-hover: #92400e;
+  --primary-container: #fff7ed;
+  --on-primary-container: #7c2d12;
+}
+
+html:not([data-theme="dark"])[data-palette="indigo"] {
+  --surface: #ffffff;
+  --surface-low: #f8fafc;
+  --surface-container: #f1f5f9;
+  --outline-variant: #e2e8f0;
+  --primary: #4338ca;
+  --primary-hover: #3730a3;
+  --primary-container: #eef2ff;
+  --on-primary-container: #312e81;
+}
+
+html:not([data-theme="dark"])[data-palette="sage"] {
+  --surface: #ffffff;
+  --surface-low: #f8faf9;
+  --surface-container: #f1f5f3;
+  --outline-variant: #e2e8e5;
+  --primary: #2f6b47;
+  --primary-hover: #245437;
+  --primary-container: #f0fdf4;
+  --on-primary-container: #14532d;
+}
+
+html:not([data-theme="dark"])[data-palette="amber"] {
+  --surface: #ffffff;
+  --surface-low: #faf9f7;
+  --surface-container: #f4f2ed;
+  --outline-variant: #e7e3db;
+  --primary: #a16207;
+  --primary-hover: #854d0e;
+  --primary-container: #fffbeb;
+  --on-primary-container: #713f12;
+}
+
+html:not([data-theme="dark"])[data-palette="rose"] {
+  --surface: #ffffff;
+  --surface-low: #faf8f9;
+  --surface-container: #f4f0f2;
+  --outline-variant: #e8dfe3;
+  --primary: #be123c;
+  --primary-hover: #9f1239;
+  --primary-container: #fff1f2;
+  --on-primary-container: #881337;
+}
+
+html:not([data-theme="dark"])[data-palette="slate"] {
+  --surface: #ffffff;
+  --surface-low: #f8fafc;
+  --surface-container: #f1f5f9;
+  --outline-variant: #e2e8f0;
+  --primary: #334155;
+  --primary-hover: #1e293b;
+  --primary-container: #f1f5f9;
+  --on-primary-container: #0f172a;
+}
+
+/* Keep Dark Mode Palettes Razor-Sharp Obsidian */
+html[data-theme="dark"][data-palette]:not([data-amoled="true"]) {
+  --surface: #090b0e;
+  --surface-low: #0e1116;
+  --surface-container: #141921;
+  --surface-high: #1c222d;
+  --surface-highest: #252d3b;
+  --surface-card: #10141b;
+  --outline-variant: rgba(255, 255, 255, 0.09);
+}
+
+/* Google Play Roadmap Callout Strip */
+.roadmap-banner {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--surface-low);
+  border: 1px solid var(--outline-variant);
+  border-left: 3px solid var(--primary);
+  font-size: 0.87rem;
+  color: var(--on-surface-variant);
+  line-height: 1.5;
+}
+
+.roadmap-banner strong {
+  color: var(--on-surface);
+}
+
+/* Footer Polish */
+.site-footer {
+  background: var(--surface-low);
+  border-top: 1px solid var(--outline-variant);
 }

@@ -648,11 +648,11 @@
       window.matchMedia &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    let festiveEnabled = true;
+    let festiveEnabled = false;
     try {
-      festiveEnabled = localStorage.getItem(STORAGE_KEY) !== 'off';
+      festiveEnabled = localStorage.getItem(STORAGE_KEY) === 'on';
     } catch (_) {
-      festiveEnabled = true;
+      festiveEnabled = false;
     }
 
     const applyFestiveState = (enabled) => {
@@ -803,10 +803,10 @@
       },
       {
         guide: '01 · Getting Started',
-        title: 'GitHub Releases & Obtainium Auto-Updates',
+        title: 'GitHub Releases, Obtainium & Google Play Roadmap (2027)',
         href: 'docs-getting-started.html#obtainium',
-        desc: 'Add github.com/DenisVargaeu/daylog in Obtainium for automatic signed Android updates (not on F-Droid or Play Store).',
-        keywords: 'obtainium updates github releases fdroid google play distribution'
+        desc: 'Download signed GitHub APKs, enable Obtainium auto-updates, and follow progress toward Google Play release planned by the end of 2027.',
+        keywords: 'obtainium updates github releases fdroid google play store 2027 roadmap distribution'
       },
       {
         guide: '01 · Getting Started',
