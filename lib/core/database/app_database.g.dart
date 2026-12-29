@@ -80,6 +80,12 @@ class $DailyEntriesTable extends DailyEntries
   late final GeneratedColumn<String> notes = GeneratedColumn<String>(
       'notes', aliasedName, true,
       type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _dayTagsCsvMeta =
+      const VerificationMeta('dayTagsCsv');
+  @override
+  late final GeneratedColumn<String> dayTagsCsv = GeneratedColumn<String>(
+      'day_tags_csv', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
   static const VerificationMeta _createdAtMeta =
       const VerificationMeta('createdAt');
   @override
@@ -109,6 +115,7 @@ class $DailyEntriesTable extends DailyEntries
         screenTimeMinutes,
         moodScore,
         notes,
+        dayTagsCsv,
         createdAt,
         updatedAt
       ];
@@ -175,6 +182,12 @@ class $DailyEntriesTable extends DailyEntries
       context.handle(
           _notesMeta, notes.isAcceptableOrUnknown(data['notes']!, _notesMeta));
     }
+    if (data.containsKey('day_tags_csv')) {
+      context.handle(
+          _dayTagsCsvMeta,
+          dayTagsCsv.isAcceptableOrUnknown(
+              data['day_tags_csv']!, _dayTagsCsvMeta));
+    }
     if (data.containsKey('created_at')) {
       context.handle(_createdAtMeta,
           createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
@@ -214,6 +227,8 @@ class $DailyEntriesTable extends DailyEntries
           .read(DriftSqlType.int, data['${effectivePrefix}mood_score']),
       notes: attachedDatabase.typeMapping
           .read(DriftSqlType.string, data['${effectivePrefix}notes']),
+      dayTagsCsv: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}day_tags_csv']),
       createdAt: attachedDatabase.typeMapping
           .read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
       updatedAt: attachedDatabase.typeMapping
@@ -239,6 +254,7 @@ class DailyEntry extends DataClass implements Insertable<DailyEntry> {
   final int? screenTimeMinutes;
   final int? moodScore;
   final String? notes;
+  final String? dayTagsCsv;
   final DateTime createdAt;
   final DateTime updatedAt;
   const DailyEntry(
@@ -253,6 +269,7 @@ class DailyEntry extends DataClass implements Insertable<DailyEntry> {
       this.screenTimeMinutes,
       this.moodScore,
       this.notes,
+      this.dayTagsCsv,
       required this.createdAt,
       required this.updatedAt});
   @override
@@ -286,6 +303,9 @@ class DailyEntry extends DataClass implements Insertable<DailyEntry> {
     }
     if (!nullToAbsent || notes != null) {
       map['notes'] = Variable<String>(notes);
+    }
+    if (!nullToAbsent || dayTagsCsv != null) {
+      map['day_tags_csv'] = Variable<String>(dayTagsCsv);
     }
     map['created_at'] = Variable<DateTime>(createdAt);
     map['updated_at'] = Variable<DateTime>(updatedAt);
@@ -321,6 +341,9 @@ class DailyEntry extends DataClass implements Insertable<DailyEntry> {
           : Value(moodScore),
       notes:
           notes == null && nullToAbsent ? const Value.absent() : Value(notes),
+      dayTagsCsv: dayTagsCsv == null && nullToAbsent
+          ? const Value.absent()
+          : Value(dayTagsCsv),
       createdAt: Value(createdAt),
       updatedAt: Value(updatedAt),
     );
@@ -341,6 +364,7 @@ class DailyEntry extends DataClass implements Insertable<DailyEntry> {
       screenTimeMinutes: serializer.fromJson<int?>(json['screenTimeMinutes']),
       moodScore: serializer.fromJson<int?>(json['moodScore']),
       notes: serializer.fromJson<String?>(json['notes']),
+      dayTagsCsv: serializer.fromJson<String?>(json['dayTagsCsv']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
     );
@@ -360,6 +384,7 @@ class DailyEntry extends DataClass implements Insertable<DailyEntry> {
       'screenTimeMinutes': serializer.toJson<int?>(screenTimeMinutes),
       'moodScore': serializer.toJson<int?>(moodScore),
       'notes': serializer.toJson<String?>(notes),
+      'dayTagsCsv': serializer.toJson<String?>(dayTagsCsv),
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
     };
@@ -377,6 +402,7 @@ class DailyEntry extends DataClass implements Insertable<DailyEntry> {
           Value<int?> screenTimeMinutes = const Value.absent(),
           Value<int?> moodScore = const Value.absent(),
           Value<String?> notes = const Value.absent(),
+          Value<String?> dayTagsCsv = const Value.absent(),
           DateTime? createdAt,
           DateTime? updatedAt}) =>
       DailyEntry(
@@ -395,6 +421,7 @@ class DailyEntry extends DataClass implements Insertable<DailyEntry> {
             : this.screenTimeMinutes,
         moodScore: moodScore.present ? moodScore.value : this.moodScore,
         notes: notes.present ? notes.value : this.notes,
+        dayTagsCsv: dayTagsCsv.present ? dayTagsCsv.value : this.dayTagsCsv,
         createdAt: createdAt ?? this.createdAt,
         updatedAt: updatedAt ?? this.updatedAt,
       );
@@ -418,6 +445,8 @@ class DailyEntry extends DataClass implements Insertable<DailyEntry> {
           : this.screenTimeMinutes,
       moodScore: data.moodScore.present ? data.moodScore.value : this.moodScore,
       notes: data.notes.present ? data.notes.value : this.notes,
+      dayTagsCsv:
+          data.dayTagsCsv.present ? data.dayTagsCsv.value : this.dayTagsCsv,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
     );
@@ -437,6 +466,7 @@ class DailyEntry extends DataClass implements Insertable<DailyEntry> {
           ..write('screenTimeMinutes: $screenTimeMinutes, ')
           ..write('moodScore: $moodScore, ')
           ..write('notes: $notes, ')
+          ..write('dayTagsCsv: $dayTagsCsv, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt')
           ..write(')'))
@@ -456,6 +486,7 @@ class DailyEntry extends DataClass implements Insertable<DailyEntry> {
       screenTimeMinutes,
       moodScore,
       notes,
+      dayTagsCsv,
       createdAt,
       updatedAt);
   @override
@@ -473,6 +504,7 @@ class DailyEntry extends DataClass implements Insertable<DailyEntry> {
           other.screenTimeMinutes == this.screenTimeMinutes &&
           other.moodScore == this.moodScore &&
           other.notes == this.notes &&
+          other.dayTagsCsv == this.dayTagsCsv &&
           other.createdAt == this.createdAt &&
           other.updatedAt == this.updatedAt);
 }
@@ -489,6 +521,7 @@ class DailyEntriesCompanion extends UpdateCompanion<DailyEntry> {
   final Value<int?> screenTimeMinutes;
   final Value<int?> moodScore;
   final Value<String?> notes;
+  final Value<String?> dayTagsCsv;
   final Value<DateTime> createdAt;
   final Value<DateTime> updatedAt;
   const DailyEntriesCompanion({
@@ -503,6 +536,7 @@ class DailyEntriesCompanion extends UpdateCompanion<DailyEntry> {
     this.screenTimeMinutes = const Value.absent(),
     this.moodScore = const Value.absent(),
     this.notes = const Value.absent(),
+    this.dayTagsCsv = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
   });
@@ -518,6 +552,7 @@ class DailyEntriesCompanion extends UpdateCompanion<DailyEntry> {
     this.screenTimeMinutes = const Value.absent(),
     this.moodScore = const Value.absent(),
     this.notes = const Value.absent(),
+    this.dayTagsCsv = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
   }) : dateKey = Value(dateKey);
@@ -533,6 +568,7 @@ class DailyEntriesCompanion extends UpdateCompanion<DailyEntry> {
     Expression<int>? screenTimeMinutes,
     Expression<int>? moodScore,
     Expression<String>? notes,
+    Expression<String>? dayTagsCsv,
     Expression<DateTime>? createdAt,
     Expression<DateTime>? updatedAt,
   }) {
@@ -548,6 +584,7 @@ class DailyEntriesCompanion extends UpdateCompanion<DailyEntry> {
       if (screenTimeMinutes != null) 'screen_time_minutes': screenTimeMinutes,
       if (moodScore != null) 'mood_score': moodScore,
       if (notes != null) 'notes': notes,
+      if (dayTagsCsv != null) 'day_tags_csv': dayTagsCsv,
       if (createdAt != null) 'created_at': createdAt,
       if (updatedAt != null) 'updated_at': updatedAt,
     });
@@ -565,6 +602,7 @@ class DailyEntriesCompanion extends UpdateCompanion<DailyEntry> {
       Value<int?>? screenTimeMinutes,
       Value<int?>? moodScore,
       Value<String?>? notes,
+      Value<String?>? dayTagsCsv,
       Value<DateTime>? createdAt,
       Value<DateTime>? updatedAt}) {
     return DailyEntriesCompanion(
@@ -579,6 +617,7 @@ class DailyEntriesCompanion extends UpdateCompanion<DailyEntry> {
       screenTimeMinutes: screenTimeMinutes ?? this.screenTimeMinutes,
       moodScore: moodScore ?? this.moodScore,
       notes: notes ?? this.notes,
+      dayTagsCsv: dayTagsCsv ?? this.dayTagsCsv,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
     );
@@ -620,6 +659,9 @@ class DailyEntriesCompanion extends UpdateCompanion<DailyEntry> {
     if (notes.present) {
       map['notes'] = Variable<String>(notes.value);
     }
+    if (dayTagsCsv.present) {
+      map['day_tags_csv'] = Variable<String>(dayTagsCsv.value);
+    }
     if (createdAt.present) {
       map['created_at'] = Variable<DateTime>(createdAt.value);
     }
@@ -643,6 +685,7 @@ class DailyEntriesCompanion extends UpdateCompanion<DailyEntry> {
           ..write('screenTimeMinutes: $screenTimeMinutes, ')
           ..write('moodScore: $moodScore, ')
           ..write('notes: $notes, ')
+          ..write('dayTagsCsv: $dayTagsCsv, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt')
           ..write(')'))
@@ -4171,6 +4214,355 @@ class MedicationLogsCompanion extends UpdateCompanion<MedicationLog> {
   }
 }
 
+class $CaffeineLogsTable extends CaffeineLogs
+    with TableInfo<$CaffeineLogsTable, CaffeineLog> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CaffeineLogsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+      'id', aliasedName, false,
+      hasAutoIncrement: true,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'));
+  static const VerificationMeta _entryIdMeta =
+      const VerificationMeta('entryId');
+  @override
+  late final GeneratedColumn<int> entryId = GeneratedColumn<int>(
+      'entry_id', aliasedName, false,
+      type: DriftSqlType.int,
+      requiredDuringInsert: true,
+      defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'REFERENCES daily_entries (id) ON DELETE CASCADE'));
+  static const VerificationMeta _drinkTypeMeta =
+      const VerificationMeta('drinkType');
+  @override
+  late final GeneratedColumn<String> drinkType = GeneratedColumn<String>(
+      'drink_type', aliasedName, false,
+      additionalChecks:
+          GeneratedColumn.checkTextLength(minTextLength: 1, maxTextLength: 24),
+      type: DriftSqlType.string,
+      requiredDuringInsert: true);
+  static const VerificationMeta _caffeineMgMeta =
+      const VerificationMeta('caffeineMg');
+  @override
+  late final GeneratedColumn<int> caffeineMg = GeneratedColumn<int>(
+      'caffeine_mg', aliasedName, false,
+      type: DriftSqlType.int, requiredDuringInsert: true);
+  static const VerificationMeta _timeOfDayMeta =
+      const VerificationMeta('timeOfDay');
+  @override
+  late final GeneratedColumn<String> timeOfDay = GeneratedColumn<String>(
+      'time_of_day', aliasedName, false,
+      additionalChecks:
+          GeneratedColumn.checkTextLength(minTextLength: 5, maxTextLength: 5),
+      type: DriftSqlType.string,
+      requiredDuringInsert: true);
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+      'note', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  @override
+  List<GeneratedColumn> get $columns =>
+      [id, entryId, drinkType, caffeineMg, timeOfDay, note];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'caffeine_logs';
+  @override
+  VerificationContext validateIntegrity(Insertable<CaffeineLog> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('entry_id')) {
+      context.handle(_entryIdMeta,
+          entryId.isAcceptableOrUnknown(data['entry_id']!, _entryIdMeta));
+    } else if (isInserting) {
+      context.missing(_entryIdMeta);
+    }
+    if (data.containsKey('drink_type')) {
+      context.handle(_drinkTypeMeta,
+          drinkType.isAcceptableOrUnknown(data['drink_type']!, _drinkTypeMeta));
+    } else if (isInserting) {
+      context.missing(_drinkTypeMeta);
+    }
+    if (data.containsKey('caffeine_mg')) {
+      context.handle(
+          _caffeineMgMeta,
+          caffeineMg.isAcceptableOrUnknown(
+              data['caffeine_mg']!, _caffeineMgMeta));
+    } else if (isInserting) {
+      context.missing(_caffeineMgMeta);
+    }
+    if (data.containsKey('time_of_day')) {
+      context.handle(
+          _timeOfDayMeta,
+          timeOfDay.isAcceptableOrUnknown(
+              data['time_of_day']!, _timeOfDayMeta));
+    } else if (isInserting) {
+      context.missing(_timeOfDayMeta);
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+          _noteMeta, note.isAcceptableOrUnknown(data['note']!, _noteMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  CaffeineLog map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CaffeineLog(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      entryId: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}entry_id'])!,
+      drinkType: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}drink_type'])!,
+      caffeineMg: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}caffeine_mg'])!,
+      timeOfDay: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}time_of_day'])!,
+      note: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}note']),
+    );
+  }
+
+  @override
+  $CaffeineLogsTable createAlias(String alias) {
+    return $CaffeineLogsTable(attachedDatabase, alias);
+  }
+}
+
+class CaffeineLog extends DataClass implements Insertable<CaffeineLog> {
+  final int id;
+  final int entryId;
+  final String drinkType;
+  final int caffeineMg;
+  final String timeOfDay;
+  final String? note;
+  const CaffeineLog(
+      {required this.id,
+      required this.entryId,
+      required this.drinkType,
+      required this.caffeineMg,
+      required this.timeOfDay,
+      this.note});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['entry_id'] = Variable<int>(entryId);
+    map['drink_type'] = Variable<String>(drinkType);
+    map['caffeine_mg'] = Variable<int>(caffeineMg);
+    map['time_of_day'] = Variable<String>(timeOfDay);
+    if (!nullToAbsent || note != null) {
+      map['note'] = Variable<String>(note);
+    }
+    return map;
+  }
+
+  CaffeineLogsCompanion toCompanion(bool nullToAbsent) {
+    return CaffeineLogsCompanion(
+      id: Value(id),
+      entryId: Value(entryId),
+      drinkType: Value(drinkType),
+      caffeineMg: Value(caffeineMg),
+      timeOfDay: Value(timeOfDay),
+      note: note == null && nullToAbsent ? const Value.absent() : Value(note),
+    );
+  }
+
+  factory CaffeineLog.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CaffeineLog(
+      id: serializer.fromJson<int>(json['id']),
+      entryId: serializer.fromJson<int>(json['entryId']),
+      drinkType: serializer.fromJson<String>(json['drinkType']),
+      caffeineMg: serializer.fromJson<int>(json['caffeineMg']),
+      timeOfDay: serializer.fromJson<String>(json['timeOfDay']),
+      note: serializer.fromJson<String?>(json['note']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'entryId': serializer.toJson<int>(entryId),
+      'drinkType': serializer.toJson<String>(drinkType),
+      'caffeineMg': serializer.toJson<int>(caffeineMg),
+      'timeOfDay': serializer.toJson<String>(timeOfDay),
+      'note': serializer.toJson<String?>(note),
+    };
+  }
+
+  CaffeineLog copyWith(
+          {int? id,
+          int? entryId,
+          String? drinkType,
+          int? caffeineMg,
+          String? timeOfDay,
+          Value<String?> note = const Value.absent()}) =>
+      CaffeineLog(
+        id: id ?? this.id,
+        entryId: entryId ?? this.entryId,
+        drinkType: drinkType ?? this.drinkType,
+        caffeineMg: caffeineMg ?? this.caffeineMg,
+        timeOfDay: timeOfDay ?? this.timeOfDay,
+        note: note.present ? note.value : this.note,
+      );
+  CaffeineLog copyWithCompanion(CaffeineLogsCompanion data) {
+    return CaffeineLog(
+      id: data.id.present ? data.id.value : this.id,
+      entryId: data.entryId.present ? data.entryId.value : this.entryId,
+      drinkType: data.drinkType.present ? data.drinkType.value : this.drinkType,
+      caffeineMg:
+          data.caffeineMg.present ? data.caffeineMg.value : this.caffeineMg,
+      timeOfDay: data.timeOfDay.present ? data.timeOfDay.value : this.timeOfDay,
+      note: data.note.present ? data.note.value : this.note,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CaffeineLog(')
+          ..write('id: $id, ')
+          ..write('entryId: $entryId, ')
+          ..write('drinkType: $drinkType, ')
+          ..write('caffeineMg: $caffeineMg, ')
+          ..write('timeOfDay: $timeOfDay, ')
+          ..write('note: $note')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, entryId, drinkType, caffeineMg, timeOfDay, note);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CaffeineLog &&
+          other.id == this.id &&
+          other.entryId == this.entryId &&
+          other.drinkType == this.drinkType &&
+          other.caffeineMg == this.caffeineMg &&
+          other.timeOfDay == this.timeOfDay &&
+          other.note == this.note);
+}
+
+class CaffeineLogsCompanion extends UpdateCompanion<CaffeineLog> {
+  final Value<int> id;
+  final Value<int> entryId;
+  final Value<String> drinkType;
+  final Value<int> caffeineMg;
+  final Value<String> timeOfDay;
+  final Value<String?> note;
+  const CaffeineLogsCompanion({
+    this.id = const Value.absent(),
+    this.entryId = const Value.absent(),
+    this.drinkType = const Value.absent(),
+    this.caffeineMg = const Value.absent(),
+    this.timeOfDay = const Value.absent(),
+    this.note = const Value.absent(),
+  });
+  CaffeineLogsCompanion.insert({
+    this.id = const Value.absent(),
+    required int entryId,
+    required String drinkType,
+    required int caffeineMg,
+    required String timeOfDay,
+    this.note = const Value.absent(),
+  })  : entryId = Value(entryId),
+        drinkType = Value(drinkType),
+        caffeineMg = Value(caffeineMg),
+        timeOfDay = Value(timeOfDay);
+  static Insertable<CaffeineLog> custom({
+    Expression<int>? id,
+    Expression<int>? entryId,
+    Expression<String>? drinkType,
+    Expression<int>? caffeineMg,
+    Expression<String>? timeOfDay,
+    Expression<String>? note,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (entryId != null) 'entry_id': entryId,
+      if (drinkType != null) 'drink_type': drinkType,
+      if (caffeineMg != null) 'caffeine_mg': caffeineMg,
+      if (timeOfDay != null) 'time_of_day': timeOfDay,
+      if (note != null) 'note': note,
+    });
+  }
+
+  CaffeineLogsCompanion copyWith(
+      {Value<int>? id,
+      Value<int>? entryId,
+      Value<String>? drinkType,
+      Value<int>? caffeineMg,
+      Value<String>? timeOfDay,
+      Value<String?>? note}) {
+    return CaffeineLogsCompanion(
+      id: id ?? this.id,
+      entryId: entryId ?? this.entryId,
+      drinkType: drinkType ?? this.drinkType,
+      caffeineMg: caffeineMg ?? this.caffeineMg,
+      timeOfDay: timeOfDay ?? this.timeOfDay,
+      note: note ?? this.note,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (entryId.present) {
+      map['entry_id'] = Variable<int>(entryId.value);
+    }
+    if (drinkType.present) {
+      map['drink_type'] = Variable<String>(drinkType.value);
+    }
+    if (caffeineMg.present) {
+      map['caffeine_mg'] = Variable<int>(caffeineMg.value);
+    }
+    if (timeOfDay.present) {
+      map['time_of_day'] = Variable<String>(timeOfDay.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CaffeineLogsCompanion(')
+          ..write('id: $id, ')
+          ..write('entryId: $entryId, ')
+          ..write('drinkType: $drinkType, ')
+          ..write('caffeineMg: $caffeineMg, ')
+          ..write('timeOfDay: $timeOfDay, ')
+          ..write('note: $note')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -4186,6 +4578,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $MedicationItemsTable medicationItems =
       $MedicationItemsTable(this);
   late final $MedicationLogsTable medicationLogs = $MedicationLogsTable(this);
+  late final $CaffeineLogsTable caffeineLogs = $CaffeineLogsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -4200,7 +4593,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         books,
         bookReadingLogs,
         medicationItems,
-        medicationLogs
+        medicationLogs,
+        caffeineLogs
       ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules(
@@ -4268,6 +4662,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
               TableUpdate('medication_logs', kind: UpdateKind.delete),
             ],
           ),
+          WritePropagation(
+            on: TableUpdateQuery.onTableName('daily_entries',
+                limitUpdateKind: UpdateKind.delete),
+            result: [
+              TableUpdate('caffeine_logs', kind: UpdateKind.delete),
+            ],
+          ),
         ],
       );
 }
@@ -4285,6 +4686,7 @@ typedef $$DailyEntriesTableCreateCompanionBuilder = DailyEntriesCompanion
   Value<int?> screenTimeMinutes,
   Value<int?> moodScore,
   Value<String?> notes,
+  Value<String?> dayTagsCsv,
   Value<DateTime> createdAt,
   Value<DateTime> updatedAt,
 });
@@ -4301,6 +4703,7 @@ typedef $$DailyEntriesTableUpdateCompanionBuilder = DailyEntriesCompanion
   Value<int?> screenTimeMinutes,
   Value<int?> moodScore,
   Value<String?> notes,
+  Value<String?> dayTagsCsv,
   Value<DateTime> createdAt,
   Value<DateTime> updatedAt,
 });
@@ -4380,6 +4783,20 @@ final class $$DailyEntriesTableReferences
     return ProcessedTableManager(
         manager.$state.copyWith(prefetchedData: cache));
   }
+
+  static MultiTypedResultKey<$CaffeineLogsTable, List<CaffeineLog>>
+      _caffeineLogsRefsTable(_$AppDatabase db) =>
+          MultiTypedResultKey.fromTable(db.caffeineLogs,
+              aliasName: 'daily_entries__id__caffeine_logs__entry_id');
+
+  $$CaffeineLogsTableProcessedTableManager get caffeineLogsRefs {
+    final manager = $$CaffeineLogsTableTableManager($_db, $_db.caffeineLogs)
+        .filter((f) => f.entryId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_caffeineLogsRefsTable($_db));
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: cache));
+  }
 }
 
 class $$DailyEntriesTableFilterComposer
@@ -4424,6 +4841,9 @@ class $$DailyEntriesTableFilterComposer
 
   ColumnFilters<String> get notes => $composableBuilder(
       column: $table.notes, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get dayTagsCsv => $composableBuilder(
+      column: $table.dayTagsCsv, builder: (column) => ColumnFilters(column));
 
   ColumnFilters<DateTime> get createdAt => $composableBuilder(
       column: $table.createdAt, builder: (column) => ColumnFilters(column));
@@ -4535,6 +4955,27 @@ class $$DailyEntriesTableFilterComposer
             ));
     return f(composer);
   }
+
+  Expression<bool> caffeineLogsRefs(
+      Expression<bool> Function($$CaffeineLogsTableFilterComposer f) f) {
+    final $$CaffeineLogsTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.caffeineLogs,
+        getReferencedColumn: (t) => t.entryId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$CaffeineLogsTableFilterComposer(
+              $db: $db,
+              $table: $db.caffeineLogs,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
 }
 
 class $$DailyEntriesTableOrderingComposer
@@ -4581,6 +5022,9 @@ class $$DailyEntriesTableOrderingComposer
 
   ColumnOrderings<String> get notes => $composableBuilder(
       column: $table.notes, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get dayTagsCsv => $composableBuilder(
+      column: $table.dayTagsCsv, builder: (column) => ColumnOrderings(column));
 
   ColumnOrderings<DateTime> get createdAt => $composableBuilder(
       column: $table.createdAt, builder: (column) => ColumnOrderings(column));
@@ -4630,6 +5074,9 @@ class $$DailyEntriesTableAnnotationComposer
 
   GeneratedColumn<String> get notes =>
       $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  GeneratedColumn<String> get dayTagsCsv => $composableBuilder(
+      column: $table.dayTagsCsv, builder: (column) => column);
 
   GeneratedColumn<DateTime> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
@@ -4741,6 +5188,27 @@ class $$DailyEntriesTableAnnotationComposer
             ));
     return f(composer);
   }
+
+  Expression<T> caffeineLogsRefs<T extends Object>(
+      Expression<T> Function($$CaffeineLogsTableAnnotationComposer a) f) {
+    final $$CaffeineLogsTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.caffeineLogs,
+        getReferencedColumn: (t) => t.entryId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$CaffeineLogsTableAnnotationComposer(
+              $db: $db,
+              $table: $db.caffeineLogs,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
 }
 
 class $$DailyEntriesTableTableManager extends RootTableManager<
@@ -4759,7 +5227,8 @@ class $$DailyEntriesTableTableManager extends RootTableManager<
         bool habitLogsRefs,
         bool foodLogsRefs,
         bool bookReadingLogsRefs,
-        bool medicationLogsRefs})> {
+        bool medicationLogsRefs,
+        bool caffeineLogsRefs})> {
   $$DailyEntriesTableTableManager(_$AppDatabase db, $DailyEntriesTable table)
       : super(TableManagerState(
           db: db,
@@ -4782,6 +5251,7 @@ class $$DailyEntriesTableTableManager extends RootTableManager<
             Value<int?> screenTimeMinutes = const Value.absent(),
             Value<int?> moodScore = const Value.absent(),
             Value<String?> notes = const Value.absent(),
+            Value<String?> dayTagsCsv = const Value.absent(),
             Value<DateTime> createdAt = const Value.absent(),
             Value<DateTime> updatedAt = const Value.absent(),
           }) =>
@@ -4797,6 +5267,7 @@ class $$DailyEntriesTableTableManager extends RootTableManager<
             screenTimeMinutes: screenTimeMinutes,
             moodScore: moodScore,
             notes: notes,
+            dayTagsCsv: dayTagsCsv,
             createdAt: createdAt,
             updatedAt: updatedAt,
           ),
@@ -4812,6 +5283,7 @@ class $$DailyEntriesTableTableManager extends RootTableManager<
             Value<int?> screenTimeMinutes = const Value.absent(),
             Value<int?> moodScore = const Value.absent(),
             Value<String?> notes = const Value.absent(),
+            Value<String?> dayTagsCsv = const Value.absent(),
             Value<DateTime> createdAt = const Value.absent(),
             Value<DateTime> updatedAt = const Value.absent(),
           }) =>
@@ -4827,6 +5299,7 @@ class $$DailyEntriesTableTableManager extends RootTableManager<
             screenTimeMinutes: screenTimeMinutes,
             moodScore: moodScore,
             notes: notes,
+            dayTagsCsv: dayTagsCsv,
             createdAt: createdAt,
             updatedAt: updatedAt,
           ),
@@ -4841,7 +5314,8 @@ class $$DailyEntriesTableTableManager extends RootTableManager<
               habitLogsRefs = false,
               foodLogsRefs = false,
               bookReadingLogsRefs = false,
-              medicationLogsRefs = false}) {
+              medicationLogsRefs = false,
+              caffeineLogsRefs = false}) {
             return PrefetchHooks(
               db: db,
               explicitlyWatchedTables: [
@@ -4849,7 +5323,8 @@ class $$DailyEntriesTableTableManager extends RootTableManager<
                 if (habitLogsRefs) db.habitLogs,
                 if (foodLogsRefs) db.foodLogs,
                 if (bookReadingLogsRefs) db.bookReadingLogs,
-                if (medicationLogsRefs) db.medicationLogs
+                if (medicationLogsRefs) db.medicationLogs,
+                if (caffeineLogsRefs) db.caffeineLogs
               ],
               addJoins: null,
               getPrefetchedDataCallback: (items) async {
@@ -4922,6 +5397,21 @@ class $$DailyEntriesTableTableManager extends RootTableManager<
                                 .medicationLogsRefs,
                         currentColumn: 'id',
                         referencedColumn: 'entry_id',
+                        typedResults: items),
+                  if (caffeineLogsRefs)
+                    await $_getPrefetchedDataByColumns<
+                            DailyEntry,
+                            $DailyEntriesTable,
+                            CaffeineLog,
+                            $CaffeineLogsTable>(
+                        currentTable: table,
+                        referencedTable: $$DailyEntriesTableReferences
+                            ._caffeineLogsRefsTable(db),
+                        managerFromTypedResult: (p0) =>
+                            $$DailyEntriesTableReferences(db, table, p0)
+                                .caffeineLogsRefs,
+                        currentColumn: 'id',
+                        referencedColumn: 'entry_id',
                         typedResults: items)
                 ];
               },
@@ -4946,7 +5436,8 @@ typedef $$DailyEntriesTableProcessedTableManager = ProcessedTableManager<
         bool habitLogsRefs,
         bool foodLogsRefs,
         bool bookReadingLogsRefs,
-        bool medicationLogsRefs})>;
+        bool medicationLogsRefs,
+        bool caffeineLogsRefs})>;
 typedef $$ActivityLogsTableCreateCompanionBuilder = ActivityLogsCompanion
     Function({
   Value<int> id,
@@ -7859,6 +8350,289 @@ typedef $$MedicationLogsTableProcessedTableManager = ProcessedTableManager<
     (MedicationLog, $$MedicationLogsTableReferences),
     MedicationLog,
     PrefetchHooks Function({bool entryId, bool medicationId})>;
+typedef $$CaffeineLogsTableCreateCompanionBuilder = CaffeineLogsCompanion
+    Function({
+  Value<int> id,
+  required int entryId,
+  required String drinkType,
+  required int caffeineMg,
+  required String timeOfDay,
+  Value<String?> note,
+});
+typedef $$CaffeineLogsTableUpdateCompanionBuilder = CaffeineLogsCompanion
+    Function({
+  Value<int> id,
+  Value<int> entryId,
+  Value<String> drinkType,
+  Value<int> caffeineMg,
+  Value<String> timeOfDay,
+  Value<String?> note,
+});
+
+final class $$CaffeineLogsTableReferences
+    extends BaseReferences<_$AppDatabase, $CaffeineLogsTable, CaffeineLog> {
+  $$CaffeineLogsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $DailyEntriesTable _entryIdTable(_$AppDatabase db) =>
+      db.dailyEntries.createAlias('caffeine_logs__entry_id__daily_entries__id');
+
+  $$DailyEntriesTableProcessedTableManager get entryId {
+    final $_column = $_itemColumn<int>('entry_id')!;
+
+    final manager = $$DailyEntriesTableTableManager($_db, $_db.dailyEntries)
+        .filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_entryIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: [item]));
+  }
+}
+
+class $$CaffeineLogsTableFilterComposer
+    extends Composer<_$AppDatabase, $CaffeineLogsTable> {
+  $$CaffeineLogsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get drinkType => $composableBuilder(
+      column: $table.drinkType, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get caffeineMg => $composableBuilder(
+      column: $table.caffeineMg, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get timeOfDay => $composableBuilder(
+      column: $table.timeOfDay, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get note => $composableBuilder(
+      column: $table.note, builder: (column) => ColumnFilters(column));
+
+  $$DailyEntriesTableFilterComposer get entryId {
+    final $$DailyEntriesTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.entryId,
+        referencedTable: $db.dailyEntries,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$DailyEntriesTableFilterComposer(
+              $db: $db,
+              $table: $db.dailyEntries,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$CaffeineLogsTableOrderingComposer
+    extends Composer<_$AppDatabase, $CaffeineLogsTable> {
+  $$CaffeineLogsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get drinkType => $composableBuilder(
+      column: $table.drinkType, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get caffeineMg => $composableBuilder(
+      column: $table.caffeineMg, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get timeOfDay => $composableBuilder(
+      column: $table.timeOfDay, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get note => $composableBuilder(
+      column: $table.note, builder: (column) => ColumnOrderings(column));
+
+  $$DailyEntriesTableOrderingComposer get entryId {
+    final $$DailyEntriesTableOrderingComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.entryId,
+        referencedTable: $db.dailyEntries,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$DailyEntriesTableOrderingComposer(
+              $db: $db,
+              $table: $db.dailyEntries,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$CaffeineLogsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CaffeineLogsTable> {
+  $$CaffeineLogsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get drinkType =>
+      $composableBuilder(column: $table.drinkType, builder: (column) => column);
+
+  GeneratedColumn<int> get caffeineMg => $composableBuilder(
+      column: $table.caffeineMg, builder: (column) => column);
+
+  GeneratedColumn<String> get timeOfDay =>
+      $composableBuilder(column: $table.timeOfDay, builder: (column) => column);
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+
+  $$DailyEntriesTableAnnotationComposer get entryId {
+    final $$DailyEntriesTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.entryId,
+        referencedTable: $db.dailyEntries,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$DailyEntriesTableAnnotationComposer(
+              $db: $db,
+              $table: $db.dailyEntries,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$CaffeineLogsTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $CaffeineLogsTable,
+    CaffeineLog,
+    $$CaffeineLogsTableFilterComposer,
+    $$CaffeineLogsTableOrderingComposer,
+    $$CaffeineLogsTableAnnotationComposer,
+    $$CaffeineLogsTableCreateCompanionBuilder,
+    $$CaffeineLogsTableUpdateCompanionBuilder,
+    (CaffeineLog, $$CaffeineLogsTableReferences),
+    CaffeineLog,
+    PrefetchHooks Function({bool entryId})> {
+  $$CaffeineLogsTableTableManager(_$AppDatabase db, $CaffeineLogsTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CaffeineLogsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CaffeineLogsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CaffeineLogsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            Value<int> entryId = const Value.absent(),
+            Value<String> drinkType = const Value.absent(),
+            Value<int> caffeineMg = const Value.absent(),
+            Value<String> timeOfDay = const Value.absent(),
+            Value<String?> note = const Value.absent(),
+          }) =>
+              CaffeineLogsCompanion(
+            id: id,
+            entryId: entryId,
+            drinkType: drinkType,
+            caffeineMg: caffeineMg,
+            timeOfDay: timeOfDay,
+            note: note,
+          ),
+          createCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            required int entryId,
+            required String drinkType,
+            required int caffeineMg,
+            required String timeOfDay,
+            Value<String?> note = const Value.absent(),
+          }) =>
+              CaffeineLogsCompanion.insert(
+            id: id,
+            entryId: entryId,
+            drinkType: drinkType,
+            caffeineMg: caffeineMg,
+            timeOfDay: timeOfDay,
+            note: note,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (
+                    e.readTable<$CaffeineLogsTable, CaffeineLog>(table),
+                    $$CaffeineLogsTableReferences(db, table, e)
+                  ))
+              .toList(),
+          prefetchHooksCallback: ({entryId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins: <
+                  T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic>>(state) {
+                if (entryId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.entryId,
+                    referencedTable:
+                        $$CaffeineLogsTableReferences._entryIdTable(db),
+                    referencedColumn:
+                        $$CaffeineLogsTableReferences._entryIdTable(db).id,
+                  ) as T;
+                }
+
+                return state;
+              },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ));
+}
+
+typedef $$CaffeineLogsTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $CaffeineLogsTable,
+    CaffeineLog,
+    $$CaffeineLogsTableFilterComposer,
+    $$CaffeineLogsTableOrderingComposer,
+    $$CaffeineLogsTableAnnotationComposer,
+    $$CaffeineLogsTableCreateCompanionBuilder,
+    $$CaffeineLogsTableUpdateCompanionBuilder,
+    (CaffeineLog, $$CaffeineLogsTableReferences),
+    CaffeineLog,
+    PrefetchHooks Function({bool entryId})>;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -7883,4 +8657,6 @@ class $AppDatabaseManager {
       $$MedicationItemsTableTableManager(_db, _db.medicationItems);
   $$MedicationLogsTableTableManager get medicationLogs =>
       $$MedicationLogsTableTableManager(_db, _db.medicationLogs);
+  $$CaffeineLogsTableTableManager get caffeineLogs =>
+      $$CaffeineLogsTableTableManager(_db, _db.caffeineLogs);
 }

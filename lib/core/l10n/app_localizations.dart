@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../features/analytics/domain/analytics_calculator.dart';
 import '../utils/unit_converter.dart';
 import '../../shared/models/activity_type.dart';
+import '../../shared/models/caffeine_and_tags.dart';
 import '../../shared/models/food_item.dart';
 import '../../shared/models/mood_level.dart';
 import '../../shared/models/sleep_quality.dart';
@@ -174,6 +175,36 @@ class AppLocalizations {
         FoodCategory.drink => t('food_cat_drink'),
         FoodCategory.other => t('food_cat_other'),
       };
+
+  String caffeineDrinkLabel(CaffeineDrinkType type) => switch (type) {
+        CaffeineDrinkType.espresso => t('caff_drink_espresso'),
+        CaffeineDrinkType.coffee => t('caff_drink_coffee'),
+        CaffeineDrinkType.latte => t('caff_drink_latte'),
+        CaffeineDrinkType.tea => t('caff_drink_tea'),
+        CaffeineDrinkType.matcha => t('caff_drink_matcha'),
+        CaffeineDrinkType.energyDrink => t('caff_drink_energy'),
+        CaffeineDrinkType.cola => t('caff_drink_cola'),
+        CaffeineDrinkType.custom => t('caff_drink_custom'),
+      };
+
+  String dayTagLabel(String rawKey) {
+    final builtIn = BuiltInDayTag.tryFromKey(rawKey);
+    if (builtIn == null) return rawKey;
+    return switch (builtIn) {
+      BuiltInDayTag.headache => t('tag_headache'),
+      BuiltInDayTag.fatigue => t('tag_fatigue'),
+      BuiltInDayTag.soreness => t('tag_soreness'),
+      BuiltInDayTag.illness => t('tag_illness'),
+      BuiltInDayTag.digestion => t('tag_digestion'),
+      BuiltInDayTag.stressed => t('tag_stressed'),
+      BuiltInDayTag.focused => t('tag_focused'),
+      BuiltInDayTag.energized => t('tag_energized'),
+      BuiltInDayTag.calm => t('tag_calm'),
+      BuiltInDayTag.social => t('tag_social'),
+      BuiltInDayTag.travel => t('tag_travel'),
+      BuiltInDayTag.outdoors => t('tag_outdoors'),
+    };
+  }
 
   String analyticsRangeLabel(AnalyticsRange range) => switch (range) {
         AnalyticsRange.week => t('analytics_range_week'),

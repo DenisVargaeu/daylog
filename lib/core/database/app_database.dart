@@ -20,6 +20,7 @@ class DailyEntries extends Table {
   IntColumn get screenTimeMinutes => integer().nullable()();
   IntColumn get moodScore => integer().nullable()();
   TextColumn get notes => text().nullable()();
+  TextColumn get dayTagsCsv => text().nullable()();
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
   DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
 }
@@ -182,6 +183,20 @@ class MedicationLogs extends Table {
       ];
 }
 
+/// Caffeinated beverages logged for a specific daily entry (0..N per day).
+class CaffeineLogs extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get entryId => integer().references(
+        DailyEntries,
+        #id,
+        onDelete: KeyAction.cascade,
+      )();
+  TextColumn get drinkType => text().withLength(min: 1, max: 24)();
+  IntColumn get caffeineMg => integer()();
+  TextColumn get timeOfDay => text().withLength(min: 5, max: 5)();
+  TextColumn get note => text().nullable()();
+}
+
 @DriftDatabase(
   tables: [
     DailyEntries,
@@ -194,6 +209,7 @@ class MedicationLogs extends Table {
     BookReadingLogs,
     MedicationItems,
     MedicationLogs,
+    CaffeineLogs,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -215,7 +231,7 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => 7;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -244,6 +260,10 @@ class AppDatabase extends _$AppDatabase {
           }
           if (from < 6) {
             await m.addColumn(dailyEntries, dailyEntries.screenTimeMinutes);
+          }
+          if (from < 7) {
+            await m.createTable(caffeineLogs);
+            await m.addColumn(dailyEntries, dailyEntries.dayTagsCsv);
           }
         },
         beforeOpen: (OpeningDetails details) async {

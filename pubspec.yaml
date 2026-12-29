@@ -1,7 +1,7 @@
 name: daylog
 description: "Daylog — Personal offline-first daily health and lifestyle journal."
 publish_to: 'none'
-version: 2.18.1+36
+version: 2.19.0+37
 
 environment:
   sdk: ^3.5.4

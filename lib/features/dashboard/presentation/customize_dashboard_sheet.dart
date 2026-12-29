@@ -437,6 +437,7 @@ class CustomizeDashboardSheet extends ConsumerWidget {
         DashboardStatId.weight => Icons.monitor_weight_outlined,
         DashboardStatId.steps => Icons.directions_walk_rounded,
         DashboardStatId.screenTime => Icons.phone_android_rounded,
+        DashboardStatId.caffeine => Icons.coffee_rounded,
       };
 
   static String _statLabelKey(DashboardStatId stat) => switch (stat) {
@@ -449,6 +450,7 @@ class CustomizeDashboardSheet extends ConsumerWidget {
         DashboardStatId.weight => 'dashboard_stat_weight',
         DashboardStatId.steps => 'dashboard_stat_steps',
         DashboardStatId.screenTime => 'dashboard_stat_screen_time',
+        DashboardStatId.caffeine => 'dashboard_stat_caffeine',
       };
 
   static CategoryTone _statTone(DashboardStatId stat, Brightness brightness) =>
@@ -462,6 +464,7 @@ class CustomizeDashboardSheet extends ConsumerWidget {
         DashboardStatId.weight => SectionColors.body(brightness),
         DashboardStatId.steps => SectionColors.activity(brightness),
         DashboardStatId.screenTime => SectionColors.sleep(brightness),
+        DashboardStatId.caffeine => SectionColors.food(brightness),
       };
 
   static IconData _sectionIcon(DashboardSectionId section) => switch (section) {

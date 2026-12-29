@@ -9,6 +9,7 @@ import '../../../core/theme/app_typography.dart';
 import '../../../core/theme/section_colors.dart';
 import '../../../core/utils/date_utils.dart';
 import '../../../core/utils/unit_converter.dart';
+import '../../../shared/models/caffeine_and_tags.dart';
 import '../../../shared/models/daily_record.dart';
 import '../../../shared/models/user_preferences.dart';
 import '../../../shared/widgets/daylog_motion_widgets.dart';
@@ -36,6 +37,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
   late DateTime _selectedDate;
   final _searchController = TextEditingController();
   String _searchQuery = '';
+  String? _selectedTagFilter;
   final Set<String> _removingDateKeys = <String>{};
 
   @override
@@ -278,50 +280,81 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
   }) {
     final l10n = context.l10n;
     final query = _searchQuery.trim().toLowerCase();
-    final filtered = query.isEmpty
-        ? records
-        : records.where((r) {
-            if (r.notes != null && r.notes!.toLowerCase().contains(query)) {
-              return true;
-            }
-            if (r.mood != null &&
-                (r.mood!.label.toLowerCase().contains(query) ||
-                    l10n.moodLabel(r.mood!).toLowerCase().contains(query))) {
-              return true;
-            }
-            if (r.activities.any(
-              (a) =>
-                  a.type.label.toLowerCase().contains(query) ||
-                  l10n
-                      .activityTypeLabel(a.type)
-                      .toLowerCase()
-                      .contains(query) ||
-                  (a.note?.toLowerCase().contains(query) ?? false),
-            )) {
-              return true;
-            }
-            if (r.foodLogs.any(
-              (f) =>
-                  f.foodName.toLowerCase().contains(query) ||
-                  (f.note?.toLowerCase().contains(query) ?? false),
-            )) {
-              return true;
-            }
-            if (r.readingLogs.any(
-              (rl) => rl.bookTitle.toLowerCase().contains(query),
-            )) {
-              return true;
-            }
-            if (DaylogDateUtils.formatFriendlyDate(
-              r.date,
-              todayLabel: l10n.t('common_today'),
-              yesterdayLabel: l10n.t('common_yesterday'),
-              locale: l10n.languageCode,
-            ).toLowerCase().contains(query)) {
-              return true;
-            }
-            return false;
-          }).toList();
+    // Collect distinct tags present in user's records for 1-tap filtering.
+    final tagCounts = <String, int>{};
+    for (final r in records) {
+      for (final tag in r.dayTags) {
+        tagCounts[tag] = (tagCounts[tag] ?? 0) + 1;
+      }
+    }
+    final availableTags = tagCounts.entries.toList()
+      ..sort((a, b) => b.value.compareTo(a.value));
+    final activeTag = (_selectedTagFilter != null &&
+            tagCounts.containsKey(_selectedTagFilter))
+        ? _selectedTagFilter
+        : null;
+
+    final filtered = records.where((r) {
+      if (activeTag != null && !r.dayTags.contains(activeTag)) {
+        return false;
+      }
+      if (query.isEmpty) return true;
+      if (r.notes != null && r.notes!.toLowerCase().contains(query)) {
+        return true;
+      }
+      if (r.mood != null &&
+          (r.mood!.label.toLowerCase().contains(query) ||
+              l10n.moodLabel(r.mood!).toLowerCase().contains(query))) {
+        return true;
+      }
+      if (r.dayTags.any(
+        (tag) =>
+            tag.toLowerCase().contains(query) ||
+            l10n.dayTagLabel(tag).toLowerCase().contains(query),
+      )) {
+        return true;
+      }
+      if (r.caffeineLogs.any(
+        (c) =>
+            c.drinkType.defaultLabel.toLowerCase().contains(query) ||
+            l10n
+                .caffeineDrinkLabel(c.drinkType)
+                .toLowerCase()
+                .contains(query) ||
+            (c.note?.toLowerCase().contains(query) ?? false),
+      )) {
+        return true;
+      }
+      if (r.activities.any(
+        (a) =>
+            a.type.label.toLowerCase().contains(query) ||
+            l10n.activityTypeLabel(a.type).toLowerCase().contains(query) ||
+            (a.note?.toLowerCase().contains(query) ?? false),
+      )) {
+        return true;
+      }
+      if (r.foodLogs.any(
+        (f) =>
+            f.foodName.toLowerCase().contains(query) ||
+            (f.note?.toLowerCase().contains(query) ?? false),
+      )) {
+        return true;
+      }
+      if (r.readingLogs.any(
+        (rl) => rl.bookTitle.toLowerCase().contains(query),
+      )) {
+        return true;
+      }
+      if (DaylogDateUtils.formatFriendlyDate(
+        r.date,
+        todayLabel: l10n.t('common_today'),
+        yesterdayLabel: l10n.t('common_yesterday'),
+        locale: l10n.languageCode,
+      ).toLowerCase().contains(query)) {
+        return true;
+      }
+      return false;
+    }).toList();
 
     // Group filtered records by month label.
     final grouped = <String, List<DailyRecord>>{};
@@ -352,6 +385,45 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
           ),
           onChanged: (v) => setState(() => _searchQuery = v),
         ),
+        if (availableTags.isNotEmpty) ...[
+          const SizedBox(height: 10),
+          SizedBox(
+            height: 38,
+            child: ListView(
+              scrollDirection: Axis.horizontal,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: ChoiceChip(
+                    selected: activeTag == null,
+                    showCheckmark: false,
+                    label: Text(l10n.t('common_all')),
+                    onSelected: (_) =>
+                        setState(() => _selectedTagFilter = null),
+                  ),
+                ),
+                for (final entry in availableTags)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: ChoiceChip(
+                      selected: activeTag == entry.key,
+                      showCheckmark: false,
+                      avatar: Icon(
+                        BuiltInDayTag.iconForKey(entry.key),
+                        size: 15,
+                      ),
+                      label: Text(
+                        '${l10n.dayTagLabel(entry.key)} (${entry.value})',
+                      ),
+                      onSelected: (selected) => setState(
+                        () => _selectedTagFilter = selected ? entry.key : null,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ],
         const SizedBox(height: 12),
         if (records.isEmpty)
           EmptyStateView(
@@ -462,6 +534,20 @@ class _HistoryListRow extends StatelessWidget {
               ? 'p. ${record.readingLogs.first.pageNumber}/${record.readingLogs.first.totalPages}'
               : context.l10n.booksCount(record.readingLogs.length),
           SectionColors.reading(brightness).accent,
+        ),
+      if (record.caffeineLogs.isNotEmpty)
+        (
+          Icons.coffee_rounded,
+          '~${record.totalCaffeineMg} mg',
+          SectionColors.food(brightness).accent,
+        ),
+      if (record.dayTags.isNotEmpty)
+        (
+          BuiltInDayTag.iconForKey(record.dayTags.first),
+          record.dayTags.length == 1
+              ? context.l10n.dayTagLabel(record.dayTags.first)
+              : '${context.l10n.dayTagLabel(record.dayTags.first)} +${record.dayTags.length - 1}',
+          SectionColors.mood(brightness).accent,
         ),
     ];
 

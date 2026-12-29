@@ -1,0 +1,5 @@
+Kofeín a pocity / štítky dňa (v2.19.0):
+• Rýchly 1-tap aj vlastný zápis kofeínu s časom (Espresso, Káva, Latte, Čaj, Matcha, Energeťák, Cola).
+• 12 neutrálnych štítkov dňa (Bolesť hlavy, Únava, Stres, Skvelý fokus, Vonku…) + vlastné štítky.
+• Filtrovanie Histórie podľa štítkov, porovnanie neskorého kofeínu (≥ 14:00) so spánkom v Analytike a dlaždica Kofeín na Dashboarde.
+• SQLite schéma v7 a JSON záloha v7 (100% offline).

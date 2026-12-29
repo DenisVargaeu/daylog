@@ -1205,6 +1205,23 @@ class _TodayStatsGrid extends StatelessWidget {
           onTap: onOpenScreenTime,
           padding: padding,
         );
+
+      case DashboardStatId.caffeine:
+        final foodTone = SectionColors.food(brightness);
+        final totalMg = rec?.totalCaffeineMg ?? 0;
+        final latestCaff = rec?.latestCaffeineLog;
+        return _BentoTile(
+          icon: Icons.coffee_rounded,
+          label: l10n.t('dashboard_stat_caffeine'),
+          value: totalMg > 0 ? '~$totalMg mg' : l10n.t('common_not_logged'),
+          subtitle: latestCaff != null
+              ? '${rec!.caffeineLogs.length}× · ${latestCaff.timeOfDay}'
+              : l10n.t('common_optional'),
+          badgeBg: foodTone.container,
+          badgeFg: foodTone.accent,
+          onTap: onOpenJournal,
+          padding: padding,
+        );
     }
   }
 

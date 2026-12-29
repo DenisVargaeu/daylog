@@ -38,6 +38,9 @@ abstract final class DaylogValidators {
   static const int minBookPages = 1;
   static const int maxBookPages = 50000;
 
+  static const int minCaffeineMg = 1;
+  static const int maxCaffeineMg = 1500;
+
   static String? validateWeightInput(String? raw, WeightUnit unit) {
     if (raw == null || raw.trim().isEmpty) return null; // Optional field
     final normalized = raw.trim().replaceAll(',', '.');
@@ -264,4 +267,24 @@ abstract final class DaylogValidators {
 
   static bool isValidBookPageNumber(int page, int totalPages) =>
       page >= 0 && page <= totalPages;
+
+  static bool isValidCaffeineMg(int mg) =>
+      mg >= minCaffeineMg && mg <= maxCaffeineMg;
+
+  static String? validateCaffeineMgInput(String? raw) {
+    if (raw == null || raw.trim().isEmpty) return 'Enter approx. caffeine (mg)';
+    final parsed = int.tryParse(raw.trim());
+    if (parsed == null) return 'Enter a whole number';
+    if (!isValidCaffeineMg(parsed)) {
+      return 'Enter between $minCaffeineMg and $maxCaffeineMg mg';
+    }
+    return null;
+  }
+
+  static bool isValidTimeOfDay(String raw) {
+    if (raw.length != 5 || raw[2] != ':') return false;
+    final h = int.tryParse(raw.substring(0, 2));
+    final m = int.tryParse(raw.substring(3, 5));
+    return h != null && m != null && h >= 0 && h <= 23 && m >= 0 && m <= 59;
+  }
 }

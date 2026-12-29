@@ -1,0 +1,5 @@
+Koffein & Gefühle / Tages-Tags (v2.19.0):
+• 1-Tipp- & benutzerdefiniertes Koffein-Tracking mit Uhrzeit (Espresso, Kaffee, Latte, Tee, Matcha, Energy-Drink, Cola).
+• 12 neutrale Tages- & Gefühls-Tags (Kopfschmerzen, Müdigkeit, Stress, Guter Fokus…) plus eigene Tags.
+• Verlauf nach Tags filtern, spätes Koffein (≥ 14:00) vs. Schlaf in der Analyse und Koffein-Kachel auf der Startseite.
+• SQLite Schema v7 & JSON-Backup v7.

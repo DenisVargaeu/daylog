@@ -9,6 +9,7 @@ import '../../../core/theme/app_typography.dart';
 import '../../../core/theme/section_colors.dart';
 import '../../../core/utils/unit_converter.dart';
 import '../../../shared/models/book_item.dart';
+import '../../../shared/models/caffeine_and_tags.dart';
 import '../../../shared/models/daily_record.dart';
 import '../../../shared/widgets/daily_target_rings.dart';
 import '../../../shared/widgets/daylog_motion_widgets.dart';
@@ -354,6 +355,21 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
                           DaylogChartReveal(
                             delayIndex: 4,
                             child: MoodAnalyticsCard(snapshot: snapshot),
+                          ),
+                          const SizedBox(height: 14),
+                        ],
+
+                        // Caffeine & Day Tags breakdown (shown when recorded)
+                        if ((_category == _AnalyticsCategory.all ||
+                                _category == _AnalyticsCategory.sleep ||
+                                _category == _AnalyticsCategory.mood) &&
+                            (snapshot.caffeineDaysCount > 0 ||
+                                snapshot.tagBreakdown.isNotEmpty)) ...[
+                          DaylogChartReveal(
+                            delayIndex: 4,
+                            child: _CaffeineAndTagsAnalyticsCard(
+                              snapshot: snapshot,
+                            ),
                           ),
                           const SizedBox(height: 14),
                         ],
@@ -801,6 +817,241 @@ class _AnalyticsBmiCard extends StatelessWidget {
               ],
             ),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+class _CaffeineAndTagsAnalyticsCard extends StatelessWidget {
+  const _CaffeineAndTagsAnalyticsCard({required this.snapshot});
+
+  final AnalyticsSnapshot snapshot;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final l10n = context.l10n;
+    final foodTone = SectionColors.food(theme.brightness);
+    final moodTone = SectionColors.mood(theme.brightness);
+    final sleepTone = SectionColors.sleep(theme.brightness);
+
+    final hasCaffeine = snapshot.caffeineDaysCount > 0;
+    final hasSleepCompare = snapshot.avgSleepWithLateCaffeineMinutes != null &&
+        snapshot.avgSleepWithoutLateCaffeineMinutes != null;
+    final topTags = snapshot.tagBreakdown.take(8).toList();
+    final maxTagCount = topTags.isEmpty ? 1 : topTags.first.count;
+
+    return ExpressiveSurface(
+      padding: const EdgeInsets.symmetric(vertical: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              ExpressiveIconBadge(
+                icon: hasCaffeine ? Icons.coffee_rounded : Icons.sell_outlined,
+                backgroundColor:
+                    hasCaffeine ? foodTone.container : moodTone.container,
+                foregroundColor:
+                    hasCaffeine ? foodTone.onContainer : moodTone.onContainer,
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  l10n.t('analytics_caff_tags_title'),
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          if (hasCaffeine) ...[
+            const SizedBox(height: 14),
+            Row(
+              children: [
+                Expanded(
+                  child: Container(
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: foodTone.container.withValues(alpha: 0.45),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l10n.t('analytics_caff_avg'),
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: foodTone.onContainer.withValues(alpha: 0.85),
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          '~${snapshot.avgCaffeineMg} mg',
+                          style: AppTypography.tabular(
+                            theme.textTheme.titleMedium?.copyWith(
+                              color: foodTone.onContainer,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
+                        Text(
+                          '${l10n.daysCount(snapshot.caffeineDaysCount)} · ${snapshot.totalCaffeineDrinks}×',
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: foodTone.onContainer.withValues(alpha: 0.78),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Container(
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: scheme.surfaceContainerLow,
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l10n.t('analytics_caff_late_days'),
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: scheme.onSurfaceVariant,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          l10n.daysCount(snapshot.lateCaffeineDaysCount),
+                          style: AppTypography.tabular(
+                            theme.textTheme.titleMedium?.copyWith(
+                              color: scheme.onSurface,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
+                        Text(
+                          '≥ 14:00',
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: scheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            if (hasSleepCompare) ...[
+              const SizedBox(height: 12),
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: sleepTone.container.withValues(alpha: 0.35),
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.bedtime_rounded,
+                          size: 16,
+                          color: sleepTone.accent,
+                        ),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text(
+                            l10n.t('analytics_caff_sleep_compare'),
+                            style: theme.textTheme.labelMedium?.copyWith(
+                              color: sleepTone.onContainer,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      '${l10n.t('analytics_caff_sleep_late')}: ${UnitConverter.formatSleepDuration(snapshot.avgSleepWithLateCaffeineMinutes!)} (${snapshot.lateCaffeineSleepDays}d)  ·  ${l10n.t('analytics_caff_sleep_other')}: ${UnitConverter.formatSleepDuration(snapshot.avgSleepWithoutLateCaffeineMinutes!)} (${snapshot.noLateCaffeineSleepDays}d)',
+                      style: AppTypography.tabular(
+                        theme.textTheme.bodySmall?.copyWith(
+                          color: sleepTone.onContainer,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ],
+          if (topTags.isNotEmpty) ...[
+            if (hasCaffeine) const SizedBox(height: 16),
+            Text(
+              l10n.t('analytics_tags_top_title'),
+              style: theme.textTheme.labelLarge?.copyWith(
+                color: moodTone.accent,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const SizedBox(height: 10),
+            for (final item in topTags) ...[
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Row(
+                  children: [
+                    Icon(
+                      BuiltInDayTag.iconForKey(item.tagKey),
+                      size: 16,
+                      color: moodTone.accent,
+                    ),
+                    const SizedBox(width: 8),
+                    SizedBox(
+                      width: 112,
+                      child: Text(
+                        l10n.dayTagLabel(item.tagKey),
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: scheme.onSurface,
+                          fontWeight: FontWeight.w600,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(999),
+                        child: LinearProgressIndicator(
+                          value: (item.count / maxTagCount).clamp(0.0, 1.0),
+                          minHeight: 7,
+                          backgroundColor:
+                              moodTone.container.withValues(alpha: 0.45),
+                          valueColor: AlwaysStoppedAnimation(moodTone.accent),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      '${item.count}d',
+                      style: AppTypography.tabular(
+                        theme.textTheme.labelMedium?.copyWith(
+                          color: scheme.onSurfaceVariant,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ],
         ],
       ),
     );

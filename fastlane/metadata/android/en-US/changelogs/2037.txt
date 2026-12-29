@@ -1,0 +1,5 @@
+Caffeine & Feelings / Day Tags (v2.19.0):
+• 1-tap & custom caffeine logging with time (Espresso, Coffee, Latte, Tea, Matcha, Energy drink, Cola).
+• 12 neutral day & feeling tags (Headache, Fatigue, Stressed, Great focus, Outdoors…) plus custom tags.
+• Filter History by any tag, compare late caffeine (≥ 14:00) vs. sleep in Analytics, and add Caffeine to Customizable Dashboard.
+• SQLite schema v7 & JSON Backup v7 (100% offline).

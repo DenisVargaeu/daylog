@@ -13,6 +13,7 @@ import '../../../core/utils/date_utils.dart';
 import '../../../core/utils/unit_converter.dart';
 import '../../../core/utils/validators.dart';
 import '../../../shared/models/book_item.dart';
+import '../../../shared/models/caffeine_and_tags.dart';
 import '../../../shared/models/daily_record.dart';
 import '../../../shared/models/food_item.dart';
 import '../../../shared/models/medication_item.dart';
@@ -31,6 +32,7 @@ import '../../settings/data/preferences_repository.dart';
 import '../../steps/data/step_counter_service.dart';
 import 'widgets/activity_editor_sheet.dart';
 import 'widgets/body_measurements_section.dart';
+import 'widgets/caffeine_and_tags_section.dart';
 import 'widgets/food_picker_sheet.dart';
 import 'widgets/hydration_picker_section.dart';
 import 'widgets/reading_journal_section.dart';
@@ -94,6 +96,8 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
   Set<int> _completedHabitIds = {};
   List<BookReadingLogItem> _readingLogs = [];
   List<MedicationLogItem> _medicationLogs = [];
+  List<CaffeineLogItem> _caffeineLogs = [];
+  List<String> _dayTags = [];
 
   final _notesController = TextEditingController();
 
@@ -168,6 +172,10 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
     _medicationLogs = List<MedicationLogItem>.from(
       record?.medicationLogs ?? const [],
     );
+    _caffeineLogs = List<CaffeineLogItem>.from(
+      record?.caffeineLogs ?? const [],
+    );
+    _dayTags = List<String>.from(record?.dayTags ?? const []);
 
     _notesController.text = record?.notes ?? '';
     _showMeasurements = record?.weightKg != null || record?.heightCm != null;
@@ -255,6 +263,51 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
         dateKey,
         List<ActivityItem>.from(_activities),
       );
+      final saved = await repo.getRecordByDateKey(dateKey);
+      if (!mounted) return;
+      if (saved != null) {
+        _existingRecord = saved;
+        _loadedUpdatedAt = saved.updatedAt;
+      }
+    } catch (error) {
+      if (!mounted) return;
+      showDaylogFeedback(
+        context,
+        message: context.l10n.tf('journal_save_error', {'error': error}),
+        isError: true,
+      );
+    }
+  }
+
+  Future<void> _persistCaffeineImmediately() async {
+    final dateKey = DaylogDateUtils.toDateKey(_selectedDate);
+    try {
+      final repo = ref.read(journalRepositoryProvider);
+      await repo.replaceCaffeineLogs(
+        dateKey,
+        List<CaffeineLogItem>.from(_caffeineLogs),
+      );
+      final saved = await repo.getRecordByDateKey(dateKey);
+      if (!mounted) return;
+      if (saved != null) {
+        _existingRecord = saved;
+        _loadedUpdatedAt = saved.updatedAt;
+      }
+    } catch (error) {
+      if (!mounted) return;
+      showDaylogFeedback(
+        context,
+        message: context.l10n.tf('journal_save_error', {'error': error}),
+        isError: true,
+      );
+    }
+  }
+
+  Future<void> _persistDayTagsImmediately() async {
+    final dateKey = DaylogDateUtils.toDateKey(_selectedDate);
+    try {
+      final repo = ref.read(journalRepositoryProvider);
+      await repo.setDayTags(dateKey, List<String>.from(_dayTags));
       final saved = await repo.getRecordByDateKey(dateKey);
       if (!mounted) return;
       if (saved != null) {
@@ -442,6 +495,8 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
       completedHabitIds: Set.unmodifiable(_completedHabitIds),
       readingLogs: List.unmodifiable(_readingLogs),
       medicationLogs: List.unmodifiable(_medicationLogs),
+      caffeineLogs: List.unmodifiable(_caffeineLogs),
+      dayTags: DayTagCodec.normalizeList(_dayTags),
       createdAt: _existingRecord?.createdAt ?? now,
       updatedAt: now,
     );
@@ -610,6 +665,8 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
         _activities.isNotEmpty ||
         _readingLogs.isNotEmpty ||
         _medicationLogs.isNotEmpty ||
+        _caffeineLogs.isNotEmpty ||
+        _dayTags.isNotEmpty ||
         _completedHabitIds.isNotEmpty ||
         _weightKg != null ||
         _heightCm != null;
@@ -621,6 +678,8 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
       _activities.isNotEmpty,
       _readingLogs.isNotEmpty,
       _medicationLogs.isNotEmpty,
+      _caffeineLogs.isNotEmpty,
+      _dayTags.isNotEmpty,
       _completedHabitIds.isNotEmpty,
       _weightKg != null || _heightCm != null,
       _notesController.text.trim().isNotEmpty,
@@ -997,6 +1056,16 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                             ),
                             const FlatSectionDivider(height: 28),
 
+                            // Day tags & physical/mental feelings
+                            DayTagsSectionEditor(
+                              selectedTags: _dayTags,
+                              onChanged: (next) async {
+                                setState(() => _dayTags = next);
+                                await _persistDayTagsImmediately();
+                              },
+                            ),
+                            const FlatSectionDivider(height: 28),
+
                             // Sleep section (flat on canvas)
                             SleepSectionEditor(
                               sleepMinutes: _sleepMinutes,
@@ -1113,6 +1182,16 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                   ),
                                 ],
                               ),
+                            ),
+                          ],
+                          if (showCheckin || showFood) ...[
+                            const FlatSectionDivider(height: 28),
+                            CaffeineSectionEditor(
+                              logs: _caffeineLogs,
+                              onChanged: (next) async {
+                                setState(() => _caffeineLogs = next);
+                                await _persistCaffeineImmediately();
+                              },
                             ),
                           ],
                           if (showActivity) ...[

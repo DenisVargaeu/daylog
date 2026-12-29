@@ -4,6 +4,7 @@ import '../../core/utils/date_utils.dart';
 import '../../core/utils/unit_converter.dart';
 import 'activity_type.dart';
 import 'book_item.dart';
+import 'caffeine_and_tags.dart';
 import 'food_item.dart';
 import 'medication_item.dart';
 import 'mood_level.dart';
@@ -157,6 +158,8 @@ class DailyRecord {
     this.completedHabitIds = const {},
     this.readingLogs = const [],
     this.medicationLogs = const [],
+    this.caffeineLogs = const [],
+    this.dayTags = const [],
     required this.createdAt,
     required this.updatedAt,
   });
@@ -177,6 +180,8 @@ class DailyRecord {
   final Set<int> completedHabitIds;
   final List<BookReadingLogItem> readingLogs;
   final List<MedicationLogItem> medicationLogs;
+  final List<CaffeineLogItem> caffeineLogs;
+  final List<String> dayTags;
   final DateTime createdAt;
   final DateTime updatedAt;
 
@@ -192,6 +197,26 @@ class DailyRecord {
   /// Approximate total calories burned from logged activities (never exact).
   int get totalActivityCalories =>
       activities.fold(0, (sum, item) => sum + item.effectiveCaloriesBurned);
+
+  /// Approximate total caffeine intake in mg logged for this day.
+  int get totalCaffeineMg =>
+      caffeineLogs.fold(0, (sum, item) => sum + item.caffeineMg);
+
+  /// Chronologically latest caffeinated beverage logged today, or null.
+  CaffeineLogItem? get latestCaffeineLog {
+    if (caffeineLogs.isEmpty) return null;
+    CaffeineLogItem latest = caffeineLogs.first;
+    for (final item in caffeineLogs.skip(1)) {
+      if (item.timeMinutes >= latest.timeMinutes) {
+        latest = item;
+      }
+    }
+    return latest;
+  }
+
+  /// Whether any caffeinated beverage was logged at or after 14:00.
+  bool get hasLateCaffeine =>
+      caffeineLogs.any((item) => item.isAfternoonOrEvening);
 
   /// Whether any food intake or physical activity is recorded for this day.
   bool get hasEnergyData => foodLogs.isNotEmpty || activities.isNotEmpty;
@@ -222,7 +247,9 @@ class DailyRecord {
       foodLogs.isNotEmpty ||
       completedHabitIds.isNotEmpty ||
       readingLogs.isNotEmpty ||
-      medicationLogs.isNotEmpty;
+      medicationLogs.isNotEmpty ||
+      caffeineLogs.isNotEmpty ||
+      dayTags.isNotEmpty;
 
   /// Count of populated core dimensions for quick overview badges.
   int get recordedFieldCount {
@@ -237,6 +264,8 @@ class DailyRecord {
     if (completedHabitIds.isNotEmpty) count++;
     if (readingLogs.isNotEmpty) count++;
     if (medicationLogs.isNotEmpty) count++;
+    if (caffeineLogs.isNotEmpty) count++;
+    if (dayTags.isNotEmpty) count++;
     if (weightKg != null || heightCm != null) count++;
     if (notes != null && notes!.trim().isNotEmpty) count++;
     return count;
@@ -268,6 +297,8 @@ class DailyRecord {
     Set<int>? completedHabitIds,
     List<BookReadingLogItem>? readingLogs,
     List<MedicationLogItem>? medicationLogs,
+    List<CaffeineLogItem>? caffeineLogs,
+    List<String>? dayTags,
     DateTime? createdAt,
     DateTime? updatedAt,
   }) {
@@ -292,6 +323,8 @@ class DailyRecord {
       completedHabitIds: completedHabitIds ?? this.completedHabitIds,
       readingLogs: readingLogs ?? this.readingLogs,
       medicationLogs: medicationLogs ?? this.medicationLogs,
+      caffeineLogs: caffeineLogs ?? this.caffeineLogs,
+      dayTags: dayTags ?? this.dayTags,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
     );

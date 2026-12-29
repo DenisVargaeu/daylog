@@ -12,6 +12,7 @@ import '../../../core/utils/date_utils.dart';
 import '../../../core/utils/validators.dart';
 import '../../../shared/models/activity_type.dart';
 import '../../../shared/models/book_item.dart';
+import '../../../shared/models/caffeine_and_tags.dart';
 import '../../../shared/models/daily_record.dart';
 import '../../../shared/models/food_item.dart';
 import '../../../shared/models/medication_item.dart';
@@ -117,7 +118,7 @@ class BackupService {
   final AppDatabase _db;
   final JournalRepository _repository;
 
-  static const int currentExportVersion = 6;
+  static const int currentExportVersion = 7;
   static const List<int> _sqliteMagicHeader = [
     0x53,
     0x51,
@@ -251,6 +252,16 @@ class BackupService {
                   'takenAt': ml.takenAt.toUtc().toIso8601String(),
                 },
             ],
+            'caffeineLogs': [
+              for (final cl in r.caffeineLogs)
+                {
+                  'drinkType': cl.drinkType.key,
+                  'caffeineMg': cl.caffeineMg,
+                  'timeOfDay': cl.timeOfDay,
+                  if (cl.note != null) 'note': cl.note,
+                },
+            ],
+            if (r.dayTags.isNotEmpty) 'dayTags': r.dayTags,
           },
       ],
     };
@@ -612,6 +623,39 @@ class BackupService {
         medsByDate[dateKey] = medLogsForDate;
       }
 
+      final caffeineLogs = <CaffeineLogItem>[];
+      final rawCaffeineLogs = item['caffeineLogs'];
+      if (rawCaffeineLogs is List) {
+        for (final rawCaff in rawCaffeineLogs) {
+          if (rawCaff is! Map<String, dynamic>) continue;
+          final mg = (rawCaff['caffeineMg'] as num?)?.round();
+          final timeStr = (rawCaff['timeOfDay'] as String?)?.trim() ?? '';
+          if (mg == null ||
+              !DaylogValidators.isValidCaffeineMg(mg) ||
+              !DaylogValidators.isValidTimeOfDay(timeStr)) {
+            continue;
+          }
+          caffeineLogs.add(
+            CaffeineLogItem(
+              drinkType: CaffeineDrinkType.fromKey(
+                rawCaff['drinkType'] as String?,
+              ),
+              caffeineMg: mg,
+              timeOfDay: timeStr,
+              note: rawCaff['note'] as String?,
+            ),
+          );
+        }
+        caffeineLogs.sort((a, b) => a.timeMinutes.compareTo(b.timeMinutes));
+      }
+
+      final dayTagsRaw = item['dayTags'];
+      final parsedTags = dayTagsRaw is List
+          ? DayTagCodec.normalizeList(
+              dayTagsRaw.whereType<String>(),
+            )
+          : const <String>[];
+
       parsedRecords.add(
         DailyRecord(
           dateKey: dateKey,
@@ -626,6 +670,8 @@ class BackupService {
           notes: notes,
           activities: activities,
           foodLogs: foodLogs,
+          caffeineLogs: caffeineLogs,
+          dayTags: parsedTags,
           createdAt: now,
           updatedAt: now,
         ),
@@ -653,6 +699,7 @@ class BackupService {
   }) async {
     await _db.transaction(() async {
       if (replaceExisting) {
+        await _db.delete(_db.caffeineLogs).go();
         await _db.delete(_db.medicationLogs).go();
         await _db.delete(_db.bookReadingLogs).go();
         await _db.delete(_db.habitLogs).go();

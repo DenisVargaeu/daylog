@@ -139,12 +139,12 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(FilterChip, 'Habits'));
     await tester.pumpAndSettle();
-    expect(find.text('6 / 9'), findsOneWidget);
+    expect(find.text('6 / 10'), findsOneWidget);
 
     // Apply "Minimal" preset (hides Daily rings)
     await tester.tap(find.widgetWithText(ActionChip, 'Minimal'));
     await tester.pumpAndSettle();
-    expect(find.text('3 / 9'), findsOneWidget);
+    expect(find.text('3 / 10'), findsOneWidget);
 
     // Close sheet and verify Home reflects the Minimal preset
     await tester.tap(find.byIcon(Icons.close_rounded));

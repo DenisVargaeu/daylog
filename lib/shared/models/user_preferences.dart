@@ -245,7 +245,8 @@ enum DashboardStatId {
   habits('habits'),
   weight('weight'),
   steps('steps'),
-  screenTime('screen_time');
+  screenTime('screen_time'),
+  caffeine('caffeine');
 
   const DashboardStatId(this.key);
 

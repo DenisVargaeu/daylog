@@ -6,6 +6,7 @@ import '../../../../core/theme/app_typography.dart';
 import '../../../../core/theme/section_colors.dart';
 import '../../../../core/utils/date_utils.dart';
 import '../../../../core/utils/unit_converter.dart';
+import '../../../../shared/models/caffeine_and_tags.dart';
 import '../../../../shared/models/daily_record.dart';
 import '../../../../shared/models/user_preferences.dart';
 import '../../../../shared/widgets/empty_state_view.dart';
@@ -152,6 +153,23 @@ class RecordDetailPanel extends StatelessWidget {
                   ),
                   backgroundColor: waterTone.container,
                   foregroundColor: waterTone.onContainer,
+                ),
+              if (r.caffeineLogs.isNotEmpty)
+                MetricPill(
+                  icon: Icons.coffee_rounded,
+                  label:
+                      '~${r.totalCaffeineMg} mg (${r.caffeineLogs.length}× · ${r.latestCaffeineLog!.timeOfDay})',
+                  backgroundColor: foodTone.container,
+                  foregroundColor: foodTone.onContainer,
+                ),
+              for (final tag in r.dayTags)
+                MetricPill(
+                  icon: BuiltInDayTag.iconForKey(tag),
+                  label: l10n.dayTagLabel(tag),
+                  backgroundColor:
+                      SectionColors.mood(theme.brightness).container,
+                  foregroundColor:
+                      SectionColors.mood(theme.brightness).onContainer,
                 ),
               if (r.steps != null && r.steps! > 0)
                 MetricPill(

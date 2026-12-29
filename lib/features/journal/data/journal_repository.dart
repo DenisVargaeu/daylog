@@ -10,6 +10,7 @@ import '../../../core/utils/date_utils.dart';
 import '../../../core/utils/validators.dart';
 import '../../../shared/models/activity_type.dart';
 import '../../../shared/models/book_item.dart';
+import '../../../shared/models/caffeine_and_tags.dart';
 import '../../../shared/models/daily_record.dart';
 import '../../../shared/models/food_item.dart';
 import '../../../shared/models/medication_item.dart';
@@ -89,6 +90,9 @@ class JournalRepository {
       subscriptions.add(
         _db.select(_db.medicationItems).watch().listen((_) => scheduleEmit()),
       );
+      subscriptions.add(
+        _db.select(_db.caffeineLogs).watch().listen((_) => scheduleEmit()),
+      );
       scheduleEmit();
     };
 
@@ -130,6 +134,7 @@ class JournalRepository {
     final allReadingLogs = await _db.select(_db.bookReadingLogs).get();
     final allMedications = await _db.select(_db.medicationItems).get();
     final allMedicationLogs = await _db.select(_db.medicationLogs).get();
+    final allCaffeineLogs = await _db.select(_db.caffeineLogs).get();
 
     final booksById = {for (final b in allBooks) b.id: b};
     final medsById = {for (final m in allMedications) m.id: m};
@@ -200,6 +205,22 @@ class JournalRepository {
           );
     }
 
+    final caffeineLogsByEntry = <int, List<CaffeineLogItem>>{};
+    for (final row in allCaffeineLogs) {
+      caffeineLogsByEntry.putIfAbsent(row.entryId, () => []).add(
+            CaffeineLogItem(
+              id: row.id,
+              drinkType: CaffeineDrinkType.fromKey(row.drinkType),
+              caffeineMg: row.caffeineMg,
+              timeOfDay: row.timeOfDay,
+              note: row.note,
+            ),
+          );
+    }
+    for (final list in caffeineLogsByEntry.values) {
+      list.sort((a, b) => a.timeMinutes.compareTo(b.timeMinutes));
+    }
+
     return [
       for (final entry in entries)
         DailyRecord(
@@ -223,6 +244,9 @@ class JournalRepository {
               List.unmodifiable(readingLogsByEntry[entry.id] ?? const []),
           medicationLogs:
               List.unmodifiable(medicationLogsByEntry[entry.id] ?? const []),
+          caffeineLogs:
+              List.unmodifiable(caffeineLogsByEntry[entry.id] ?? const []),
+          dayTags: DayTagCodec.parseCsv(entry.dayTagsCsv),
           createdAt: entry.createdAt,
           updatedAt: entry.updatedAt,
         ),
@@ -256,12 +280,25 @@ class JournalRepository {
     final medicationLogRows = await (_db.select(_db.medicationLogs)
           ..where((t) => t.entryId.equals(entry.id)))
         .get();
+    final caffeineLogRows = await (_db.select(_db.caffeineLogs)
+          ..where((t) => t.entryId.equals(entry.id)))
+        .get();
     final booksById = {
       for (final b in await _db.select(_db.books).get()) b.id: b,
     };
     final medsById = {
       for (final m in await _db.select(_db.medicationItems).get()) m.id: m,
     };
+    final caffeineItems = [
+      for (final row in caffeineLogRows)
+        CaffeineLogItem(
+          id: row.id,
+          drinkType: CaffeineDrinkType.fromKey(row.drinkType),
+          caffeineMg: row.caffeineMg,
+          timeOfDay: row.timeOfDay,
+          note: row.note,
+        ),
+    ]..sort((a, b) => a.timeMinutes.compareTo(b.timeMinutes));
 
     return DailyRecord(
       id: entry.id,
@@ -323,6 +360,8 @@ class JournalRepository {
               takenAt: row.takenAt,
             ),
       ],
+      caffeineLogs: List.unmodifiable(caffeineItems),
+      dayTags: DayTagCodec.parseCsv(entry.dayTagsCsv),
       createdAt: entry.createdAt,
       updatedAt: entry.updatedAt,
     );
@@ -352,6 +391,7 @@ class JournalRepository {
 
       final trimmedNotes =
           record.notes?.trim().isEmpty ?? true ? null : record.notes!.trim();
+      final tagsCsv = DayTagCodec.toCsv(record.dayTags);
 
       int entryId;
       if (existing == null) {
@@ -367,6 +407,7 @@ class JournalRepository {
                 screenTimeMinutes: Value(record.screenTimeMinutes),
                 moodScore: Value(record.mood?.score),
                 notes: Value(trimmedNotes),
+                dayTagsCsv: Value(tagsCsv),
                 createdAt: Value(now),
                 updatedAt: Value(now),
               ),
@@ -385,6 +426,7 @@ class JournalRepository {
             screenTimeMinutes: Value(record.screenTimeMinutes),
             moodScore: Value(record.mood?.score),
             notes: Value(trimmedNotes),
+            dayTagsCsv: Value(tagsCsv),
             updatedAt: Value(now),
           ),
         );
@@ -548,6 +590,33 @@ class JournalRepository {
         }
       }
 
+      // Replace caffeine logs for this entry cleanly.
+      await (_db.delete(_db.caffeineLogs)
+            ..where((t) => t.entryId.equals(entryId)))
+          .go();
+
+      if (record.caffeineLogs.isNotEmpty) {
+        await _db.batch((b) {
+          b.insertAll(
+            _db.caffeineLogs,
+            [
+              for (final item in record.caffeineLogs)
+                CaffeineLogsCompanion.insert(
+                  entryId: entryId,
+                  drinkType: item.drinkType.key,
+                  caffeineMg: item.caffeineMg,
+                  timeOfDay: item.timeOfDay,
+                  note: Value(
+                    item.note?.trim().isEmpty ?? true
+                        ? null
+                        : item.note!.trim(),
+                  ),
+                ),
+            ],
+          );
+        });
+      }
+
       return entryId;
     });
   }
@@ -699,6 +768,67 @@ class JournalRepository {
         DailyRecord(
           dateKey: dateKey,
           activities: List.unmodifiable(activities),
+          createdAt: now,
+          updatedAt: now,
+        ),
+      );
+    }
+  }
+
+  /// Replaces all caffeine logs for [dateKey] immediately without altering
+  /// other fields on the day's entry.
+  Future<void> replaceCaffeineLogs(
+    String dateKey,
+    List<CaffeineLogItem> caffeineLogs,
+  ) async {
+    final existing = await getRecordByDateKey(dateKey);
+    final now = DateTime.now();
+    if (existing != null) {
+      await saveRecord(
+        existing.copyWith(
+          caffeineLogs: List.unmodifiable(caffeineLogs),
+          updatedAt: now,
+        ),
+      );
+    } else if (caffeineLogs.isNotEmpty) {
+      await saveRecord(
+        DailyRecord(
+          dateKey: dateKey,
+          caffeineLogs: List.unmodifiable(caffeineLogs),
+          createdAt: now,
+          updatedAt: now,
+        ),
+      );
+    }
+  }
+
+  /// Quickly appends a single caffeinated beverage to [dateKey].
+  Future<void> addCaffeineLog(String dateKey, CaffeineLogItem item) async {
+    final existing = await getRecordByDateKey(dateKey);
+    final next = [
+      ...(existing?.caffeineLogs ?? const <CaffeineLogItem>[]),
+      item,
+    ]..sort((a, b) => a.timeMinutes.compareTo(b.timeMinutes));
+    await replaceCaffeineLogs(dateKey, next);
+  }
+
+  /// Replaces the day tags for [dateKey] immediately without altering other fields.
+  Future<void> setDayTags(String dateKey, List<String> tags) async {
+    final normalized = DayTagCodec.normalizeList(tags);
+    final existing = await getRecordByDateKey(dateKey);
+    final now = DateTime.now();
+    if (existing != null) {
+      await saveRecord(
+        existing.copyWith(
+          dayTags: normalized,
+          updatedAt: now,
+        ),
+      );
+    } else if (normalized.isNotEmpty) {
+      await saveRecord(
+        DailyRecord(
+          dateKey: dateKey,
+          dayTags: normalized,
           createdAt: now,
           updatedAt: now,
         ),
@@ -1304,6 +1434,18 @@ class JournalRepository {
       if (!DaylogValidators.isValidActivityCalories(act.estimatedCalories)) {
         throw const JournalValidationException(
           'Activity calorie estimate must be between 0 and 10,000 kcal.',
+        );
+      }
+    }
+    for (final c in record.caffeineLogs) {
+      if (!DaylogValidators.isValidCaffeineMg(c.caffeineMg)) {
+        throw const JournalValidationException(
+          'Caffeine amount must be between 1 and 1,500 mg.',
+        );
+      }
+      if (!DaylogValidators.isValidTimeOfDay(c.timeOfDay)) {
+        throw const JournalValidationException(
+          'Caffeine time must use HH:mm format.',
         );
       }
     }

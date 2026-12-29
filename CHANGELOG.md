@@ -4,6 +4,18 @@ All notable changes to **Daylog** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.19.0] - 2026-12-29
+
+### Added
+- **Caffeine Tracker & Feelings / Day Tags (100% Offline):**
+  - **1-Tap & Custom Caffeine Logging (`Daily Journal`):** Quickly log Espresso (65 mg), Coffee (95 mg), Latte (80 mg), Tea (40 mg), Matcha (70 mg), Energy drink (115 mg), Cola (35 mg), or any custom drink with local time (`HH:mm`), approximate mg, and optional note — persisted immediately to SQLite
+  - **Neutral Feelings & Day Tags (`Daily Journal`):** Tag any day with 12 built-in non-medical presets (*Headache, Fatigue, Soreness, Cold / Illness, Digestion, Stressed, Great focus, High energy, Calm, Social, Travel, Outdoors*) plus unlimited short custom tags
+  - **History Tag Filtering & Search:** Filter `History → All Entries` by any recorded tag with 1-tap tag chips, search across tags and caffeine logs, and inspect caffeine totals & tags in day details
+  - **Analytics Caffeine vs. Sleep & Tag Frequency:** View average daily caffeine, late-caffeine days (`≥ 14:00`), a neutral average sleep comparison between late-caffeine days and other sleep days (strictly from real recorded days), and proportional top day-tag frequency bars
+  - **Customizable Dashboard Stat:** Added optional **Caffeine** tile (`~mg` + latest time) to the Home Today's Stats picker (now 10 selectable metrics)
+  - **SQLite Schema v7 & JSON Backup v7:** Added `CaffeineLogs` table and `DailyEntries.dayTagsCsv` column with clean migration from v1–v6 and full JSON v7 export/import round-trip compatibility
+  - **Full Localization:** Complete English, Slovak, and German translations
+
 ## [2.18.1] - 2026-12-28
 
 ### Fixed

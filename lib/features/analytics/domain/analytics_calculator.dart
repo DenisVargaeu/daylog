@@ -140,6 +140,15 @@ class AnalyticsSnapshot {
     required this.avgBurnedCalories,
     required this.burnedDaysCount,
     required this.habitStats,
+    this.avgCaffeineMg,
+    this.caffeineDaysCount = 0,
+    this.totalCaffeineDrinks = 0,
+    this.lateCaffeineDaysCount = 0,
+    this.avgSleepWithLateCaffeineMinutes,
+    this.lateCaffeineSleepDays = 0,
+    this.avgSleepWithoutLateCaffeineMinutes,
+    this.noLateCaffeineSleepDays = 0,
+    this.tagBreakdown = const [],
   });
 
   final AnalyticsRange range;
@@ -182,6 +191,22 @@ class AnalyticsSnapshot {
   final int burnedDaysCount;
 
   final List<HabitStat> habitStats;
+
+  /// Average daily caffeine intake (mg) across days with caffeine logged.
+  final int? avgCaffeineMg;
+  final int caffeineDaysCount;
+  final int totalCaffeineDrinks;
+  final int lateCaffeineDaysCount;
+
+  /// Neutral sleep comparison on days with recorded sleep: late caffeine (>= 14:00)
+  /// vs. days without late caffeine. Strictly computed from real logged days only.
+  final int? avgSleepWithLateCaffeineMinutes;
+  final int lateCaffeineSleepDays;
+  final int? avgSleepWithoutLateCaffeineMinutes;
+  final int noLateCaffeineSleepDays;
+
+  /// Frequency of day tags recorded within the selected period, sorted descending.
+  final List<({String tagKey, int count})> tagBreakdown;
 }
 
 /// Pure analytics computation engine.
@@ -541,6 +566,54 @@ abstract final class AnalyticsCalculator {
         ),
     ]..sort((a, b) => b.completedCount.compareTo(a.completedCount));
 
+    // Caffeine & afternoon/evening timing vs. sleep (strictly real logged days)
+    final caffeineTotals = <int>[];
+    var totalCaffeineDrinks = 0;
+    var lateCaffeineDays = 0;
+    final sleepWithLateCaff = <int>[];
+    final sleepWithoutLateCaff = <int>[];
+    final tagCounts = <String, int>{};
+
+    for (final r in chronological) {
+      if (r.caffeineLogs.isNotEmpty) {
+        caffeineTotals.add(r.totalCaffeineMg);
+        totalCaffeineDrinks += r.caffeineLogs.length;
+        if (r.hasLateCaffeine) {
+          lateCaffeineDays++;
+        }
+      }
+      if (r.sleepMinutes != null) {
+        if (r.hasLateCaffeine) {
+          sleepWithLateCaff.add(r.sleepMinutes!);
+        } else {
+          sleepWithoutLateCaff.add(r.sleepMinutes!);
+        }
+      }
+      for (final tag in r.dayTags) {
+        tagCounts[tag] = (tagCounts[tag] ?? 0) + 1;
+      }
+    }
+
+    final avgCaff = caffeineTotals.isEmpty
+        ? null
+        : (caffeineTotals.reduce((a, b) => a + b) / caffeineTotals.length)
+            .round();
+    final avgSleepLateCaff = sleepWithLateCaff.isEmpty
+        ? null
+        : (sleepWithLateCaff.reduce((a, b) => a + b) / sleepWithLateCaff.length)
+            .round();
+    final avgSleepNoLateCaff = sleepWithoutLateCaff.isEmpty
+        ? null
+        : (sleepWithoutLateCaff.reduce((a, b) => a + b) /
+                sleepWithoutLateCaff.length)
+            .round();
+    final tagBreakdown = [
+      for (final e in tagCounts.entries) (tagKey: e.key, count: e.value),
+    ]..sort((a, b) {
+        final cmp = b.count.compareTo(a.count);
+        return cmp != 0 ? cmp : a.tagKey.compareTo(b.tagKey);
+      });
+
     return AnalyticsSnapshot(
       range: range,
       startDate: startDate,
@@ -574,6 +647,15 @@ abstract final class AnalyticsCalculator {
       avgBurnedCalories: avgBurnKcal,
       burnedDaysCount: burnCalVals.length,
       habitStats: habitStats,
+      avgCaffeineMg: avgCaff,
+      caffeineDaysCount: caffeineTotals.length,
+      totalCaffeineDrinks: totalCaffeineDrinks,
+      lateCaffeineDaysCount: lateCaffeineDays,
+      avgSleepWithLateCaffeineMinutes: avgSleepLateCaff,
+      lateCaffeineSleepDays: sleepWithLateCaff.length,
+      avgSleepWithoutLateCaffeineMinutes: avgSleepNoLateCaff,
+      noLateCaffeineSleepDays: sleepWithoutLateCaff.length,
+      tagBreakdown: List.unmodifiable(tagBreakdown),
     );
   }
 }
