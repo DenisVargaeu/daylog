@@ -18,6 +18,7 @@ class DailyEntries extends Table {
   IntColumn get hydrationMl => integer().nullable()();
   IntColumn get steps => integer().nullable()();
   IntColumn get screenTimeMinutes => integer().nullable()();
+  IntColumn get pulseBpm => integer().nullable()();
   IntColumn get moodScore => integer().nullable()();
   TextColumn get notes => text().nullable()();
   TextColumn get dayTagsCsv => text().nullable()();
@@ -231,7 +232,7 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 7;
+  int get schemaVersion => 8;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -264,6 +265,9 @@ class AppDatabase extends _$AppDatabase {
           if (from < 7) {
             await m.createTable(caffeineLogs);
             await m.addColumn(dailyEntries, dailyEntries.dayTagsCsv);
+          }
+          if (from < 8) {
+            await m.addColumn(dailyEntries, dailyEntries.pulseBpm);
           }
         },
         beforeOpen: (OpeningDetails details) async {

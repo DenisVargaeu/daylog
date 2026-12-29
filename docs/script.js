@@ -478,24 +478,24 @@
   if (verifyTabs.length > 0) {
     const ABI_DATA = {
       arm64: {
-        pill: 'v3.0.0 · versionCode 2038',
-        file: 'daylog-v3.0.0-arm64-v8a.apk',
-        sha256: 'd06365de591f36f8217504cd0b5a07eb83f881f4506860059b3fe3d91a516c67'
+        pill: 'v3.1.0 · versionCode 2039',
+        file: 'daylog-v3.1.0-arm64-v8a.apk',
+        sha256: 'bb8fa2d15ee5ec0258c37b6777b51cba78ed90e084f212e2123f349bb56f99b3'
       },
       armv7: {
-        pill: 'v3.0.0 · versionCode 1038',
-        file: 'daylog-v3.0.0-armeabi-v7a.apk',
-        sha256: '253b25f5ebabd46f8cafd34c8bca9ea2cbedda2226c6cb8485adc7f13ee4d128'
+        pill: 'v3.1.0 · versionCode 1039',
+        file: 'daylog-v3.1.0-armeabi-v7a.apk',
+        sha256: 'd3493c9ced53ee2bcb7cf262a499ac7a832afe5210833c1e475b0c03604baec8'
       },
       x86_64: {
-        pill: 'v3.0.0 · versionCode 4038',
-        file: 'daylog-v3.0.0-x86_64.apk',
-        sha256: '690e3e0261f953af515ee70133230ae185242355b4fc11cfe82d0e9888d595a6'
+        pill: 'v3.1.0 · versionCode 4039',
+        file: 'daylog-v3.1.0-x86_64.apk',
+        sha256: '9bde58e32e0d86db3a666db008a9b2a4e7a177d922ca528ea0fb2987e2e6f749'
       },
       universal: {
-        pill: 'v3.0.0 · versionCode 38',
-        file: 'daylog-v3.0.0-universal.apk',
-        sha256: 'e653540c03e23d7760905133182bcf46a69b81e1f560512691dd017274d725e0'
+        pill: 'v3.1.0 · versionCode 39',
+        file: 'daylog-v3.1.0-universal.apk',
+        sha256: '6593857d0a90d41442fbe1d58acdc79de0ceefeb955744911af9adcfaf8e751d'
       }
     };
 
@@ -798,7 +798,7 @@
         guide: '01 · Getting Started',
         title: 'Installation & Per-ABI APK Variants',
         href: 'docs-getting-started.html#installation',
-        desc: 'Choose arm64-v8a (25.0 MB), armeabi-v7a, x86_64, or universal APK and upgrade seamlessly without data loss.',
+        desc: 'Choose arm64-v8a (25.1 MB), armeabi-v7a, x86_64, or universal APK and upgrade seamlessly without data loss.',
         keywords: 'install apk arm64 armeabi x86_64 universal upgrade android versioncode'
       },
       {
@@ -831,10 +831,10 @@
       },
       {
         guide: '02 · Smart Log & Features',
-        title: 'Offline Smart Log — Natural-Language Quick Entry (v3.0)',
+        title: 'Offline Smart Log — 15/15 Natural-Language Quick Entry',
         href: 'docs-features.html#smart-log',
-        desc: 'Type or dictate SK/EN/DE sentences to parse water, sleep, mood, caffeine + times, workouts, food, tags, weight, steps, and books in < 2 ms.',
-        keywords: 'smart log nlp ai local offline parser slovak english german sentence dictate chips optional'
+        desc: 'Type or dictate SK/EN/DE sentences to parse water, sleep, mood, caffeine + times, workouts, food, tags, weight, height, steps, pulse BPM, screen time, habits, medications, and books in < 2 ms.',
+        keywords: 'smart log nlp ai local offline parser slovak english german sentence dictate chips optional pulse bpm heart rate screen time habits medications'
       },
       {
         guide: '02 · Smart Log & Features',
@@ -894,6 +894,13 @@
       },
       {
         guide: '03 · Widgets, Tiles & UI',
+        title: 'Optical Camera PPG & Bluetooth LE Heart Rate (Pulse Check)',
+        href: 'docs-android.html#steps-screentime',
+        desc: 'Measure resting pulse via rear camera + LED flash (15s on-device DSP) or stream live BPM offline from Huawei Watch, Garmin, Polar & Wahoo over BLE 0x180D.',
+        keywords: 'pulse heart rate bpm ppg camera flash bluetooth ble 0x180d 0x2a37 huawei watch garmin polar strap'
+      },
+      {
+        guide: '03 · Widgets, Tiles & UI',
         title: 'Hardware Step Counter & Offline Screen Time',
         href: 'docs-android.html#steps-screentime',
         desc: 'Low-power TYPE_STEP_COUNTER sensor sync (zero GPS) and local UsageStatsManager screen time + top apps.',
@@ -922,10 +929,10 @@
       },
       {
         guide: '04 · Privacy & Backups',
-        title: 'JSON Backup v7 (Merge / Replace, v1–v7 Compatible)',
+        title: 'JSON Backup v8 (Merge / Replace, v1–v8 Compatible)',
         href: 'docs-privacy-backup.html#json-backup',
-        desc: 'Export/import all 11 tables in portable JSON v7 with full backward compatibility back to v1.0.0.',
-        keywords: 'json backup export import merge replace portability migration'
+        desc: 'Export/import all 11 tables (including pulse BPM) in portable JSON v8 with full backward compatibility back to v1.0.0.',
+        keywords: 'json backup export import merge replace portability migration v8'
       },
       {
         guide: '04 · Privacy & Backups',
@@ -943,17 +950,17 @@
       },
       {
         guide: '05 · Architecture & Build',
-        title: 'Feature-First Architecture & 10 Kotlin Bridges',
+        title: 'Feature-First Architecture & 12 Kotlin Bridges',
         href: 'docs-developer.html#architecture',
-        desc: 'Complete lib/ (14 features) and Android Kotlin directory tree plus race-free reactive SQLite stream coalescing.',
-        keywords: 'architecture riverpod gorouter kotlin methodchannel repository structure'
+        desc: 'Complete lib/ (15 features) and Android Kotlin directory tree (incl. PulseCameraManager & BleHeartRateManager).',
+        keywords: 'architecture riverpod gorouter kotlin methodchannel repository structure pulse ble camera'
       },
       {
         guide: '05 · Architecture & Build',
-        title: 'Drift SQLite Schema v7 (All 11 Tables)',
+        title: 'Drift SQLite Schema v8 (All 11 Tables)',
         href: 'docs-developer.html#sqlite-schema',
-        desc: 'Full table reference for daily_entries, activity_logs, food_items/logs, habits/logs, books/logs, medications/logs, and caffeine_logs.',
-        keywords: 'sqlite schema v7 drift tables daily_entries caffeine_logs medication_items books migrations'
+        desc: 'Full table reference for daily_entries (incl. pulse_bpm), activity_logs, food_items/logs, habits/logs, books/logs, medications/logs, and caffeine_logs.',
+        keywords: 'sqlite schema v8 drift tables daily_entries pulse_bpm caffeine_logs medication_items books migrations'
       },
       {
         guide: '05 · Architecture & Build',
@@ -964,9 +971,9 @@
       },
       {
         guide: '05 · Architecture & Build',
-        title: 'Pinned Toolchain (Flutter 3.47.7), Build Commands & 110 Tests',
+        title: 'Pinned Toolchain (Flutter 3.47.7), Build Commands & 121 Tests',
         href: 'docs-developer.html#build-from-source',
-        desc: 'Gradle 9.1.0, Java 21, build_runner, per-ABI & universal APK builds, and all 22 automated test suites.',
+        desc: 'Gradle 9.1.0, Java 21, build_runner, per-ABI & universal APK builds, and all 25 automated test suites.',
         keywords: 'build from source flutter 3.47.7 gradle java 21 build_runner tests ci contribute'
       }
   ];
@@ -1074,7 +1081,7 @@
             <circle cx="11" cy="11" r="7"></circle>
             <path d="m21 21-4.3-4.3"></path>
           </svg>
-          <input type="search" id="wiki-cmd-input" placeholder="Jump to any Daylog Wiki topic (Smart Log, SQLite v7, Quick Tiles)…" autocomplete="off" />
+          <input type="search" id="wiki-cmd-input" placeholder="Jump to any Daylog Wiki topic (Pulse Check, Smart Log, SQLite v8, Quick Tiles)…" autocomplete="off" />
           <button type="button" class="wiki-cmd-esc" id="wiki-cmd-close">Esc</button>
         </div>
         <div class="wiki-cmd-body" id="wiki-cmd-results"></div>

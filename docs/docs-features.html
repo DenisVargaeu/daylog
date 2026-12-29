@@ -42,7 +42,7 @@
         <img src="assets/daylog-icon.svg" alt="" width="38" height="38" class="brand-icon" />
         <span class="brand-text">
           <span class="brand-name">Daylog</span>
-          <span class="brand-version">v3.0.0</span>
+          <span class="brand-version">v3.1.0</span>
         </span>
       </a>
 
@@ -64,7 +64,7 @@
           </svg>
         </button>
 
-        <a class="btn btn-primary btn-sm header-download" href="https://github.com/DenisVargaeu/daylog/releases/download/v3.0.0/daylog-v3.0.0-arm64-v8a.apk">
+        <a class="btn btn-primary btn-sm header-download" href="https://github.com/DenisVargaeu/daylog/releases/download/v3.1.0/daylog-v3.1.0-arm64-v8a.apk">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 3v12"></path>
             <path d="m7 10 5 5 5-5"></path>
@@ -86,8 +86,8 @@
       <a href="gallery.html">Gallery (12 Screenshots)</a>
       <a href="docs.html" aria-current="page">Documentation</a>
       <a href="releases.html">Releases &amp; Download</a>
-      <a class="btn btn-primary mobile-download" href="https://github.com/DenisVargaeu/daylog/releases/download/v3.0.0/daylog-v3.0.0-arm64-v8a.apk">
-        Download APK (v3.0.0)
+      <a class="btn btn-primary mobile-download" href="https://github.com/DenisVargaeu/daylog/releases/download/v3.1.0/daylog-v3.1.0-arm64-v8a.apk">
+        Download APK (v3.1.0)
       </a>
     </nav>
   </header>
@@ -164,8 +164,8 @@
           </p>
 
           <div class="notion-props">
-            <div class="notion-prop"><span class="notion-prop-key">Highlight</span><span class="notion-prop-val">Offline Smart Log (&lt; 2 ms)</span></div>
-            <div class="notion-prop"><span class="notion-prop-key">Modules</span><span class="notion-prop-val">11 Tracking Domains</span></div>
+            <div class="notion-prop"><span class="notion-prop-key">Highlight</span><span class="notion-prop-val">15/15 Offline Smart Log (&lt; 2 ms)</span></div>
+            <div class="notion-prop"><span class="notion-prop-key">Modules</span><span class="notion-prop-val">15 Tracking Domains</span></div>
             <div class="notion-prop"><span class="notion-prop-key">Reading time</span><span class="notion-prop-val">~7 min</span></div>
           </div>
         </header>
@@ -173,12 +173,12 @@
         <div class="wiki-body">
           <!-- 1. Smart Log -->
           <section class="wiki-section" id="smart-log">
-            <h2><span class="wiki-section-num">1</span>Offline Smart Log (New in v3.0.0)</h2>
+            <h2><span class="wiki-section-num">1</span>Offline Smart Log (15 / 15 Full Coverage)</h2>
 
             <aside class="wiki-infobox" aria-label="Smart Log engine specifications">
               <div class="wiki-infobox-head">
                 <span>Smart Log Engine</span>
-                <span class="wiki-infobox-sub">v3.0.0 Clarity</span>
+                <span class="wiki-infobox-sub">v3.1.0</span>
               </div>
               <table>
                 <tbody>
@@ -186,7 +186,7 @@
                   <tr><th>Latency</th><td>&lt; 2 ms per parse</td></tr>
                   <tr><th>Footprint</th><td>&lt; 0.1 MB (no LLM blob)</td></tr>
                   <tr><th>Languages</th><td>SK · EN · DE (diacritic-free)</td></tr>
-                  <tr><th>Extractors</th><td>11 independent categories</td></tr>
+                  <tr><th>Extractors</th><td>15 / 15 Daylog domains</td></tr>
                   <tr><th>Optional</th><td>Toggleable in Settings</td></tr>
                 </tbody>
               </table>
@@ -199,7 +199,7 @@
             <h3>4-step execution pipeline</h3>
             <ol>
               <li><strong>Normalization:</strong> Lowercases input, folds Slovak/German diacritics (<code>á &rarr; a</code>, <code>č &rarr; c</code>, <code>ä &rarr; a</code>, <code>ß &rarr; ss</code>), and normalizes decimal commas (<code>1,5l &rarr; 1.5l</code>).</li>
-              <li><strong>11 Independent Extractors:</strong> Parses hydration, sleep + quality, mood (with negation checks), caffeine + timestamps, workouts, local food catalog matches, 12 day tags, weight, height, steps, and active book pages while preventing cross-clause collisions.</li>
+              <li><strong>15 Independent Extractors:</strong> Parses hydration, sleep + quality, mood (with negation checks), caffeine + timestamps, workouts, local food catalog matches, 12 day tags, weight, height, steps, heart rate (BPM), screen time, active daily habits, scheduled medications (with negation guard), and active book pages while preventing cross-clause collisions.</li>
               <li><strong>Live Interactive Preview:</strong> Every recognized item appears immediately as a color-coded chip you can <strong>tap to exclude</strong> before saving, plus a switch to attach the raw text to today's notes.</li>
               <li><strong>Atomic SQLite Merge:</strong> Adds water onto today's existing total, appends caffeine/food/activity/tag items without overwriting older entries, and updates scalar fields cleanly.</li>
             </ol>
@@ -251,9 +251,19 @@
                     <td>All 12 built-in neutral feelings &amp; context tags.</td>
                   </tr>
                   <tr>
-                    <td><strong>Body &amp; Steps</strong></td>
-                    <td><code>vaha 74,5 kg</code>, <code>vyska 180 cm</code>, <code>8500 krokov</code>, <code>10200 steps</code></td>
-                    <td>Validated against canonical metric &amp; range limits.</td>
+                    <td><strong>Body, Steps &amp; Pulse</strong></td>
+                    <td><code>vaha 74,5 kg</code>, <code>8500 krokov</code>, <code>tep 66 bpm</code>, <code>heart rate 71</code></td>
+                    <td>Validated against canonical metric &amp; range limits (<code>35–220 BPM</code>).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Screen Time</strong></td>
+                    <td><code>na mobile 2h 40m</code>, <code>screen time 3.5h</code>, <code>Bildschirmzeit 90 min</code></td>
+                    <td>Parses <code>Xh Ym</code>, decimal hours, or minutes (<code>0–1,440 min</code>).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Habits &amp; Medications</strong></td>
+                    <td><code>meditacia</code>, <code>zobral som Magnezium</code>, <code>took Vitamin D</code></td>
+                    <td>Matches active habits &amp; scheduled medications, auto-selects next un-taken slot, and respects negation (<em>"nezobral som…"</em>).</td>
                   </tr>
                   <tr>
                     <td><strong>Book Reading</strong></td>
@@ -282,6 +292,7 @@
             <ul>
               <li><strong>Expressive Wavy Sliders:</strong> Hydration, Sleep, Weight, and Height feature tactile Material 3 wavy sliders plus tap-to-enter exact numeric dialogs.</li>
               <li><strong>Smart Previous-Day Slider Defaults:</strong> On a new day, Weight and Height sliders start at your last recorded value for effortless adjustments — <em>never</em> saving or fabricating a record until you explicitly confirm.</li>
+              <li><strong>Direct Steps, Heart Rate &amp; Screen Time Editing:</strong> Log or edit <strong>Steps</strong>, <strong>Heart Rate (BPM)</strong> (with 1-tap <em>Measure</em> shortcut to Camera/BLE Watch), and <strong>Screen Time</strong> directly inside Daily Journal while automatic hardware/UsageStats values display cleanly with an <code>Auto</code> badge.</li>
               <li><strong>Instant Persistence + Draft Protection:</strong> Food, Activity, and Caffeine changes save directly to SQLite so Home, Activity Ideas, and History update immediately, while unsaved edits in other fields stay protected by a discard-confirmation prompt when changing dates.</li>
             </ul>
 
@@ -306,7 +317,7 @@
                       <tr><td>Food</td><td><code>kcal</code> · <code>REAL</code> servings</td><td>0 – 5,000 kcal/serv · 0.1&times; – 50&times;</td></tr>
                       <tr><td>Activity</td><td>Type · min · intensity · kcal</td><td>10 types · 1 – 1,440 min · 0..N/day</td></tr>
                       <tr><td>Weight / Height</td><td><code>REAL</code> (kg / cm)</td><td>10 – 500 kg · 50 – 280 cm</td></tr>
-                      <tr><td>Steps / Screen Time</td><td><code>INTEGER</code></td><td>0 – 200,000 steps · 0 – 1,440 min</td></tr>
+                      <tr><td>Steps / Screen Time / Pulse</td><td><code>INTEGER</code></td><td>0 – 200,000 steps · 0 – 1,440 min · 35 – 220 BPM</td></tr>
                       <tr><td>Day Tags &amp; Notes</td><td>CSV / UTF-8 text</td><td>12 presets + custom · Notes up to 5,000 chars</td></tr>
                     </tbody>
                   </table>

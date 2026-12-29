@@ -118,7 +118,7 @@ class BackupService {
   final AppDatabase _db;
   final JournalRepository _repository;
 
-  static const int currentExportVersion = 7;
+  static const int currentExportVersion = 8;
   static const List<int> _sqliteMagicHeader = [
     0x53,
     0x51,
@@ -208,6 +208,7 @@ class BackupService {
             if (r.steps != null) 'steps': r.steps,
             if (r.screenTimeMinutes != null)
               'screenTimeMinutes': r.screenTimeMinutes,
+            if (r.pulseBpm != null) 'pulseBpm': r.pulseBpm,
             if (r.mood != null) 'moodScore': r.mood!.score,
             if (r.notes != null) 'notes': r.notes,
             'activities': [
@@ -475,6 +476,7 @@ class BackupService {
       final hydrationMl = (item['hydrationMl'] as num?)?.round();
       final steps = (item['steps'] as num?)?.round();
       final screenTimeMinutes = (item['screenTimeMinutes'] as num?)?.round();
+      final pulseBpm = (item['pulseBpm'] as num?)?.round();
       final moodScore = (item['moodScore'] as num?)?.round();
       final notes = item['notes'] as String?;
 
@@ -485,6 +487,7 @@ class BackupService {
           !DaylogValidators.isValidHydrationMl(hydrationMl) ||
           !DaylogValidators.isValidSteps(steps) ||
           !DaylogValidators.isValidScreenTimeMinutes(screenTimeMinutes) ||
+          !DaylogValidators.isValidPulseBpm(pulseBpm) ||
           !DaylogValidators.isValidScore(moodScore)) {
         throw BackupFormatException(
           'Entry for $dateKey contains out-of-range values.',
@@ -666,6 +669,7 @@ class BackupService {
           hydrationMl: hydrationMl,
           steps: steps,
           screenTimeMinutes: screenTimeMinutes,
+          pulseBpm: pulseBpm,
           mood: MoodLevel.fromScore(moodScore),
           notes: notes,
           activities: activities,

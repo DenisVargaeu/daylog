@@ -59,6 +59,7 @@ class MoreScreen extends ConsumerWidget {
     final foodTone = SectionColors.food(brightness);
     final moodTone = SectionColors.mood(brightness);
     final sleepTone = SectionColors.sleep(brightness);
+    final pulseTone = SectionColors.notes(brightness);
 
     final today = DaylogDateUtils.today();
     final todayKey = DaylogDateUtils.toDateKey(today);
@@ -70,6 +71,10 @@ class MoreScreen extends ConsumerWidget {
       });
     }
     final todayRecord = todayAsync.valueOrNull;
+    final todayPulse = todayRecord?.pulseBpm;
+    final pulseSubtitle = todayPulse != null
+        ? '$todayPulse BPM · ${l10n.t('common_today')}'
+        : l10n.t('pulse_more_sub');
     final todaySteps = math.max(todayRecord?.steps ?? 0, stepStatus.todaySteps);
     final stepsSubtitle = stepStatus.isActivelyTracking
         ? l10n.tf('steps_more_active_sub', {
@@ -395,6 +400,21 @@ class MoreScreen extends ConsumerWidget {
                   ),
                 ],
               ),
+            ),
+          ),
+
+          const SizedBox(height: 12),
+          DaylogStaggeredReveal(
+            index: 3,
+            child: _MoreToolCard(
+              icon: Icons.favorite_rounded,
+              tone: pulseTone,
+              title: l10n.t('pulse_title'),
+              subtitle: pulseSubtitle,
+              badge: todayPulse != null ? '$todayPulse BPM' : null,
+              radius: visualStyle.containerRadius,
+              highContrast: visualStyle.highContrastBorders,
+              onTap: () => context.go('/more/pulse'),
             ),
           ),
 

@@ -528,41 +528,10 @@ class DayTagsSectionEditor extends StatelessWidget {
   }
 
   Future<void> _addCustomTag(BuildContext context) async {
-    final controller = TextEditingController();
-    final l10n = context.l10n;
     final added = await showDialog<String>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: Text(l10n.t('tags_add_custom_title')),
-        content: TextField(
-          controller: controller,
-          autofocus: true,
-          maxLength: DayTagCodec.maxTagLength,
-          textCapitalization: TextCapitalization.sentences,
-          decoration: InputDecoration(
-            hintText: l10n.t('tags_add_custom_hint'),
-          ),
-          onSubmitted: (v) {
-            final clean = DayTagCodec.sanitizeTag(v);
-            if (clean != null) Navigator.of(context).pop(clean);
-          },
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: Text(l10n.t('common_cancel')),
-          ),
-          FilledButton(
-            onPressed: () {
-              final clean = DayTagCodec.sanitizeTag(controller.text);
-              if (clean != null) Navigator.of(context).pop(clean);
-            },
-            child: Text(l10n.t('common_add')),
-          ),
-        ],
-      ),
+      builder: (_) => const _CustomDayTagDialog(),
     );
-    controller.dispose();
     if (added == null) return;
     if (!_isSelected(added)) {
       onChanged(DayTagCodec.normalizeList([...selectedTags, added]));
@@ -693,4 +662,56 @@ class DayTagsSectionEditor extends StatelessWidget {
         DayTagCategory.mind => SectionColors.mood(brightness),
         DayTagCategory.context => SectionColors.habits(brightness),
       };
+}
+
+class _CustomDayTagDialog extends StatefulWidget {
+  const _CustomDayTagDialog();
+
+  @override
+  State<_CustomDayTagDialog> createState() => _CustomDayTagDialogState();
+}
+
+class _CustomDayTagDialogState extends State<_CustomDayTagDialog> {
+  final _controller = TextEditingController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    final clean = DayTagCodec.sanitizeTag(_controller.text);
+    if (clean != null) {
+      Navigator.of(context).pop(clean);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return AlertDialog(
+      title: Text(l10n.t('tags_add_custom_title')),
+      content: TextField(
+        controller: _controller,
+        autofocus: true,
+        maxLength: DayTagCodec.maxTagLength,
+        textCapitalization: TextCapitalization.sentences,
+        decoration: InputDecoration(
+          hintText: l10n.t('tags_add_custom_hint'),
+        ),
+        onSubmitted: (_) => _submit(),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.t('common_cancel')),
+        ),
+        FilledButton(
+          onPressed: _submit,
+          child: Text(l10n.t('common_add')),
+        ),
+      ],
+    );
+  }
 }

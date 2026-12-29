@@ -1042,6 +1042,97 @@ const Map<String, String> translationsDe = {
   'smart_log_settings_sub':
       'Optionale Offline-Texteingabe auf Startseite & im Tagebuch',
 
+  // Optical Camera Pulse Check (PPG)
+  'pulse_title': 'Pulsmessung',
+  'pulse_more_sub': 'Offline-Kamera-Pulsschätzung',
+  'pulse_non_medical_note':
+      'Ungefähre 100 % offline optische Messung über Rückkamera & Blitz. Kein Medizinprodukt und kein Ersatz für ein Pulsoximeter — es werden niemals Bilder gespeichert oder gesendet.',
+  'pulse_status_ready': 'Bereit — Start tippen und Linse & Blitz bedecken',
+  'pulse_status_place_finger':
+      'Rückkamera & Blitz sanft mit dem Finger bedecken',
+  'pulse_status_calibrating': 'Kameralicht wird kalibriert…',
+  'pulse_status_good_signal': 'Stabiler Puls erkannt — ruhig halten',
+  'pulse_status_hold_still': 'Signal wird gelesen — Finger entspannt lassen',
+  'pulse_status_complete': 'Messung abgeschlossen',
+  'pulse_start_btn': '15s Pulsmessung starten',
+  'pulse_stop_btn': 'Messung stoppen',
+  'pulse_measure_again': 'Erneut messen',
+  'pulse_save_today_btn': '{bpm} BPM für heute speichern',
+  'pulse_saved_btn': 'Im heutigen Eintrag gespeichert',
+  'pulse_saved_msg': '{bpm} BPM im heutigen Eintrag gespeichert',
+  'pulse_manual_btn': 'BPM manuell eingeben',
+  'pulse_manual_title': 'Puls manuell eintragen',
+  'pulse_manual_sub':
+      'Optionaler ungefährer Ruhepuls (z. B. von Uhr oder Blutdruckmessgerät).',
+  'pulse_bpm_label': 'Herzfrequenz',
+  'pulse_invalid_range': 'Ganze Zahl zwischen 35 und 220 BPM eingeben',
+  'pulse_no_camera':
+      'Keine Rückkamera auf diesem Gerät erkannt. Du kannst BPM manuell eintragen.',
+  'pulse_perm_denied':
+      'Kameraberechtigung wird nur für lokale Helligkeitsänderungen am Finger benötigt (keine Fotos gespeichert).',
+  'pulse_camera_error':
+      'Kamera konnte nicht gestartet werden. Prüfe, ob eine andere App sie nutzt.',
+  'pulse_timeout':
+      'Messung zum Schutz des Blitzes automatisch beendet. Mit ruhigem Finger erneut versuchen.',
+  'pulse_no_flash_hint':
+      'Kein Rückblitz erkannt — nutze helles Umgebungslicht oder gib BPM manuell ein.',
+  'pulse_tips_title': 'Tipps für eine saubere Messung',
+  'pulse_tip_1':
+      'Setze dich ruhig hin und entspanne ~1 Minute vor der Ruhepuls-Messung.',
+  'pulse_tip_2':
+      'Lege die Fingerkuppe sanft auf Rückkamera und Blitz — zu starker Druck hemmt die Durchblutung.',
+  'pulse_tip_3':
+      'Halte die Hand 15 Sekunden ruhig, während Daylog die Live-PPG-Kurve lokal filtert.',
+  'pulse_recent_title': 'Letzte gespeicherte Messungen',
+  'pulse_recent_empty':
+      'Noch keine Pulswerte gespeichert. Oben optisch messen oder manuell eintragen.',
+  'pulse_mode_camera': 'Kamera PPG',
+  'pulse_mode_bluetooth': 'Bluetooth HR',
+  'pulse_ble_note':
+      'Verbinde dich 100 % offline direkt mit Uhren oder Brustgurten über das Standard-BLE-Herzfrequenzprofil (0x180D) — z. B. Huawei Watch („Herzfrequenz teilen“), Garmin, Polar oder Wahoo.',
+  'pulse_ble_ready': 'Bereit — HR-Übertragung auf der Uhr aktivieren & scannen',
+  'pulse_ble_scanning': 'Suche nach Bluetooth-HR-Geräten…',
+  'pulse_ble_connecting': 'Verbinde mit Uhr…',
+  'pulse_ble_connected_to': 'Live von {device}',
+  'pulse_ble_scan_btn': 'Nach HR-Geräten suchen',
+  'pulse_ble_stop_scan': 'Suche stoppen',
+  'pulse_ble_connect_btn': 'Verbinden',
+  'pulse_ble_disconnect': 'Uhr trennen',
+  'pulse_ble_devices_title': 'Geräte in der Nähe & gekoppelt',
+  'pulse_ble_hr_badge': 'Herzfrequenz-Broadcast (0x180D)',
+  'pulse_ble_paired_badge': 'Gekoppeltes Bluetooth-Gerät',
+  'pulse_ble_no_contact': 'Sitz der Uhr prüfen (kein Hautkontakt gemeldet)',
+  'pulse_ble_min': 'Min',
+  'pulse_ble_avg': 'Ø',
+  'pulse_ble_max': 'Max',
+  'pulse_ble_open_bt': 'Bluetooth-Einstellungen öffnen',
+  'pulse_ble_unsupported':
+      'Bluetooth Low Energy wird auf diesem Gerät nicht unterstützt.',
+  'pulse_ble_bt_off':
+      'Bluetooth ist ausgeschaltet. Aktiviere Bluetooth, um deine Uhr zu verbinden.',
+  'pulse_ble_perm_denied':
+      'Bluetooth-Berechtigung wird benötigt, um Herzfrequenz-Geräte zu suchen und zu verbinden.',
+  'pulse_ble_no_hr_service':
+      'Dieses Gerät sendet derzeit keinen BLE-Puls (0x180D). Aktiviere „Herzfrequenz teilen / Broadcast“ auf der Uhr und versuche es erneut.',
+  'pulse_ble_connect_error':
+      'Verbindung zum Bluetooth-Gerät fehlgeschlagen. Halte die Uhr nah am Telefon.',
+  'pulse_ble_tips_title': 'Huawei / Garmin / Polar verbinden',
+  'pulse_ble_tip_1':
+      'Aktiviere auf deiner Huawei Watch „Herzfrequenz an Drittanbieter-Apps teilen“ (HR Broadcast).',
+  'pulse_ble_tip_2':
+      'Tippe oben auf „Nach HR-Geräten suchen“ — 0x180D-Geräte erscheinen ganz oben.',
+  'pulse_ble_tip_3':
+      'Tippe auf Verbinden für Live-BPM im Sekundentakt und speichere den Wert mit 1 Tipp für heute.',
+  'journal_auto_badge': 'Auto',
+  'journal_steps_tap_add': 'Tippen, um Schritte manuell einzugeben',
+  'journal_steps_edit_title': 'Tägliche Schritte',
+  'journal_pulse_tap_add': 'Tippen für BPM oder per Kamera / Uhr messen',
+  'journal_pulse_measure_short': 'Messen',
+  'journal_st_tap_add': 'Tippen, um Bildschirmzeit manuell einzugeben',
+  'journal_st_edit_title': 'Bildschirmzeit',
+  'journal_hours_label': 'Stunden',
+  'journal_minutes_label': 'Minuten',
+
   // Plural helpers
   'entry_one': '{n} Eintrag',
   'entry_many': '{n} Einträge',

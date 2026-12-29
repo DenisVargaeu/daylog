@@ -233,6 +233,7 @@ class JournalRepository {
           hydrationMl: entry.hydrationMl,
           steps: entry.steps,
           screenTimeMinutes: entry.screenTimeMinutes,
+          pulseBpm: entry.pulseBpm,
           mood: MoodLevel.fromScore(entry.moodScore),
           notes: entry.notes,
           activities:
@@ -310,6 +311,7 @@ class JournalRepository {
       hydrationMl: entry.hydrationMl,
       steps: entry.steps,
       screenTimeMinutes: entry.screenTimeMinutes,
+      pulseBpm: entry.pulseBpm,
       mood: MoodLevel.fromScore(entry.moodScore),
       notes: entry.notes,
       activities: [
@@ -405,6 +407,7 @@ class JournalRepository {
                 hydrationMl: Value(record.hydrationMl),
                 steps: Value(record.steps),
                 screenTimeMinutes: Value(record.screenTimeMinutes),
+                pulseBpm: Value(record.pulseBpm),
                 moodScore: Value(record.mood?.score),
                 notes: Value(trimmedNotes),
                 dayTagsCsv: Value(tagsCsv),
@@ -424,6 +427,7 @@ class JournalRepository {
             hydrationMl: Value(record.hydrationMl),
             steps: Value(record.steps),
             screenTimeMinutes: Value(record.screenTimeMinutes),
+            pulseBpm: Value(record.pulseBpm),
             moodScore: Value(record.mood?.score),
             notes: Value(trimmedNotes),
             dayTagsCsv: Value(tagsCsv),
@@ -1420,6 +1424,11 @@ class JournalRepository {
         'Screen time must be between 0 and 1,440 minutes.',
       );
     }
+    if (!DaylogValidators.isValidPulseBpm(record.pulseBpm)) {
+      throw const JournalValidationException(
+        'Pulse must be between 35 and 220 BPM.',
+      );
+    }
     final notesError = DaylogValidators.validateNotes(record.notes);
     if (notesError != null) {
       throw JournalValidationException(notesError);
@@ -1622,6 +1631,45 @@ class JournalRepository {
     });
 
     return updatedCount;
+  }
+
+  /// Sets or clears an optional approximate resting pulse (BPM) for a
+  /// specific `YYYY-MM-DD` day cleanly.
+  Future<void> setPulseBpmForDate(String dateKey, int? bpm) async {
+    if (DaylogDateUtils.tryParseDateKey(dateKey) == null) {
+      throw JournalValidationException('Invalid date key: $dateKey');
+    }
+    if (!DaylogValidators.isValidPulseBpm(bpm)) {
+      throw const JournalValidationException(
+        'Pulse must be between 35 and 220 BPM.',
+      );
+    }
+    final now = DateTime.now();
+    await _db.transaction(() async {
+      final existing = await (_db.select(_db.dailyEntries)
+            ..where((t) => t.dateKey.equals(dateKey)))
+          .getSingleOrNull();
+      if (existing == null) {
+        if (bpm == null) return;
+        await _db.into(_db.dailyEntries).insert(
+              DailyEntriesCompanion.insert(
+                dateKey: dateKey,
+                pulseBpm: Value(bpm),
+                createdAt: Value(now),
+                updatedAt: Value(now),
+              ),
+            );
+      } else {
+        await (_db.update(_db.dailyEntries)
+              ..where((t) => t.id.equals(existing.id)))
+            .write(
+          DailyEntriesCompanion(
+            pulseBpm: Value(bpm),
+            updatedAt: Value(now),
+          ),
+        );
+      }
+    });
   }
 }
 

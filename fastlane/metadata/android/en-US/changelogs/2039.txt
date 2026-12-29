@@ -1,0 +1,4 @@
+Daylog v3.1.0 — Optical Camera PPG, BLE Watch Heart Rate & 15/15 Smart Log:
+• Pulse Check (More → Pulse Check): measure resting BPM offline via rear camera + LED flash (zero photos saved) or stream live BPM from Huawei Watch, Garmin, Polar & Wahoo over Bluetooth LE (0x180D).
+• Smart Log 15/15 coverage: now also parses Heart Rate (BPM), Screen Time, active Habits & scheduled Medications.
+• Direct Journal editing for Steps, Pulse & Screen Time + SQLite/JSON v8 backup.

@@ -1,5 +1,5 @@
 import 'package:daylog/app/daylog_app.dart';
-import 'package:daylog/core/database/app_database.dart';
+import 'package:daylog/core/database/app_database.dart' hide MedicationItem;
 import 'package:daylog/core/database/database_provider.dart';
 import 'package:daylog/core/utils/date_utils.dart';
 import 'package:daylog/features/journal/data/journal_repository.dart';
@@ -8,7 +8,9 @@ import 'package:daylog/features/smart_log/domain/smart_log_parser.dart';
 import 'package:daylog/shared/models/activity_type.dart';
 import 'package:daylog/shared/models/book_item.dart';
 import 'package:daylog/shared/models/caffeine_and_tags.dart';
+import 'package:daylog/shared/models/daily_record.dart';
 import 'package:daylog/shared/models/food_item.dart';
+import 'package:daylog/shared/models/medication_item.dart';
 import 'package:daylog/shared/models/mood_level.dart';
 import 'package:daylog/shared/models/sleep_quality.dart';
 import 'package:drift/native.dart';
@@ -125,6 +127,89 @@ void main() {
       );
       expect(res.hydrationDeltaMl, 250);
       expect(res.mood, MoodLevel.low);
+    });
+
+    test(
+        'parses heart rate (BPM), screen time, active habits, and medications in SK/EN/DE',
+        () {
+      final sampleHabits = [
+        HabitDefinition(
+          id: 1,
+          name: 'Morning stretch',
+          iconKey: 'stretch',
+          sortOrder: 0,
+          isArchived: false,
+          createdAt: DateTime(2026, 1, 1),
+        ),
+        HabitDefinition(
+          id: 2,
+          name: 'Mindful pause',
+          iconKey: 'mindful',
+          sortOrder: 1,
+          isArchived: false,
+          createdAt: DateTime(2026, 1, 1),
+        ),
+      ];
+      final sampleMeds = [
+        MedicationItem(
+          id: 10,
+          name: 'Vitamin D',
+          dosage: '2000 IU',
+          scheduleTimes: const ['08:00', '20:00'],
+          daysOfWeek: MedicationItem.allWeekdays,
+          reminderEnabled: true,
+          reminderMinutesBefore: 20,
+          isTemporary: false,
+          isArchived: false,
+          createdAt: DateTime(2026, 1, 1),
+        ),
+        MedicationItem(
+          id: 11,
+          name: 'Magnezium',
+          dosage: '400 mg',
+          scheduleTimes: const ['21:00'],
+          daysOfWeek: MedicationItem.allWeekdays,
+          reminderEnabled: false,
+          reminderMinutesBefore: 20,
+          isTemporary: false,
+          isArchived: false,
+          createdAt: DateTime(2026, 1, 1),
+        ),
+      ];
+
+      final sk = SmartLogParser.parse(
+        'tep 66 bpm, na mobile 2h 40m, dal som si rozcvicku a meditaciu, '
+        'zobral som Vitamin D, nezobral som Magnezium',
+        activeHabits: sampleHabits,
+        activeMedications: sampleMeds,
+        alreadyTakenMedSlots: const {'10@08:00'},
+        now: DateTime(2026, 12, 29, 19, 30),
+      );
+      expect(sk.pulseBpm, 66);
+      expect(sk.screenTimeMinutes, 160);
+      expect(sk.completedHabits.map((h) => h.id), containsAll([1, 2]));
+      expect(sk.medicationLogs, hasLength(1));
+      expect(sk.medicationLogs.single.medicationId, 10);
+      expect(sk.medicationLogs.single.scheduledTime, '20:00');
+
+      final en = SmartLogParser.parse(
+        'heart rate 71, screen time 3.5h, morning stretch',
+        activeHabits: sampleHabits,
+        now: DateTime(2026, 12, 29, 20, 0),
+      );
+      expect(en.pulseBpm, 71);
+      expect(en.screenTimeMinutes, 210);
+      expect(en.completedHabits.map((h) => h.id), [1]);
+
+      final de = SmartLogParser.parse(
+        'Puls 62, Bildschirmzeit 90 min, Vitamin D genommen',
+        activeMedications: sampleMeds,
+        now: DateTime(2026, 12, 29, 9, 0),
+      );
+      expect(de.pulseBpm, 62);
+      expect(de.screenTimeMinutes, 90);
+      expect(de.medicationLogs.single.medicationId, 10);
+      expect(de.medicationLogs.single.scheduledTime, '08:00');
     });
   });
 

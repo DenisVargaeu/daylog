@@ -1031,6 +1031,98 @@ const Map<String, String> translationsSk = {
   'smart_log_settings_sub':
       'Voliteľný offline zápis vetou na Úvode a v Denníku',
 
+  // Optical Camera Pulse Check (PPG)
+  'pulse_title': 'Meranie pulzu',
+  'pulse_more_sub': 'Offline optický odhad tepu cez kameru',
+  'pulse_non_medical_note':
+      'Orientačné 100 % offline optické meranie cez zadnú kameru a blesk. Nie je to medicínsky prístroj ani náhrada pulzného oxymetra — žiadne fotky sa neukladajú ani nikam neposielajú.',
+  'pulse_status_ready': 'Pripravené — ťukni Štart a prilož prst na kameru',
+  'pulse_status_place_finger':
+      'Jemne zakry zadnú kameru aj blesk bruškom prsta',
+  'pulse_status_calibrating': 'Kalibrujem svetlo kamery…',
+  'pulse_status_good_signal': 'Stabilný pulz — drž prst pokojne',
+  'pulse_status_hold_still': 'Čítam signál — nechaj prst uvoľnený',
+  'pulse_status_complete': 'Meranie dokončené',
+  'pulse_start_btn': 'Spustiť 15s meranie pulzu',
+  'pulse_stop_btn': 'Zastaviť meranie',
+  'pulse_measure_again': 'Zmerať znova',
+  'pulse_save_today_btn': 'Uložiť {bpm} BPM na dnes',
+  'pulse_saved_btn': 'Uložené do dnešného záznamu',
+  'pulse_saved_msg': 'Uložených {bpm} BPM do dnešného záznamu',
+  'pulse_manual_btn': 'Zadať BPM ručne',
+  'pulse_manual_title': 'Ručné zadanie pulzu',
+  'pulse_manual_sub':
+      'Voliteľný orientačný pokojový pulz (napr. z hodiniek alebo tlakomera).',
+  'pulse_bpm_label': 'Tepová frekvencia',
+  'pulse_invalid_range': 'Zadaj celé číslo medzi 35 a 220 BPM',
+  'pulse_no_camera':
+      'Na zariadení sa nenašla zadná kamera. Pulz môžeš zadať aj ručne.',
+  'pulse_perm_denied':
+      'Povolenie kamery slúži len na čítanie lokálnych zmien svetla na prste (žiadne fotky sa neukladajú).',
+  'pulse_camera_error':
+      'Nepodarilo sa spustiť kameru. Skontroluj, či ju nepoužíva iná aplikácia, a skús to znova.',
+  'pulse_timeout':
+      'Meranie sa automaticky vyplo kvôli ochrane blesku. Skús to znova s pokojným prstom.',
+  'pulse_no_flash_hint':
+      'Zariadenie nehlási zadný blesk — prilož prst na dobrom svetle alebo zadaj BPM ručne.',
+  'pulse_tips_title': 'Tipy pre presnejšie meranie',
+  'pulse_tip_1':
+      'Pred meraním pokojového tepu si na chvíľu sadni a ~1 minútu oddýchni.',
+  'pulse_tip_2':
+      'Jemne polož bruško prsta na zadný objektív aj LED blesk — príliš silný tlak brzdí prietok krvi.',
+  'pulse_tip_3':
+      'Drž ruku 15 sekúnd v pokoji, kým Daylog lokálne vyfiltruje živú PPG krivku.',
+  'pulse_recent_title': 'Posledné zapísané merania',
+  'pulse_recent_empty':
+      'Zatiaľ nemáš uložený žiadny pulz. Zmeraj ho vyššie cez kameru alebo zadaj hodnotu ručne.',
+  'pulse_mode_camera': 'Kamera PPG',
+  'pulse_mode_bluetooth': 'Bluetooth HR',
+  'pulse_ble_note':
+      'Pripoj sa priamo offline na hodinky alebo hrudný pás so štandardným Bluetooth LE Heart Rate (0x180D) — napr. Huawei hodinky („Zdieľať srdcový tep“), Garmin, Polar či Wahoo. Nulový internet.',
+  'pulse_ble_ready': 'Pripravené — zapni na hodinkách zdieľanie tepu a hľadaj',
+  'pulse_ble_scanning': 'Hľadám Bluetooth HR zariadenia…',
+  'pulse_ble_connecting': 'Pripájam sa na hodinky…',
+  'pulse_ble_connected_to': 'Naživo z {device}',
+  'pulse_ble_scan_btn': 'Hľadať HR zariadenia',
+  'pulse_ble_stop_scan': 'Zastaviť hľadanie',
+  'pulse_ble_connect_btn': 'Pripojiť',
+  'pulse_ble_disconnect': 'Odpojiť hodinky',
+  'pulse_ble_devices_title': 'Blízke a spárované zariadenia',
+  'pulse_ble_hr_badge': 'Vysiela srdcový tep (0x180D)',
+  'pulse_ble_paired_badge': 'Spárované Bluetooth zariadenie',
+  'pulse_ble_no_contact': 'Skontroluj upevnenie hodiniek (slabý kontakt)',
+  'pulse_ble_min': 'Min',
+  'pulse_ble_avg': 'Priemer',
+  'pulse_ble_max': 'Max',
+  'pulse_ble_open_bt': 'Otvoriť nastavenia Bluetooth',
+  'pulse_ble_unsupported':
+      'Bluetooth Low Energy nie je na tomto zariadení podporované.',
+  'pulse_ble_bt_off':
+      'Bluetooth je vypnutý. Zapni ho, aby si mohol pripojiť hodinky alebo pás.',
+  'pulse_ble_perm_denied':
+      'Na vyhľadanie a pripojenie hodiniek je potrebné povolenie Bluetooth (bez polohy na Androide 12+).',
+  'pulse_ble_no_hr_service':
+      'Toto zariadenie momentálne nevysiela BLE tep (0x180D). Zapni na hodinkách „Zdieľať srdcový tep“ (Heart Rate Broadcast) a skús to znova.',
+  'pulse_ble_connect_error':
+      'Nepodarilo sa pripojiť k Bluetooth zariadeniu. Maj hodinky blízko a skús to znova.',
+  'pulse_ble_tips_title': 'Ako pripojiť Huawei / Garmin / Polar',
+  'pulse_ble_tip_1':
+      'Na Huawei hodinkách zapni Zdieľanie srdcového tepu pre aplikácie tretích strán (Heart Rate Broadcast).',
+  'pulse_ble_tip_2':
+      'Ťukni na „Hľadať HR zariadenia“ — hodinky vysielajúce 0x180D sa zobrazia hore spolu so spárovanými hodinkami.',
+  'pulse_ble_tip_3':
+      'Ťukni Pripojiť — tep uvidíš naživo každú sekundu a jedným ťuknutím ho uložíš do dnešného dňa.',
+  'journal_auto_badge': 'Auto',
+  'journal_steps_tap_add': 'Ťukni pre ručné zadanie krokov',
+  'journal_steps_edit_title': 'Denné kroky',
+  'journal_pulse_tap_add':
+      'Ťukni pre zadanie BPM alebo zmeraj kamerou / hodinkami',
+  'journal_pulse_measure_short': 'Zmerať',
+  'journal_st_tap_add': 'Ťukni pre ručné zadanie času pred obrazovkou',
+  'journal_st_edit_title': 'Čas pred obrazovkou',
+  'journal_hours_label': 'Hodiny',
+  'journal_minutes_label': 'Minúty',
+
   // Plural helpers
   'entry_one': '{n} záznam',
   'entry_many': '{n} záznamov',

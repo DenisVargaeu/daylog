@@ -12,6 +12,7 @@ import '../../../shared/models/book_item.dart';
 import '../../../shared/models/caffeine_and_tags.dart';
 import '../../../shared/models/daily_record.dart';
 import '../../../shared/models/food_item.dart';
+import '../../../shared/models/medication_item.dart';
 import '../../../shared/widgets/expressive_section.dart';
 import '../../journal/data/journal_repository.dart';
 import '../../settings/data/preferences_repository.dart';
@@ -110,6 +111,34 @@ class _SmartLogSheetState extends ConsumerState<SmartLogSheet> {
       if (parsed.steps != null && _isIncluded('steps')) {
         nextSteps = parsed.steps;
       }
+      var nextPulseBpm = existing?.pulseBpm;
+      if (parsed.pulseBpm != null && _isIncluded('pulse')) {
+        nextPulseBpm = parsed.pulseBpm;
+      }
+      var nextScreenTime = existing?.screenTimeMinutes;
+      if (parsed.screenTimeMinutes != null && _isIncluded('screen_time')) {
+        nextScreenTime = parsed.screenTimeMinutes;
+      }
+
+      // Habits (merge selected habit IDs)
+      final nextHabitIds = <int>{
+        ...(existing?.completedHabitIds ?? const <int>{}),
+        for (var i = 0; i < parsed.completedHabits.length; i++)
+          if (_isIncluded('habit_$i')) parsed.completedHabits[i].id,
+      };
+
+      // Medication logs (upsert by slotKey)
+      final medLogsBySlot = <String, MedicationLogItem>{
+        for (final ml
+            in existing?.medicationLogs ?? const <MedicationLogItem>[])
+          ml.slotKey: ml,
+      };
+      for (var i = 0; i < parsed.medicationLogs.length; i++) {
+        if (_isIncluded('med_$i')) {
+          final ml = parsed.medicationLogs[i];
+          medLogsBySlot[ml.slotKey] = ml;
+        }
+      }
 
       // Caffeine logs (append selected items)
       final nextCaffeine = [
@@ -174,14 +203,15 @@ class _SmartLogSheetState extends ConsumerState<SmartLogSheet> {
         sleepQuality: nextSleepQuality,
         hydrationMl: nextHydration,
         steps: nextSteps,
-        screenTimeMinutes: existing?.screenTimeMinutes,
+        screenTimeMinutes: nextScreenTime,
+        pulseBpm: nextPulseBpm,
         mood: nextMood,
         notes: nextNotes,
         activities: List.unmodifiable(nextActivities),
         foodLogs: List.unmodifiable(nextFoods),
-        completedHabitIds: existing?.completedHabitIds ?? const <int>{},
+        completedHabitIds: Set.unmodifiable(nextHabitIds),
         readingLogs: List.unmodifiable(readingByBook.values.toList()),
-        medicationLogs: existing?.medicationLogs ?? const [],
+        medicationLogs: List.unmodifiable(medLogsBySlot.values.toList()),
         caffeineLogs: List.unmodifiable(nextCaffeine),
         dayTags: nextTags,
         createdAt: existing?.createdAt ?? now,
@@ -223,6 +253,16 @@ class _SmartLogSheetState extends ConsumerState<SmartLogSheet> {
         const <FoodCatalogItem>[];
     final activeBooks =
         ref.watch(activeBooksProvider).valueOrNull ?? const <BookItem>[];
+    final activeHabits = ref.watch(activeHabitsProvider).valueOrNull ??
+        const <HabitDefinition>[];
+    final activeMeds = ref.watch(activeMedicationsProvider).valueOrNull ??
+        const <MedicationItem>[];
+    final todayRecord = ref.watch(todayRecordProvider).valueOrNull;
+    final takenMedSlots = {
+      for (final ml
+          in todayRecord?.medicationLogs ?? const <MedicationLogItem>[])
+        ml.slotKey,
+    };
     final latestWeight = ref.watch(latestWeightProvider);
     final effectiveWeight =
         prefs.useWeightForEstimates ? latestWeight?.weightKg : null;
@@ -231,6 +271,9 @@ class _SmartLogSheetState extends ConsumerState<SmartLogSheet> {
       _textController.text,
       foodCatalog: foodCatalog,
       activeBooks: activeBooks,
+      activeHabits: activeHabits,
+      activeMedications: activeMeds,
+      alreadyTakenMedSlots: takenMedSlots,
       userWeightKg: effectiveWeight,
     );
 
@@ -315,6 +358,36 @@ class _SmartLogSheetState extends ConsumerState<SmartLogSheet> {
           label:
               '${UnitConverter.formatStepsCount(parsed.steps!)} ${l10n.t('steps_unit')}',
           tone: SectionColors.activity(brightness),
+        ),
+      if (parsed.pulseBpm != null)
+        _PreviewChipData(
+          key: 'pulse',
+          icon: Icons.favorite_rounded,
+          label: '${parsed.pulseBpm} BPM',
+          tone: SectionColors.notes(brightness),
+        ),
+      if (parsed.screenTimeMinutes != null)
+        _PreviewChipData(
+          key: 'screen_time',
+          icon: Icons.phone_android_rounded,
+          label:
+              '${l10n.t('st_title')}: ${UnitConverter.formatSleepDuration(parsed.screenTimeMinutes!)}',
+          tone: SectionColors.sleep(brightness),
+        ),
+      for (var i = 0; i < parsed.completedHabits.length; i++)
+        _PreviewChipData(
+          key: 'habit_$i',
+          icon: parsed.completedHabits[i].icon,
+          label: parsed.completedHabits[i].name,
+          tone: SectionColors.habits(brightness),
+        ),
+      for (var i = 0; i < parsed.medicationLogs.length; i++)
+        _PreviewChipData(
+          key: 'med_$i',
+          icon: Icons.medication_rounded,
+          label:
+              '${parsed.medicationLogs[i].medicationName} (${parsed.medicationLogs[i].scheduledTime})',
+          tone: SectionColors.medications(brightness),
         ),
       for (var i = 0; i < parsed.readingLogs.length; i++)
         _PreviewChipData(

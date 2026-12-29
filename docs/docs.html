@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Daylog Wiki &amp; Documentation — v3.0.0 "Clarity"</title>
+  <title>Daylog Wiki &amp; Documentation — v3.1.0</title>
   <meta
     name="description"
-    content="Daylog v3.0.0 Clarity multi-page wiki &amp; documentation: Getting Started, Offline Smart Log, Daily Journal, Widgets &amp; Quick Tiles, Privacy &amp; Backups, and SQLite v7 Architecture."
+    content="Daylog v3.1.0 multi-page wiki &amp; documentation: Getting Started, 15/15 Offline Smart Log, Optical Camera &amp; BLE Heart Rate, Daily Journal, Widgets &amp; Quick Tiles, Privacy &amp; Backups, and SQLite v8 Architecture."
   />
   <meta name="theme-color" content="#2B6A58" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0F1512" media="(prefers-color-scheme: dark)" />
@@ -42,7 +42,7 @@
         <img src="assets/daylog-icon.svg" alt="" width="38" height="38" class="brand-icon" />
         <span class="brand-text">
           <span class="brand-name">Daylog</span>
-          <span class="brand-version">v3.0.0</span>
+          <span class="brand-version">v3.1.0</span>
         </span>
       </a>
 
@@ -64,7 +64,7 @@
           </svg>
         </button>
 
-        <a class="btn btn-primary btn-sm header-download" href="https://github.com/DenisVargaeu/daylog/releases/download/v3.0.0/daylog-v3.0.0-arm64-v8a.apk">
+        <a class="btn btn-primary btn-sm header-download" href="https://github.com/DenisVargaeu/daylog/releases/download/v3.1.0/daylog-v3.1.0-arm64-v8a.apk">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 3v12"></path>
             <path d="m7 10 5 5 5-5"></path>
@@ -86,8 +86,8 @@
       <a href="gallery.html">Gallery (12 Screenshots)</a>
       <a href="docs.html" aria-current="page">Documentation</a>
       <a href="releases.html">Releases &amp; Download</a>
-      <a class="btn btn-primary mobile-download" href="https://github.com/DenisVargaeu/daylog/releases/download/v3.0.0/daylog-v3.0.0-arm64-v8a.apk">
-        Download APK (v3.0.0)
+      <a class="btn btn-primary mobile-download" href="https://github.com/DenisVargaeu/daylog/releases/download/v3.1.0/daylog-v3.1.0-arm64-v8a.apk">
+        Download APK (v3.1.0)
       </a>
     </nav>
   </header>
@@ -127,9 +127,9 @@
         </div>
 
         <div class="wiki-rail-meta">
-          <strong>Daylog v3.0.0 "Clarity"</strong>
-          <span>SQLite 3.52.0 · Schema v7</span>
-          <span>110 tests · 0 net perms</span>
+          <strong>Daylog v3.1.0</strong>
+          <span>SQLite 3.52.0 · Schema v8</span>
+          <span>121 tests · 0 net perms</span>
         </div>
       </aside>
 
@@ -170,15 +170,15 @@
           <div class="notion-props" aria-label="Documentation metadata">
             <div class="notion-prop">
               <span class="notion-prop-key">Release</span>
-              <span class="notion-prop-val">v3.0.0 "Clarity"</span>
+              <span class="notion-prop-val">v3.1.0</span>
             </div>
             <div class="notion-prop">
               <span class="notion-prop-key">Database</span>
-              <span class="notion-prop-val">SQLite v7 · 11 tables</span>
+              <span class="notion-prop-val">SQLite v8 · 11 tables</span>
             </div>
             <div class="notion-prop">
               <span class="notion-prop-key">Test Suite</span>
-              <span class="notion-prop-val">110 passing (22 suites)</span>
+              <span class="notion-prop-val">121 passing (25 suites)</span>
             </div>
             <div class="notion-prop">
               <span class="notion-prop-key">Network</span>
@@ -198,19 +198,19 @@
               type="search"
               id="docs-hub-search"
               class="docs-search-input"
-              placeholder="Search all 5 articles (Smart Log, caffeine, Quick Tiles, SQLite v7, Obtainium, BMI, PIN)…"
+              placeholder="Search all 5 articles (Pulse Check, BLE Watch, Smart Log, Quick Tiles, SQLite v8, Obtainium)…"
               aria-label="Search Daylog documentation"
               autocomplete="off"
             />
             <button type="button" id="docs-hub-clear" class="docs-search-clear" hidden aria-label="Clear search">&times;</button>
           </div>
           <div class="docs-search-chips" aria-label="Popular topics">
+            <button type="button" class="docs-quick-chip" data-docs-query="Pulse">Pulse &amp; BLE Watch</button>
             <button type="button" class="docs-quick-chip" data-docs-query="Smart Log">Smart Log</button>
             <button type="button" class="docs-quick-chip" data-docs-query="Quick Tiles">Quick Tiles</button>
             <button type="button" class="docs-quick-chip" data-docs-query="Caffeine">Caffeine &amp; Tags</button>
-            <button type="button" class="docs-quick-chip" data-docs-query="SQLite">SQLite v7</button>
+            <button type="button" class="docs-quick-chip" data-docs-query="SQLite">SQLite v8</button>
             <button type="button" class="docs-quick-chip" data-docs-query="Obtainium">Obtainium</button>
-            <button type="button" class="docs-quick-chip" data-docs-query="Medications">Medications</button>
           </div>
           <div id="docs-hub-results" class="docs-search-results" hidden aria-live="polite"></div>
         </div>
@@ -238,7 +238,7 @@
                   <div class="feature-icon cat-activity" aria-hidden="true" style="width:42px;height:42px;border-radius:13px;">02</div>
                   <div>
                     <h3>Offline Smart Log, Daily Journal &amp; All Modules</h3>
-                    <p>SK/EN/DE Smart Log cheat sheet (11 extractors, &lt; 2 ms), expressive wavy sliders, Caffeine &amp; 12 Day Tags, Food &amp; Activity Ideas, Medications, Books, Rings, Adult BMI &amp; honest Analytics.</p>
+                    <p>SK/EN/DE Smart Log cheat sheet (15/15 extractors, &lt; 2 ms), direct Journal Steps/Pulse/Screen Time, Caffeine &amp; 12 Day Tags, Food &amp; Activity Ideas, Medications, Books, Rings, Adult BMI &amp; honest Analytics.</p>
                   </div>
                   <span class="wiki-dir-arrow" aria-hidden="true">&rarr;</span>
                 </a>
@@ -247,7 +247,7 @@
                   <div class="feature-icon cat-mood" aria-hidden="true" style="width:42px;height:42px;border-radius:13px;">03</div>
                   <div>
                     <h3>Android Widgets, Quick Tiles, Sensors &amp; UI</h3>
-                    <p>4 native Material 3 Home Widgets, 5 Control Center Quick Settings Tiles, hardware Step Counter, offline Screen Time, Theme Studio (6 palettes + AMOLED), and DaylogMotion.</p>
+                    <p>4 native Material 3 Home Widgets, 5 Control Center Quick Settings Tiles, Camera PPG &amp; BLE Heart Rate (Huawei/Garmin/Polar), hardware Step Counter, offline Screen Time, Theme Studio, and DaylogMotion.</p>
                   </div>
                   <span class="wiki-dir-arrow" aria-hidden="true">&rarr;</span>
                 </a>
@@ -256,7 +256,7 @@
                   <div class="feature-icon cat-body" aria-hidden="true" style="width:42px;height:42px;border-radius:13px;">04</div>
                   <div>
                     <h3>Privacy Audit, App Lock, Backups &amp; Portability</h3>
-                    <p>Local APK verification commands, salted SHA-256 PIN + Biometric App Lock, JSON v7 (Merge/Replace, v1–v7 compatible), raw SQLite <code>VACUUM INTO</code> backup, units &amp; EN/SK/DE.</p>
+                    <p>Local APK verification commands, salted SHA-256 PIN + Biometric App Lock, JSON v8 (Merge/Replace, v1–v8 compatible), raw SQLite <code>VACUUM INTO</code> backup, units &amp; EN/SK/DE.</p>
                   </div>
                   <span class="wiki-dir-arrow" aria-hidden="true">&rarr;</span>
                 </a>
@@ -264,8 +264,8 @@
                 <a class="wiki-dir-row" href="docs-developer.html">
                   <div class="feature-icon cat-sleep" aria-hidden="true" style="width:42px;height:42px;border-radius:13px;">05</div>
                   <div>
-                    <h3>Architecture, SQLite v7 Schema &amp; Build From Source</h3>
-                    <p>14 Flutter features + 10 Kotlin bridges, all 11 Drift tables &amp; migrations, from-source SQLite 3.52.0 C compilation via NDK, pinned Flutter 3.47.7 build commands &amp; 110 tests.</p>
+                    <h3>Architecture, SQLite v8 Schema &amp; Build From Source</h3>
+                    <p>15 Flutter features + 12 Kotlin bridges, all 11 Drift tables &amp; migrations, from-source SQLite 3.52.0 C compilation via NDK, pinned Flutter 3.47.7 build commands &amp; 121 tests.</p>
                   </div>
                   <span class="wiki-dir-arrow" aria-hidden="true">&rarr;</span>
                 </a>
@@ -279,8 +279,8 @@
                 <li><a href="docs-getting-started.html#obtainium">Obtainium Automatic Updates Setup</a></li>
                 <li><a href="docs-android.html#quick-tiles">5 Android Control Center Quick Tiles</a></li>
                 <li><a href="docs-privacy-backup.html#privacy-audit">Verify Zero Internet Permission via aapt2</a></li>
-                <li><a href="docs-developer.html#sqlite-schema">All 11 Drift SQLite v7 Tables</a></li>
-                <li><a href="releases.html#verify">Official v3.0.0 APK SHA-256 Checksums</a></li>
+                <li><a href="docs-developer.html#sqlite-schema">All 11 Drift SQLite v8 Tables</a></li>
+                <li><a href="releases.html#verify">Official v3.1.0 APK SHA-256 Checksums</a></li>
               </ul>
             </section>
           </div>
@@ -289,18 +289,18 @@
           <aside class="wiki-infobox" style="float: none; width: 100%; margin: 0;" aria-label="Daylog technical summary">
             <div class="wiki-infobox-head">
               <span>Daylog</span>
-              <span class="wiki-infobox-sub">v3.0.0 "Clarity"</span>
+              <span class="wiki-infobox-sub">v3.1.0</span>
             </div>
             <table>
               <tbody>
                 <tr><th>Package ID</th><td><code>com.daylog.daylog</code></td></tr>
-                <tr><th>Release</th><td><code>3.0.0+38</code> (2026-12-29)</td></tr>
+                <tr><th>Release</th><td><code>3.1.0+39</code> (2026-12-29)</td></tr>
                 <tr><th>Author</th><td>Denis Varga</td></tr>
                 <tr><th>License</th><td>MIT (Open Source)</td></tr>
                 <tr><th>Platform</th><td>Android 7.0 – 16 (API 24–35)</td></tr>
                 <tr><th>Framework</th><td>Flutter 3.47.7 · Dart 3.13.5</td></tr>
-                <tr><th>Database</th><td>SQLite 3.52.0 (C source · Schema v7)</td></tr>
-                <tr><th>Backup</th><td>JSON v7 &amp; raw <code>.sqlite</code></td></tr>
+                <tr><th>Database</th><td>SQLite 3.52.0 (C source · Schema v8)</td></tr>
+                <tr><th>Backup</th><td>JSON v8 &amp; raw <code>.sqlite</code></td></tr>
                 <tr><th>Languages</th><td>English · Slovenčina · Deutsch</td></tr>
                 <tr><th>Internet</th><td><strong>None</strong> (0 network permissions)</td></tr>
                 <tr><th>Distribution</th><td>GitHub Releases &amp; Obtainium</td></tr>
@@ -314,7 +314,7 @@
           <div>
             <strong>Upgrading from any earlier Daylog release?</strong>
             <p>
-              All GitHub Releases from <code>v1.0.1</code> onward share the same signing certificate (<code>0a6257a0…7d9f1db</code>). Install the latest <a href="releases.html"><code>v3.0.0</code> APK</a> right over your current app — every journal record migrates cleanly in place.
+              All GitHub Releases from <code>v1.0.1</code> onward share the same signing certificate (<code>0a6257a0…7d9f1db</code>). Install the latest <a href="releases.html"><code>v3.1.0</code> APK</a> right over your current app — every journal record migrates cleanly in place.
             </p>
           </div>
         </div>

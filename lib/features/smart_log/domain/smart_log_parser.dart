@@ -9,6 +9,7 @@ import '../../../shared/models/book_item.dart';
 import '../../../shared/models/caffeine_and_tags.dart';
 import '../../../shared/models/daily_record.dart';
 import '../../../shared/models/food_item.dart';
+import '../../../shared/models/medication_item.dart';
 import '../../../shared/models/mood_level.dart';
 import '../../../shared/models/sleep_quality.dart';
 
@@ -28,11 +29,15 @@ class SmartLogParseResult {
     this.weightKg,
     this.heightCm,
     this.steps,
+    this.pulseBpm,
+    this.screenTimeMinutes,
     this.caffeineLogs = const [],
     this.activities = const [],
     this.foodLogs = const [],
     this.dayTags = const [],
     this.readingLogs = const [],
+    this.completedHabits = const [],
+    this.medicationLogs = const [],
   });
 
   final int? hydrationDeltaMl;
@@ -42,11 +47,15 @@ class SmartLogParseResult {
   final double? weightKg;
   final double? heightCm;
   final int? steps;
+  final int? pulseBpm;
+  final int? screenTimeMinutes;
   final List<CaffeineLogItem> caffeineLogs;
   final List<ActivityItem> activities;
   final List<FoodLogItem> foodLogs;
   final List<String> dayTags;
   final List<BookReadingLogItem> readingLogs;
+  final List<HabitDefinition> completedHabits;
+  final List<MedicationLogItem> medicationLogs;
 
   bool get isEmpty => totalDetectedCount == 0;
 
@@ -57,11 +66,15 @@ class SmartLogParseResult {
       (weightKg != null ? 1 : 0) +
       (heightCm != null ? 1 : 0) +
       (steps != null ? 1 : 0) +
+      (pulseBpm != null ? 1 : 0) +
+      (screenTimeMinutes != null ? 1 : 0) +
       caffeineLogs.length +
       activities.length +
       foodLogs.length +
       dayTags.length +
-      readingLogs.length;
+      readingLogs.length +
+      completedHabits.length +
+      medicationLogs.length;
 }
 
 /// Fast, zero-dependency, 100% offline natural-language parser for Daylog.
@@ -130,6 +143,9 @@ abstract final class SmartLogParser {
     String input, {
     List<FoodCatalogItem> foodCatalog = const [],
     List<BookItem> activeBooks = const [],
+    List<HabitDefinition> activeHabits = const [],
+    List<MedicationItem> activeMedications = const [],
+    Set<String> alreadyTakenMedSlots = const {},
     double? userWeightKg,
     DateTime? now,
   }) {
@@ -145,11 +161,20 @@ abstract final class SmartLogParser {
     final weightKg = _extractWeightKg(norm);
     final heightCm = _extractHeightCm(norm);
     final steps = _extractSteps(norm);
+    final pulseBpm = _extractPulseBpm(norm);
+    final screenTimeMinutes = _extractScreenTimeMinutes(norm);
     final caffeineLogs = _extractCaffeine(norm, clock);
     final activities = _extractActivities(norm, userWeightKg);
     final foodLogs = _extractFoods(norm, foodCatalog);
     final dayTags = _extractDayTags(norm);
     final readingLogs = _extractReading(norm, activeBooks);
+    final completedHabits = _extractCompletedHabits(norm, activeHabits);
+    final medicationLogs = _extractMedicationLogs(
+      norm,
+      activeMedications,
+      alreadyTakenMedSlots,
+      clock,
+    );
 
     return SmartLogParseResult(
       hydrationDeltaMl: hydrationMl,
@@ -159,11 +184,15 @@ abstract final class SmartLogParser {
       weightKg: weightKg,
       heightCm: heightCm,
       steps: steps,
+      pulseBpm: pulseBpm,
+      screenTimeMinutes: screenTimeMinutes,
       caffeineLogs: List.unmodifiable(caffeineLogs),
       activities: List.unmodifiable(activities),
       foodLogs: List.unmodifiable(foodLogs),
       dayTags: List.unmodifiable(dayTags),
       readingLogs: List.unmodifiable(readingLogs),
+      completedHabits: List.unmodifiable(completedHabits),
+      medicationLogs: List.unmodifiable(medicationLogs),
     );
   }
 
@@ -972,6 +1001,186 @@ abstract final class SmartLogParser {
         pageNumber: clamped,
       ),
     ];
+  }
+
+  // ---------------------------------------------------------------------------
+  // 10. Heart Rate / Pulse (BPM)
+  // ---------------------------------------------------------------------------
+  static int? _extractPulseBpm(String norm) {
+    // Pattern A: explicit "68 bpm" / "72bpm"
+    final bpmUnit = RegExp(r'\b(\d{2,3})\s*bpm\b').firstMatch(norm);
+    if (bpmUnit != null) {
+      final bpm = int.tryParse(bpmUnit.group(1) ?? '');
+      if (bpm != null && DaylogValidators.isValidPulseBpm(bpm)) {
+        return bpm;
+      }
+    }
+
+    // Pattern B: "tep 68" / "pulz 72" / "heart rate 66" / "puls 64" / "hr 62"
+    final ctxMatch = RegExp(
+      r'\b(?:srdcov\w*\s+tep|tep\w*|pulz\w*|pulse|puls|heart\s*rate|hearth\s*(?:rate|beat)|heartbeat|herzfrequenz|hr)\b[^.,;]{0,16}?(\d{2,3})\b',
+    ).firstMatch(norm);
+    if (ctxMatch != null) {
+      final bpm = int.tryParse(ctxMatch.group(1) ?? '');
+      if (bpm != null && DaylogValidators.isValidPulseBpm(bpm)) {
+        return bpm;
+      }
+    }
+    return null;
+  }
+
+  // ---------------------------------------------------------------------------
+  // 11. Screen Time (minutes)
+  // ---------------------------------------------------------------------------
+  static int? _extractScreenTimeMinutes(String norm) {
+    // Pattern A: "screen time 3h 20m" / "na mobile 2h 15m" / "bildschirmzeit 1h 45m"
+    final hmMatch = RegExp(
+      r'\b(?:screen\s*time|screentime|cas\s*pred\s*obrazovk\w*|obrazovk\w*|na\s*mobile|mobil\w*|phone\s*(?:time|usage)?|bildschirmzeit|handy)\b[^.,;]{0,20}?(\d{1,2})\s*(?:h|hod\w*|hour\w*|hr\w*|std|stund\w*)\s*(?:a\s+|and\s+|und\s+)?(\d{1,2})\s*(?:m|min\w*)\b|'
+      r'\b(\d{1,2})\s*(?:h|hod\w*|hour\w*|hr\w*|std|stund\w*)\s*(\d{1,2})\s*(?:m|min\w*)\b[^.,;]{0,16}?(?:screen\s*time|screentime|obrazovk\w*|na\s*mobile|bildschirmzeit)\b',
+    ).firstMatch(norm);
+    if (hmMatch != null) {
+      final h = int.tryParse(hmMatch.group(1) ?? hmMatch.group(3) ?? '');
+      final m = int.tryParse(hmMatch.group(2) ?? hmMatch.group(4) ?? '');
+      if (h != null && m != null) {
+        final total = h * 60 + m;
+        if (total > 0 && DaylogValidators.isValidScreenTimeMinutes(total)) {
+          return total;
+        }
+      }
+    }
+
+    // Pattern B: "screen time 3.5h" / "na mobile 4 hod" / "bildschirmzeit 2,5 std"
+    final decMatch = RegExp(
+      r'\b(?:screen\s*time|screentime|cas\s*pred\s*obrazovk\w*|obrazovk\w*|na\s*mobile|phone\s*(?:time|usage)|bildschirmzeit|handy)\b[^.,;]{0,20}?(\d+(?:\.\d+)?)\s*(?:h|hod\w*|hour\w*|hr\w*|std|stund\w*)\b|'
+      r'\b(\d+(?:\.\d+)?)\s*(?:h|hod\w*|hour\w*|hr\w*|std|stund\w*)\b[^.,;]{0,16}?(?:screen\s*time|screentime|obrazovk\w*|na\s*mobile|bildschirmzeit)\b',
+    ).firstMatch(norm);
+    if (decMatch != null) {
+      final hours =
+          double.tryParse(decMatch.group(1) ?? decMatch.group(2) ?? '');
+      if (hours != null && hours > 0 && hours <= 24) {
+        final total = (hours * 60).round();
+        if (total > 0 && DaylogValidators.isValidScreenTimeMinutes(total)) {
+          return total;
+        }
+      }
+    }
+
+    // Pattern C: "screen time 90 min" / "obrazovka 120 min"
+    final minMatch = RegExp(
+      r'\b(?:screen\s*time|screentime|cas\s*pred\s*obrazovk\w*|obrazovk\w*|na\s*mobile|bildschirmzeit)\b[^.,;]{0,20}?(\d{1,4})\s*(?:m|min\w*)\b',
+    ).firstMatch(norm);
+    if (minMatch != null) {
+      final mins = int.tryParse(minMatch.group(1) ?? '');
+      if (mins != null &&
+          mins > 0 &&
+          DaylogValidators.isValidScreenTimeMinutes(mins)) {
+        return mins;
+      }
+    }
+    return null;
+  }
+
+  // ---------------------------------------------------------------------------
+  // 12. Daily Habits (matches active habits + starter aliases)
+  // ---------------------------------------------------------------------------
+  static final Map<String, RegExp> _starterHabitAliases = {
+    'stretch': RegExp(
+      r'\b(?:stretching|strecing|rozcvi\w*|natiah\w*|morning stretch|dehnen)\b',
+    ),
+    'walk': RegExp(
+      r'\b(?:cas vonku|time outdoors|draussen gewesen)\b',
+    ),
+    'book': RegExp(
+      r'\b(?:read a few pages|cital\w*\s+knih\w*|precital\w*\s+par\s+stran|buch gelesen)\b',
+    ),
+    'mindful': RegExp(
+      r'\b(?:meditac\w*|meditov\w*|mindful\w*|dychani\w*|achtsam\w*)\b',
+    ),
+    'moon': RegExp(
+      r'\b(?:bez mobilu|bez obrazovk\w*|screen[\s-]*free|ohne handy)\b',
+    ),
+  };
+
+  static List<HabitDefinition> _extractCompletedHabits(
+    String norm,
+    List<HabitDefinition> activeHabits,
+  ) {
+    if (activeHabits.isEmpty) return const [];
+    final matched = <HabitDefinition>[];
+    final seenIds = <int>{};
+
+    for (final habit in activeHabits) {
+      if (habit.isArchived || seenIds.contains(habit.id)) continue;
+      final normName = normalize(habit.name);
+      var hit = false;
+      if (normName.length >= 4 &&
+          RegExp('\\b${RegExp.escape(normName)}\\b').hasMatch(norm)) {
+        hit = true;
+      }
+      if (!hit) {
+        final alias = _starterHabitAliases[habit.iconKey];
+        if (alias != null && alias.hasMatch(norm)) {
+          hit = true;
+        }
+      }
+      if (hit) {
+        seenIds.add(habit.id);
+        matched.add(habit);
+      }
+    }
+    return matched;
+  }
+
+  // ---------------------------------------------------------------------------
+  // 13. Scheduled Medications (matches active medications)
+  // ---------------------------------------------------------------------------
+  static List<MedicationLogItem> _extractMedicationLogs(
+    String norm,
+    List<MedicationItem> activeMedications,
+    Set<String> alreadyTakenSlots,
+    DateTime clock,
+  ) {
+    if (activeMedications.isEmpty) return const [];
+    final matched = <MedicationLogItem>[];
+
+    for (final med in activeMedications) {
+      if (med.isArchived) continue;
+      final normName = normalize(med.name);
+      if (normName.length < 3) continue;
+
+      final match = RegExp('\\b${RegExp.escape(normName)}\\b').firstMatch(norm);
+      if (match == null) continue;
+
+      // Guard against simple negation right before the medication name.
+      final prefixStart = math.max(0, match.start - 22);
+      final prefix = norm.substring(prefixStart, match.start);
+      if (RegExp(
+        r'\b(?:nezobral\w*|nevzal\w*|nedal\w*|zabudol|forgot|didnt take|didn t take|nicht genommen|vergessen)\b',
+      ).hasMatch(prefix)) {
+        continue;
+      }
+
+      final slots = med.scheduleTimes;
+      if (slots.isEmpty) continue;
+      String chosenSlot = slots.first;
+      for (final slot in slots) {
+        if (!alreadyTakenSlots.contains('${med.id}@$slot')) {
+          chosenSlot = slot;
+          break;
+        }
+      }
+
+      matched.add(
+        MedicationLogItem(
+          medicationId: med.id,
+          medicationName: med.name,
+          dosage: med.dosage,
+          scheduledTime: chosenSlot,
+          takenAt: clock,
+        ),
+      );
+    }
+    return matched;
   }
 
   static int? _parseSmallWordNumber(String? token) {

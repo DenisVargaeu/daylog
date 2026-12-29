@@ -67,7 +67,7 @@ void main() {
       final backup2 = BackupService(db2, repo2);
 
       final parsed = backup2.parseJsonExport(exported);
-      expect(parsed.schemaVersion, 7);
+      expect(parsed.schemaVersion, BackupService.currentExportVersion);
       await backup2.applyJsonImport(parsed, replaceExisting: true);
 
       final restored = await repo2.getRecordByDateKey('2026-12-28');

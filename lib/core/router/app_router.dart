@@ -9,6 +9,7 @@ import '../../features/journal/presentation/journal_screen.dart';
 import '../../features/medications/presentation/medications_screen.dart';
 import '../../features/more/presentation/more_screen.dart';
 import '../../features/onboarding/presentation/setup_guide_screen.dart';
+import '../../features/pulse/presentation/pulse_screen.dart';
 import '../../features/settings/data/preferences_repository.dart';
 import '../../features/settings/presentation/about_screen.dart';
 import '../../features/settings/presentation/privacy_info_screen.dart';
@@ -123,6 +124,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                     ),
                   ),
                   GoRoute(
+                    path: 'pulse',
+                    pageBuilder: (context, state) => buildExpressiveSlidePage(
+                      key: state.pageKey,
+                      child: const PulseScreen(),
+                    ),
+                  ),
+                  GoRoute(
                     path: 'settings',
                     pageBuilder: (context, state) => buildExpressiveSlidePage(
                       key: state.pageKey,
@@ -155,6 +163,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/screen-time',
         redirect: (context, state) => '/more/screen-time',
+      ),
+      GoRoute(
+        path: '/pulse',
+        redirect: (context, state) => '/more/pulse',
       ),
       GoRoute(
         path: '/settings',

@@ -4,6 +4,19 @@ All notable changes to **Daylog** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.0] - 2026-12-29
+
+### Added
+- **Optical Camera Pulse Check & Bluetooth LE Heart Rate (`More → Pulse Check` — 100% Offline):**
+  - **Bluetooth LE Heart Rate Receiver (`BleHeartRateManager.kt` · Standard `0x180D` / `0x2A37`):** Connect directly offline to watches and straps broadcasting standard BLE Heart Rate — including **Huawei Watch ("Share heart rate to 3rd-party apps")**, Garmin, Polar, Wahoo, and Coospo — using Android 12+ `BLUETOOTH_SCAN` (`neverForLocation`, zero location prompt) + `BLUETOOTH_CONNECT`, streaming live BPM every second with live sparkline, session Min/Avg/Max, and 1-tap save to today's journal
+  - **Optical Camera PPG (`PulseCameraManager.kt` + `PpgSignalProcessor`):** Place your fingertip gently over the rear camera & LED flash for 15 seconds to measure an approximate resting pulse (BPM) strictly on-device — zero photos saved, zero cloud APIs, and zero `INTERNET` permission
+  - **Pure-Dart PPG DSP Engine:** Automatic anti-clipping green-channel fallback on bright torches, uniform 30 Hz resampling, bandpass detrending (`~0.65–3.5 Hz`), normalized autocorrelation with fundamental-period guard (resistant to dicrotic notch doubling), and parabolic sub-sample interpolation
+  - **Live Waveform & Pulsing Heart UI (`PulseScreen`):** Mode switcher (**Camera PPG** / **Bluetooth HR**), smooth Bezier live curves, beat-synchronized heart animation, explicit non-medical disclaimer, manual BPM fallback, and recent recorded pulse history
+  - **Direct Daily Journal Entry for Steps, Heart Rate & Screen Time:** Log or edit **Steps** (with quick `+1k/+2.5k/+5k` chips), **Heart Rate (BPM)** (with 1-tap *Measure* shortcut to Camera/Watch), and **Screen Time (`h/m`)** directly inside **Add to Journal**, while live automatic sensor/UsageStats totals display with an `Auto` badge when active
+  - **Smart Log 15/15 Full Coverage:** Extended offline SK/EN/DE **Smart Log** to also parse **Heart Rate (BPM)** (*"tep 66 bpm"*, *"heart rate 71"*, *"Puls 62"*), **Screen Time** (*"na mobile 2h 40m"*, *"screen time 3.5h"*, *"Bildschirmzeit 90 min"*), **Active Daily Habits** (custom names + starter aliases), and **Scheduled Medications** (auto-picks next un-taken slot with negation guard)
+  - **SQLite Schema v8 & JSON Backup v8:** Added optional `DailyEntries.pulseBpm` (`35–220 BPM`) with clean migration from v1–v7 and full JSON v8 export/import round-trip compatibility
+  - **Full Localization:** Complete English, Slovak, and German translations
+
 ## [3.0.0] - 2026-12-29 — "Clarity"
 
 **Daylog 3.0 "Clarity"** marks the full major release milestone — uniting natural-language offline Smart Log, Customizable Dashboard, DaylogMotion animations, Caffeine & Day Tags, hardware Steps & Screen Time, Android Quick Settings Tiles, and 100% local SQLite privacy with zero `INTERNET` permission.

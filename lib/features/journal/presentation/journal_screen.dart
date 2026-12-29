@@ -90,6 +90,10 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
   int? _hydrationMl;
   int? _steps;
   int? _screenTimeMinutes;
+  int? _pulseBpm;
+  bool _stepsManuallyEdited = false;
+  bool _screenTimeManuallyEdited = false;
+  bool _pulseManuallyEdited = false;
   double? _weightKg;
   double? _heightCm;
   List<ActivityItem> _activities = [];
@@ -162,6 +166,10 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
         (record?.screenTimeMinutes != null && record!.screenTimeMinutes! > 0)
             ? record.screenTimeMinutes
             : null;
+    _pulseBpm = record?.pulseBpm;
+    _stepsManuallyEdited = false;
+    _screenTimeManuallyEdited = false;
+    _pulseManuallyEdited = false;
     _weightKg = record?.weightKg;
     _heightCm = record?.heightCm;
     _activities = List<ActivityItem>.from(record?.activities ?? const []);
@@ -483,10 +491,17 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
       sleepQuality: _sleepQuality,
       hydrationMl:
           (_hydrationMl != null && _hydrationMl! > 0) ? _hydrationMl : null,
-      steps: (_steps != null && _steps! > 0) ? _steps : _existingRecord?.steps,
-      screenTimeMinutes: (_screenTimeMinutes != null && _screenTimeMinutes! > 0)
-          ? _screenTimeMinutes
-          : _existingRecord?.screenTimeMinutes,
+      steps: _stepsManuallyEdited
+          ? ((_steps != null && _steps! > 0) ? _steps : null)
+          : ((_steps != null && _steps! > 0) ? _steps : _existingRecord?.steps),
+      screenTimeMinutes: _screenTimeManuallyEdited
+          ? ((_screenTimeMinutes != null && _screenTimeMinutes! > 0)
+              ? _screenTimeMinutes
+              : null)
+          : ((_screenTimeMinutes != null && _screenTimeMinutes! > 0)
+              ? _screenTimeMinutes
+              : _existingRecord?.screenTimeMinutes),
+      pulseBpm: _pulseManuallyEdited ? _pulseBpm : _existingRecord?.pulseBpm,
       mood: _mood,
       notes: _notesController.text.trim().isEmpty
           ? null
@@ -662,6 +677,9 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
     final hasAnyDraftMetric = _mood != null ||
         _sleepMinutes != null ||
         hasHydration ||
+        (_steps != null && _steps! > 0) ||
+        (_screenTimeMinutes != null && _screenTimeMinutes! > 0) ||
+        _pulseBpm != null ||
         _foodLogs.isNotEmpty ||
         _activities.isNotEmpty ||
         _readingLogs.isNotEmpty ||
@@ -675,6 +693,9 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
       _mood != null,
       _sleepMinutes != null || _sleepQuality != null,
       hasHydration,
+      (_steps != null && _steps! > 0) ||
+          (_screenTimeMinutes != null && _screenTimeMinutes! > 0) ||
+          _pulseBpm != null,
       _foodLogs.isNotEmpty,
       _activities.isNotEmpty,
       _readingLogs.isNotEmpty,
@@ -1311,182 +1332,20 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                           )
                                         : const SizedBox.shrink(),
                                   ),
-                                  Builder(
-                                    builder: (context) {
-                                      final stepStatus =
-                                          ref.watch(stepCounterProvider);
-                                      final isToday = DaylogDateUtils.isToday(
-                                        _selectedDate,
-                                      );
-                                      final displaySteps = isToday
-                                          ? math.max(
-                                              _steps ?? 0,
-                                              stepStatus.todaySteps,
-                                            )
-                                          : (_steps ?? 0);
-                                      if (displaySteps <= 0 &&
-                                          !(isToday &&
-                                              stepStatus.isActivelyTracking)) {
-                                        return const SizedBox.shrink();
-                                      }
-                                      return Padding(
-                                        padding: const EdgeInsets.only(top: 12),
-                                        child: InkWell(
-                                          borderRadius:
-                                              BorderRadius.circular(14),
-                                          onTap: () =>
-                                              context.go('/more/steps'),
-                                          child: Container(
-                                            padding: const EdgeInsets.symmetric(
-                                              horizontal: 12,
-                                              vertical: 10,
-                                            ),
-                                            decoration: BoxDecoration(
-                                              color:
-                                                  scheme.surfaceContainerHigh,
-                                              borderRadius:
-                                                  BorderRadius.circular(14),
-                                            ),
-                                            child: Row(
-                                              children: [
-                                                Icon(
-                                                  Icons.directions_walk_rounded,
-                                                  size: 18,
-                                                  color: activityTone.accent,
-                                                ),
-                                                const SizedBox(width: 10),
-                                                Expanded(
-                                                  child: Column(
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment
-                                                            .start,
-                                                    children: [
-                                                      Text(
-                                                        '${UnitConverter.formatStepsCount(displaySteps)} ${l10n.t('steps_unit')}',
-                                                        style: AppTypography
-                                                            .tabular(
-                                                          theme.textTheme
-                                                              .labelLarge
-                                                              ?.copyWith(
-                                                            fontWeight:
-                                                                FontWeight.w700,
-                                                          ),
-                                                        ),
-                                                      ),
-                                                      Text(
-                                                        l10n.t(
-                                                            'steps_journal_auto_note'),
-                                                        style: theme.textTheme
-                                                            .labelSmall
-                                                            ?.copyWith(
-                                                          color: scheme
-                                                              .onSurfaceVariant,
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
-                                                Icon(
-                                                  Icons.chevron_right_rounded,
-                                                  size: 18,
-                                                  color:
-                                                      scheme.onSurfaceVariant,
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                        ),
-                                      );
-                                    },
+                                  const SizedBox(height: 14),
+                                  _buildStepsJournalRow(
+                                    context: context,
+                                    activityTone: activityTone,
                                   ),
-                                  Builder(
-                                    builder: (context) {
-                                      final stStatus =
-                                          ref.watch(screenTimeProvider);
-                                      final isToday = DaylogDateUtils.isToday(
-                                        _selectedDate,
-                                      );
-                                      final displayMins = isToday
-                                          ? math.max(
-                                              _screenTimeMinutes ?? 0,
-                                              stStatus.todayMinutes,
-                                            )
-                                          : (_screenTimeMinutes ?? 0);
-                                      if (displayMins <= 0 &&
-                                          !(isToday &&
-                                              stStatus.isActivelyTracking)) {
-                                        return const SizedBox.shrink();
-                                      }
-                                      return Padding(
-                                        padding: const EdgeInsets.only(top: 10),
-                                        child: InkWell(
-                                          borderRadius:
-                                              BorderRadius.circular(14),
-                                          onTap: () =>
-                                              context.go('/more/screen-time'),
-                                          child: Container(
-                                            padding: const EdgeInsets.symmetric(
-                                              horizontal: 12,
-                                              vertical: 10,
-                                            ),
-                                            decoration: BoxDecoration(
-                                              color:
-                                                  scheme.surfaceContainerHigh,
-                                              borderRadius:
-                                                  BorderRadius.circular(14),
-                                            ),
-                                            child: Row(
-                                              children: [
-                                                Icon(
-                                                  Icons.phone_android_rounded,
-                                                  size: 18,
-                                                  color: sleepTone.accent,
-                                                ),
-                                                const SizedBox(width: 10),
-                                                Expanded(
-                                                  child: Column(
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment
-                                                            .start,
-                                                    children: [
-                                                      Text(
-                                                        '${l10n.t('st_title')}: ${displayMins > 0 ? UnitConverter.formatSleepDuration(displayMins) : '0m'}',
-                                                        style: AppTypography
-                                                            .tabular(
-                                                          theme.textTheme
-                                                              .labelLarge
-                                                              ?.copyWith(
-                                                            fontWeight:
-                                                                FontWeight.w700,
-                                                          ),
-                                                        ),
-                                                      ),
-                                                      Text(
-                                                        l10n.t(
-                                                          'st_journal_auto_note',
-                                                        ),
-                                                        style: theme.textTheme
-                                                            .labelSmall
-                                                            ?.copyWith(
-                                                          color: scheme
-                                                              .onSurfaceVariant,
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
-                                                Icon(
-                                                  Icons.chevron_right_rounded,
-                                                  size: 18,
-                                                  color:
-                                                      scheme.onSurfaceVariant,
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                        ),
-                                      );
-                                    },
+                                  const SizedBox(height: 8),
+                                  _buildPulseJournalRow(
+                                    context: context,
+                                    pulseTone: SectionColors.notes(brightness),
+                                  ),
+                                  const SizedBox(height: 8),
+                                  _buildScreenTimeJournalRow(
+                                    context: context,
+                                    sleepTone: sleepTone,
                                   ),
                                 ],
                               ),
@@ -1881,6 +1740,650 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                 ),
               ),
       ),
+    );
+  }
+
+  Widget _buildStepsJournalRow({
+    required BuildContext context,
+    required CategoryTone activityTone,
+  }) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final stepStatus = ref.watch(stepCounterProvider);
+    final isToday = DaylogDateUtils.isToday(_selectedDate);
+    final autoSteps =
+        (isToday && stepStatus.todaySteps > 0) ? stepStatus.todaySteps : 0;
+    final displaySteps = _stepsManuallyEdited
+        ? (_steps ?? 0)
+        : (isToday ? math.max(_steps ?? 0, autoSteps) : (_steps ?? 0));
+    final showingAuto = isToday &&
+        !_stepsManuallyEdited &&
+        (stepStatus.isActivelyTracking ||
+            (autoSteps > 0 && autoSteps >= (_steps ?? 0)));
+
+    return InkWell(
+      borderRadius: BorderRadius.circular(14),
+      onTap: () => _editStepsDialog(displaySteps > 0 ? displaySteps : null),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        decoration: BoxDecoration(
+          color: scheme.surfaceContainerHigh,
+          borderRadius: BorderRadius.circular(14),
+        ),
+        child: Row(
+          children: [
+            Icon(
+              Icons.directions_walk_rounded,
+              size: 18,
+              color: activityTone.accent,
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Flexible(
+                        child: Text(
+                          displaySteps > 0
+                              ? '${UnitConverter.formatStepsCount(displaySteps)} ${l10n.t('steps_unit')}'
+                              : l10n.t('steps_title'),
+                          style: AppTypography.tabular(
+                            theme.textTheme.labelLarge?.copyWith(
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      if (showingAuto) ...[
+                        const SizedBox(width: 6),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 6,
+                            vertical: 1.5,
+                          ),
+                          decoration: BoxDecoration(
+                            color: activityTone.container,
+                            borderRadius: BorderRadius.circular(999),
+                          ),
+                          child: Text(
+                            l10n.t('journal_auto_badge'),
+                            style: theme.textTheme.labelSmall?.copyWith(
+                              color: activityTone.onContainer,
+                              fontWeight: FontWeight.w700,
+                              fontSize: 10,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                  Text(
+                    showingAuto
+                        ? l10n.t('steps_journal_auto_note')
+                        : l10n.t('journal_steps_tap_add'),
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
+              ),
+            ),
+            IconButton(
+              visualDensity: VisualDensity.compact,
+              tooltip: l10n.t('steps_title'),
+              icon: Icon(
+                Icons.sensors_rounded,
+                size: 18,
+                color: activityTone.accent,
+              ),
+              onPressed: () => context.go('/more/steps'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildPulseJournalRow({
+    required BuildContext context,
+    required CategoryTone pulseTone,
+  }) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final displayBpm = _pulseBpm;
+
+    return InkWell(
+      borderRadius: BorderRadius.circular(14),
+      onTap: _editPulseDialog,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        decoration: BoxDecoration(
+          color: scheme.surfaceContainerHigh,
+          borderRadius: BorderRadius.circular(14),
+        ),
+        child: Row(
+          children: [
+            Icon(
+              Icons.favorite_rounded,
+              size: 18,
+              color: pulseTone.accent,
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    displayBpm != null
+                        ? '${l10n.t('pulse_bpm_label')}: $displayBpm BPM'
+                        : l10n.t('pulse_title'),
+                    style: AppTypography.tabular(
+                      theme.textTheme.labelLarge?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  Text(
+                    l10n.t('journal_pulse_tap_add'),
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
+              ),
+            ),
+            TextButton(
+              style: TextButton.styleFrom(
+                visualDensity: VisualDensity.compact,
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                foregroundColor: pulseTone.accent,
+              ),
+              onPressed: () => context.go('/more/pulse'),
+              child: Text(l10n.t('journal_pulse_measure_short')),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildScreenTimeJournalRow({
+    required BuildContext context,
+    required CategoryTone sleepTone,
+  }) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final stStatus = ref.watch(screenTimeProvider);
+    final isToday = DaylogDateUtils.isToday(_selectedDate);
+    final autoMins =
+        (isToday && stStatus.todayMinutes > 0) ? stStatus.todayMinutes : 0;
+    final displayMins = _screenTimeManuallyEdited
+        ? (_screenTimeMinutes ?? 0)
+        : (isToday
+            ? math.max(_screenTimeMinutes ?? 0, autoMins)
+            : (_screenTimeMinutes ?? 0));
+    final showingAuto = isToday &&
+        !_screenTimeManuallyEdited &&
+        (stStatus.isActivelyTracking ||
+            (autoMins > 0 && autoMins >= (_screenTimeMinutes ?? 0)));
+
+    return InkWell(
+      borderRadius: BorderRadius.circular(14),
+      onTap: () => _editScreenTimeDialog(displayMins > 0 ? displayMins : null),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        decoration: BoxDecoration(
+          color: scheme.surfaceContainerHigh,
+          borderRadius: BorderRadius.circular(14),
+        ),
+        child: Row(
+          children: [
+            Icon(
+              Icons.phone_android_rounded,
+              size: 18,
+              color: sleepTone.accent,
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Flexible(
+                        child: Text(
+                          displayMins > 0
+                              ? '${l10n.t('st_title')}: ${UnitConverter.formatSleepDuration(displayMins)}'
+                              : l10n.t('st_title'),
+                          style: AppTypography.tabular(
+                            theme.textTheme.labelLarge?.copyWith(
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      if (showingAuto) ...[
+                        const SizedBox(width: 6),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 6,
+                            vertical: 1.5,
+                          ),
+                          decoration: BoxDecoration(
+                            color: sleepTone.container,
+                            borderRadius: BorderRadius.circular(999),
+                          ),
+                          child: Text(
+                            l10n.t('journal_auto_badge'),
+                            style: theme.textTheme.labelSmall?.copyWith(
+                              color: sleepTone.onContainer,
+                              fontWeight: FontWeight.w700,
+                              fontSize: 10,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                  Text(
+                    showingAuto
+                        ? l10n.t('st_journal_auto_note')
+                        : l10n.t('journal_st_tap_add'),
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
+              ),
+            ),
+            IconButton(
+              visualDensity: VisualDensity.compact,
+              tooltip: l10n.t('st_title'),
+              icon: Icon(
+                Icons.bar_chart_rounded,
+                size: 18,
+                color: sleepTone.accent,
+              ),
+              onPressed: () => context.go('/more/screen-time'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _editStepsDialog(int? initialSteps) async {
+    final result = await showDialog<({bool cleared, int? steps})>(
+      context: context,
+      builder: (_) => _StepsEditDialog(initialSteps: initialSteps),
+    );
+    if (result != null && mounted) {
+      setState(() {
+        _steps = result.cleared ? null : result.steps;
+        _stepsManuallyEdited = true;
+        _hasUnsavedChanges = true;
+      });
+    }
+  }
+
+  Future<void> _editPulseDialog() async {
+    final result = await showDialog<({bool cleared, int? bpm})>(
+      context: context,
+      builder: (_) => _PulseEditDialog(initialBpm: _pulseBpm),
+    );
+    if (result != null && mounted) {
+      setState(() {
+        _pulseBpm = result.cleared ? null : result.bpm;
+        _pulseManuallyEdited = true;
+        _hasUnsavedChanges = true;
+      });
+    }
+  }
+
+  Future<void> _editScreenTimeDialog(int? initialMinutes) async {
+    final result = await showDialog<({bool cleared, int? minutes})>(
+      context: context,
+      builder: (_) => _ScreenTimeEditDialog(initialMinutes: initialMinutes),
+    );
+    if (result != null && mounted) {
+      setState(() {
+        _screenTimeMinutes = result.cleared ? null : result.minutes;
+        _screenTimeManuallyEdited = true;
+        _hasUnsavedChanges = true;
+      });
+    }
+  }
+}
+
+class _StepsEditDialog extends StatefulWidget {
+  const _StepsEditDialog({required this.initialSteps});
+
+  final int? initialSteps;
+
+  @override
+  State<_StepsEditDialog> createState() => _StepsEditDialogState();
+}
+
+class _StepsEditDialogState extends State<_StepsEditDialog> {
+  late final TextEditingController _controller;
+  String? _errorText;
+
+  @override
+  void initState() {
+    super.initState();
+    final init = widget.initialSteps;
+    _controller = TextEditingController(
+      text: init != null && init > 0 ? '$init' : '',
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return AlertDialog(
+      title: Text(l10n.t('journal_steps_edit_title')),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          TextField(
+            controller: _controller,
+            keyboardType: TextInputType.number,
+            autofocus: true,
+            decoration: InputDecoration(
+              labelText: l10n.t('steps_title'),
+              suffixText: l10n.t('steps_unit'),
+              errorText: _errorText,
+            ),
+          ),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: [
+              for (final delta in const [1000, 2500, 5000])
+                ActionChip(
+                  label: Text(
+                    '+${delta ~/ 1000 == delta / 1000 ? '${delta ~/ 1000}k' : '${(delta / 1000).toStringAsFixed(1)}k'}',
+                  ),
+                  onPressed: () {
+                    final cur = int.tryParse(_controller.text.trim()) ?? 0;
+                    final next =
+                        (cur + delta).clamp(0, DaylogValidators.maxSteps);
+                    setState(() {
+                      _controller.text = '$next';
+                      _errorText = null;
+                    });
+                  },
+                ),
+            ],
+          ),
+        ],
+      ),
+      actions: [
+        if (widget.initialSteps != null && widget.initialSteps! > 0)
+          TextButton(
+            onPressed: () =>
+                Navigator.of(context).pop((cleared: true, steps: null)),
+            child: Text(l10n.t('common_clear')),
+          ),
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.t('common_cancel')),
+        ),
+        FilledButton(
+          onPressed: () {
+            final raw = _controller.text.trim();
+            if (raw.isEmpty) {
+              Navigator.of(context).pop((cleared: true, steps: null));
+              return;
+            }
+            final parsed = int.tryParse(raw);
+            if (parsed == null || !DaylogValidators.isValidSteps(parsed)) {
+              setState(() => _errorText = '0 – ${DaylogValidators.maxSteps}');
+              return;
+            }
+            Navigator.of(context).pop(
+              (cleared: parsed == 0, steps: parsed == 0 ? null : parsed),
+            );
+          },
+          child: Text(l10n.t('common_save')),
+        ),
+      ],
+    );
+  }
+}
+
+class _PulseEditDialog extends StatefulWidget {
+  const _PulseEditDialog({required this.initialBpm});
+
+  final int? initialBpm;
+
+  @override
+  State<_PulseEditDialog> createState() => _PulseEditDialogState();
+}
+
+class _PulseEditDialogState extends State<_PulseEditDialog> {
+  late final TextEditingController _controller;
+  String? _errorText;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(
+      text: widget.initialBpm != null ? '${widget.initialBpm}' : '',
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return AlertDialog(
+      title: Text(l10n.t('pulse_manual_title')),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.t('pulse_manual_sub'),
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: _controller,
+            keyboardType: TextInputType.number,
+            autofocus: true,
+            decoration: InputDecoration(
+              labelText: l10n.t('pulse_bpm_label'),
+              suffixText: 'BPM',
+              errorText: _errorText,
+            ),
+          ),
+        ],
+      ),
+      actions: [
+        if (widget.initialBpm != null)
+          TextButton(
+            onPressed: () =>
+                Navigator.of(context).pop((cleared: true, bpm: null)),
+            child: Text(l10n.t('common_clear')),
+          ),
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.t('common_cancel')),
+        ),
+        FilledButton(
+          onPressed: () {
+            final raw = _controller.text.trim();
+            if (raw.isEmpty) {
+              Navigator.of(context).pop((cleared: true, bpm: null));
+              return;
+            }
+            final parsed = int.tryParse(raw);
+            if (parsed == null || !DaylogValidators.isValidPulseBpm(parsed)) {
+              setState(() => _errorText = l10n.t('pulse_invalid_range'));
+              return;
+            }
+            Navigator.of(context).pop((cleared: false, bpm: parsed));
+          },
+          child: Text(l10n.t('common_save')),
+        ),
+      ],
+    );
+  }
+}
+
+class _ScreenTimeEditDialog extends StatefulWidget {
+  const _ScreenTimeEditDialog({required this.initialMinutes});
+
+  final int? initialMinutes;
+
+  @override
+  State<_ScreenTimeEditDialog> createState() => _ScreenTimeEditDialogState();
+}
+
+class _ScreenTimeEditDialogState extends State<_ScreenTimeEditDialog> {
+  late final TextEditingController _hoursCtrl;
+  late final TextEditingController _minsCtrl;
+  String? _errorText;
+
+  @override
+  void initState() {
+    super.initState();
+    final init = widget.initialMinutes;
+    final initH = init != null ? init ~/ 60 : 0;
+    final initM = init != null ? init % 60 : 0;
+    _hoursCtrl = TextEditingController(
+      text: (init != null && initH > 0) ? '$initH' : '',
+    );
+    _minsCtrl = TextEditingController(
+      text: (init != null && (initM > 0 || initH == 0)) ? '$initM' : '',
+    );
+  }
+
+  @override
+  void dispose() {
+    _hoursCtrl.dispose();
+    _minsCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return AlertDialog(
+      title: Text(l10n.t('journal_st_edit_title')),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: TextField(
+                  controller: _hoursCtrl,
+                  keyboardType: TextInputType.number,
+                  autofocus: true,
+                  decoration: InputDecoration(
+                    labelText: l10n.t('journal_hours_label'),
+                    suffixText: 'h',
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: TextField(
+                  controller: _minsCtrl,
+                  keyboardType: TextInputType.number,
+                  decoration: InputDecoration(
+                    labelText: l10n.t('journal_minutes_label'),
+                    suffixText: 'm',
+                  ),
+                ),
+              ),
+            ],
+          ),
+          if (_errorText != null) ...[
+            const SizedBox(height: 8),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                _errorText!,
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
+              ),
+            ),
+          ],
+        ],
+      ),
+      actions: [
+        if (widget.initialMinutes != null && widget.initialMinutes! > 0)
+          TextButton(
+            onPressed: () =>
+                Navigator.of(context).pop((cleared: true, minutes: null)),
+            child: Text(l10n.t('common_clear')),
+          ),
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.t('common_cancel')),
+        ),
+        FilledButton(
+          onPressed: () {
+            final hRaw = _hoursCtrl.text.trim();
+            final mRaw = _minsCtrl.text.trim();
+            if (hRaw.isEmpty && mRaw.isEmpty) {
+              Navigator.of(context).pop((cleared: true, minutes: null));
+              return;
+            }
+            final h = hRaw.isEmpty ? 0 : int.tryParse(hRaw);
+            final m = mRaw.isEmpty ? 0 : int.tryParse(mRaw);
+            if (h == null || m == null || h < 0 || m < 0 || m >= 60) {
+              setState(() => _errorText = '0h 0m – 24h 0m');
+              return;
+            }
+            final total = h * 60 + m;
+            if (!DaylogValidators.isValidScreenTimeMinutes(total)) {
+              setState(() => _errorText = '0h 0m – 24h 0m');
+              return;
+            }
+            Navigator.of(context).pop(
+              (cleared: total == 0, minutes: total == 0 ? null : total),
+            );
+          },
+          child: Text(l10n.t('common_save')),
+        ),
+      ],
     );
   }
 }

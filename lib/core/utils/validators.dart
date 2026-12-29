@@ -41,6 +41,9 @@ abstract final class DaylogValidators {
   static const int minCaffeineMg = 1;
   static const int maxCaffeineMg = 1500;
 
+  static const int minPulseBpm = 35;
+  static const int maxPulseBpm = 220;
+
   static String? validateWeightInput(String? raw, WeightUnit unit) {
     if (raw == null || raw.trim().isEmpty) return null; // Optional field
     final normalized = raw.trim().replaceAll(',', '.');
@@ -228,6 +231,9 @@ abstract final class DaylogValidators {
   static bool isValidScreenTimeMinutes(int? minutes) =>
       minutes == null ||
       (minutes >= minScreenTimeMinutes && minutes <= maxScreenTimeMinutes);
+
+  static bool isValidPulseBpm(int? bpm) =>
+      bpm == null || (bpm >= minPulseBpm && bpm <= maxPulseBpm);
 
   static String? validateBookTitle(String? raw) {
     final trimmed = raw?.trim() ?? '';

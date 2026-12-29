@@ -17,6 +17,7 @@ import android.provider.Settings
 import androidx.core.app.ActivityCompat
 import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterFragmentActivity(), SensorEventListener {
@@ -24,9 +25,19 @@ class MainActivity : FlutterFragmentActivity(), SensorEventListener {
     private var reminderChannel: MethodChannel? = null
     private var stepChannel: MethodChannel? = null
     private var screenTimeChannel: MethodChannel? = null
+    private var pulseChannel: MethodChannel? = null
+    private var pulseEventChannel: EventChannel? = null
+    private var pulseCameraManager: PulseCameraManager? = null
+    private var pulseEventSink: EventChannel.EventSink? = null
+    private var bleHrChannel: MethodChannel? = null
+    private var bleHrEventChannel: EventChannel? = null
+    private var bleHeartRateManager: BleHeartRateManager? = null
+    private var bleHrEventSink: EventChannel.EventSink? = null
     private var pendingLaunchRoute: String? = null
     private var pendingNotifPermissionResult: MethodChannel.Result? = null
     private var pendingStepPermissionResult: MethodChannel.Result? = null
+    private var pendingCameraPermissionResult: MethodChannel.Result? = null
+    private var pendingBlePermissionResult: MethodChannel.Result? = null
     private var isListeningSteps: Boolean = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -262,6 +273,180 @@ class MainActivity : FlutterFragmentActivity(), SensorEventListener {
                 else -> result.notImplemented()
             }
         }
+
+        val pulseMgr = PulseCameraManager(this)
+        pulseCameraManager = pulseMgr
+
+        val pEventCh = EventChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            PULSE_STREAM_CHANNEL_NAME,
+        )
+        pulseEventChannel = pEventCh
+        pEventCh.setStreamHandler(object : EventChannel.StreamHandler {
+            override fun onListen(arguments: Any?, events: EventChannel.EventSink?) {
+                pulseEventSink = events
+                pulseMgr.setListeners(
+                    onFrame = { frame ->
+                        pulseEventSink?.success(frame.toMap())
+                    },
+                    onError = { err ->
+                        pulseEventSink?.error("PULSE_CAMERA_ERROR", err, null)
+                    },
+                )
+            }
+
+            override fun onCancel(arguments: Any?) {
+                pulseEventSink = null
+                pulseMgr.setListeners(null, null)
+                pulseMgr.stopCapture()
+            }
+        })
+
+        val pCh = MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            PULSE_CHANNEL_NAME,
+        )
+        pulseChannel = pCh
+        pCh.setMethodCallHandler { call, result ->
+            when (call.method) {
+                "getStatus" -> {
+                    result.success(pulseMgr.buildStatusMap())
+                }
+
+                "requestPermission" -> {
+                    if (pulseMgr.hasCameraPermission()) {
+                        result.success(true)
+                    } else {
+                        pendingCameraPermissionResult?.success(false)
+                        pendingCameraPermissionResult = result
+                        ActivityCompat.requestPermissions(
+                            this,
+                            arrayOf(Manifest.permission.CAMERA),
+                            REQ_CODE_CAMERA,
+                        )
+                    }
+                }
+
+                "startCapture" -> {
+                    pulseMgr.startCapture { ok, error ->
+                        result.success(
+                            mapOf(
+                                "started" to ok,
+                                "error" to error,
+                            ),
+                        )
+                    }
+                }
+
+                "stopCapture" -> {
+                    pulseMgr.stopCapture()
+                    result.success(true)
+                }
+
+                "openAppSettings" -> {
+                    try {
+                        val intent = Intent(
+                            Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                            Uri.fromParts("package", packageName, null),
+                        )
+                        startActivity(intent)
+                        result.success(true)
+                    } catch (_: Exception) {
+                        result.success(false)
+                    }
+                }
+
+                else -> result.notImplemented()
+            }
+        }
+
+        val bleMgr = BleHeartRateManager(this)
+        bleHeartRateManager = bleMgr
+
+        val bleEvCh = EventChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            BLE_HR_STREAM_CHANNEL_NAME,
+        )
+        bleHrEventChannel = bleEvCh
+        bleEvCh.setStreamHandler(object : EventChannel.StreamHandler {
+            override fun onListen(arguments: Any?, events: EventChannel.EventSink?) {
+                bleHrEventSink = events
+                bleMgr.setEventListener { payload ->
+                    bleHrEventSink?.success(payload)
+                }
+            }
+
+            override fun onCancel(arguments: Any?) {
+                bleHrEventSink = null
+                bleMgr.setEventListener(null)
+            }
+        })
+
+        val bleCh = MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            BLE_HR_CHANNEL_NAME,
+        )
+        bleHrChannel = bleCh
+        bleCh.setMethodCallHandler { call, result ->
+            when (call.method) {
+                "getStatus" -> {
+                    result.success(bleMgr.buildStatusMap())
+                }
+
+                "requestPermission" -> {
+                    if (bleMgr.hasRequiredPermissions()) {
+                        result.success(true)
+                    } else {
+                        pendingBlePermissionResult?.success(false)
+                        pendingBlePermissionResult = result
+                        ActivityCompat.requestPermissions(
+                            this,
+                            bleMgr.requiredPermissions(),
+                            REQ_CODE_BLE_HR,
+                        )
+                    }
+                }
+
+                "startScan" -> {
+                    val (ok, err) = bleMgr.startScan()
+                    result.success(mapOf("started" to ok, "error" to err))
+                }
+
+                "stopScan" -> {
+                    bleMgr.stopScan()
+                    result.success(true)
+                }
+
+                "connect" -> {
+                    @Suppress("UNCHECKED_CAST")
+                    val args = call.arguments as? Map<String, Any?>
+                    val address = args?.get("address") as? String
+                    val name = args?.get("name") as? String
+                    if (address.isNullOrBlank()) {
+                        result.success(mapOf("started" to false, "error" to "invalid_address"))
+                    } else {
+                        val (ok, err) = bleMgr.connect(address, name)
+                        result.success(mapOf("started" to ok, "error" to err))
+                    }
+                }
+
+                "disconnect" -> {
+                    bleMgr.disconnect()
+                    result.success(true)
+                }
+
+                "openBluetoothSettings" -> {
+                    try {
+                        startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
+                        result.success(true)
+                    } catch (_: Exception) {
+                        result.success(false)
+                    }
+                }
+
+                else -> result.notImplemented()
+            }
+        }
     }
 
     override fun onResume() {
@@ -271,6 +456,8 @@ class MainActivity : FlutterFragmentActivity(), SensorEventListener {
 
     override fun onPause() {
         stopForegroundStepListener()
+        pulseCameraManager?.stopCapture()
+        bleHeartRateManager?.stopScan()
         super.onPause()
     }
 
@@ -340,11 +527,40 @@ class MainActivity : FlutterFragmentActivity(), SensorEventListener {
             }
             return
         }
+        if (requestCode == REQ_CODE_CAMERA) {
+            val granted = grantResults.isNotEmpty() &&
+                grantResults[0] == PackageManager.PERMISSION_GRANTED
+            pendingCameraPermissionResult?.success(granted)
+            pendingCameraPermissionResult = null
+            return
+        }
+        if (requestCode == REQ_CODE_BLE_HR) {
+            val granted = grantResults.isNotEmpty() &&
+                grantResults.all { it == PackageManager.PERMISSION_GRANTED }
+            pendingBlePermissionResult?.success(granted)
+            pendingBlePermissionResult = null
+            return
+        }
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
     }
 
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
         stopForegroundStepListener()
+        pulseCameraManager?.stopCapture()
+        pulseCameraManager?.setListeners(null, null)
+        pulseCameraManager = null
+        pulseEventSink = null
+        pulseEventChannel?.setStreamHandler(null)
+        pulseEventChannel = null
+        pulseChannel?.setMethodCallHandler(null)
+        pulseChannel = null
+        bleHeartRateManager?.release()
+        bleHeartRateManager = null
+        bleHrEventSink = null
+        bleHrEventChannel?.setStreamHandler(null)
+        bleHrEventChannel = null
+        bleHrChannel?.setMethodCallHandler(null)
+        bleHrChannel = null
         if (activeChannel === widgetChannel) {
             activeChannel = null
         }
@@ -379,8 +595,14 @@ class MainActivity : FlutterFragmentActivity(), SensorEventListener {
         private const val REMINDER_CHANNEL_NAME = "com.daylog.daylog/med_reminders"
         private const val STEP_CHANNEL_NAME = "com.daylog.daylog/steps"
         private const val SCREEN_TIME_CHANNEL_NAME = "com.daylog.daylog/screen_time"
+        private const val PULSE_CHANNEL_NAME = "com.daylog.daylog/pulse"
+        private const val PULSE_STREAM_CHANNEL_NAME = "com.daylog.daylog/pulse_stream"
+        private const val BLE_HR_CHANNEL_NAME = "com.daylog.daylog/ble_hr"
+        private const val BLE_HR_STREAM_CHANNEL_NAME = "com.daylog.daylog/ble_hr_stream"
         private const val REQ_CODE_POST_NOTIFICATIONS = 4201
         private const val REQ_CODE_ACTIVITY_RECOGNITION = 4202
+        private const val REQ_CODE_CAMERA = 4203
+        private const val REQ_CODE_BLE_HR = 4204
         private val mainHandler = Handler(Looper.getMainLooper())
 
         @Volatile
