@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Architecture, SQLite v7 Schema &amp; Build From Source — Daylog v3.0.0 Documentation</title>
+  <title>05 · Architecture, SQLite v7 Schema &amp; Build From Source — Daylog Wiki</title>
   <meta
     name="description"
-    content="Developer reference for Daylog v3.0.0 Clarity: feature-first Flutter architecture, 10 native Kotlin bridges, complete 11-table Drift SQLite v7 schema, from-source SQLite 3.52.0 NDK build, pinned Flutter 3.47.7 toolchain, and 110 automated tests."
+    content="Daylog Wiki developer reference: 14 Flutter features, 10 native Kotlin bridges, all 11 Drift SQLite v7 tables, from-source SQLite 3.52.0 NDK build, pinned Flutter 3.47.7 toolchain, and 110 automated tests."
   />
   <meta name="theme-color" content="#2B6A58" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0F1512" media="(prefers-color-scheme: dark)" />
@@ -33,7 +33,7 @@
   </script>
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body class="docs-wiki">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header class="site-header" id="top">
@@ -93,68 +93,118 @@
   </header>
 
   <main id="main-content">
-    <section class="page-hero">
-      <div class="container">
-        <nav class="docs-breadcrumb" aria-label="Breadcrumb">
-          <a href="docs.html">Documentation</a>
-          <span aria-hidden="true">/</span>
-          <span>05 · Architecture &amp; Build</span>
-        </nav>
-        <div class="page-hero-inner">
-          <div>
-            <span class="eyebrow">Guide 05 of 05 · Developer Reference</span>
-            <h1>Architecture, SQLite v7 Schema &amp; Build From Source</h1>
-            <p>
-              Complete codebase map, all 11 Drift SQLite tables &amp; migrations, from-source SQLite 3.52.0 NDK compilation, pinned toolchain commands, and the 110-test validation suite.
-            </p>
-          </div>
-          <div class="page-hero-actions">
-            <a class="btn btn-outlined btn-sm" href="https://github.com/DenisVargaeu/daylog" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
-            <a class="btn btn-outlined btn-sm" href="docs.html">All Guides</a>
-          </div>
-        </div>
-      </div>
-    </section>
+    <div class="wiki-shell">
+      <aside class="wiki-nav-rail" aria-label="Daylog Wiki navigation">
+        <button type="button" class="wiki-search-trigger" data-open-wiki-search>
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <span>Search wiki…</span>
+          <kbd>/</kbd>
+        </button>
 
-    <div class="container docs-layout">
-      <aside class="docs-sidebar" aria-label="Documentation navigation">
-        <div class="docs-sidebar-group">
-          <h2 class="docs-sidebar-title">Guides</h2>
-          <ul class="docs-guide-nav">
-            <li><a href="docs.html">Overview &amp; Search</a></li>
-            <li><a href="docs-getting-started.html">01 · Getting Started</a></li>
-            <li><a href="docs-features.html">02 · Smart Log &amp; Features</a></li>
-            <li><a href="docs-android.html">03 · Widgets, Tiles &amp; UI</a></li>
-            <li><a href="docs-privacy-backup.html">04 · Privacy &amp; Backups</a></li>
-            <li><a href="docs-developer.html" class="is-current" aria-current="page">05 · Architecture &amp; Build</a></li>
+        <div class="wiki-rail-group">
+          <p class="wiki-rail-label">Daylog Wiki</p>
+          <ul class="wiki-rail-list">
+            <li><a href="docs.html"><span class="wiki-rail-num">⌂</span><span>Wiki Home</span></a></li>
+            <li><a href="docs-getting-started.html"><span class="wiki-rail-num">01</span><span>Getting Started</span></a></li>
+            <li><a href="docs-features.html"><span class="wiki-rail-num">02</span><span>Smart Log &amp; Modules</span></a></li>
+            <li><a href="docs-android.html"><span class="wiki-rail-num">03</span><span>Widgets, Tiles &amp; UI</span></a></li>
+            <li><a href="docs-privacy-backup.html"><span class="wiki-rail-num">04</span><span>Privacy &amp; Backups</span></a></li>
+            <li><a href="docs-developer.html" class="is-current" aria-current="page"><span class="wiki-rail-num">05</span><span>Architecture &amp; Build</span></a></li>
           </ul>
         </div>
-        <div class="docs-sidebar-group">
-          <h2 class="docs-sidebar-title">On this page</h2>
-          <ul class="docs-toc">
-            <li><a href="#architecture" class="is-active">Project Architecture &amp; Bridges</a></li>
-            <li><a href="#sqlite-schema">SQLite Schema v7 (11 Tables)</a></li>
-            <li><a href="#from-source-sqlite">From-Source SQLite 3.52.0</a></li>
-            <li><a href="#build-from-source">Pinned Toolchain &amp; Build</a></li>
-            <li><a href="#test-suite">Test Suite (110 Tests)</a></li>
+
+        <div class="wiki-rail-group">
+          <p class="wiki-rail-label">Reference</p>
+          <ul class="wiki-rail-list">
+            <li><a href="releases.html"><span class="wiki-rail-num">↗</span><span>Releases &amp; SHA-256</span></a></li>
+            <li><a href="https://github.com/DenisVargaeu/daylog" target="_blank" rel="noopener noreferrer"><span class="wiki-rail-num">↗</span><span>GitHub Source</span></a></li>
           </ul>
+        </div>
+
+        <div class="wiki-rail-meta">
+          <strong>Guide 05 of 05</strong>
+          <span>Flutter 3.47.7 · SQLite v7</span>
+          <span>110 passing tests</span>
         </div>
       </aside>
 
-      <div class="docs-content">
-        <!-- 1. Project Architecture -->
-        <article class="doc-section" id="architecture">
-          <span class="eyebrow">05.1 · Codebase Map</span>
-          <h2>Feature-First Architecture &amp; Native Kotlin Bridges</h2>
-          <p>
-            Daylog separates UI, reactive Riverpod state, pure domain calculators/parsers, and Drift SQLite repositories cleanly across <strong>14 feature modules</strong> and <strong>10 native Android Kotlin files</strong>.
+      <article class="wiki-article">
+        <nav class="wiki-mobile-guides" aria-label="Documentation guides">
+          <a href="docs.html">Wiki Home</a>
+          <a href="docs-getting-started.html">01 · Start</a>
+          <a href="docs-features.html">02 · Features</a>
+          <a href="docs-android.html">03 · Android</a>
+          <a href="docs-privacy-backup.html">04 · Privacy</a>
+          <a href="docs-developer.html" class="is-current" aria-current="page">05 · Dev</a>
+        </nav>
+
+        <header class="wiki-page-header">
+          <div class="wiki-cover-strip" aria-hidden="true"></div>
+          <nav class="docs-breadcrumb" aria-label="Breadcrumb">
+            <a href="docs.html">Daylog Wiki</a>
+            <span aria-hidden="true">/</span>
+            <span>05 · Architecture &amp; Build</span>
+          </nav>
+
+          <div class="wiki-title-row">
+            <div class="wiki-page-icon cat-sleep" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <h1>Architecture, SQLite v7 Schema &amp; Build From Source</h1>
+          </div>
+
+          <p class="wiki-lead">
+            Technical architecture reference for contributors and builders: 14 Flutter feature modules, 10 native Kotlin bridges, all 11 Drift SQLite v7 tables, from-source SQLite 3.52.0 NDK compilation, and 110 automated tests.
           </p>
 
-          <div class="code-block">
-            <div class="code-block-head">
-              <span>Repository Layout (v3.0.0 "Clarity")</span>
-            </div>
-            <pre><code>lib/
+          <div class="notion-props">
+            <div class="notion-prop"><span class="notion-prop-key">Toolchain</span><span class="notion-prop-val">Flutter 3.47.7 / Dart 3.13.5</span></div>
+            <div class="notion-prop"><span class="notion-prop-key">Schema</span><span class="notion-prop-val">Drift v7 (11 tables)</span></div>
+            <div class="notion-prop"><span class="notion-prop-key">Reading time</span><span class="notion-prop-val">~6 min</span></div>
+          </div>
+        </header>
+
+        <div class="wiki-body">
+          <!-- 1. Architecture -->
+          <section class="wiki-section" id="architecture">
+            <h2><span class="wiki-section-num">1</span>Feature-First Architecture &amp; Kotlin Bridges</h2>
+
+            <aside class="wiki-infobox" aria-label="Build stack summary">
+              <div class="wiki-infobox-head">
+                <span>Build Stack</span>
+                <span class="wiki-infobox-sub">Pinned FOSS</span>
+              </div>
+              <table>
+                <tbody>
+                  <tr><th>Flutter / Dart</th><td><code>3.47.7</code> / <code>3.13.5</code></td></tr>
+                  <tr><th>Gradle / AGP</th><td><code>9.1.0</code> / <code>9.0.1</code></td></tr>
+                  <tr><th>Kotlin / JDK</th><td><code>2.3.20</code> / Java <code>21</code></td></tr>
+                  <tr><th>Android NDK</th><td><code>28.2.13676358</code></td></tr>
+                  <tr><th>SQLite C Src</th><td><code>3.52.0</code> (Public Domain)</td></tr>
+                  <tr><th>Tests</th><td><code>110</code> (22 suites)</td></tr>
+                </tbody>
+              </table>
+            </aside>
+
+            <p>
+              Daylog strictly separates Material 3 Expressive widgets, Riverpod providers, pure domain calculators/parsers, Drift repositories, and Kotlin OS bridges across <strong>14 Flutter features</strong> and <strong>10 Kotlin files</strong>.
+            </p>
+            <p>
+              <code>JournalRepository.watchAllRecords()</code> uses microtask coalescing plus a monotonic generation counter to eliminate multi-table stream races, while <code>todayRecordProvider</code> derives reactively from <code>allRecordsProvider</code> + <code>currentDateKeyProvider</code> for seamless midnight rollovers.
+            </p>
+
+            <details class="notion-toggle" open>
+              <summary>Complete repository directory tree (v3.0.0 "Clarity")</summary>
+              <div class="notion-toggle-body" style="padding-top: 12px;">
+                <div class="code-block" style="margin: 0;">
+                  <div class="code-block-head"><span>lib/ + android/kotlin/ + third_party/</span></div>
+                  <pre><code>lib/
 ├── main.dart                     # Edge-to-edge init &amp; ProviderScope bootstrap
 ├── app/daylog_app.dart           # DynamicColor, Custom Themes, AMOLED, AppLockGate, WidgetSyncGate
 ├── core/
@@ -191,142 +241,76 @@ android/app/src/main/kotlin/com/daylog/daylog/
 ├── DaylogMoodWidgetProvider.kt   # 4&times;1 Quick Mood 1-tap widget
 ├── DaylogEnergyWidgetProvider.kt # 4&times;2 Energy &amp; Habits widget
 ├── DaylogQuickSettingsTiles.kt   # 5 native Control Center TileService tiles
-├── MedicationReminderScheduler.kt# Offline AlarmManager pre-dose notifications + boot receiver
+├── MedicationReminderScheduler.kt# Offline AlarmManager pre-dose reminders + boot receiver
 ├── StepCounterManager.kt         # Hardware TYPE_STEP_COUNTER sensor reader
 └── ScreenTimeManager.kt          # Local UsageStatsManager daily usage reader
 
 third_party/sqlite3/              # Unmodified Public Domain SQLite 3.52.0 C amalgamation</code></pre>
-          </div>
+                </div>
+              </div>
+            </details>
+          </section>
 
-          <h3>Reactive Stream Coalescing &amp; Midnight Rollover</h3>
-          <p>
-            <code>JournalRepository.watchAllRecords()</code> uses microtask coalescing with a monotonic generation counter so multi-table SQLite transactions never emit out-of-order snapshots. <code>todayRecordProvider</code> derives directly from <code>allRecordsProvider</code> + a reactive <code>currentDateKeyProvider</code> (refreshed on app resume and screen entry) so midnight rollovers and live edits in Journal immediately propagate to Home, Activity Ideas, and History.
-          </p>
-        </article>
+          <!-- 2. SQLite Schema v7 -->
+          <section class="wiki-section" id="sqlite-schema">
+            <h2><span class="wiki-section-num">2</span>Drift SQLite Schema v7 (11 Tables)</h2>
+            <p>
+              <code>AppDatabase</code> runs with <code>PRAGMA foreign_keys = ON</code> in <code>daylog.sqlite</code> and automatically upgrades existing installs cleanly across <code>v1 &rarr; v7</code>:
+            </p>
 
-        <!-- 2. SQLite Schema v7 -->
-        <article class="doc-section" id="sqlite-schema">
-          <span class="eyebrow">05.2 · Database Reference</span>
-          <h2>Drift SQLite Schema v7 (11 Tables)</h2>
-          <p>
-            <code>AppDatabase</code> runs with <code>PRAGMA foreign_keys = ON</code> in <code>daylog.sqlite</code> under the app-private documents directory and automatically migrates existing databases cleanly from <code>v1 &rarr; v7</code>.
-          </p>
-
-          <div class="table-wrap">
-            <table class="doc-table">
-              <thead>
-                <tr>
-                  <th>Table</th>
-                  <th>Added In</th>
-                  <th>Key Columns &amp; Purpose</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><code>daily_entries</code></td>
-                  <td><code>v1</code> (extended in <code>v5–v7</code>)</td>
-                  <td>Primary daily record keyed uniquely by <code>date_key</code> (<code>YYYY-MM-DD</code>): <code>weight_kg</code>, <code>height_cm</code>, <code>sleep_minutes</code>, <code>sleep_quality</code>, <code>hydration_ml</code>, <code>steps</code>, <code>screen_time_minutes</code>, <code>mood_score</code>, <code>notes</code>, <code>day_tags_csv</code>.</td>
-                </tr>
-                <tr>
-                  <td><code>activity_logs</code></td>
-                  <td><code>v1</code> / <code>v2</code></td>
-                  <td>0..N activity sessions per entry (cascade delete): <code>activity_type</code>, <code>duration_minutes</code>, <code>intensity</code>, <code>estimated_calories</code>, <code>note</code>.</td>
-                </tr>
-                <tr>
-                  <td><code>habits</code></td>
-                  <td><code>v1</code></td>
-                  <td>Starter &amp; user habits with <code>name</code>, <code>icon_key</code>, <code>sort_order</code>, soft-archive <code>is_archived</code>.</td>
-                </tr>
-                <tr>
-                  <td><code>habit_logs</code></td>
-                  <td><code>v1</code></td>
-                  <td>Unique completion links <code>(entry_id, habit_id)</code> with cascade delete.</td>
-                </tr>
-                <tr>
-                  <td><code>food_items</code></td>
-                  <td><code>v2</code></td>
-                  <td>Offline food catalog (24 seeded + custom): <code>name</code>, <code>category</code>, <code>serving_label</code>, <code>calories_per_serving</code>, <code>is_custom</code>, <code>is_archived</code>.</td>
-                </tr>
-                <tr>
-                  <td><code>food_logs</code></td>
-                  <td><code>v2</code></td>
-                  <td>0..N logged meals/snacks per entry with snapshot <code>food_name</code>, <code>servings</code>, <code>calories_per_serving</code>, <code>total_calories</code>.</td>
-                </tr>
-                <tr>
-                  <td><code>books</code></td>
-                  <td><code>v3</code></td>
-                  <td>Tracked books with <code>title</code>, <code>total_pages</code>, <code>is_archived</code>.</td>
-                </tr>
-                <tr>
-                  <td><code>book_reading_logs</code></td>
-                  <td><code>v3</code></td>
-                  <td>Unique daily reading progress <code>(entry_id, book_id)</code> recording <code>page_number</code>.</td>
-                </tr>
-                <tr>
-                  <td><code>medication_items</code></td>
-                  <td><code>v4</code></td>
-                  <td>Medication/supplement schedules: <code>name</code>, <code>dosage</code>, <code>schedule_times_csv</code>, <code>days_of_week_csv</code>, <code>reminder_enabled</code>, <code>reminder_minutes_before</code>, <code>is_temporary</code>, <code>start_date_key</code>, <code>end_date_key</code>.</td>
-                </tr>
-                <tr>
-                  <td><code>medication_logs</code></td>
-                  <td><code>v4</code></td>
-                  <td>Unique dose check-offs <code>(entry_id, medication_id, scheduled_time)</code> with <code>taken_at</code> timestamp.</td>
-                </tr>
-                <tr>
-                  <td><code>caffeine_logs</code></td>
-                  <td><code>v7</code></td>
-                  <td>0..N caffeinated drinks per entry: <code>drink_type</code>, <code>caffeine_mg</code>, <code>time_of_day</code> (<code>HH:mm</code>), <code>note</code>.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </article>
-
-        <!-- 3. From-Source SQLite -->
-        <article class="doc-section" id="from-source-sqlite">
-          <span class="eyebrow">05.3 · Zero Prebuilt Native Blobs</span>
-          <h2>100% From-Source SQLite 3.52.0 via Android NDK</h2>
-          <p>
-            <code>sqlite3_flutter_libs</code> is intentionally excluded so Daylog ships zero opaque prebuilt native libraries. Instead, Daylog vendors the unmodified Public Domain <strong>SQLite 3.52.0</strong> C amalgamation (<code>third_party/sqlite3/sqlite3.c</code> and <code>sqlite3.h</code>) and configures Dart build hooks in <code>pubspec.yaml</code>:
-          </p>
-
-          <div class="code-block">
-            <div class="code-block-head">
-              <span>pubspec.yaml — hooks.user_defines.sqlite3</span>
+            <div class="table-wrap">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th>Table</th>
+                    <th>Schema</th>
+                    <th>Key Columns &amp; Purpose</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>daily_entries</code></td><td><code>v1–v7</code></td><td>Keyed uniquely by <code>date_key</code> (<code>YYYY-MM-DD</code>): <code>weight_kg</code>, <code>height_cm</code>, <code>sleep_minutes</code>, <code>sleep_quality</code>, <code>hydration_ml</code>, <code>steps</code>, <code>screen_time_minutes</code>, <code>mood_score</code>, <code>notes</code>, <code>day_tags_csv</code>.</td></tr>
+                  <tr><td><code>activity_logs</code></td><td><code>v1–v2</code></td><td>0..N sessions/entry: <code>activity_type</code>, <code>duration_minutes</code>, <code>intensity</code>, <code>estimated_calories</code>, <code>note</code>.</td></tr>
+                  <tr><td><code>habits</code> / <code>habit_logs</code></td><td><code>v1</code></td><td>Soft-archivable habits + unique completion links <code>(entry_id, habit_id)</code>.</td></tr>
+                  <tr><td><code>food_items</code> / <code>food_logs</code></td><td><code>v2</code></td><td>24 seeded + custom foods &amp; 0..N daily logs with <code>servings</code> and snapshot kcal.</td></tr>
+                  <tr><td><code>books</code> / <code>book_reading_logs</code></td><td><code>v3</code></td><td>Tracked books (<code>title</code>, <code>total_pages</code>) &amp; unique daily <code>page_number</code> links.</td></tr>
+                  <tr><td><code>medication_items</code> / <code>medication_logs</code></td><td><code>v4</code></td><td>Regular &amp; temporary courses, <code>schedule_times_csv</code>, <code>days_of_week_csv</code>, pre-dose reminder settings, and unique slot check-offs.</td></tr>
+                  <tr><td><code>caffeine_logs</code></td><td><code>v7</code></td><td>0..N caffeinated drinks/entry: <code>drink_type</code>, <code>caffeine_mg</code>, <code>time_of_day</code> (<code>HH:mm</code>), <code>note</code>.</td></tr>
+                </tbody>
+              </table>
             </div>
-            <pre><code>hooks:
+          </section>
+
+          <!-- 3. From-Source SQLite -->
+          <section class="wiki-section" id="from-source-sqlite">
+            <h2><span class="wiki-section-num">3</span>100% From-Source SQLite 3.52.0 via Android NDK</h2>
+            <p>
+              <code>sqlite3_flutter_libs</code> is intentionally excluded so Daylog ships zero prebuilt native binaries. Instead, unmodified Public Domain <strong>SQLite 3.52.0</strong> C amalgamation lives in <code>third_party/sqlite3/</code> and compiles directly from source via Dart build hooks (<code>pubspec.yaml</code>) and Android NDK <code>28.2.13676358</code>:
+            </p>
+            <div class="code-block">
+              <div class="code-block-head"><span>pubspec.yaml — hooks.user_defines.sqlite3</span></div>
+              <pre><code>hooks:
   user_defines:
     sqlite3:
       source: source
       path: third_party/sqlite3/sqlite3.c</code></pre>
-          </div>
-          <p>
-            During every release build, Android NDK <code>28.2.13676358</code> compiles <code>libsqlite3.so</code> directly from C source for <code>arm64-v8a</code>, <code>armeabi-v7a</code>, and <code>x86_64</code>.
-          </p>
-        </article>
-
-        <!-- 4. Pinned Toolchain & Build -->
-        <article class="doc-section" id="build-from-source">
-          <span class="eyebrow">05.4 · Reproducible Builds</span>
-          <h2>Pinned Toolchain &amp; Building From Source</h2>
-          <ul>
-            <li><strong>Flutter / Dart:</strong> Flutter <code>3.47.7</code> / Dart <code>3.13.5</code> (also pinned in GitHub Actions CI)</li>
-            <li><strong>Android Toolchain:</strong> JDK <code>21</code>, Gradle <code>9.1.0</code> Wrapper (committed under <code>android/</code>), AGP <code>9.0.1</code>, Kotlin <code>2.3.20</code></li>
-            <li><strong>Android SDK / NDK:</strong> <code>compileSdk = 36</code>, <code>targetSdk = 35</code>, <code>minSdk = 24</code>, NDK <code>28.2.13676358</code></li>
-          </ul>
-
-          <div class="code-block">
-            <div class="code-block-head">
-              <span>Clone, validate &amp; build Universal + Per-ABI Release APKs</span>
-              <button
-                type="button"
-                class="copy-btn"
-                data-copy="git clone https://github.com/DenisVargaeu/daylog.git&#10;cd daylog&#10;flutter pub get&#10;dart format --output=none --set-exit-if-changed .&#10;flutter analyze&#10;flutter test&#10;flutter build apk --release&#10;flutter build apk --release --split-per-abi"
-              >
-                Copy
-              </button>
             </div>
-            <pre><code>git clone https://github.com/DenisVargaeu/daylog.git
+          </section>
+
+          <!-- 4. Build From Source -->
+          <section class="wiki-section" id="build-from-source">
+            <h2><span class="wiki-section-num">4</span>Pinned Toolchain &amp; Reproducible Build Commands</h2>
+            <div class="code-block">
+              <div class="code-block-head">
+                <span>Clone, validate &amp; build Universal + Per-ABI Release APKs</span>
+                <button
+                  type="button"
+                  class="copy-btn"
+                  data-copy="git clone https://github.com/DenisVargaeu/daylog.git&#10;cd daylog&#10;flutter pub get&#10;dart format --output=none --set-exit-if-changed .&#10;flutter analyze&#10;flutter test&#10;flutter build apk --release&#10;flutter build apk --release --split-per-abi"
+                >
+                  Copy
+                </button>
+              </div>
+              <pre><code>git clone https://github.com/DenisVargaeu/daylog.git
 cd daylog
 flutter pub get
 dart format --output=none --set-exit-if-changed .
@@ -334,108 +318,97 @@ flutter analyze
 flutter test
 flutter build apk --release
 flutter build apk --release --split-per-abi</code></pre>
-          </div>
-
-          <div class="code-block">
-            <div class="code-block-head">
-              <span>Regenerate Drift code (only after editing Drift tables/schema)</span>
-              <button
-                type="button"
-                class="copy-btn"
-                data-copy='dart run build_runner build --force-jit --build-filter="lib/core/database/**" --delete-conflicting-outputs'
-              >
-                Copy
-              </button>
             </div>
-            <pre><code>dart run build_runner build --force-jit --build-filter="lib/core/database/**" --delete-conflicting-outputs</code></pre>
-          </div>
 
-          <p>
-            When <code>android/key.properties</code> is absent (CI or contributor builds), <code>android/app/build.gradle</code> builds clean unsigned release APKs automatically with zero private credential dependencies.
-          </p>
-        </article>
+            <div class="code-block">
+              <div class="code-block-head">
+                <span>Regenerate Drift code (only after editing Drift tables)</span>
+                <button
+                  type="button"
+                  class="copy-btn"
+                  data-copy='dart run build_runner build --force-jit --build-filter="lib/core/database/**" --delete-conflicting-outputs'
+                >
+                  Copy
+                </button>
+              </div>
+              <pre><code>dart run build_runner build --force-jit --build-filter="lib/core/database/**" --delete-conflicting-outputs</code></pre>
+            </div>
+            <p>
+              When <code>android/key.properties</code> is absent (CI or contributor builds), <code>android/app/build.gradle</code> compiles clean unsigned release APKs automatically.
+            </p>
+          </section>
 
-        <!-- 5. Test Suite -->
-        <article class="doc-section" id="test-suite">
-          <span class="eyebrow">05.5 · Automated Verification</span>
-          <h2>Test Suite Map (22 Suites · 110 Passing Tests)</h2>
-          <p>
-            Every pull request and release runs <code>dart format</code>, <code>flutter analyze</code> (0 warnings), and all <strong>110 automated unit, database, parser, and widget E2E tests</strong> under <code>test/</code>:
-          </p>
+          <!-- 5. Test Suite -->
+          <section class="wiki-section" id="test-suite">
+            <h2><span class="wiki-section-num">5</span>Test Suite Map (22 Suites · 110 Passing Tests)</h2>
+            <p>
+              Every release passes <code>dart format</code>, <code>flutter analyze</code> (0 warnings), and all <strong>110 tests</strong> under <code>test/</code>:
+            </p>
 
-          <div class="table-wrap">
-            <table class="doc-table">
-              <thead>
-                <tr>
-                  <th>Test Suite</th>
-                  <th>Coverage</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><code>smart_log_test.dart</code></td>
-                  <td>Offline SK/EN/DE Smart Log parser (typos, negation, multi-time caffeine, books, foods) + Home &rarr; Sheet &rarr; exclude chip &rarr; SQLite E2E &amp; optional toggle.</td>
-                </tr>
-                <tr>
-                  <td><code>caffeine_and_tags_test.dart</code></td>
-                  <td>1-tap &amp; custom caffeine logging, 12 day tags, History tag filters, Analytics late-caffeine vs. sleep, JSON v7 round-trip.</td>
-                </tr>
-                <tr>
-                  <td><code>customizable_dashboard_test.dart</code></td>
-                  <td>Home stat picker (10 metrics), 12 section toggles/reordering &amp; 4 Quick Presets.</td>
-                </tr>
-                <tr>
-                  <td><code>quick_tiles_and_setup_test.dart</code></td>
-                  <td>5 Android Quick Settings Tiles bridge &amp; Step 7 Permissions Hub in Setup Guide.</td>
-                </tr>
-                <tr>
-                  <td><code>activity_ideas_live_update_test.dart</code> &amp; <code>activity_suggestion_engine_test.dart</code></td>
-                  <td>Live Activity Ideas refresh after food logs, midnight rollover, and weight-adjusted MET scaling.</td>
-                </tr>
-                <tr>
-                  <td><code>medications_test.dart</code> &amp; <code>book_reading_tracker_test.dart</code></td>
-                  <td>Regular &amp; temporary medication courses, dose logs, book page progress, collapsible &gt;3-book drawer.</td>
-                </tr>
-                <tr>
-                  <td><code>step_counter_test.dart</code> &amp; <code>screen_time_test.dart</code></td>
-                  <td>Hardware step counter daily sync &amp; offline UsageStatsManager screen time summaries.</td>
-                </tr>
-                <tr>
-                  <td><code>daily_targets_test.dart</code> &amp; <code>bmi_test.dart</code></td>
-                  <td>4 Daily Target Rings calculations &amp; 6-tier adult-only BMI boundaries + non-medical disclaimer.</td>
-                </tr>
-                <tr>
-                  <td><code>daylog_motion_test.dart</code>, <code>custom_themes_test.dart</code> &amp; <code>journal_sliders_test.dart</code></td>
-                  <td>DaylogMotion reduced-motion behavior, 6 palettes + AMOLED <code>#000000</code>, wavy sliders &amp; previous-day measurement defaults.</td>
-                </tr>
-                <tr>
-                  <td><code>database_and_backup_test.dart</code> &amp; <code>backup_and_bugfixes_test.dart</code></td>
-                  <td>SQLite CRUD, JSON v1–v7 export/import Merge/Replace, atomic SQLite restore, <code>setMood</code>.</td>
-                </tr>
-                <tr>
-                  <td><code>analytics_calculator_test.dart</code> &amp; <code>unit_converter_and_validators_test.dart</code></td>
-                  <td>Missing-data-safe period buckets, metric/imperial conversions, input validation ranges.</td>
-                </tr>
-                <tr>
-                  <td><code>app_lock_test.dart</code>, <code>home_widget_test.dart</code>, <code>localization_test.dart</code>, <code>profile_setup_test.dart</code> &amp; <code>widget_test.dart</code></td>
-                  <td>Salted SHA-256 PIN lock, 4-widget MethodChannel sync &amp; masking, 100% EN/SK/DE key parity, onboarding profile, and full E2E navigation.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </article>
+            <details class="notion-toggle" open>
+              <summary>Inspect all 22 automated test suites</summary>
+              <div class="notion-toggle-body" style="padding-top: 12px;">
+                <div class="table-wrap" style="margin: 0;">
+                  <table class="doc-table">
+                    <thead>
+                      <tr>
+                        <th>Test File(s)</th>
+                        <th>Scope</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td><code>smart_log_test.dart</code></td><td>Offline SK/EN/DE parser (typos, negation, multi-time caffeine, books, foods) + Home &rarr; Sheet &rarr; exclude chip &rarr; SQLite E2E.</td></tr>
+                      <tr><td><code>caffeine_and_tags_test.dart</code></td><td>Caffeine logs, 12 day tags, History tag filters, late-caffeine vs. sleep, JSON v7 round-trip.</td></tr>
+                      <tr><td><code>customizable_dashboard_test.dart</code></td><td>10 Home stats picker, 12 section toggles/reorder &amp; 4 Quick Presets.</td></tr>
+                      <tr><td><code>quick_tiles_and_setup_test.dart</code></td><td>5 Quick Settings Tiles bridge &amp; Step 7 Permissions Hub.</td></tr>
+                      <tr><td><code>activity_ideas_live_update_test.dart</code> &amp; <code>activity_suggestion_engine_test.dart</code></td><td>Live Activity Ideas refresh after food logs, midnight rollover &amp; weight-adjusted MET scaling.</td></tr>
+                      <tr><td><code>medications_test.dart</code> &amp; <code>book_reading_tracker_test.dart</code></td><td>Regular &amp; temporary medication courses, book page tracking &amp; &gt;3-book drawer.</td></tr>
+                      <tr><td><code>step_counter_test.dart</code> &amp; <code>screen_time_test.dart</code></td><td>Hardware step counter daily sync &amp; offline Screen Time summaries.</td></tr>
+                      <tr><td><code>daily_targets_test.dart</code> &amp; <code>bmi_test.dart</code></td><td>4 Daily Target Rings &amp; 6-tier adult BMI reference + non-medical disclaimer.</td></tr>
+                      <tr><td><code>daylog_motion_test.dart</code>, <code>custom_themes_test.dart</code> &amp; <code>journal_sliders_test.dart</code></td><td>DaylogMotion reduced motion, 6 palettes + AMOLED <code>#000000</code>, wavy sliders &amp; previous-day defaults.</td></tr>
+                      <tr><td><code>database_and_backup_test.dart</code> &amp; <code>backup_and_bugfixes_test.dart</code></td><td>SQLite CRUD, JSON v1–v7 round-trips, atomic SQLite restore &amp; <code>setMood</code>.</td></tr>
+                      <tr><td><code>analytics_calculator_test.dart</code> &amp; <code>unit_converter_and_validators_test.dart</code></td><td>Missing-data-safe buckets, metric/imperial conversions &amp; validation bounds.</td></tr>
+                      <tr><td><code>app_lock_test.dart</code>, <code>home_widget_test.dart</code>, <code>localization_test.dart</code>, <code>profile_setup_test.dart</code> &amp; <code>widget_test.dart</code></td><td>Salted PIN lock, 4-widget sync/masking, 100% EN/SK/DE key parity, onboarding &amp; full E2E navigation.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </details>
+          </section>
 
-        <nav class="docs-pager" aria-label="Guide pagination">
-          <a class="docs-pager-card" href="docs-privacy-backup.html">
-            <span class="docs-pager-dir">&larr; Previous Guide</span>
-            <strong>04 · Privacy, App Lock &amp; Backups</strong>
-          </a>
-          <a class="docs-pager-card is-next" href="releases.html">
-            <span class="docs-pager-dir">Ready to Install? &rarr;</span>
-            <strong>Releases, APKs &amp; SHA-256 Verification</strong>
-          </a>
-        </nav>
-      </div>
+          <section class="wiki-see-also">
+            <h2>See also</h2>
+            <ul>
+              <li><a href="docs-privacy-backup.html#privacy-audit">Auditing Release APKs with aapt2 &amp; apksigner</a></li>
+              <li><a href="docs-features.html#smart-log">Smart Log Offline NLP Pipeline</a></li>
+              <li><a href="releases.html">Official Signed Releases &amp; Changelog</a></li>
+              <li><a href="https://github.com/DenisVargaeu/daylog/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">CONTRIBUTING.md on GitHub</a></li>
+            </ul>
+          </section>
+
+          <nav class="docs-pager" aria-label="Guide pagination">
+            <a class="docs-pager-card" href="docs-privacy-backup.html">
+              <span class="docs-pager-dir">&larr; Previous Article</span>
+              <strong>04 · Privacy, App Lock &amp; Backups</strong>
+            </a>
+            <a class="docs-pager-card is-next" href="releases.html">
+              <span class="docs-pager-dir">Ready to Install? &rarr;</span>
+              <strong>Releases, APKs &amp; SHA-256 Verification</strong>
+            </a>
+          </nav>
+        </div>
+      </article>
+
+      <aside class="wiki-outline-rail" aria-label="On this page">
+        <p class="wiki-outline-title">On this page</p>
+        <ul class="docs-toc">
+          <li><a href="#architecture" class="is-active">1. Architecture &amp; Bridges</a></li>
+          <li><a href="#sqlite-schema">2. SQLite Schema v7</a></li>
+          <li><a href="#from-source-sqlite">3. From-Source SQLite</a></li>
+          <li><a href="#build-from-source">4. Toolchain &amp; Build</a></li>
+          <li><a href="#test-suite">5. Test Suite (110 Tests)</a></li>
+        </ul>
+      </aside>
     </div>
   </main>
 
@@ -454,7 +427,7 @@ flutter build apk --release --split-per-abi</code></pre>
       </div>
       <div class="footer-links">
         <div>
-          <h4>Documentation</h4>
+          <h4>Daylog Wiki</h4>
           <ul>
             <li><a href="docs-getting-started.html">01 · Getting Started</a></li>
             <li><a href="docs-features.html">02 · Smart Log &amp; Features</a></li>

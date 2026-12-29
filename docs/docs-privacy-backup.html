@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy, App Lock, Backups &amp; Units — Daylog v3.0.0 Documentation</title>
+  <title>04 · Privacy, App Lock, Backups &amp; Units — Daylog Wiki</title>
   <meta
     name="description"
-    content="Verify Daylog's zero-network privacy guarantees, configure salted SHA-256 PIN &amp; Biometric App Lock, export/import JSON v7 or raw SQLite backups, and manage metric/imperial units and EN/SK/DE languages."
+    content="Daylog Wiki guide to zero-network verification, salted SHA-256 PIN &amp; Biometric App Lock, JSON Backup v7 (v1–v7 compatible), raw SQLite VACUUM INTO restore, units, and live EN/SK/DE languages."
   />
   <meta name="theme-color" content="#2B6A58" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0F1512" media="(prefers-color-scheme: dark)" />
@@ -33,7 +33,7 @@
   </script>
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body class="docs-wiki">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header class="site-header" id="top">
@@ -93,194 +93,233 @@
   </header>
 
   <main id="main-content">
-    <section class="page-hero">
-      <div class="container">
-        <nav class="docs-breadcrumb" aria-label="Breadcrumb">
-          <a href="docs.html">Documentation</a>
-          <span aria-hidden="true">/</span>
-          <span>04 · Privacy &amp; Backups</span>
-        </nav>
-        <div class="page-hero-inner">
-          <div>
-            <span class="eyebrow">Guide 04 of 05 · Daylog v3.0.0 "Clarity"</span>
-            <h1>Privacy, App Lock, Backups &amp; Units</h1>
-            <p>
-              Cryptographic APK verification, zero-network guarantees, local PIN &amp; Biometric App Lock, versioned JSON v7 &amp; raw SQLite backups, units, and live EN/SK/DE localization.
-            </p>
-          </div>
-          <div class="page-hero-actions">
-            <a class="btn btn-outlined btn-sm" href="docs.html">All Guides</a>
-          </div>
-        </div>
-      </div>
-    </section>
+    <div class="wiki-shell">
+      <aside class="wiki-nav-rail" aria-label="Daylog Wiki navigation">
+        <button type="button" class="wiki-search-trigger" data-open-wiki-search>
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <span>Search wiki…</span>
+          <kbd>/</kbd>
+        </button>
 
-    <div class="container docs-layout">
-      <aside class="docs-sidebar" aria-label="Documentation navigation">
-        <div class="docs-sidebar-group">
-          <h2 class="docs-sidebar-title">Guides</h2>
-          <ul class="docs-guide-nav">
-            <li><a href="docs.html">Overview &amp; Search</a></li>
-            <li><a href="docs-getting-started.html">01 · Getting Started</a></li>
-            <li><a href="docs-features.html">02 · Smart Log &amp; Features</a></li>
-            <li><a href="docs-android.html">03 · Widgets, Tiles &amp; UI</a></li>
-            <li><a href="docs-privacy-backup.html" class="is-current" aria-current="page">04 · Privacy &amp; Backups</a></li>
-            <li><a href="docs-developer.html">05 · Architecture &amp; Build</a></li>
+        <div class="wiki-rail-group">
+          <p class="wiki-rail-label">Daylog Wiki</p>
+          <ul class="wiki-rail-list">
+            <li><a href="docs.html"><span class="wiki-rail-num">⌂</span><span>Wiki Home</span></a></li>
+            <li><a href="docs-getting-started.html"><span class="wiki-rail-num">01</span><span>Getting Started</span></a></li>
+            <li><a href="docs-features.html"><span class="wiki-rail-num">02</span><span>Smart Log &amp; Modules</span></a></li>
+            <li><a href="docs-android.html"><span class="wiki-rail-num">03</span><span>Widgets, Tiles &amp; UI</span></a></li>
+            <li><a href="docs-privacy-backup.html" class="is-current" aria-current="page"><span class="wiki-rail-num">04</span><span>Privacy &amp; Backups</span></a></li>
+            <li><a href="docs-developer.html"><span class="wiki-rail-num">05</span><span>Architecture &amp; Build</span></a></li>
           </ul>
         </div>
-        <div class="docs-sidebar-group">
-          <h2 class="docs-sidebar-title">On this page</h2>
-          <ul class="docs-toc">
-            <li><a href="#privacy-audit" class="is-active">Zero-Network Proof &amp; Audit</a></li>
-            <li><a href="#app-lock">PIN &amp; Biometric App Lock</a></li>
-            <li><a href="#json-backup">JSON Backup v7 (Export/Import)</a></li>
-            <li><a href="#sqlite-backup">Raw SQLite Backup &amp; Restore</a></li>
-            <li><a href="#units-languages">Units &amp; Live Languages</a></li>
+
+        <div class="wiki-rail-group">
+          <p class="wiki-rail-label">Reference</p>
+          <ul class="wiki-rail-list">
+            <li><a href="releases.html"><span class="wiki-rail-num">↗</span><span>Releases &amp; SHA-256</span></a></li>
+            <li><a href="gallery.html"><span class="wiki-rail-num">↗</span><span>12 Screenshots</span></a></li>
           </ul>
+        </div>
+
+        <div class="wiki-rail-meta">
+          <strong>Guide 04 of 05</strong>
+          <span>Zero-Net · PIN · JSON v7</span>
+          <span>Updated 2026-12-29</span>
         </div>
       </aside>
 
-      <div class="docs-content">
-        <!-- 1. Privacy & Audit -->
-        <article class="doc-section" id="privacy-audit">
-          <span class="eyebrow">04.1 · Privacy by Architecture</span>
-          <h2>Strict Zero-Network Proof &amp; APK Verification</h2>
-          <p>
-            Daylog doesn't just promise privacy in a policy document — it enforces it at the Android OS level:
-          </p>
-          <ul>
-            <li><strong>Strictly zero <code>INTERNET</code> permission:</strong> Android's kernel sandbox physically blocks the app from opening any network socket.</li>
-            <li><strong>Android OS cloud Auto Backup disabled:</strong> <code>android:allowBackup="false"</code> prevents Android from silently uploading your SQLite journal or PIN hash to Google Drive.</li>
-            <li><strong>Zero telemetry, ads, or Play Services:</strong> No Firebase, no Crashlytics, no Sentry, no analytics SDKs, and no proprietary Google Play dependencies.</li>
-            <li><strong>Reproducible APK metadata:</strong> <code>dependenciesInfo { includeInApk = false; includeInBundle = false }</code> strips Google Play dependency blobs from every build.</li>
-          </ul>
+      <article class="wiki-article">
+        <nav class="wiki-mobile-guides" aria-label="Documentation guides">
+          <a href="docs.html">Wiki Home</a>
+          <a href="docs-getting-started.html">01 · Start</a>
+          <a href="docs-features.html">02 · Features</a>
+          <a href="docs-android.html">03 · Android</a>
+          <a href="docs-privacy-backup.html" class="is-current" aria-current="page">04 · Privacy</a>
+          <a href="docs-developer.html">05 · Dev</a>
+        </nav>
 
-          <div class="code-block">
-            <div class="code-block-head">
-              <span>Audit any Daylog APK yourself locally</span>
-              <button
-                type="button"
-                class="copy-btn"
-                data-copy="sha256sum daylog-v3.0.0-arm64-v8a.apk&#10;apksigner verify --print-certs daylog-v3.0.0-arm64-v8a.apk&#10;aapt2 dump permissions daylog-v3.0.0-arm64-v8a.apk"
-              >
-                Copy
-              </button>
+        <header class="wiki-page-header">
+          <div class="wiki-cover-strip" aria-hidden="true"></div>
+          <nav class="docs-breadcrumb" aria-label="Breadcrumb">
+            <a href="docs.html">Daylog Wiki</a>
+            <span aria-hidden="true">/</span>
+            <span>04 · Privacy &amp; Backups</span>
+          </nav>
+
+          <div class="wiki-title-row">
+            <div class="wiki-page-icon cat-body" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="3"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
             </div>
-            <pre><code>sha256sum daylog-v3.0.0-arm64-v8a.apk
+            <h1>Privacy, App Lock, Backups &amp; Units</h1>
+          </div>
+
+          <p class="wiki-lead">
+            Independent APK verification, strict zero-network architecture, salted SHA-256 PIN &amp; Biometric App Lock, portable JSON v7 &amp; raw SQLite backups, units, and live EN/SK/DE localization.
+          </p>
+
+          <div class="notion-props">
+            <div class="notion-prop"><span class="notion-prop-key">Internet Perm</span><span class="notion-prop-val">None (0 sockets)</span></div>
+            <div class="notion-prop"><span class="notion-prop-key">Backup Formats</span><span class="notion-prop-val">JSON v7 &amp; .sqlite</span></div>
+            <div class="notion-prop"><span class="notion-prop-key">Reading time</span><span class="notion-prop-val">~4 min</span></div>
+          </div>
+        </header>
+
+        <div class="wiki-body">
+          <!-- 1. Privacy & Audit -->
+          <section class="wiki-section" id="privacy-audit">
+            <h2><span class="wiki-section-num">1</span>Strict Zero-Network Proof &amp; APK Audit</h2>
+
+            <aside class="wiki-infobox" aria-label="Security properties">
+              <div class="wiki-infobox-head">
+                <span>Security Profile</span>
+                <span class="wiki-infobox-sub">Auditable</span>
+              </div>
+              <table>
+                <tbody>
+                  <tr><th><code>INTERNET</code></th><td>Not declared</td></tr>
+                  <tr><th><code>allowBackup</code></th><td><code>false</code> (no cloud)</td></tr>
+                  <tr><th>PIN Hash</th><td>16B salt + SHA-256</td></tr>
+                  <tr><th>Biometrics</th><td>Android <code>BiometricPrompt</code></td></tr>
+                  <tr><th>Telemetry</th><td>Zero SDKs / Zero ads</td></tr>
+                  <tr><th>Play Metadata</th><td>Stripped (<code>false</code>)</td></tr>
+                </tbody>
+              </table>
+            </aside>
+
+            <p>
+              Daylog enforces offline privacy at the Android operating-system level rather than through policy promises alone:
+            </p>
+            <ul>
+              <li><strong>Zero <code>INTERNET</code> permission:</strong> Android's kernel sandbox physically blocks the process from opening any network socket.</li>
+              <li><strong>OS Cloud Auto Backup disabled:</strong> <code>android:allowBackup="false"</code> ensures Android never uploads your SQLite journal or PIN hash to Google Drive.</li>
+              <li><strong>Zero telemetry or Play Services:</strong> No Firebase, Crashlytics, Sentry, ad networks, or Google Play dependency blocks (<code>dependenciesInfo { includeInApk = false }</code>).</li>
+            </ul>
+
+            <div class="code-block">
+              <div class="code-block-head">
+                <span>Audit any Daylog APK locally with Android build-tools</span>
+                <button
+                  type="button"
+                  class="copy-btn"
+                  data-copy="sha256sum daylog-v3.0.0-arm64-v8a.apk&#10;apksigner verify --print-certs daylog-v3.0.0-arm64-v8a.apk&#10;aapt2 dump permissions daylog-v3.0.0-arm64-v8a.apk"
+                >
+                  Copy
+                </button>
+              </div>
+              <pre><code>sha256sum daylog-v3.0.0-arm64-v8a.apk
 apksigner verify --print-certs daylog-v3.0.0-arm64-v8a.apk
 aapt2 dump permissions daylog-v3.0.0-arm64-v8a.apk</code></pre>
-          </div>
-          <p>
-            Confirm that <code>android.permission.INTERNET</code> does <strong>not</strong> appear in the permissions list and that the signing certificate SHA-256 equals <code>0a6257a0a0381b150e848353bdc3fd534c636304036d190bad98fe3737d9f1db</code>.
-          </p>
-        </article>
+            </div>
+            <p>
+              Confirm <code>android.permission.INTERNET</code> is absent and the signer SHA-256 digest matches <code>0a6257a0a0381b150e848353bdc3fd534c636304036d190bad98fe3737d9f1db</code>.
+            </p>
+          </section>
 
-        <!-- 2. App Lock -->
-        <article class="doc-section" id="app-lock">
-          <span class="eyebrow">04.2 · Device-Level Protection</span>
-          <h2>Local PIN &amp; Biometric App Lock</h2>
-          <p>
-            Protect your personal journal from casual glances under <strong>Settings &rarr; Security</strong>:
-          </p>
-          <ul>
-            <li><strong>Salted SHA-256 4-Digit PIN:</strong> Your PIN is never stored in plaintext. Daylog generates a fresh 16-byte cryptographically random salt (<code>Random.secure()</code>), computes <code>SHA-256(salt + pin)</code>, and verifies entries using constant-time comparison to prevent timing leaks.</li>
-            <li><strong>Fingerprint / Face Unlock:</strong> Optionally delegate biometric unlock to Android's native <code>BiometricPrompt</code> API — Daylog never touches or accesses raw biometric data.</li>
-            <li><strong>Lifecycle Auto-Lock:</strong> Automatically locks on cold launch and when returning from the background.</li>
-            <li><strong>Widget &amp; Tile Privacy Masking:</strong> Enable <em>Hide details when App Lock is on</em> to mask sensitive values on all 4 Home Screen Widgets and Quick Settings Tiles with <code>&bull;&bull;&bull;</code> while locked.</li>
-          </ul>
-        </article>
+          <!-- 2. App Lock -->
+          <section class="wiki-section" id="app-lock">
+            <h2><span class="wiki-section-num">2</span>Local PIN &amp; Biometric App Lock</h2>
+            <p>
+              Configure local device lock under <strong>Settings &rarr; Security</strong>:
+            </p>
+            <ul>
+              <li><strong>Salted SHA-256 4-Digit PIN:</strong> Generates a random 16-byte CSPRNG salt, stores <code>SHA-256(salt + pin)</code> (never plaintext), and compares hashes in constant time.</li>
+              <li><strong>Fingerprint / Face Unlock:</strong> Delegates directly to Android's <code>BiometricPrompt</code> without touching raw biometric material.</li>
+              <li><strong>Auto-Lock &amp; Privacy Masking:</strong> Locks automatically on launch/background transitions and optionally masks all 4 Home Screen Widgets and Quick Settings Tiles with <code>&bull;&bull;&bull;</code> while locked.</li>
+            </ul>
+          </section>
 
-        <!-- 3. JSON Backup v7 -->
-        <article class="doc-section" id="json-backup">
-          <span class="eyebrow">04.3 · Portable Human-Readable Backups</span>
-          <h2>JSON Backup v7 (Export &amp; Import)</h2>
-          <p>
-            Under <strong>Settings &rarr; Data &amp; Backup</strong>, export your entire journal into a single human-readable, self-contained <strong>JSON v7</strong> file — ready to store on an SD card, NAS, encrypted USB drive, or synced folder of your choice.
-          </p>
+          <!-- 3. JSON Backup v7 -->
+          <section class="wiki-section" id="json-backup">
+            <h2><span class="wiki-section-num">3</span>JSON Backup v7 (Export &amp; Import)</h2>
+            <p>
+              Export your complete 11-table journal into a single portable, human-readable <strong>JSON v7</strong> file from <strong>Settings &rarr; Data &amp; Backup</strong> — covering daily entries, habits, foods, activities, books, medications, temporary courses, caffeine logs, and day tags.
+            </p>
 
-          <h3>What JSON v7 includes</h3>
-          <ul>
-            <li>All <code>daily_entries</code> (sleep, mood, hydration, weight, height, steps, screen time, notes, day tags)</li>
-            <li>All <code>habits</code> &amp; <code>habit_logs</code>, <code>food_items</code> &amp; <code>food_logs</code>, <code>activity_logs</code></li>
-            <li>All <code>books</code> &amp; <code>book_reading_logs</code></li>
-            <li>All <code>medication_items</code> &amp; <code>medication_logs</code> (schedules, temporary courses, dose history)</li>
-            <li>All <code>caffeine_logs</code> (drink type, mg, timestamp, notes)</li>
-          </ul>
+            <div class="table-wrap">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th>Import Mode</th>
+                    <th>Behavior</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Merge</strong></td><td>Combines records from the backup file into your existing journal without deleting local-only days.</td></tr>
+                  <tr><td><strong>Replace</strong></td><td>Validates the entire JSON structure first, then swaps records atomically inside one SQLite transaction so corrupt files can never damage existing data.</td></tr>
+                </tbody>
+              </table>
+            </div>
 
-          <h3>Backward Compatibility &amp; Import Strategies</h3>
-          <div class="table-wrap">
-            <table class="doc-table">
-              <thead>
-                <tr>
-                  <th>Import Mode</th>
-                  <th>Behavior</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Merge</strong></td>
-                  <td>Safely combines records from the JSON file into your existing database without deleting days that only exist locally.</td>
-                </tr>
-                <tr>
-                  <td><strong>Replace</strong></td>
-                  <td>Validates the entire JSON payload first, then atomically replaces the local database in a single SQLite transaction so a malformed file can never corrupt your journal.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p>
-            JSON import is <strong>100% backward-compatible with all earlier versions (<code>v1</code> through <code>v7</code>)</strong>, so backups created in Daylog <code>v1.0.0</code> still restore cleanly in Daylog <code>v3.0.0</code>.
-          </p>
-        </article>
+            <div class="notion-callout notion-callout-tip">
+              <span class="notion-callout-icon" aria-hidden="true">↺</span>
+              <div>
+                <strong>Full v1–v7 Backward Compatibility</strong>
+                <p>Backups exported from any previous Daylog version (<code>v1.0.0</code> through <code>v3.0.0</code>) import cleanly without manual conversion.</p>
+              </div>
+            </div>
+          </section>
 
-        <!-- 4. Raw SQLite Backup -->
-        <article class="doc-section" id="sqlite-backup">
-          <span class="eyebrow">04.4 · Raw Database Portability</span>
-          <h2>Raw SQLite Backup &amp; Atomic Restore (<code>daylog.sqlite</code>)</h2>
-          <p>
-            Want direct SQL access to your data? Daylog exports a clean, WAL-flushed snapshot of your database using SQLite's native <code>VACUUM INTO</code> command.
-          </p>
-          <ul>
-            <li><strong>Inspect anywhere:</strong> Open <code>daylog.sqlite</code> in DB Browser for SQLite, DataGrip, Python's <code>sqlite3</code>, or any standard SQL tool.</li>
-            <li><strong>Atomic Staged Restore:</strong> When restoring a <code>.sqlite</code> file, Daylog copies it to a staged temporary path, validates SQLite header integrity and schema compatibility, swaps the database file cleanly, and increments the database epoch so every Riverpod provider reloads live with zero stale state.</li>
-          </ul>
-        </article>
+          <!-- 4. Raw SQLite Backup -->
+          <section class="wiki-section" id="sqlite-backup">
+            <h2><span class="wiki-section-num">4</span>Raw SQLite Backup &amp; Atomic Restore</h2>
+            <p>
+              Daylog exports a clean, WAL-flushed <code>daylog.sqlite</code> snapshot via SQLite's native <code>VACUUM INTO</code> command — inspectable immediately in DB Browser for SQLite, DataGrip, or Python's <code>sqlite3</code>.
+            </p>
+            <p>
+              Restoring a <code>.sqlite</code> file stages it to a temporary path, validates SQLite header integrity and schema compatibility, swaps the database atomically, and bumps the DB epoch so every Riverpod provider reloads cleanly.
+            </p>
+          </section>
 
-        <!-- 5. Units & Languages -->
-        <article class="doc-section" id="units-languages">
-          <span class="eyebrow">04.5 · Preferences &amp; Localization</span>
-          <h2>Independent Unit Preferences &amp; Live Languages</h2>
+          <!-- 5. Units & Languages -->
+          <section class="wiki-section" id="units-languages">
+            <h2><span class="wiki-section-num">5</span>Independent Units &amp; Live EN/SK/DE Localization</h2>
+            <p>
+              Configure <strong>Weight</strong> (<code>kg</code> / <code>lb</code>), <strong>Height</strong> (<code>cm</code> / <code>ft &amp; in</code>), and <strong>Hydration</strong> (<code>ml / L</code> / <code>fl oz</code>) independently in Settings. Canonical metric storage guarantees zero rounding drift when toggling units.
+            </p>
+            <p>
+              Switch live between <strong>English</strong>, <strong>Slovenčina</strong>, and <strong>Deutsch</strong> anytime (100% key-parity verified in CI by <code>test/localization_test.dart</code>).
+            </p>
+          </section>
 
-          <h3>Independent Unit Systems</h3>
-          <p>
-            Configure each measurement unit independently under <strong>Settings &rarr; Units</strong>:
-          </p>
-          <ul>
-            <li><strong>Weight:</strong> <code>kg</code> or <code>lb</code></li>
-            <li><strong>Height:</strong> <code>cm</code> or <code>ft &amp; in</code></li>
-            <li><strong>Hydration:</strong> <code>ml / L</code> or <code>fl oz</code></li>
-          </ul>
-          <p>
-            Every record is stored canonically in metric inside SQLite and converted on display — switching units back and forth never introduces rounding drift.
-          </p>
+          <section class="wiki-see-also">
+            <h2>See also</h2>
+            <ul>
+              <li><a href="docs-developer.html#sqlite-schema">All 11 Drift SQLite v7 Tables</a></li>
+              <li><a href="docs-developer.html#from-source-sqlite">100% From-Source SQLite 3.52.0 via NDK</a></li>
+              <li><a href="docs-android.html#widgets">App Lock Masking on Home Widgets &amp; Tiles</a></li>
+              <li><a href="releases.html#verify">Official v3.0.0 Checksums &amp; Verification</a></li>
+            </ul>
+          </section>
 
-          <h3>100% Offline Multi-Language Support</h3>
-          <p>
-            Switch live between <strong>English</strong>, <strong>Slovenčina (Slovak)</strong>, and <strong>Deutsch (German)</strong> in <strong>Settings &rarr; Language</strong>. All three dictionaries have automated 100% key-parity verification in CI (<code>test/localization_test.dart</code>), and <strong>Smart Log</strong> parses natural sentences in all three languages regardless of your UI language.
-          </p>
-        </article>
+          <nav class="docs-pager" aria-label="Guide pagination">
+            <a class="docs-pager-card" href="docs-android.html">
+              <span class="docs-pager-dir">&larr; Previous Article</span>
+              <strong>03 · Widgets, Quick Tiles, Sensors &amp; UI</strong>
+            </a>
+            <a class="docs-pager-card is-next" href="docs-developer.html">
+              <span class="docs-pager-dir">Next Article &rarr;</span>
+              <strong>05 · Architecture, SQLite v7 &amp; Build</strong>
+            </a>
+          </nav>
+        </div>
+      </article>
 
-        <nav class="docs-pager" aria-label="Guide pagination">
-          <a class="docs-pager-card" href="docs-android.html">
-            <span class="docs-pager-dir">&larr; Previous Guide</span>
-            <strong>03 · Widgets, Quick Tiles, Sensors &amp; UI</strong>
-          </a>
-          <a class="docs-pager-card is-next" href="docs-developer.html">
-            <span class="docs-pager-dir">Next Guide &rarr;</span>
-            <strong>05 · Architecture, SQLite v7 &amp; Build</strong>
-          </a>
-        </nav>
-      </div>
+      <aside class="wiki-outline-rail" aria-label="On this page">
+        <p class="wiki-outline-title">On this page</p>
+        <ul class="docs-toc">
+          <li><a href="#privacy-audit" class="is-active">1. Zero-Network Proof</a></li>
+          <li><a href="#app-lock">2. PIN &amp; Biometrics</a></li>
+          <li><a href="#json-backup">3. JSON Backup v7</a></li>
+          <li><a href="#sqlite-backup">4. Raw SQLite Backup</a></li>
+          <li><a href="#units-languages">5. Units &amp; Languages</a></li>
+        </ul>
+      </aside>
     </div>
   </main>
 
@@ -299,7 +338,7 @@ aapt2 dump permissions daylog-v3.0.0-arm64-v8a.apk</code></pre>
       </div>
       <div class="footer-links">
         <div>
-          <h4>Documentation</h4>
+          <h4>Daylog Wiki</h4>
           <ul>
             <li><a href="docs-getting-started.html">01 · Getting Started</a></li>
             <li><a href="docs-features.html">02 · Smart Log &amp; Features</a></li>

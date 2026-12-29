@@ -792,12 +792,8 @@
     window.requestAnimationFrame(render);
   })();
 
-  // Multi-Page Docs Hub Instant Search (docs.html)
-  const docsSearchInput = document.getElementById('docs-hub-search');
-  const docsSearchResults = document.getElementById('docs-hub-results');
-  const docsSearchClear = document.getElementById('docs-hub-clear');
-  if (docsSearchInput && docsSearchResults) {
-    const DOCS_INDEX = [
+  // Multi-Page Docs Hub Instant Search + Global Ctrl+K / Slash Command Palette
+  const DOCS_INDEX = [
       {
         guide: '01 · Getting Started',
         title: 'Installation & Per-ABI APK Variants',
@@ -973,58 +969,164 @@
         desc: 'Gradle 9.1.0, Java 21, build_runner, per-ABI & universal APK builds, and all 22 automated test suites.',
         keywords: 'build from source flutter 3.47.7 gradle java 21 build_runner tests ci contribute'
       }
-    ];
+  ];
 
-    const renderDocsResults = (rawQuery) => {
-      const q = rawQuery.trim().toLowerCase();
+  const filterDocsIndex = (rawQuery) => {
+    const q = rawQuery.trim().toLowerCase();
+    if (!q) return DOCS_INDEX.slice(0, 8);
+    const terms = q.split(/\s+/).filter(Boolean);
+    return DOCS_INDEX.filter((item) => {
+      const hay = `${item.guide} ${item.title} ${item.desc} ${item.keywords}`.toLowerCase();
+      return terms.every((t) => hay.includes(t));
+    });
+  };
+
+  const renderDocsCardsHtml = (matches) => {
+    if (matches.length === 0) {
+      return '<div class="docs-search-empty">No matching documentation sections found. Try <strong>Smart Log</strong>, <strong>Quick Tiles</strong>, <strong>Caffeine</strong>, <strong>SQLite</strong>, or <strong>Obtainium</strong>.</div>';
+    }
+    return matches
+      .slice(0, 10)
+      .map(
+        (item) => `
+          <a class="docs-search-result-item" href="${item.href}">
+            <span class="docs-search-result-meta">${item.guide}</span>
+            <span class="docs-search-result-title">${item.title}</span>
+            <span class="docs-search-result-desc">${item.desc}</span>
+          </a>
+        `
+      )
+      .join('');
+  };
+
+  const docsSearchInput = document.getElementById('docs-hub-search');
+  const docsSearchResults = document.getElementById('docs-hub-results');
+  const docsSearchClear = document.getElementById('docs-hub-clear');
+  if (docsSearchInput && docsSearchResults) {
+    const renderHubResults = (rawQuery) => {
+      const q = rawQuery.trim();
       if (docsSearchClear) docsSearchClear.hidden = q.length === 0;
       if (!q) {
         docsSearchResults.hidden = true;
         docsSearchResults.innerHTML = '';
         return;
       }
-
-      const terms = q.split(/\s+/).filter(Boolean);
-      const matches = DOCS_INDEX.filter((item) => {
-        const hay = `${item.guide} ${item.title} ${item.desc} ${item.keywords}`.toLowerCase();
-        return terms.every((t) => hay.includes(t));
-      });
-
       docsSearchResults.hidden = false;
-      if (matches.length === 0) {
-        docsSearchResults.innerHTML =
-          '<div class="docs-search-empty">No matching documentation sections found. Try keywords like <strong>Smart Log</strong>, <strong>Quick Tiles</strong>, <strong>Caffeine</strong>, <strong>SQLite</strong>, or <strong>Obtainium</strong>.</div>';
-        return;
-      }
-
-      docsSearchResults.innerHTML = matches
-        .slice(0, 8)
-        .map(
-          (item) => `
-            <a class="docs-search-result-item" href="${item.href}">
-              <span class="docs-search-result-meta">${item.guide}</span>
-              <span class="docs-search-result-title">${item.title}</span>
-              <span class="docs-search-result-desc">${item.desc}</span>
-            </a>
-          `
-        )
-        .join('');
+      docsSearchResults.innerHTML = renderDocsCardsHtml(filterDocsIndex(q));
     };
 
-    docsSearchInput.addEventListener('input', () => renderDocsResults(docsSearchInput.value));
+    docsSearchInput.addEventListener('input', () => renderHubResults(docsSearchInput.value));
     if (docsSearchClear) {
       docsSearchClear.addEventListener('click', () => {
         docsSearchInput.value = '';
-        renderDocsResults('');
+        renderHubResults('');
         docsSearchInput.focus();
       });
     }
     document.querySelectorAll('.docs-quick-chip[data-docs-query]').forEach((chip) => {
       chip.addEventListener('click', () => {
         docsSearchInput.value = chip.dataset.docsQuery || '';
-        renderDocsResults(docsSearchInput.value);
+        renderHubResults(docsSearchInput.value);
         docsSearchInput.focus();
       });
+    });
+  }
+
+  // Wikipedia × Notion Wiki Enhancements (active on body.docs-wiki)
+  if (document.body.classList.contains('docs-wiki')) {
+    // 1. Subtle M3 Expressive top reading progress bar
+    const progressBar = document.createElement('div');
+    progressBar.className = 'wiki-progress-bar';
+    progressBar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(progressBar);
+
+    const updateReadingProgress = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = scrollable > 0 ? Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100)) : 0;
+      progressBar.style.width = `${pct.toFixed(1)}%`;
+    };
+    window.addEventListener('scroll', updateReadingProgress, { passive: true });
+    updateReadingProgress();
+
+    // 2. Wikipedia/Notion hover '#' anchor links on section headings
+    document.querySelectorAll('.wiki-section[id] > h2').forEach((heading) => {
+      const section = heading.closest('.wiki-section[id]');
+      if (!section || heading.querySelector('.wiki-anchor-link')) return;
+      const a = document.createElement('a');
+      a.className = 'wiki-anchor-link';
+      a.href = `#${section.id}`;
+      a.textContent = '#';
+      a.setAttribute('aria-label', `Link to section ${heading.textContent.trim()}`);
+      heading.appendChild(a);
+    });
+
+    // 3. Global Notion-style Command Palette (Ctrl+K / Cmd+K / '/' or sidebar button)
+    const backdrop = document.createElement('div');
+    backdrop.className = 'wiki-cmd-backdrop';
+    backdrop.hidden = true;
+    backdrop.setAttribute('role', 'dialog');
+    backdrop.setAttribute('aria-modal', 'true');
+    backdrop.setAttribute('aria-label', 'Quick search Daylog documentation');
+    backdrop.innerHTML = `
+      <div class="wiki-cmd-dialog">
+        <div class="wiki-cmd-head">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input type="search" id="wiki-cmd-input" placeholder="Jump to any Daylog Wiki topic (Smart Log, SQLite v7, Quick Tiles)…" autocomplete="off" />
+          <button type="button" class="wiki-cmd-esc" id="wiki-cmd-close">Esc</button>
+        </div>
+        <div class="wiki-cmd-body" id="wiki-cmd-results"></div>
+      </div>
+    `;
+    document.body.appendChild(backdrop);
+
+    const cmdInput = backdrop.querySelector('#wiki-cmd-input');
+    const cmdResults = backdrop.querySelector('#wiki-cmd-results');
+    const cmdClose = backdrop.querySelector('#wiki-cmd-close');
+
+    const openCmd = () => {
+      backdrop.hidden = false;
+      cmdInput.value = '';
+      cmdResults.innerHTML = renderDocsCardsHtml(filterDocsIndex(''));
+      window.setTimeout(() => cmdInput.focus(), 10);
+    };
+
+    const closeCmd = () => {
+      backdrop.hidden = true;
+    };
+
+    cmdInput.addEventListener('input', () => {
+      cmdResults.innerHTML = renderDocsCardsHtml(filterDocsIndex(cmdInput.value));
+    });
+    cmdClose.addEventListener('click', closeCmd);
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeCmd();
+    });
+    cmdResults.addEventListener('click', (e) => {
+      if (e.target.closest('a')) closeCmd();
+    });
+
+    document.querySelectorAll('[data-open-wiki-search]').forEach((btn) => {
+      btn.addEventListener('click', openCmd);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (backdrop.hidden) openCmd();
+        else closeCmd();
+      } else if (
+        e.key === '/' &&
+        backdrop.hidden &&
+        !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName || '')
+      ) {
+        e.preventDefault();
+        openCmd();
+      } else if (e.key === 'Escape' && !backdrop.hidden) {
+        closeCmd();
+      }
     });
   }
 })();

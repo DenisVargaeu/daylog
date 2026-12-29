@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Android Widgets, Quick Tiles, Sensors &amp; UI — Daylog v3.0.0 Documentation</title>
+  <title>03 · Android Widgets, Quick Tiles, Sensors &amp; UI — Daylog Wiki</title>
   <meta
     name="description"
-    content="Deep guide to Daylog's native Android integrations: 4 Material 3 Home Screen Widgets, 5 Quick Settings Tiles, Hardware Step Counter, Offline Screen Time, Theme Studio, and DaylogMotion."
+    content="Daylog Wiki guide to native Android integrations: 4 Material 3 Home Screen Widgets, 5 Control Center Quick Settings Tiles, Hardware Step Counter, Offline Screen Time, Theme Studio, and DaylogMotion."
   />
   <meta name="theme-color" content="#2B6A58" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0F1512" media="(prefers-color-scheme: dark)" />
@@ -33,7 +33,7 @@
   </script>
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body class="docs-wiki">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header class="site-header" id="top">
@@ -93,205 +93,224 @@
   </header>
 
   <main id="main-content">
-    <section class="page-hero">
-      <div class="container">
-        <nav class="docs-breadcrumb" aria-label="Breadcrumb">
-          <a href="docs.html">Documentation</a>
-          <span aria-hidden="true">/</span>
-          <span>03 · Widgets, Tiles &amp; UI</span>
-        </nav>
-        <div class="page-hero-inner">
-          <div>
-            <span class="eyebrow">Guide 03 of 05 · Daylog v3.0.0 "Clarity"</span>
-            <h1>Android Widgets, Quick Tiles, Sensors &amp; UI</h1>
-            <p>
-              How Daylog integrates natively into Android — Home Screen Widgets, Control Center Quick Settings Tiles, on-device Step Counter &amp; Screen Time, Theme Studio, and DaylogMotion.
-            </p>
-          </div>
-          <div class="page-hero-actions">
-            <a class="btn btn-outlined btn-sm" href="docs.html">All Guides</a>
-          </div>
-        </div>
-      </div>
-    </section>
+    <div class="wiki-shell">
+      <aside class="wiki-nav-rail" aria-label="Daylog Wiki navigation">
+        <button type="button" class="wiki-search-trigger" data-open-wiki-search>
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <span>Search wiki…</span>
+          <kbd>/</kbd>
+        </button>
 
-    <div class="container docs-layout">
-      <aside class="docs-sidebar" aria-label="Documentation navigation">
-        <div class="docs-sidebar-group">
-          <h2 class="docs-sidebar-title">Guides</h2>
-          <ul class="docs-guide-nav">
-            <li><a href="docs.html">Overview &amp; Search</a></li>
-            <li><a href="docs-getting-started.html">01 · Getting Started</a></li>
-            <li><a href="docs-features.html">02 · Smart Log &amp; Features</a></li>
-            <li><a href="docs-android.html" class="is-current" aria-current="page">03 · Widgets, Tiles &amp; UI</a></li>
-            <li><a href="docs-privacy-backup.html">04 · Privacy &amp; Backups</a></li>
-            <li><a href="docs-developer.html">05 · Architecture &amp; Build</a></li>
+        <div class="wiki-rail-group">
+          <p class="wiki-rail-label">Daylog Wiki</p>
+          <ul class="wiki-rail-list">
+            <li><a href="docs.html"><span class="wiki-rail-num">⌂</span><span>Wiki Home</span></a></li>
+            <li><a href="docs-getting-started.html"><span class="wiki-rail-num">01</span><span>Getting Started</span></a></li>
+            <li><a href="docs-features.html"><span class="wiki-rail-num">02</span><span>Smart Log &amp; Modules</span></a></li>
+            <li><a href="docs-android.html" class="is-current" aria-current="page"><span class="wiki-rail-num">03</span><span>Widgets, Tiles &amp; UI</span></a></li>
+            <li><a href="docs-privacy-backup.html"><span class="wiki-rail-num">04</span><span>Privacy &amp; Backups</span></a></li>
+            <li><a href="docs-developer.html"><span class="wiki-rail-num">05</span><span>Architecture &amp; Build</span></a></li>
           </ul>
         </div>
-        <div class="docs-sidebar-group">
-          <h2 class="docs-sidebar-title">On this page</h2>
-          <ul class="docs-toc">
-            <li><a href="#widgets" class="is-active">4 Home Screen Widgets</a></li>
-            <li><a href="#quick-tiles">5 Quick Settings Tiles</a></li>
-            <li><a href="#steps-screentime">Hardware Steps &amp; Screen Time</a></li>
-            <li><a href="#themes-motion">Theme Studio &amp; DaylogMotion</a></li>
+
+        <div class="wiki-rail-group">
+          <p class="wiki-rail-label">Reference</p>
+          <ul class="wiki-rail-list">
+            <li><a href="releases.html"><span class="wiki-rail-num">↗</span><span>Releases &amp; SHA-256</span></a></li>
+            <li><a href="gallery.html"><span class="wiki-rail-num">↗</span><span>12 Screenshots</span></a></li>
           </ul>
+        </div>
+
+        <div class="wiki-rail-meta">
+          <strong>Guide 03 of 05</strong>
+          <span>Widgets · Tiles · Sensors</span>
+          <span>Updated 2026-12-29</span>
         </div>
       </aside>
 
-      <div class="docs-content">
-        <!-- 1. Widgets -->
-        <article class="doc-section" id="widgets">
-          <span class="eyebrow">03.1 · Launcher Integration</span>
-          <h2>4 Native Material 3 Home Screen Widgets</h2>
-          <p>
-            Pin any of Daylog's 4 native Kotlin <code>RemoteViews</code> widgets directly from <strong>Settings &rarr; Home screen widgets</strong> (Android 8+) or via your launcher's widget picker. All 4 widgets adapt to <strong>Android 12+ Monet wallpaper colors</strong>, reset automatically at midnight, sync across each other immediately, and respect <strong>App Lock privacy masking (<code>&bull;&bull;&bull;</code>)</strong>.
-          </p>
-
-          <div class="table-wrap">
-            <table class="doc-table">
-              <thead>
-                <tr>
-                  <th>Widget</th>
-                  <th>Grid Size</th>
-                  <th>Offline Capabilities</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Today Overview</strong></td>
-                  <td><code>4&times;2</code></td>
-                  <td>Live summary of today's Water, Mood, Activity, and Habits + instant <code>+250 ml</code> (<code>+8 fl oz</code>) button and <em>Log today</em> shortcut.</td>
-                </tr>
-                <tr>
-                  <td><strong>Quick Hydration</strong></td>
-                  <td><code>2&times;2</code></td>
-                  <td>Large hydration readout with two instant offline tap buttons: <strong><code>+250 ml</code></strong> and <strong><code>+500 ml</code></strong> (<code>+8</code> / <code>+16 fl oz</code>).</td>
-                </tr>
-                <tr>
-                  <td><strong>Quick Mood</strong></td>
-                  <td><code>4&times;1</code></td>
-                  <td>5 tactile neutral mood buttons right on your home screen — log mood in 1 tap without opening the app.</td>
-                </tr>
-                <tr>
-                  <td><strong>Energy &amp; Habits</strong></td>
-                  <td><code>4&times;2</code></td>
-                  <td>Displays rough food intake, activity burn, and habit completion + 1-tap shortcuts to <strong>Activity Ideas</strong> and <strong>Daily Journal</strong>.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <h3>How offline widget taps stay synchronized</h3>
-          <p>
-            Tapping <code>+250 ml</code>, <code>+500 ml</code>, or a mood face writes to <code>DaylogHomeWidgetStore</code> locally and immediately updates all 4 widgets plus Quick Settings Tiles. The next time Daylog opens (or resumes), <code>HomeWidgetSyncGate</code> drains the pending delta queue atomically into SQLite.
-          </p>
-        </article>
-
-        <!-- 2. Quick Settings Tiles -->
-        <article class="doc-section" id="quick-tiles">
-          <span class="eyebrow">03.2 · Control Center Integration</span>
-          <h2>5 Android Quick Settings Tiles</h2>
-          <p>
-            Daylog registers <strong>5 native Android <code>TileService</code> tiles</strong> right inside your Android notification shade / Control Center alongside Wi-Fi and Bluetooth — zero app launch needed for hydration adjustments:
-          </p>
-
-          <div class="table-wrap">
-            <table class="doc-table">
-              <thead>
-                <tr>
-                  <th>Tile Name</th>
-                  <th>Action &amp; Live Subtitle</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong><code>+ Water</code></strong></td>
-                  <td>1-tap offline <strong><code>+250 ml</code></strong> (<code>+8 fl oz</code>) increment right from the shade; subtitle shows your live daily total.</td>
-                </tr>
-                <tr>
-                  <td><strong><code>&minus; Water</code></strong></td>
-                  <td>1-tap offline <strong><code>&minus;250 ml</code></strong> adjustment (safely clamped at <code>0 ml</code>) if you tapped by mistake.</td>
-                </tr>
-                <tr>
-                  <td><strong><code>Add Sleep</code></strong></td>
-                  <td>Shows today's logged sleep duration in the subtitle and jumps directly into Today's Journal.</td>
-                </tr>
-                <tr>
-                  <td><strong><code>Daylog Entry</code></strong></td>
-                  <td>Displays today's logged status and launches Today's Daily Journal in 1 tap.</td>
-                </tr>
-                <tr>
-                  <td><strong><code>Daylog Steps</code></strong></td>
-                  <td>Displays today's hardware step count and opens <strong>More &rarr; Steps</strong>.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <h3>Adding tiles to your Control Center</h3>
-          <ul>
-            <li><strong>Android 13+:</strong> Open <strong>Settings &rarr; Quick Settings Tiles</strong> inside Daylog and tap <strong>Add</strong> next to any tile — Android's native <code>StatusBarManager.requestAddTileService</code> dialog pins it in one tap.</li>
-            <li><strong>Android 7–12:</strong> Swipe down twice from the top of your screen, tap the pencil (<strong>Edit</strong>) icon in Quick Settings, and drag any Daylog tile into your active panel.</li>
-          </ul>
-        </article>
-
-        <!-- 3. Hardware Steps & Screen Time -->
-        <article class="doc-section" id="steps-screentime">
-          <span class="eyebrow">03.3 · Optional On-Device Sensors</span>
-          <h2>Hardware Step Counter &amp; Offline Screen Time</h2>
-
-          <h3>Hardware Step Counter (More &rarr; Steps)</h3>
-          <p>
-            When granted Android's optional <strong>Physical Activity</strong> permission (<code>ACTIVITY_RECOGNITION</code>), Daylog reads the phone's built-in low-power hardware <code>TYPE_STEP_COUNTER</code> sensor via <code>StepCounterManager.kt</code> — using <strong>zero GPS, zero Google Fit SDK, and zero internet</strong>.
-          </p>
-          <ul>
-            <li>Automatically syncs your daily step count into today's SQLite entry and updates the Home Steps bar, Daily Target Ring, Analytics chart, and <code>Daylog Steps</code> Quick Tile.</li>
-            <li><strong>Phone-only notice:</strong> Hardware step counts only reflect steps taken while carrying your phone (Daylog shows a clear reminder on the Steps screen). You can always enter or adjust steps manually in Daily Journal or Smart Log.</li>
-          </ul>
-
-          <h3>Offline Screen Time (More &rarr; Screen Time)</h3>
-          <p>
-            When granted Android's optional <strong>Usage Access</strong> permission (<code>PACKAGE_USAGE_STATS</code>), Daylog queries Android's local <code>UsageStatsManager</code> via <code>ScreenTimeManager.kt</code> to display today's total screen time, your top used apps, and progress against your personal daily screen time goal — strictly on-device.
-          </p>
-        </article>
-
-        <!-- 4. Theme Studio & DaylogMotion -->
-        <article class="doc-section" id="themes-motion">
-          <span class="eyebrow">03.4 · Visual Craft &amp; Fluidity</span>
-          <h2>Material 3 Expressive Theme Studio &amp; DaylogMotion</h2>
-
-          <h3>Theme Studio (Settings &rarr; Appearance &amp; Home Quick Palette)</h3>
-          <ul>
-            <li><strong>6 Handcrafted Color Palettes:</strong> <strong>Forest</strong> (Botanical Sage), <strong>Ocean</strong>, <strong>Clay</strong> (Terracotta), <strong>Indigo</strong>, <strong>Sage</strong>, and <strong>Amber</strong>.</li>
-            <li><strong>Android 12+ Monet Dynamic Color:</strong> Harmonizes Daylog's surfaces and controls directly with your wallpaper palette.</li>
-            <li><strong>Theme Modes &amp; AMOLED Pure Black:</strong> Light, Dark, or Follow System — plus an optional true <strong><code>#000000</code> AMOLED Pure Black</strong> dark mode for OLED screens.</li>
-            <li><strong>Corner Style &amp; Density:</strong> Fine-tune rounded geometry (<em>Soft</em>, <em>Balanced</em>, or <em>Compact</em>) while keeping Android 16's grouped-card visual hierarchy and distinct semantic <code>SectionColors</code>.</li>
-          </ul>
-
-          <h3>DaylogMotion — Unified Animation System</h3>
-          <p>
-            Centralized in <code>lib/core/theme/daylog_motion.dart</code>, <strong>DaylogMotion</strong> blends Xiaomi HyperOS-inspired spring curves, subtle Apple Liquid Glass translucent accents, and Material 3 Expressive choreography at 60–120 FPS:
-          </p>
-          <ul>
-            <li><strong>Smooth Screen Transitions:</strong> Subtle spring fade + directional slide transitions preserving navigation state without unnecessary rebuilds.</li>
-            <li><strong>Reactive Dashboard &amp; Charts:</strong> Animated numeric counters, BMI gauge transitions, progressive chart reveals, wavy progress bars, and staggered list entrances.</li>
-            <li><strong>Tactile Press Feedback:</strong> Responsive scale and spring micro-interactions across cards, buttons, switches, FABs, and navigation items.</li>
-            <li><strong>Accessibility First:</strong> Automatically honors Android's system <em>Remove animations / Reduced Motion</em> accessibility setting across every transition and widget.</li>
-          </ul>
-        </article>
-
-        <nav class="docs-pager" aria-label="Guide pagination">
-          <a class="docs-pager-card" href="docs-features.html">
-            <span class="docs-pager-dir">&larr; Previous Guide</span>
-            <strong>02 · Smart Log, Daily Journal &amp; Modules</strong>
-          </a>
-          <a class="docs-pager-card is-next" href="docs-privacy-backup.html">
-            <span class="docs-pager-dir">Next Guide &rarr;</span>
-            <strong>04 · Privacy, App Lock &amp; Backups</strong>
-          </a>
+      <article class="wiki-article">
+        <nav class="wiki-mobile-guides" aria-label="Documentation guides">
+          <a href="docs.html">Wiki Home</a>
+          <a href="docs-getting-started.html">01 · Start</a>
+          <a href="docs-features.html">02 · Features</a>
+          <a href="docs-android.html" class="is-current" aria-current="page">03 · Android</a>
+          <a href="docs-privacy-backup.html">04 · Privacy</a>
+          <a href="docs-developer.html">05 · Dev</a>
         </nav>
-      </div>
+
+        <header class="wiki-page-header">
+          <div class="wiki-cover-strip" aria-hidden="true"></div>
+          <nav class="docs-breadcrumb" aria-label="Breadcrumb">
+            <a href="docs.html">Daylog Wiki</a>
+            <span aria-hidden="true">/</span>
+            <span>03 · Widgets, Tiles &amp; UI</span>
+          </nav>
+
+          <div class="wiki-title-row">
+            <div class="wiki-page-icon cat-mood" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+              </svg>
+            </div>
+            <h1>Android Widgets, Quick Tiles, Sensors &amp; UI</h1>
+          </div>
+
+          <p class="wiki-lead">
+            Deep native Kotlin bridges built directly into Android — 4 Material 3 Home Screen Widgets, 5 Control Center Quick Settings Tiles, on-device Steps &amp; Screen Time, Theme Studio, and DaylogMotion.
+          </p>
+
+          <div class="notion-props">
+            <div class="notion-prop"><span class="notion-prop-key">Native Layer</span><span class="notion-prop-val">10 Kotlin Bridges</span></div>
+            <div class="notion-prop"><span class="notion-prop-key">Widgets / Tiles</span><span class="notion-prop-val">4 Widgets · 5 QS Tiles</span></div>
+            <div class="notion-prop"><span class="notion-prop-key">Reading time</span><span class="notion-prop-val">~4 min</span></div>
+          </div>
+        </header>
+
+        <div class="wiki-body">
+          <!-- 1. Widgets -->
+          <section class="wiki-section" id="widgets">
+            <h2><span class="wiki-section-num">1</span>4 Native Material 3 Home Screen Widgets</h2>
+
+            <aside class="wiki-infobox" aria-label="Android surface summary">
+              <div class="wiki-infobox-head">
+                <span>Android Surfaces</span>
+                <span class="wiki-infobox-sub">Kotlin Native</span>
+              </div>
+              <table>
+                <tbody>
+                  <tr><th>Home Widgets</th><td>4 (<code>RemoteViews</code>)</td></tr>
+                  <tr><th>Quick Tiles</th><td>5 (<code>TileService</code>)</td></tr>
+                  <tr><th>Dynamic Color</th><td>Android 12+ Monet</td></tr>
+                  <tr><th>Privacy Mask</th><td>App Lock <code>&bull;&bull;&bull;</code> sync</td></tr>
+                  <tr><th>Step Sensor</th><td><code>TYPE_STEP_COUNTER</code></td></tr>
+                  <tr><th>Screen Time</th><td><code>UsageStatsManager</code></td></tr>
+                </tbody>
+              </table>
+            </aside>
+
+            <p>
+              Pin any of Daylog's 4 native Kotlin widgets from <strong>Settings &rarr; Home screen widgets</strong> (Android 8+) or your launcher picker. Every widget adapts to <strong>Android 12+ Monet wallpaper colors</strong>, resets cleanly across midnight, stays cross-synced in real time, and respects <strong>App Lock privacy masking (<code>&bull;&bull;&bull;</code>)</strong>.
+            </p>
+
+            <div class="table-wrap">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th>Widget</th>
+                    <th>Size</th>
+                    <th>Offline Capabilities</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Today Overview</strong></td><td><code>4&times;2</code></td><td>Water, Mood, Activity &amp; Habits summary + instant <code>+250 ml</code> (<code>+8 fl oz</code>) tap &amp; <em>Log today</em> shortcut.</td></tr>
+                  <tr><td><strong>Quick Hydration</strong></td><td><code>2&times;2</code></td><td>Large daily hydration readout with <strong><code>+250 ml</code></strong> and <strong><code>+500 ml</code></strong> offline tap buttons.</td></tr>
+                  <tr><td><strong>Quick Mood</strong></td><td><code>4&times;1</code></td><td>5 tactile neutral mood buttons directly on your launcher — log mood while Daylog is closed.</td></tr>
+                  <tr><td><strong>Energy &amp; Habits</strong></td><td><code>4&times;2</code></td><td>Rough food intake, activity burn &amp; habits + 1-tap shortcuts to <strong>Activity Ideas</strong> and <strong>Daily Journal</strong>.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>
+              Offline taps write into <code>DaylogHomeWidgetStore</code>, immediately refresh all widgets &amp; Quick Tiles, and drain atomically into SQLite via <code>HomeWidgetSyncGate</code> on next launch or resume.
+            </p>
+          </section>
+
+          <!-- 2. Quick Settings Tiles -->
+          <section class="wiki-section" id="quick-tiles">
+            <h2><span class="wiki-section-num">2</span>5 Android Control Center Quick Settings Tiles</h2>
+            <p>
+              Daylog registers <strong>5 native Android <code>TileService</code> tiles</strong> right inside your Android notification shade / Control Center alongside Wi-Fi and Bluetooth:
+            </p>
+
+            <div class="table-wrap">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th>Tile</th>
+                    <th>Action &amp; Live Subtitle</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong><code>+ Water</code></strong></td><td>Instant 1-tap offline <strong><code>+250 ml</code></strong> (<code>+8 fl oz</code>) increment with live daily total in the subtitle (no app launch).</td></tr>
+                  <tr><td><strong><code>&minus; Water</code></strong></td><td>Instant 1-tap offline <strong><code>&minus;250 ml</code></strong> correction (safely clamped at <code>0 ml</code>).</td></tr>
+                  <tr><td><strong><code>Add Sleep</code></strong></td><td>Shows today's logged sleep duration and jumps directly to Today's Journal.</td></tr>
+                  <tr><td><strong><code>Daylog Entry</code></strong></td><td>Displays today's logged status and launches Today's Journal in 1 tap.</td></tr>
+                  <tr><td><strong><code>Daylog Steps</code></strong></td><td>Displays today's hardware step count and opens <strong>More &rarr; Steps</strong>.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="notion-callout notion-callout-tip">
+              <span class="notion-callout-icon" aria-hidden="true">⚡</span>
+              <div>
+                <strong>1-Tap Pin on Android 13+</strong>
+                <p>Open <strong>Settings &rarr; Quick Settings Tiles</strong> and tap <strong>Add</strong> next to any tile — Android's native <code>StatusBarManager.requestAddTileService</code> pins it immediately. On Android 7–12, swipe down twice &rarr; tap Edit (pencil) and drag tiles in.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. Steps & Screen Time -->
+          <section class="wiki-section" id="steps-screentime">
+            <h2><span class="wiki-section-num">3</span>Hardware Step Counter &amp; Offline Screen Time</h2>
+            <h3>Hardware Step Counter (More &rarr; Steps)</h3>
+            <p>
+              With optional Android <strong>Physical Activity</strong> permission (<code>ACTIVITY_RECOGNITION</code>), <code>StepCounterManager.kt</code> reads the phone's low-power hardware <code>TYPE_STEP_COUNTER</code> sensor — zero GPS, zero Google Fit SDK, zero network — and syncs daily totals into SQLite, Home, Target Rings, Analytics, and the <code>Daylog Steps</code> tile. Steps reflect phone-carried movement only; manual overrides are always available.
+            </p>
+
+            <h3>Offline Screen Time (More &rarr; Screen Time)</h3>
+            <p>
+              With optional Android <strong>Usage Access</strong> permission (<code>PACKAGE_USAGE_STATS</code>), <code>ScreenTimeManager.kt</code> queries Android's local <code>UsageStatsManager</code> for daily total screen time, top apps breakdown, and personal daily limit tracking — strictly on-device.
+            </p>
+          </section>
+
+          <!-- 4. Theme Studio & DaylogMotion -->
+          <section class="wiki-section" id="themes-motion">
+            <h2><span class="wiki-section-num">4</span>Theme Studio &amp; DaylogMotion</h2>
+            <ul>
+              <li><strong>6 Curated Palettes:</strong> <strong>Forest</strong> (Botanical Sage), <strong>Ocean</strong>, <strong>Clay</strong>, <strong>Indigo</strong>, <strong>Sage</strong>, and <strong>Amber</strong> — switchable from Settings, Setup Guide, or the 1-tap Home Quick Palette button.</li>
+              <li><strong>Monet &amp; AMOLED Pure Black:</strong> Android 12+ wallpaper harmonization + optional true <strong><code>#000000</code> OLED</strong> dark surfaces + configurable corner radius style.</li>
+              <li><strong>DaylogMotion (<code>daylog_motion.dart</code>):</strong> Unified 60–120 FPS motion system blending HyperOS-inspired spring curves, subtle Liquid Glass translucent accents, and Material 3 Expressive choreography — with automatic respect for Android's system <em>Reduced Motion / Remove animations</em> setting.</li>
+            </ul>
+          </section>
+
+          <section class="wiki-see-also">
+            <h2>See also</h2>
+            <ul>
+              <li><a href="docs-getting-started.html#setup-guide">Step 7 Permissions Hub in First-Time Setup</a></li>
+              <li><a href="docs-privacy-backup.html#app-lock">Widget &amp; Tile Privacy Masking with App Lock</a></li>
+              <li><a href="docs-developer.html#architecture">All 10 Native Kotlin Bridge Files</a></li>
+              <li><a href="gallery.html">12 Real Android Screenshots</a></li>
+            </ul>
+          </section>
+
+          <nav class="docs-pager" aria-label="Guide pagination">
+            <a class="docs-pager-card" href="docs-features.html">
+              <span class="docs-pager-dir">&larr; Previous Article</span>
+              <strong>02 · Smart Log, Daily Journal &amp; Modules</strong>
+            </a>
+            <a class="docs-pager-card is-next" href="docs-privacy-backup.html">
+              <span class="docs-pager-dir">Next Article &rarr;</span>
+              <strong>04 · Privacy, App Lock &amp; Backups</strong>
+            </a>
+          </nav>
+        </div>
+      </article>
+
+      <aside class="wiki-outline-rail" aria-label="On this page">
+        <p class="wiki-outline-title">On this page</p>
+        <ul class="docs-toc">
+          <li><a href="#widgets" class="is-active">1. 4 Home Widgets</a></li>
+          <li><a href="#quick-tiles">2. 5 Quick Settings Tiles</a></li>
+          <li><a href="#steps-screentime">3. Steps &amp; Screen Time</a></li>
+          <li><a href="#themes-motion">4. Theme Studio &amp; Motion</a></li>
+        </ul>
+      </aside>
     </div>
   </main>
 
@@ -310,7 +329,7 @@
       </div>
       <div class="footer-links">
         <div>
-          <h4>Documentation</h4>
+          <h4>Daylog Wiki</h4>
           <ul>
             <li><a href="docs-getting-started.html">01 · Getting Started</a></li>
             <li><a href="docs-features.html">02 · Smart Log &amp; Features</a></li>

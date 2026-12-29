@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Documentation — Daylog v3.0.0 "Clarity" User &amp; Developer Guide</title>
+  <title>Daylog Wiki &amp; Documentation — v3.0.0 "Clarity"</title>
   <meta
     name="description"
-    content="Complete multi-page documentation for Daylog v3.0.0 Clarity: installation, 7-step setup, offline Smart Log, Daily Journal, Caffeine &amp; Tags, Widgets, Quick Settings Tiles, Privacy, Backups, SQLite v7 schema, and building from source."
+    content="Daylog v3.0.0 Clarity multi-page wiki &amp; documentation: Getting Started, Offline Smart Log, Daily Journal, Widgets &amp; Quick Tiles, Privacy &amp; Backups, and SQLite v7 Architecture."
   />
   <meta name="theme-color" content="#2B6A58" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0F1512" media="(prefers-color-scheme: dark)" />
@@ -33,7 +33,7 @@
   </script>
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body class="docs-wiki">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header class="site-header" id="top">
@@ -93,28 +93,104 @@
   </header>
 
   <main id="main-content">
-    <!-- Docs Hub Hero -->
-    <section class="page-hero">
-      <div class="container">
-        <div class="page-hero-inner">
-          <div>
-            <span class="eyebrow">Documentation Portal · Daylog v3.0.0 "Clarity"</span>
-            <h1>Daylog Documentation</h1>
-            <p>
-              Deep, structured guides for everyday users and open-source contributors — covering installation, <strong>Smart Log</strong>, every tracking module, Android Widgets &amp; Quick Tiles, zero-network privacy, SQLite v7 schema, and reproducible builds from source.
-            </p>
-          </div>
-          <div class="page-hero-actions">
-            <a class="btn btn-primary btn-sm" href="docs-getting-started.html">Start Reading &rarr;</a>
-            <a class="btn btn-tonal btn-sm" href="docs-features.html#smart-log">Smart Log Syntax</a>
-            <a class="btn btn-outlined btn-sm" href="https://github.com/DenisVargaeu/daylog" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
-          </div>
+    <div class="wiki-shell wiki-shell-hub">
+      <!-- Left Notion-style Workspace Rail -->
+      <aside class="wiki-nav-rail" aria-label="Daylog Wiki navigation">
+        <button type="button" class="wiki-search-trigger" data-open-wiki-search>
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <span>Search wiki…</span>
+          <kbd>/</kbd>
+        </button>
+
+        <div class="wiki-rail-group">
+          <p class="wiki-rail-label">Daylog Wiki</p>
+          <ul class="wiki-rail-list">
+            <li><a href="docs.html" class="is-current" aria-current="page"><span class="wiki-rail-num">⌂</span><span>Wiki Home</span></a></li>
+            <li><a href="docs-getting-started.html"><span class="wiki-rail-num">01</span><span>Getting Started</span></a></li>
+            <li><a href="docs-features.html"><span class="wiki-rail-num">02</span><span>Smart Log &amp; Modules</span></a></li>
+            <li><a href="docs-android.html"><span class="wiki-rail-num">03</span><span>Widgets, Tiles &amp; UI</span></a></li>
+            <li><a href="docs-privacy-backup.html"><span class="wiki-rail-num">04</span><span>Privacy &amp; Backups</span></a></li>
+            <li><a href="docs-developer.html"><span class="wiki-rail-num">05</span><span>Architecture &amp; Build</span></a></li>
+          </ul>
         </div>
 
-        <!-- Live Multi-Page Docs Search -->
-        <div class="docs-search-box" role="search" aria-label="Search all documentation guides">
+        <div class="wiki-rail-group">
+          <p class="wiki-rail-label">Reference</p>
+          <ul class="wiki-rail-list">
+            <li><a href="releases.html"><span class="wiki-rail-num">↗</span><span>Releases &amp; SHA-256</span></a></li>
+            <li><a href="gallery.html"><span class="wiki-rail-num">↗</span><span>12 Screenshots</span></a></li>
+            <li><a href="https://github.com/DenisVargaeu/daylog" target="_blank" rel="noopener noreferrer"><span class="wiki-rail-num">↗</span><span>GitHub Source</span></a></li>
+          </ul>
+        </div>
+
+        <div class="wiki-rail-meta">
+          <strong>Daylog v3.0.0 "Clarity"</strong>
+          <span>SQLite 3.52.0 · Schema v7</span>
+          <span>110 tests · 0 net perms</span>
+        </div>
+      </aside>
+
+      <!-- Main Wiki Portal Canvas -->
+      <div class="wiki-hub-main">
+        <nav class="wiki-mobile-guides" aria-label="Documentation guides">
+          <a href="docs.html" class="is-current" aria-current="page">Wiki Home</a>
+          <a href="docs-getting-started.html">01 · Start</a>
+          <a href="docs-features.html">02 · Features</a>
+          <a href="docs-android.html">03 · Android</a>
+          <a href="docs-privacy-backup.html">04 · Privacy</a>
+          <a href="docs-developer.html">05 · Dev</a>
+        </nav>
+
+        <header class="wiki-page-header">
+          <div class="wiki-cover-strip" aria-hidden="true"></div>
+          <nav class="docs-breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Daylog</a>
+            <span aria-hidden="true">/</span>
+            <span>Wiki &amp; Documentation</span>
+          </nav>
+
+          <div class="wiki-title-row">
+            <div class="wiki-page-icon cat-habits" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+              </svg>
+            </div>
+            <div>
+              <h1>Daylog Documentation</h1>
+            </div>
+          </div>
+
+          <p class="wiki-lead">
+            The complete user &amp; developer knowledge base for <strong>Daylog</strong> — a calm, 100% offline personal health &amp; lifestyle journal for Android. Press <code>/</code> or <code>Ctrl+K</code> anywhere in the wiki to jump straight to any topic.
+          </p>
+
+          <div class="notion-props" aria-label="Documentation metadata">
+            <div class="notion-prop">
+              <span class="notion-prop-key">Release</span>
+              <span class="notion-prop-val">v3.0.0 "Clarity"</span>
+            </div>
+            <div class="notion-prop">
+              <span class="notion-prop-key">Database</span>
+              <span class="notion-prop-val">SQLite v7 · 11 tables</span>
+            </div>
+            <div class="notion-prop">
+              <span class="notion-prop-key">Test Suite</span>
+              <span class="notion-prop-val">110 passing (22 suites)</span>
+            </div>
+            <div class="notion-prop">
+              <span class="notion-prop-key">Network</span>
+              <span class="notion-prop-val">0 INTERNET permissions</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- Inline Instant Search -->
+        <div class="docs-search-box" role="search" aria-label="Search all documentation guides" style="margin-top: 0; margin-bottom: 28px;">
           <div class="docs-search-input-wrap">
-            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="11" cy="11" r="7"></circle>
               <path d="m21 21-4.3-4.3"></path>
             </svg>
@@ -122,7 +198,7 @@
               type="search"
               id="docs-hub-search"
               class="docs-search-input"
-              placeholder="Search all 5 guides (e.g. Smart Log, caffeine, Quick Tiles, SQLite v7, Obtainium, BMI, PIN)…"
+              placeholder="Search all 5 articles (Smart Log, caffeine, Quick Tiles, SQLite v7, Obtainium, BMI, PIN)…"
               aria-label="Search Daylog documentation"
               autocomplete="off"
             />
@@ -139,174 +215,111 @@
           <div id="docs-hub-results" class="docs-search-results" hidden aria-live="polite"></div>
         </div>
 
-        <!-- At-a-Glance Technical KPI Strip -->
-        <dl class="releases-kpi-strip" aria-label="Daylog v3.0.0 technical overview">
-          <div class="kpi-tile">
-            <dt>Current Version</dt>
-            <dd>v3.0.0 <span style="font-size:0.78rem;color:var(--on-surface-variant);font-weight:700;">"Clarity" · build 38</span></dd>
-          </div>
-          <div class="kpi-tile">
-            <dt>Database &amp; Backup</dt>
-            <dd>SQLite v7 · JSON v7</dd>
-          </div>
-          <div class="kpi-tile">
-            <dt>Automated Tests</dt>
-            <dd>110 Passing (22 Suites)</dd>
-          </div>
-          <div class="kpi-tile">
-            <dt>Network Access</dt>
-            <dd>0 Internet Permissions</dd>
-          </div>
-        </dl>
-      </div>
-    </section>
-
-    <!-- 5 Deep-Dive Guide Cards -->
-    <section class="section">
-      <div class="container">
-        <div class="section-header-inline reveal">
+        <!-- Wikipedia Portal Grid: Directory + Encyclopedic Infobox -->
+        <div class="wiki-portal-grid">
           <div>
-            <span class="eyebrow">5 Dedicated Guides</span>
-            <h2>Browse by Topic</h2>
+            <section class="wiki-section" style="padding-top: 0;">
+              <h2><span class="wiki-section-num">§</span>Articles &amp; Guides</h2>
+              <p>
+                Structured like a handbook — start with <strong>01 · Getting Started</strong> for installation and setup, or jump directly to any module reference below.
+              </p>
+
+              <div class="wiki-directory-list">
+                <a class="wiki-dir-row" href="docs-getting-started.html">
+                  <div class="feature-icon cat-hydration" aria-hidden="true" style="width:42px;height:42px;border-radius:13px;">01</div>
+                  <div>
+                    <h3>Getting Started, Setup &amp; Customizable Dashboard</h3>
+                    <p>Per-ABI APK selection, Obtainium auto-updates, 7-Step Setup Guide (incl. Step 7 Permissions Hub), 5-slot center-plus navbar, and 10 selectable Home stats.</p>
+                  </div>
+                  <span class="wiki-dir-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+
+                <a class="wiki-dir-row" href="docs-features.html">
+                  <div class="feature-icon cat-activity" aria-hidden="true" style="width:42px;height:42px;border-radius:13px;">02</div>
+                  <div>
+                    <h3>Offline Smart Log, Daily Journal &amp; All Modules</h3>
+                    <p>SK/EN/DE Smart Log cheat sheet (11 extractors, &lt; 2 ms), expressive wavy sliders, Caffeine &amp; 12 Day Tags, Food &amp; Activity Ideas, Medications, Books, Rings, Adult BMI &amp; honest Analytics.</p>
+                  </div>
+                  <span class="wiki-dir-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+
+                <a class="wiki-dir-row" href="docs-android.html">
+                  <div class="feature-icon cat-mood" aria-hidden="true" style="width:42px;height:42px;border-radius:13px;">03</div>
+                  <div>
+                    <h3>Android Widgets, Quick Tiles, Sensors &amp; UI</h3>
+                    <p>4 native Material 3 Home Widgets, 5 Control Center Quick Settings Tiles, hardware Step Counter, offline Screen Time, Theme Studio (6 palettes + AMOLED), and DaylogMotion.</p>
+                  </div>
+                  <span class="wiki-dir-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+
+                <a class="wiki-dir-row" href="docs-privacy-backup.html">
+                  <div class="feature-icon cat-body" aria-hidden="true" style="width:42px;height:42px;border-radius:13px;">04</div>
+                  <div>
+                    <h3>Privacy Audit, App Lock, Backups &amp; Portability</h3>
+                    <p>Local APK verification commands, salted SHA-256 PIN + Biometric App Lock, JSON v7 (Merge/Replace, v1–v7 compatible), raw SQLite <code>VACUUM INTO</code> backup, units &amp; EN/SK/DE.</p>
+                  </div>
+                  <span class="wiki-dir-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+
+                <a class="wiki-dir-row" href="docs-developer.html">
+                  <div class="feature-icon cat-sleep" aria-hidden="true" style="width:42px;height:42px;border-radius:13px;">05</div>
+                  <div>
+                    <h3>Architecture, SQLite v7 Schema &amp; Build From Source</h3>
+                    <p>14 Flutter features + 10 Kotlin bridges, all 11 Drift tables &amp; migrations, from-source SQLite 3.52.0 C compilation via NDK, pinned Flutter 3.47.7 build commands &amp; 110 tests.</p>
+                  </div>
+                  <span class="wiki-dir-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </section>
+
+            <section class="wiki-see-also">
+              <h2>Quick Reference Jump Links</h2>
+              <ul>
+                <li><a href="docs-features.html#smart-log">Smart Log SK/EN/DE Syntax Cheat Sheet</a></li>
+                <li><a href="docs-getting-started.html#obtainium">Obtainium Automatic Updates Setup</a></li>
+                <li><a href="docs-android.html#quick-tiles">5 Android Control Center Quick Tiles</a></li>
+                <li><a href="docs-privacy-backup.html#privacy-audit">Verify Zero Internet Permission via aapt2</a></li>
+                <li><a href="docs-developer.html#sqlite-schema">All 11 Drift SQLite v7 Tables</a></li>
+                <li><a href="releases.html#verify">Official v3.0.0 APK SHA-256 Checksums</a></li>
+              </ul>
+            </section>
           </div>
-          <p class="section-side-copy">
-            Every guide includes a sticky table of contents, copyable commands, tables, and Next/Previous guide navigation.
-          </p>
+
+          <!-- Wikipedia-style Summary Infobox -->
+          <aside class="wiki-infobox" style="float: none; width: 100%; margin: 0;" aria-label="Daylog technical summary">
+            <div class="wiki-infobox-head">
+              <span>Daylog</span>
+              <span class="wiki-infobox-sub">v3.0.0 "Clarity"</span>
+            </div>
+            <table>
+              <tbody>
+                <tr><th>Package ID</th><td><code>com.daylog.daylog</code></td></tr>
+                <tr><th>Release</th><td><code>3.0.0+38</code> (2026-12-29)</td></tr>
+                <tr><th>Author</th><td>Denis Varga</td></tr>
+                <tr><th>License</th><td>MIT (Open Source)</td></tr>
+                <tr><th>Platform</th><td>Android 7.0 – 16 (API 24–35)</td></tr>
+                <tr><th>Framework</th><td>Flutter 3.47.7 · Dart 3.13.5</td></tr>
+                <tr><th>Database</th><td>SQLite 3.52.0 (C source · Schema v7)</td></tr>
+                <tr><th>Backup</th><td>JSON v7 &amp; raw <code>.sqlite</code></td></tr>
+                <tr><th>Languages</th><td>English · Slovenčina · Deutsch</td></tr>
+                <tr><th>Internet</th><td><strong>None</strong> (0 network permissions)</td></tr>
+                <tr><th>Distribution</th><td>GitHub Releases &amp; Obtainium</td></tr>
+              </tbody>
+            </table>
+          </aside>
         </div>
 
-        <div class="docs-hub-grid">
-          <article class="docs-hub-card reveal">
-            <div class="docs-hub-card-top">
-              <div class="feature-icon cat-hydration" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 3v12"></path>
-                  <path d="m7 10 5 5 5-5"></path>
-                  <path d="M5 20h14"></path>
-                </svg>
-              </div>
-              <span class="pill pill-primary">Guide 01</span>
-            </div>
-            <h3><a href="docs-getting-started.html">Getting Started, Setup &amp; Dashboard</a></h3>
+        <div class="notion-callout notion-callout-tip">
+          <span class="notion-callout-icon" aria-hidden="true">✦</span>
+          <div>
+            <strong>Upgrading from any earlier Daylog release?</strong>
             <p>
-              Install signed per-ABI APKs, configure Obtainium auto-updates, walk through the <strong>7-Step Setup Guide</strong>, master the 5-slot center-plus navbar, and customize Home stats &amp; presets.
+              All GitHub Releases from <code>v1.0.1</code> onward share the same signing certificate (<code>0a6257a0…7d9f1db</code>). Install the latest <a href="releases.html"><code>v3.0.0</code> APK</a> right over your current app — every journal record migrates cleanly in place.
             </p>
-            <ul class="docs-hub-links">
-              <li><a href="docs-getting-started.html#installation">Installation &amp; APK Variants</a></li>
-              <li><a href="docs-getting-started.html#obtainium">Distribution &amp; Obtainium Updates</a></li>
-              <li><a href="docs-getting-started.html#setup-guide">7-Step First-Time Setup Guide</a></li>
-              <li><a href="docs-getting-started.html#customizable-dashboard">Customizable Dashboard &amp; Navigation</a></li>
-            </ul>
-            <a class="hub-link" href="docs-getting-started.html">Open Getting Started &rarr;</a>
-          </article>
-
-          <article class="docs-hub-card reveal">
-            <div class="docs-hub-card-top">
-              <div class="feature-icon cat-activity" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 20h9"></path>
-                  <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"></path>
-                </svg>
-              </div>
-              <span class="pill pill-primary">Guide 02 · New in 3.0</span>
-            </div>
-            <h3><a href="docs-features.html">Smart Log, Daily Journal &amp; Modules</a></h3>
-            <p>
-              Complete <strong>Offline Smart Log</strong> SK/EN/DE cheat sheet, Daily Journal sliders &amp; validation rules, Caffeine &amp; 12 Day Tags, Food &amp; Activity Ideas, Medications, Books, Rings, BMI, and Analytics.
-            </p>
-            <ul class="docs-hub-links">
-              <li><a href="docs-features.html#smart-log">Offline Smart Log (11 Extractors)</a></li>
-              <li><a href="docs-features.html#caffeine-tags">Caffeine Tracker &amp; 12 Day Tags</a></li>
-              <li><a href="docs-features.html#medications-books">Medications, Courses &amp; Book Reading</a></li>
-              <li><a href="docs-features.html#history-analytics">History Tag Filters &amp; Honest Analytics</a></li>
-            </ul>
-            <a class="hub-link" href="docs-features.html">Open Features Guide &rarr;</a>
-          </article>
-
-          <article class="docs-hub-card reveal">
-            <div class="docs-hub-card-top">
-              <div class="feature-icon cat-mood" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
-                  <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
-                  <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
-                  <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
-                </svg>
-              </div>
-              <span class="pill pill-surface">Guide 03</span>
-            </div>
-            <h3><a href="docs-android.html">Android Widgets, Quick Tiles, Sensors &amp; UI</a></h3>
-            <p>
-              4 Material 3 Home Screen Widgets, 5 Control Center <strong>Quick Settings Tiles</strong>, hardware Step Counter, offline Screen Time via UsageStatsManager, Theme Studio, and <strong>DaylogMotion</strong>.
-            </p>
-            <ul class="docs-hub-links">
-              <li><a href="docs-android.html#widgets">4 Native Material 3 Home Widgets</a></li>
-              <li><a href="docs-android.html#quick-tiles">5 Android Quick Settings Tiles</a></li>
-              <li><a href="docs-android.html#steps-screentime">Hardware Steps &amp; Offline Screen Time</a></li>
-              <li><a href="docs-android.html#themes-motion">Theme Studio &amp; DaylogMotion</a></li>
-            </ul>
-            <a class="hub-link" href="docs-android.html">Open Android Integration &rarr;</a>
-          </article>
-
-          <article class="docs-hub-card reveal">
-            <div class="docs-hub-card-top">
-              <div class="feature-icon cat-body" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="11" width="18" height="11" rx="3"></rect>
-                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                </svg>
-              </div>
-              <span class="pill pill-surface">Guide 04</span>
-            </div>
-            <h3><a href="docs-privacy-backup.html">Privacy, App Lock, Backups &amp; Units</a></h3>
-            <p>
-              How to audit Daylog's zero-network guarantees, salted SHA-256 PIN + Biometric App Lock, <strong>JSON v7</strong> Merge/Replace backups, atomic <strong><code>.sqlite</code></strong> restore, units, and EN/SK/DE localization.
-            </p>
-            <ul class="docs-hub-links">
-              <li><a href="docs-privacy-backup.html#privacy-audit">Zero-Network Proof &amp; APK Audit</a></li>
-              <li><a href="docs-privacy-backup.html#app-lock">PIN &amp; Biometric App Lock Security</a></li>
-              <li><a href="docs-privacy-backup.html#json-backup">JSON v7 Export &amp; Import (v1–v7)</a></li>
-              <li><a href="docs-privacy-backup.html#sqlite-backup">Raw SQLite VACUUM Backup &amp; Units</a></li>
-            </ul>
-            <a class="hub-link" href="docs-privacy-backup.html">Open Privacy &amp; Backup &rarr;</a>
-          </article>
-
-          <article class="docs-hub-card docs-hub-card-wide reveal">
-            <div class="docs-hub-card-top">
-              <div class="feature-icon cat-sleep" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="16 18 22 12 16 6"></polyline>
-                  <polyline points="8 6 2 12 8 18"></polyline>
-                </svg>
-              </div>
-              <span class="pill pill-surface">Guide 05 · Developers</span>
-            </div>
-            <h3><a href="docs-developer.html">Architecture, SQLite v7 Schema &amp; Build From Source</a></h3>
-            <p>
-              Full feature-first repository tree (14 Flutter features + 10 native Kotlin bridges), all <strong>11 Drift SQLite tables</strong> &amp; migrations (v1 &rarr; v7), compiling unmodified Public Domain <strong>SQLite 3.52.0</strong> from C source via NDK, pinned Flutter 3.47.7 build commands, and all 22 automated test suites (110 tests).
-            </p>
-            <ul class="docs-hub-links docs-hub-links-2col">
-              <li><a href="docs-developer.html#architecture">Feature-First Architecture &amp; Kotlin Bridges</a></li>
-              <li><a href="docs-developer.html#sqlite-schema">Complete SQLite v7 Schema (11 Tables)</a></li>
-              <li><a href="docs-developer.html#from-source-sqlite">100% From-Source SQLite 3.52.0 via NDK</a></li>
-              <li><a href="docs-developer.html#build-from-source">Pinned Toolchain, Build &amp; 110 Tests</a></li>
-            </ul>
-            <a class="hub-link" href="docs-developer.html">Open Developer Guide &rarr;</a>
-          </article>
+          </div>
         </div>
       </div>
-    </section>
-
-    <!-- Quick Reference Card -->
-    <section class="section section-tinted">
-      <div class="container">
-        <div class="callout callout-tip" style="margin: 0;">
-          <strong>Looking for APK downloads, SHA-256 digests, or the full version history?</strong>
-          <p>
-            Visit <a href="releases.html"><strong>Releases &amp; Changelog</strong></a> to download verified signed <code>v3.0.0</code> per-ABI APKs, inspect checksums interactively, or search all 32 releases from <code>v1.0.0</code> to <code>v3.0.0 "Clarity"</code>.
-          </p>
-        </div>
-      </div>
-    </section>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -325,7 +338,7 @@
 
       <div class="footer-links">
         <div>
-          <h4>Documentation</h4>
+          <h4>Daylog Wiki</h4>
           <ul>
             <li><a href="docs-getting-started.html">01 · Getting Started</a></li>
             <li><a href="docs-features.html">02 · Smart Log &amp; Features</a></li>

@@ -3873,3 +3873,768 @@ html:not([data-festive="off"]) .hero {
     align-items: flex-start;
   }
 }
+
+/* ==========================================================================
+   Wikipedia × Notion × Material 3 Expressive Documentation Theme
+   Scoped to body.docs-wiki so Home, Gallery & Releases stay untouched
+   ========================================================================== */
+
+body.docs-wiki {
+  background: var(--surface);
+}
+
+/* Subtle M3 Expressive Reading Progress Bar */
+.wiki-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--primary), color-mix(in srgb, var(--primary) 65%, var(--cat-hydration-accent)));
+  z-index: 950;
+  transition: width 0.08s linear;
+  pointer-events: none;
+}
+
+/* 3-Column Notion × Wikipedia App Shell */
+.wiki-shell {
+  width: min(1360px, 100% - 32px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr) 216px;
+  gap: 36px;
+  align-items: start;
+  padding: 28px 0 84px;
+}
+
+.wiki-shell-hub {
+  grid-template-columns: 248px minmax(0, 1fr);
+}
+
+/* Left Notion-style Workspace Sidebar */
+.wiki-nav-rail {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 104px);
+  overflow-y: auto;
+  padding: 6px 12px 16px 2px;
+  border-right: 1px solid var(--outline-variant);
+}
+
+.wiki-search-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 12px;
+  margin-bottom: 18px;
+  border: 1px solid var(--outline-variant);
+  border-radius: 14px;
+  background: var(--surface-low);
+  color: var(--on-surface-variant);
+  font: inherit;
+  font-size: 0.87rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.wiki-search-trigger:hover {
+  border-color: var(--primary);
+  background: var(--surface-card);
+  color: var(--on-surface);
+}
+
+.wiki-search-trigger kbd {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--surface-high);
+  color: var(--on-surface-variant);
+  border: 1px solid var(--outline-variant);
+}
+
+.wiki-rail-group {
+  margin-bottom: 18px;
+}
+
+.wiki-rail-label {
+  margin: 0 0 6px;
+  padding: 0 10px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--on-surface-variant);
+  opacity: 0.82;
+}
+
+.wiki-rail-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.wiki-rail-list a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 11px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--on-surface-variant);
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.wiki-rail-list a:hover {
+  background: var(--surface-container);
+  color: var(--on-surface);
+}
+
+.wiki-rail-list a.is-current {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-weight: 700;
+}
+
+.wiki-rail-num {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  opacity: 0.72;
+  min-width: 18px;
+}
+
+.wiki-rail-meta {
+  margin-top: 18px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--surface-low);
+  border: 1px solid var(--outline-variant);
+  font-size: 0.8rem;
+  color: var(--on-surface-variant);
+  display: grid;
+  gap: 4px;
+}
+
+.wiki-rail-meta strong {
+  color: var(--on-surface);
+  font-size: 0.83rem;
+}
+
+/* Right Wikipedia/Notion Outline Rail */
+.wiki-outline-rail {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 104px);
+  overflow-y: auto;
+  padding: 6px 0 16px 14px;
+  border-left: 1px solid var(--outline-variant);
+}
+
+.wiki-outline-title {
+  margin: 0 0 10px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--on-surface-variant);
+}
+
+.wiki-outline-rail .docs-toc {
+  gap: 2px;
+}
+
+.wiki-outline-rail .docs-toc a {
+  font-size: 0.83rem;
+  font-weight: 500;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border-left: 2px solid transparent;
+}
+
+.wiki-outline-rail .docs-toc a.is-active {
+  background: var(--surface-container);
+  color: var(--primary);
+  font-weight: 700;
+  border-left-color: var(--primary);
+  border-top-left-radius: 3px;
+  border-bottom-left-radius: 3px;
+}
+
+/* Central Continuous Notion × Wikipedia Paper Canvas */
+.wiki-article {
+  min-width: 0;
+  max-width: 800px;
+  width: 100%;
+}
+
+.wiki-hub-main {
+  min-width: 0;
+  width: 100%;
+}
+
+/* Notion-style Page Header with M3 Expressive Accent Banner */
+.wiki-page-header {
+  padding-bottom: 22px;
+  margin-bottom: 26px;
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+.wiki-cover-strip {
+  height: 10px;
+  width: 100%;
+  border-radius: 999px;
+  margin-bottom: 18px;
+  background: linear-gradient(
+    90deg,
+    var(--primary) 0%,
+    color-mix(in srgb, var(--primary) 45%, var(--primary-container)) 52%,
+    var(--secondary-container) 100%
+  );
+  opacity: 0.85;
+}
+
+.wiki-title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.wiki-page-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.wiki-page-header h1 {
+  margin: 0;
+  font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--on-surface);
+}
+
+.wiki-lead {
+  margin: 10px 0 18px;
+  font-size: 1.03rem;
+  line-height: 1.66;
+  color: var(--on-surface-variant);
+}
+
+/* Notion Database-style Page Properties Table */
+.notion-props {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 8px 16px;
+  padding: 13px 16px;
+  border-radius: 16px;
+  background: var(--surface-low);
+  border: 1px solid var(--outline-variant);
+  font-size: 0.84rem;
+}
+
+.notion-prop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.notion-prop-key {
+  color: var(--on-surface-variant);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.notion-prop-val {
+  color: var(--on-surface);
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Wikipedia-style Right-Aligned Summary Infobox */
+.wiki-infobox {
+  float: right;
+  width: 278px;
+  margin: 4px 0 20px 26px;
+  background: var(--surface-low);
+  border: 1px solid var(--outline-variant);
+  border-radius: 20px;
+  overflow: hidden;
+  font-size: 0.85rem;
+}
+
+.wiki-infobox-head {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  padding: 12px 15px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wiki-infobox-sub {
+  font-size: 0.74rem;
+  font-weight: 700;
+  opacity: 0.82;
+}
+
+.wiki-infobox table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.wiki-infobox th,
+.wiki-infobox td {
+  padding: 8px 13px;
+  text-align: left;
+  vertical-align: top;
+  border-top: 1px solid var(--outline-variant);
+  line-height: 1.42;
+}
+
+.wiki-infobox th {
+  width: 40%;
+  color: var(--on-surface-variant);
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+.wiki-infobox td {
+  color: var(--on-surface);
+  font-weight: 600;
+}
+
+/* Continuous Wikipedia × Notion Prose Sections (Flat, No Heavy Boxes) */
+.wiki-body {
+  color: var(--on-surface);
+}
+
+.wiki-section {
+  padding: 6px 0 28px;
+  margin-bottom: 10px;
+}
+
+.wiki-section::after {
+  content: '';
+  display: block;
+  clear: both;
+}
+
+.wiki-section-num {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  font-weight: 700;
+  color: var(--primary);
+  margin-right: 8px;
+  opacity: 0.9;
+}
+
+.wiki-section h2 {
+  position: relative;
+  margin: 0 0 14px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--outline-variant);
+  font-size: clamp(1.38rem, 2.3vw, 1.72rem);
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  color: var(--on-surface);
+}
+
+.wiki-section h3 {
+  position: relative;
+  margin: 24px 0 9px;
+  font-size: 1.12rem;
+  letter-spacing: -0.015em;
+  color: var(--on-surface);
+}
+
+.wiki-section p {
+  margin: 0 0 14px;
+  color: var(--on-surface-variant);
+  line-height: 1.72;
+}
+
+.wiki-section ul,
+.wiki-section ol {
+  margin: 0 0 16px;
+  padding-left: 22px;
+  color: var(--on-surface-variant);
+  display: grid;
+  gap: 7px;
+  line-height: 1.66;
+}
+
+.wiki-section strong {
+  color: var(--on-surface);
+}
+
+/* Hover Anchor Link (#) on Headings */
+.wiki-anchor-link {
+  margin-left: 8px;
+  font-size: 0.85em;
+  font-weight: 700;
+  color: var(--primary);
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+
+.wiki-section h2:hover .wiki-anchor-link,
+.wiki-section h3:hover .wiki-anchor-link,
+.wiki-anchor-link:focus-visible {
+  opacity: 0.9;
+}
+
+/* Crisp Wikipedia Reference Tables inside Wiki Prose */
+.wiki-body .table-wrap {
+  margin: 16px 0 20px;
+  border-radius: 16px;
+  background: var(--surface-card);
+}
+
+.wiki-body .doc-table {
+  font-size: 0.91rem;
+}
+
+.wiki-body .doc-table thead th {
+  background: var(--surface-low);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--on-surface-variant);
+}
+
+.wiki-body .doc-table tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--surface-low) 55%, transparent);
+}
+
+/* Notion-style Callout Blocks with M3 Expressive Tonal Surfaces */
+.notion-callout {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 15px 18px;
+  margin: 18px 0;
+  border-radius: 16px;
+  background: var(--surface-low);
+  border: 1px solid var(--outline-variant);
+}
+
+.notion-callout-tip {
+  background: color-mix(in srgb, var(--primary-container) 62%, var(--surface));
+  border-color: color-mix(in srgb, var(--primary) 26%, transparent);
+  color: var(--on-primary-container);
+}
+
+.notion-callout-warn {
+  background: color-mix(in srgb, var(--cat-mood-bg) 78%, var(--surface));
+  border-color: color-mix(in srgb, var(--cat-mood-accent) 30%, transparent);
+  color: var(--cat-mood-fg);
+}
+
+.notion-callout-icon {
+  font-size: 1.15rem;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.notion-callout strong {
+  display: block;
+  margin-bottom: 3px;
+  color: inherit;
+}
+
+.notion-callout p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: inherit;
+  opacity: 0.92;
+}
+
+/* Notion-style Collapsible Toggle Block */
+.notion-toggle {
+  margin: 14px 0 18px;
+  border: 1px solid var(--outline-variant);
+  border-radius: 16px;
+  background: var(--surface-low);
+  overflow: hidden;
+}
+
+.notion-toggle summary {
+  padding: 12px 16px;
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--on-surface);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.notion-toggle summary::-webkit-details-marker {
+  display: none;
+}
+
+.notion-toggle summary::before {
+  content: '▸';
+  color: var(--primary);
+  font-size: 0.95rem;
+  transition: transform 0.18s var(--spring);
+}
+
+.notion-toggle[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.notion-toggle-body {
+  padding: 2px 18px 16px;
+  border-top: 1px solid var(--outline-variant);
+  background: var(--surface-card);
+}
+
+/* Wikipedia "See Also" Box */
+.wiki-see-also {
+  margin: 24px 0 22px;
+  padding: 16px 20px;
+  border-radius: 18px;
+  background: var(--surface-low);
+  border: 1px solid var(--outline-variant);
+}
+
+.wiki-see-also h2 {
+  margin: 0 0 10px;
+  padding: 0;
+  border: 0;
+  font-size: 0.92rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-variant);
+}
+
+.wiki-see-also ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 20px;
+  font-size: 0.9rem;
+}
+
+/* Wikipedia Portal Split on Docs Hub (docs.html) */
+.wiki-portal-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.75fr);
+  gap: 24px;
+  align-items: start;
+  margin-bottom: 30px;
+}
+
+.wiki-portal-box {
+  background: var(--surface-card);
+  border: 1px solid var(--outline-variant);
+  border-radius: 22px;
+  padding: 22px 24px;
+}
+
+.wiki-portal-box h2 {
+  margin: 0 0 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--outline-variant);
+  font-size: 1.12rem;
+  letter-spacing: -0.015em;
+}
+
+.wiki-directory-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.wiki-dir-row {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: var(--surface-card);
+  border: 1px solid var(--outline-variant);
+  text-decoration: none;
+  color: var(--on-surface);
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s var(--spring);
+}
+
+.wiki-dir-row:hover {
+  border-color: var(--primary);
+  background: var(--surface-low);
+  transform: translateY(-1px);
+}
+
+.wiki-dir-row h3 {
+  margin: 0 0 3px;
+  font-size: 1.02rem;
+  letter-spacing: -0.015em;
+}
+
+.wiki-dir-row p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--on-surface-variant);
+  line-height: 1.5;
+}
+
+.wiki-dir-arrow {
+  font-weight: 800;
+  color: var(--primary);
+  font-size: 1.05rem;
+}
+
+/* Mobile Docs Sub-Nav Pill Bar (visible < 1080px) */
+.wiki-mobile-guides {
+  display: none;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 0 0 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--outline-variant);
+  -webkit-overflow-scrolling: touch;
+}
+
+.wiki-mobile-guides a {
+  white-space: nowrap;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: var(--surface-low);
+  border: 1px solid var(--outline-variant);
+  color: var(--on-surface-variant);
+  text-decoration: none;
+  font-size: 0.83rem;
+  font-weight: 700;
+}
+
+.wiki-mobile-guides a.is-current {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-color: transparent;
+}
+
+/* Global Ctrl+K / Slash Command Palette Modal (Notion-style) */
+.wiki-cmd-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(10, 18, 15, 0.54);
+  display: grid;
+  place-items: start center;
+  padding: min(12vh, 96px) 16px 24px;
+}
+
+.wiki-cmd-backdrop[hidden] {
+  display: none;
+}
+
+.wiki-cmd-dialog {
+  width: min(640px, 100%);
+  background: var(--surface-card);
+  border: 1px solid var(--outline-variant);
+  border-radius: 24px;
+  box-shadow: 0 28px 64px -20px rgba(0, 0, 0, 0.42);
+  overflow: hidden;
+}
+
+.wiki-cmd-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+.wiki-cmd-head input {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--on-surface);
+  font: inherit;
+  font-size: 1rem;
+  outline: none;
+}
+
+.wiki-cmd-esc {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  padding: 3px 7px;
+  border-radius: 7px;
+  background: var(--surface-low);
+  border: 1px solid var(--outline-variant);
+  color: var(--on-surface-variant);
+  cursor: pointer;
+}
+
+.wiki-cmd-body {
+  padding: 12px 14px 14px;
+  max-height: 60vh;
+  overflow-y: auto;
+  display: grid;
+  gap: 6px;
+}
+
+@media (max-width: 1120px) {
+  .wiki-shell {
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .wiki-outline-rail {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .wiki-shell,
+  .wiki-shell-hub {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 18px;
+  }
+
+  .wiki-nav-rail {
+    display: none;
+  }
+
+  .wiki-mobile-guides {
+    display: flex;
+  }
+
+  .wiki-infobox {
+    float: none;
+    width: 100%;
+    margin: 0 0 22px 0;
+  }
+
+  .wiki-portal-grid,
+  .wiki-see-also ul {
+    grid-template-columns: 1fr;
+  }
+}

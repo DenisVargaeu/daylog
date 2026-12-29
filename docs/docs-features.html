@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Smart Log, Daily Journal &amp; Modules — Daylog v3.0.0 Documentation</title>
+  <title>02 · Smart Log, Daily Journal &amp; All Modules — Daylog Wiki</title>
   <meta
     name="description"
-    content="Complete guide to Daylog v3.0.0 Clarity features: Offline Smart Log (SK/EN/DE), Daily Journal expressive sliders, Caffeine &amp; Day Tags, Food Catalog, Activity Ideas, Medications, Book Reading Tracker, Daily Target Rings, BMI, History, and Honest Analytics."
+    content="Complete Daylog Wiki reference for Offline Smart Log (SK/EN/DE), Daily Journal expressive sliders, Caffeine &amp; 12 Day Tags, Food Catalog, Activity Ideas, Medications, Book Tracker, Daily Target Rings, Adult BMI, History, and Honest Analytics."
   />
   <meta name="theme-color" content="#2B6A58" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0F1512" media="(prefers-color-scheme: dark)" />
@@ -33,7 +33,7 @@
   </script>
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body class="docs-wiki">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header class="site-header" id="top">
@@ -93,353 +93,332 @@
   </header>
 
   <main id="main-content">
-    <section class="page-hero">
-      <div class="container">
-        <nav class="docs-breadcrumb" aria-label="Breadcrumb">
-          <a href="docs.html">Documentation</a>
-          <span aria-hidden="true">/</span>
-          <span>02 · Smart Log &amp; Features</span>
-        </nav>
-        <div class="page-hero-inner">
-          <div>
-            <span class="eyebrow">Guide 02 of 05 · Daylog v3.0.0 "Clarity"</span>
-            <h1>Smart Log, Daily Journal &amp; All Modules</h1>
-            <p>
-              Everything you can log in Daylog — from natural-language offline Smart Log and expressive sliders to Caffeine &amp; Day Tags, Medications, Books, Daily Target Rings, and honest Analytics.
-            </p>
-          </div>
-          <div class="page-hero-actions">
-            <a class="btn btn-tonal btn-sm" href="#smart-log">Smart Log Cheat Sheet</a>
-            <a class="btn btn-outlined btn-sm" href="docs.html">All Guides</a>
-          </div>
-        </div>
-      </div>
-    </section>
+    <div class="wiki-shell">
+      <aside class="wiki-nav-rail" aria-label="Daylog Wiki navigation">
+        <button type="button" class="wiki-search-trigger" data-open-wiki-search>
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <span>Search wiki…</span>
+          <kbd>/</kbd>
+        </button>
 
-    <div class="container docs-layout">
-      <aside class="docs-sidebar" aria-label="Documentation navigation">
-        <div class="docs-sidebar-group">
-          <h2 class="docs-sidebar-title">Guides</h2>
-          <ul class="docs-guide-nav">
-            <li><a href="docs.html">Overview &amp; Search</a></li>
-            <li><a href="docs-getting-started.html">01 · Getting Started</a></li>
-            <li><a href="docs-features.html" class="is-current" aria-current="page">02 · Smart Log &amp; Features</a></li>
-            <li><a href="docs-android.html">03 · Widgets, Tiles &amp; UI</a></li>
-            <li><a href="docs-privacy-backup.html">04 · Privacy &amp; Backups</a></li>
-            <li><a href="docs-developer.html">05 · Architecture &amp; Build</a></li>
+        <div class="wiki-rail-group">
+          <p class="wiki-rail-label">Daylog Wiki</p>
+          <ul class="wiki-rail-list">
+            <li><a href="docs.html"><span class="wiki-rail-num">⌂</span><span>Wiki Home</span></a></li>
+            <li><a href="docs-getting-started.html"><span class="wiki-rail-num">01</span><span>Getting Started</span></a></li>
+            <li><a href="docs-features.html" class="is-current" aria-current="page"><span class="wiki-rail-num">02</span><span>Smart Log &amp; Modules</span></a></li>
+            <li><a href="docs-android.html"><span class="wiki-rail-num">03</span><span>Widgets, Tiles &amp; UI</span></a></li>
+            <li><a href="docs-privacy-backup.html"><span class="wiki-rail-num">04</span><span>Privacy &amp; Backups</span></a></li>
+            <li><a href="docs-developer.html"><span class="wiki-rail-num">05</span><span>Architecture &amp; Build</span></a></li>
           </ul>
         </div>
-        <div class="docs-sidebar-group">
-          <h2 class="docs-sidebar-title">On this page</h2>
-          <ul class="docs-toc">
-            <li><a href="#smart-log" class="is-active">Offline Smart Log (v3.0)</a></li>
-            <li><a href="#daily-journal">Daily Journal &amp; Validation</a></li>
-            <li><a href="#caffeine-tags">Caffeine &amp; 12 Day Tags</a></li>
-            <li><a href="#food-ideas">Food Catalog &amp; Activity Ideas</a></li>
-            <li><a href="#medications-books">Medications &amp; Book Tracker</a></li>
-            <li><a href="#rings-bmi">Daily Target Rings &amp; Adult BMI</a></li>
-            <li><a href="#history-analytics">History &amp; Honest Analytics</a></li>
+
+        <div class="wiki-rail-group">
+          <p class="wiki-rail-label">Reference</p>
+          <ul class="wiki-rail-list">
+            <li><a href="releases.html"><span class="wiki-rail-num">↗</span><span>Releases &amp; SHA-256</span></a></li>
+            <li><a href="gallery.html"><span class="wiki-rail-num">↗</span><span>12 Screenshots</span></a></li>
           </ul>
+        </div>
+
+        <div class="wiki-rail-meta">
+          <strong>Guide 02 of 05</strong>
+          <span>Smart Log · Journal · Analytics</span>
+          <span>Updated 2026-12-29</span>
         </div>
       </aside>
 
-      <div class="docs-content">
-        <!-- 1. Smart Log -->
-        <article class="doc-section" id="smart-log">
-          <span class="eyebrow">02.1 · New in v3.0.0 "Clarity"</span>
-          <h2>Offline Smart Log — Natural-Language Quick Entry</h2>
-          <p>
-            <strong>Smart Log</strong> lets you type (or voice-dictate with your keyboard microphone) a single everyday sentence in <strong>Slovak</strong> (with or without diacritics &amp; common typos), <strong>English</strong>, or <strong>German</strong>. Daylog's local deterministic parser extracts structured entries in <strong>under 2 milliseconds</strong> with <strong>&lt; 0.1 MB</strong> footprint, zero cloud servers, and zero LLM hallucinations.
-          </p>
-
-          <h3>How it works in 4 steps</h3>
-          <ol>
-            <li><strong>Open Smart Log:</strong> Tap the Smart Log bar on <strong>Home</strong> or the sparkle icon in the <strong>Daily Journal</strong> top bar.</li>
-            <li><strong>Type or dictate naturally:</strong> e.g. <em>"Spal som 7h 30m dobre, vypil 2l vody, 2 espressa o 9:00 a 14:30, behal 35 min, zjedol 2 jablka, super nalada, bolest hlavy"</em>.</li>
-            <li><strong>Review live chips:</strong> Every recognized item appears immediately as a color-coded preview chip. Tap any chip to exclude it before saving, and optionally toggle <em>Save original text to today's notes</em>.</li>
-            <li><strong>Atomic smart merge:</strong> Tapping <strong>Save</strong> merges cleanly into today's SQLite entry — adding water to today's existing total, appending new caffeine/food/activity/tag items without overwriting older ones, and updating sleep, mood, weight, steps, or book pages.</li>
-          </ol>
-
-          <h3>All 11 Supported Extractors (SK / EN / DE Cheat Sheet)</h3>
-          <div class="table-wrap">
-            <table class="doc-table">
-              <thead>
-                <tr>
-                  <th>Category</th>
-                  <th>Example Phrases (SK / EN / DE)</th>
-                  <th>Smart Details</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Hydration</strong></td>
-                  <td><code>2l vody</code>, <code>500 ml water</code>, <code>3 glasses of water</code>, <code>1,5L Wasser</code>, <code>vypil som vodu</code></td>
-                  <td>Supports <code>L</code>, <code>ml</code>, <code>dl</code>, <code>fl oz</code>, glasses (<code>250 ml</code>), bottles (<code>500 ml</code>), or generic water (<code>+250 ml</code>). Ignores coffee/tea volumes.</td>
-                </tr>
-                <tr>
-                  <td><strong>Sleep</strong></td>
-                  <td><code>spal som 7h 30m dobre</code>, <code>Slept 8h 15m well</code>, <code>7,5h schlecht geschlafen</code></td>
-                  <td>Parses <code>Xh Ym</code> or decimal hours plus sleep quality without bleeding into mood clauses.</td>
-                </tr>
-                <tr>
-                  <td><strong>Mood</strong></td>
-                  <td><code>super nalada</code>, <code>feeling good</code>, <code>nemam dobru naladu</code>, <code>gestresst</code></td>
-                  <td>5 mood levels with negation detection (e.g. <em>"nemám dobrú náladu"</em> &rarr; Low).</td>
-                </tr>
-                <tr>
-                  <td><strong>Caffeine</strong></td>
-                  <td><code>2 espressa o 9:00 a 14:30</code>, <code>matcha at 15:00</code>, <code>Kaffee um 8:30</code></td>
-                  <td>All 7 drinks, cup counts, custom <code>mg</code>, and single or multiple timestamps.</td>
-                </tr>
-                <tr>
-                  <td><strong>Activities</strong></td>
-                  <td><code>behal 35 min</code>, <code>cycled 45 min</code>, <code>posilka 1h</code>, <code>plavanie 30 min</code></td>
-                  <td>All 9 sports + duration, effort level, and rough weight-scaled kcal estimate.</td>
-                </tr>
-                <tr>
-                  <td><strong>Foods &amp; Snacks</strong></td>
-                  <td><code>zjedol 2 jablka</code>, <code>ate a banana</code>, <code>jogurt a ovsene vlocky</code></td>
-                  <td>Matches directly against your local SQLite food catalog (including custom foods) + SK/DE aliases and serving multipliers.</td>
-                </tr>
-                <tr>
-                  <td><strong>12 Day Tags</strong></td>
-                  <td><code>bolest hlavy</code>, <code>focused and outdoors</code>, <code>Kopfschmerzen und gestresst</code></td>
-                  <td>Detects all 12 built-in neutral feelings &amp; context tags.</td>
-                </tr>
-                <tr>
-                  <td><strong>Weight &amp; Height</strong></td>
-                  <td><code>vaha 74,5 kg</code>, <code>weight 72 kg</code>, <code>vyska 180 cm</code></td>
-                  <td>Validated against canonical metric bounds.</td>
-                </tr>
-                <tr>
-                  <td><strong>Steps</strong></td>
-                  <td><code>8500 krokov</code>, <code>10200 steps</code>, <code>9000 Schritte</code></td>
-                  <td>Logs manual step total directly into today's entry.</td>
-                </tr>
-                <tr>
-                  <td><strong>Book Reading</strong></td>
-                  <td><code>Dune strana 120</code>, <code>read Atomic Habits page 85</code></td>
-                  <td>Matches active (non-archived) books in your local Book Tracker and logs today's page.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="callout callout-tip">
-            <strong>100% Optional</strong>
-            <p>
-              Prefer classic tap-based logging only? Switch off <strong>Settings &rarr; Journal &rarr; Smart Log</strong> anytime to completely hide the Home Smart Log bar and Journal sparkle icon.
-            </p>
-          </div>
-        </article>
-
-        <!-- 2. Daily Journal -->
-        <article class="doc-section" id="daily-journal">
-          <span class="eyebrow">02.2 · Core Logging</span>
-          <h2>Daily Journal, Wavy Sliders &amp; Validation Rules</h2>
-          <p>
-            Every field in Daily Journal is strictly optional. Focused category tabs (<strong>All</strong>, <strong>Check-in</strong>, <strong>Food</strong>, <strong>Activity</strong>, <strong>Habits &amp; Notes</strong>) use semantic Material 3 <code>SectionColors</code> so you can jump straight to what you want to log.
-          </p>
-          <ul>
-            <li><strong>Expressive Wavy Sliders:</strong> Hydration, Sleep, Weight, and Height use tactile Material 3 Expressive wavy sliders with tap-to-enter exact numeric dialogs.</li>
-            <li><strong>Smart Previous-Day Slider Defaults:</strong> When logging Weight or Height on a new day, the slider's default handle starts at your last recorded value for effortless adjustments — <em>without</em> ever saving or inventing a record unless you confirm it.</li>
-            <li><strong>Instant Food, Activity &amp; Caffeine Persistence:</strong> Adding, editing, or removing food, activity, or caffeine items persists immediately to SQLite so Home, Activity Ideas, and History stay live-updated right away, while unsaved draft changes in other fields remain protected by a discard-confirmation prompt if you switch dates.</li>
-          </ul>
-
-          <div class="table-wrap">
-            <table class="doc-table">
-              <thead>
-                <tr>
-                  <th>Field</th>
-                  <th>Canonical SQLite Unit</th>
-                  <th>Valid Range</th>
-                  <th>Required?</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Date</td>
-                  <td><code>YYYY-MM-DD</code> (local day)</td>
-                  <td>Any valid calendar date up to today</td>
-                  <td>Auto-filled</td>
-                </tr>
-                <tr>
-                  <td>Mood</td>
-                  <td><code>INTEGER</code> (1–5)</td>
-                  <td>1 (Very low) – 5 (Great)</td>
-                  <td>Optional</td>
-                </tr>
-                <tr>
-                  <td>Sleep Duration &amp; Quality</td>
-                  <td><code>INTEGER</code> min / 1–5</td>
-                  <td>1 – 1,440 min · 1 (Restless) – 5 (Restorative)</td>
-                  <td>Optional</td>
-                </tr>
-                <tr>
-                  <td>Hydration</td>
-                  <td><code>INTEGER</code> (ml)</td>
-                  <td>0 – 15,000 ml (presets + wavy slider)</td>
-                  <td>Optional</td>
-                </tr>
-                <tr>
-                  <td>Caffeine Log</td>
-                  <td>Drink + <code>INTEGER</code> mg + <code>HH:mm</code></td>
-                  <td>1 – 2,000 mg per entry · 0..N/day</td>
-                  <td>Optional</td>
-                </tr>
-                <tr>
-                  <td>Food Catalog / Log</td>
-                  <td><code>INTEGER</code> kcal · <code>REAL</code> servings</td>
-                  <td>0 – 5,000 kcal/serv · 0.1&times; – 50&times; · 0..N/day</td>
-                  <td>Optional</td>
-                </tr>
-                <tr>
-                  <td>Activity Session</td>
-                  <td>Type + min + intensity + est. kcal</td>
-                  <td>10 types · 1 – 1,440 min · 0..N/day</td>
-                  <td>Optional</td>
-                </tr>
-                <tr>
-                  <td>Weight / Height</td>
-                  <td><code>REAL</code> (kg / cm)</td>
-                  <td>10 – 500 kg · 50 – 280 cm</td>
-                  <td>Optional</td>
-                </tr>
-                <tr>
-                  <td>Steps / Screen Time</td>
-                  <td><code>INTEGER</code> steps / minutes</td>
-                  <td>0 – 200,000 steps · 0 – 1,440 min</td>
-                  <td>Optional</td>
-                </tr>
-                <tr>
-                  <td>Day Tags, Habits &amp; Notes</td>
-                  <td>CSV tags / boolean links / UTF-8 text</td>
-                  <td>12 presets + custom tags · Notes up to 5,000 chars</td>
-                  <td>Optional</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </article>
-
-        <!-- 3. Caffeine & Day Tags -->
-        <article class="doc-section" id="caffeine-tags">
-          <span class="eyebrow">02.3 · Patterns &amp; Context</span>
-          <h2>Caffeine Tracker &amp; 12 Neutral Feelings / Day Tags</h2>
-
-          <h3>1-Tap &amp; Custom Caffeine Logging</h3>
-          <p>
-            Log caffeinated drinks with local time (<code>HH:mm</code>), approximate milligrams, and an optional note directly inside <strong>Daily Journal</strong> (or via <strong>Smart Log</strong>). Built-in 1-tap presets include:
-          </p>
-          <ul>
-            <li><strong>Espresso</strong> (<code>~65 mg</code>) · <strong>Coffee</strong> (<code>~95 mg</code>) · <strong>Latte</strong> (<code>~80 mg</code>) · <strong>Tea</strong> (<code>~40 mg</code>) · <strong>Matcha</strong> (<code>~70 mg</code>) · <strong>Energy drink</strong> (<code>~115 mg</code>) · <strong>Cola</strong> (<code>~35 mg</code>) · plus any <strong>Custom</strong> drink.</li>
-          </ul>
-          <p>
-            In <strong>Analytics</strong>, Daylog compares your average sleep on days with late caffeine (<code>&ge; 14:00</code>) against other recorded sleep days — neutrally and strictly from real logged data.
-          </p>
-
-          <h3>12 Built-In Neutral Feelings &amp; Day Tags</h3>
-          <p>
-            Tag any day with non-medical context chips — or create unlimited short custom tags — to spot patterns across weeks:
-          </p>
-          <p>
-            <code>Headache</code> · <code>Fatigue</code> · <code>Soreness</code> · <code>Cold / Illness</code> · <code>Digestion</code> · <code>Stressed</code> · <code>Great focus</code> · <code>High energy</code> · <code>Calm</code> · <code>Social</code> · <code>Travel</code> · <code>Outdoors</code>.
-          </p>
-        </article>
-
-        <!-- 4. Food & Activity Ideas -->
-        <article class="doc-section" id="food-ideas">
-          <span class="eyebrow">02.4 · Nutrition &amp; Movement</span>
-          <h2>Offline Food Catalog &amp; Activity Ideas</h2>
-          <p>
-            Daylog ships with an offline SQLite food &amp; snack database seeded with <strong>24 everyday foods</strong>. Add unlimited custom foods (name, category, serving label, approximate kcal), edit items anytime, or soft-archive unused foods without touching historical entries.
-          </p>
-
-          <h3>How Activity Ideas works (More &rarr; Activity Ideas)</h3>
-          <p>
-            When you log food today, <strong>Activity Ideas</strong> computes rough movement options (Walk, Cycling, Run, Swimming, Strength, Sport, Hike, Yoga, Mobility) rounded to practical 5-minute steps — automatically subtracting any physical activity you already logged today and updating live the instant you add or remove food.
-          </p>
-          <ul>
-            <li><strong>Weight-Adjusted MET Scaling:</strong> Toggle <em>Weight-adjusted burn estimates</em> in <strong>Settings &rarr; Journal</strong> to neutrally scale MET estimates using your latest logged weight.</li>
-            <li><strong>3 Configurable Modes:</strong> <strong>Balance</strong> (<code>~0</code> rough net estimate), <strong>Extra active</strong> (optional <code>-100</code>, <code>-200</code>, or <code>-300 kcal</code> margin), or <strong>Off</strong>.</li>
-          </ul>
-
-          <div class="callout callout-warn">
-            <strong>Non-medical approximate estimate notice</strong>
-            <p>
-              All food calorie values and activity burn numbers in Daylog are rough personal estimates only — never clinical, medical, or dietary advice.
-            </p>
-          </div>
-        </article>
-
-        <!-- 5. Medications & Books -->
-        <article class="doc-section" id="medications-books">
-          <span class="eyebrow">02.5 · Routines &amp; Reading</span>
-          <h2>Medications, Temporary Courses &amp; Book Reading Tracker</h2>
-
-          <h3>Medications &amp; Supplements (More &rarr; Medications)</h3>
-          <ul>
-            <li><strong>Regular Schedules:</strong> Set name, dosage, multiple daily times (e.g. <code>08:00</code> &amp; <code>20:00</code>), and active weekdays (Mon–Sun).</li>
-            <li><strong>Temporary Illness / Antibiotic Courses:</strong> Toggle <strong>Temporary course</strong> and choose a duration (3, 5, 7, 10, or 14 days, or custom end date). Daylog tracks remaining days and auto-completes the course when finished.</li>
-            <li><strong>Offline Pre-Dose Reminders:</strong> Uses native Android <code>AlarmManager</code> (default <strong>20 minutes before</strong> scheduled time) with zero internet and automatic rescheduling after device reboots.</li>
-            <li><strong>1-Tap Dose Check-Offs:</strong> Mark doses taken right from <strong>Home</strong>, <strong>Daily Journal</strong>, or <strong>More &rarr; Medications</strong>.</li>
-          </ul>
-
-          <h3>Book Reading Tracker (More &rarr; Books &amp; Daily Journal)</h3>
-          <ul>
-            <li>Add any book with its title and total page count.</li>
-            <li>Log the page you reached today directly inside <strong>Daily Journal</strong> (or via <strong>Smart Log</strong>).</li>
-            <li>Track completion percentage with wavy progress bars and daily pages-read deltas in <strong>Analytics</strong>. When tracking more than 3 active books, Daylog neatly collapses extra books into an expandable drawer.</li>
-          </ul>
-        </article>
-
-        <!-- 6. Daily Target Rings & Adult BMI -->
-        <article class="doc-section" id="rings-bmi">
-          <span class="eyebrow">02.6 · Visual Targets &amp; Reference</span>
-          <h2>Daily Target Rings &amp; Informational Adult BMI</h2>
-
-          <h3>4 Concentric Daily Target Rings</h3>
-          <p>
-            Inspired by Apple Health and Google Fit — without guilt or gamified streak punishment — Daylog's animated concentric rings on <strong>Home</strong> visualize today's progress toward your personal targets for <strong>Water</strong>, <strong>Sleep</strong>, <strong>Steps</strong>, and <strong>Habits</strong>. Customize every goal or turn rings off anytime in Settings.
-          </p>
-
-          <h3>Optional Adult-Only BMI Reference</h3>
-          <p>
-            When both <strong>Weight</strong> and <strong>Height</strong> are logged for a day, Daylog optionally displays the computed Body Mass Index alongside the standard 6-tier adult reference scale (<code>&lt; 18.5</code> Underweight, <code>18.5–24.9</code> Normal, <code>25.0–29.9</code> Overweight, <code>30.0–34.9</code> Class I, <code>35.0–39.9</code> Class II, <code>&ge; 40.0</code> Class III) — always paired with an explicit notice stating that it is <strong>approximate adult-only orientation info and not medical advice</strong>.
-          </p>
-        </article>
-
-        <!-- 7. History & Analytics -->
-        <article class="doc-section" id="history-analytics">
-          <span class="eyebrow">02.7 · Reflection &amp; Trends</span>
-          <h2>History, Tag Filtering &amp; Honest Analytics</h2>
-
-          <h3>History Calendar, Full-Text Search &amp; Tag Filters</h3>
-          <p>
-            Inspect past days through the interactive monthly calendar or switch to <strong>All Entries</strong> to search across notes, mood labels, foods, activities, caffeine logs, and day tags — or tap any <strong>Day Tag chip</strong> to filter matching days in 1 tap.
-          </p>
-
-          <h3>Honest Missing-Data Analytics</h3>
-          <p>
-            Switch between <strong>Week (7D)</strong>, <strong>Month (30D)</strong>, <strong>90D</strong>, and <strong>Year (12-Month Overview)</strong> with category filters across Sleep, Hydration, Caffeine vs. Sleep, Mood, Activity &amp; Energy, Steps, Screen Time, Books, Habits, Weight, and Day Tags.
-          </p>
-          <ul>
-            <li><strong>Genuine Missing-Day Gaps:</strong> Unrecorded days render as real gaps (<code>FlSpot.nullSpot</code>) on line charts and blank slots on bar charts — Daylog <strong>never</strong> turns an unlogged day into <code>0</code>.</li>
-            <li><strong>True Recorded Averages:</strong> Averages and min/max ranges are computed strictly over days where that metric was actually recorded.</li>
-          </ul>
-        </article>
-
-        <nav class="docs-pager" aria-label="Guide pagination">
-          <a class="docs-pager-card" href="docs-getting-started.html">
-            <span class="docs-pager-dir">&larr; Previous Guide</span>
-            <strong>01 · Getting Started &amp; Setup</strong>
-          </a>
-          <a class="docs-pager-card is-next" href="docs-android.html">
-            <span class="docs-pager-dir">Next Guide &rarr;</span>
-            <strong>03 · Widgets, Quick Tiles, Sensors &amp; UI</strong>
-          </a>
+      <article class="wiki-article">
+        <nav class="wiki-mobile-guides" aria-label="Documentation guides">
+          <a href="docs.html">Wiki Home</a>
+          <a href="docs-getting-started.html">01 · Start</a>
+          <a href="docs-features.html" class="is-current" aria-current="page">02 · Features</a>
+          <a href="docs-android.html">03 · Android</a>
+          <a href="docs-privacy-backup.html">04 · Privacy</a>
+          <a href="docs-developer.html">05 · Dev</a>
         </nav>
-      </div>
+
+        <header class="wiki-page-header">
+          <div class="wiki-cover-strip" aria-hidden="true"></div>
+          <nav class="docs-breadcrumb" aria-label="Breadcrumb">
+            <a href="docs.html">Daylog Wiki</a>
+            <span aria-hidden="true">/</span>
+            <span>02 · Smart Log &amp; Modules</span>
+          </nav>
+
+          <div class="wiki-title-row">
+            <div class="wiki-page-icon cat-activity" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"></path>
+              </svg>
+            </div>
+            <h1>Smart Log, Daily Journal &amp; All Modules</h1>
+          </div>
+
+          <p class="wiki-lead">
+            Encyclopedic reference for every tracking domain in Daylog — starting with the new offline SK/EN/DE <strong>Smart Log</strong> parser through Caffeine, Medications, Books, Target Rings, Adult BMI, and Honest Analytics.
+          </p>
+
+          <div class="notion-props">
+            <div class="notion-prop"><span class="notion-prop-key">Highlight</span><span class="notion-prop-val">Offline Smart Log (&lt; 2 ms)</span></div>
+            <div class="notion-prop"><span class="notion-prop-key">Modules</span><span class="notion-prop-val">11 Tracking Domains</span></div>
+            <div class="notion-prop"><span class="notion-prop-key">Reading time</span><span class="notion-prop-val">~7 min</span></div>
+          </div>
+        </header>
+
+        <div class="wiki-body">
+          <!-- 1. Smart Log -->
+          <section class="wiki-section" id="smart-log">
+            <h2><span class="wiki-section-num">1</span>Offline Smart Log (New in v3.0.0)</h2>
+
+            <aside class="wiki-infobox" aria-label="Smart Log engine specifications">
+              <div class="wiki-infobox-head">
+                <span>Smart Log Engine</span>
+                <span class="wiki-infobox-sub">v3.0.0 Clarity</span>
+              </div>
+              <table>
+                <tbody>
+                  <tr><th>Architecture</th><td>Deterministic Dart NLP</td></tr>
+                  <tr><th>Latency</th><td>&lt; 2 ms per parse</td></tr>
+                  <tr><th>Footprint</th><td>&lt; 0.1 MB (no LLM blob)</td></tr>
+                  <tr><th>Languages</th><td>SK · EN · DE (diacritic-free)</td></tr>
+                  <tr><th>Extractors</th><td>11 independent categories</td></tr>
+                  <tr><th>Optional</th><td>Toggleable in Settings</td></tr>
+                </tbody>
+              </table>
+            </aside>
+
+            <p>
+              <strong>Smart Log</strong> lets you type — or voice-dictate using your keyboard microphone — a single natural sentence in <strong>Slovak</strong> (with or without diacritics &amp; common typos), <strong>English</strong>, or <strong>German</strong>. Everything runs strictly on-device with zero network calls and zero AI hallucinations.
+            </p>
+
+            <h3>4-step execution pipeline</h3>
+            <ol>
+              <li><strong>Normalization:</strong> Lowercases input, folds Slovak/German diacritics (<code>á &rarr; a</code>, <code>č &rarr; c</code>, <code>ä &rarr; a</code>, <code>ß &rarr; ss</code>), and normalizes decimal commas (<code>1,5l &rarr; 1.5l</code>).</li>
+              <li><strong>11 Independent Extractors:</strong> Parses hydration, sleep + quality, mood (with negation checks), caffeine + timestamps, workouts, local food catalog matches, 12 day tags, weight, height, steps, and active book pages while preventing cross-clause collisions.</li>
+              <li><strong>Live Interactive Preview:</strong> Every recognized item appears immediately as a color-coded chip you can <strong>tap to exclude</strong> before saving, plus a switch to attach the raw text to today's notes.</li>
+              <li><strong>Atomic SQLite Merge:</strong> Adds water onto today's existing total, appends caffeine/food/activity/tag items without overwriting older entries, and updates scalar fields cleanly.</li>
+            </ol>
+
+            <h3>SK / EN / DE Syntax Reference</h3>
+            <div class="table-wrap">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th>Category</th>
+                    <th>Example Phrases</th>
+                    <th>Parser Rules</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Hydration</strong></td>
+                    <td><code>2l vody</code>, <code>500 ml water</code>, <code>3 glasses of water</code>, <code>1,5L Wasser</code>, <code>vypil vodu</code></td>
+                    <td><code>L</code>, <code>ml</code>, <code>dl</code>, <code>fl oz</code>, glasses (<code>250 ml</code>), bottles (<code>500 ml</code>), generic water (<code>+250 ml</code>). Excludes coffee/tea volumes.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Sleep</strong></td>
+                    <td><code>spal som 7h 30m dobre</code>, <code>Slept 8h 15m well</code>, <code>7,5h schlecht geschlafen</code></td>
+                    <td><code>Xh Ym</code> or decimal hours + quality without bleeding into mood clauses.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Mood</strong></td>
+                    <td><code>super nalada</code>, <code>feeling good</code>, <code>nemam dobru naladu</code></td>
+                    <td>5 mood levels with negation detection (<em>"nemám dobrú náladu"</em> &rarr; Low).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Caffeine</strong></td>
+                    <td><code>2 espressa o 9:00 a 14:30</code>, <code>matcha at 15:00</code>, <code>Kaffee um 8:30</code></td>
+                    <td>All 7 drinks, counts, custom <code>mg</code>, and single or multiple timestamps.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Activities</strong></td>
+                    <td><code>behal 35 min</code>, <code>cycled 45 min</code>, <code>posilka 1h</code>, <code>plavanie 30m</code></td>
+                    <td>All 9 sports + duration, effort level &amp; rough weight-scaled kcal estimate.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Foods</strong></td>
+                    <td><code>zjedol 2 jablka</code>, <code>ate a banana</code>, <code>jogurt</code></td>
+                    <td>Matches live against your local SQLite food catalog + SK/DE aliases &amp; serving multipliers.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>12 Day Tags</strong></td>
+                    <td><code>bolest hlavy</code>, <code>focused and outdoors</code>, <code>Kopfschmerzen und gestresst</code></td>
+                    <td>All 12 built-in neutral feelings &amp; context tags.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Body &amp; Steps</strong></td>
+                    <td><code>vaha 74,5 kg</code>, <code>vyska 180 cm</code>, <code>8500 krokov</code>, <code>10200 steps</code></td>
+                    <td>Validated against canonical metric &amp; range limits.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Book Reading</strong></td>
+                    <td><code>Dune strana 120</code>, <code>read Atomic Habits page 85</code></td>
+                    <td>Matches active (non-archived) books in your Book Tracker and logs today's page.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="notion-callout notion-callout-tip">
+              <span class="notion-callout-icon" aria-hidden="true">✦</span>
+              <div>
+                <strong>100% Optional</strong>
+                <p>Toggle <strong>Settings &rarr; Journal &rarr; Smart Log</strong> off anytime to hide both the Home bar and the Journal sparkle icon completely.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. Daily Journal -->
+          <section class="wiki-section" id="daily-journal">
+            <h2><span class="wiki-section-num">2</span>Daily Journal, Wavy Sliders &amp; Validation Rules</h2>
+            <p>
+              Every field in <strong>Daily Journal</strong> is strictly optional. Focused category chips (<strong>All</strong>, <strong>Check-in</strong>, <strong>Food</strong>, <strong>Activity</strong>, <strong>Habits &amp; Notes</strong>) apply distinct Material 3 <code>SectionColors</code>.
+            </p>
+            <ul>
+              <li><strong>Expressive Wavy Sliders:</strong> Hydration, Sleep, Weight, and Height feature tactile Material 3 wavy sliders plus tap-to-enter exact numeric dialogs.</li>
+              <li><strong>Smart Previous-Day Slider Defaults:</strong> On a new day, Weight and Height sliders start at your last recorded value for effortless adjustments — <em>never</em> saving or fabricating a record until you explicitly confirm.</li>
+              <li><strong>Instant Persistence + Draft Protection:</strong> Food, Activity, and Caffeine changes save directly to SQLite so Home, Activity Ideas, and History update immediately, while unsaved edits in other fields stay protected by a discard-confirmation prompt when changing dates.</li>
+            </ul>
+
+            <details class="notion-toggle" open>
+              <summary>Canonical SQLite storage &amp; input validation limits</summary>
+              <div class="notion-toggle-body">
+                <div class="table-wrap" style="margin-top: 12px; margin-bottom: 0;">
+                  <table class="doc-table">
+                    <thead>
+                      <tr>
+                        <th>Field</th>
+                        <th>Canonical Storage</th>
+                        <th>Valid Range</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>Date</td><td><code>YYYY-MM-DD</code></td><td>Any valid calendar date up to today</td></tr>
+                      <tr><td>Mood</td><td><code>INTEGER</code> (1–5)</td><td>1 (Very low) – 5 (Great)</td></tr>
+                      <tr><td>Sleep</td><td><code>INTEGER</code> min · 1–5</td><td>1 – 1,440 min · 1 (Restless) – 5 (Restorative)</td></tr>
+                      <tr><td>Hydration</td><td><code>INTEGER</code> (ml)</td><td>0 – 15,000 ml</td></tr>
+                      <tr><td>Caffeine</td><td>Drink · <code>mg</code> · <code>HH:mm</code></td><td>1 – 2,000 mg per log · 0..N/day</td></tr>
+                      <tr><td>Food</td><td><code>kcal</code> · <code>REAL</code> servings</td><td>0 – 5,000 kcal/serv · 0.1&times; – 50&times;</td></tr>
+                      <tr><td>Activity</td><td>Type · min · intensity · kcal</td><td>10 types · 1 – 1,440 min · 0..N/day</td></tr>
+                      <tr><td>Weight / Height</td><td><code>REAL</code> (kg / cm)</td><td>10 – 500 kg · 50 – 280 cm</td></tr>
+                      <tr><td>Steps / Screen Time</td><td><code>INTEGER</code></td><td>0 – 200,000 steps · 0 – 1,440 min</td></tr>
+                      <tr><td>Day Tags &amp; Notes</td><td>CSV / UTF-8 text</td><td>12 presets + custom · Notes up to 5,000 chars</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </details>
+          </section>
+
+          <!-- 3. Caffeine & Day Tags -->
+          <section class="wiki-section" id="caffeine-tags">
+            <h2><span class="wiki-section-num">3</span>Caffeine Tracker &amp; 12 Neutral Feelings / Day Tags</h2>
+            <p>
+              Log caffeinated drinks with local time (<code>HH:mm</code>), approximate milligrams, and optional note inside Daily Journal or Smart Log: <strong>Espresso</strong> (<code>~65 mg</code>), <strong>Coffee</strong> (<code>~95 mg</code>), <strong>Latte</strong> (<code>~80 mg</code>), <strong>Tea</strong> (<code>~40 mg</code>), <strong>Matcha</strong> (<code>~70 mg</code>), <strong>Energy drink</strong> (<code>~115 mg</code>), <strong>Cola</strong> (<code>~35 mg</code>), or any <strong>Custom</strong> drink.
+            </p>
+            <p>
+              Pair any day with 12 built-in neutral context tags (plus unlimited custom tags): <code>Headache</code> · <code>Fatigue</code> · <code>Soreness</code> · <code>Cold / Illness</code> · <code>Digestion</code> · <code>Stressed</code> · <code>Great focus</code> · <code>High energy</code> · <code>Calm</code> · <code>Social</code> · <code>Travel</code> · <code>Outdoors</code>.
+            </p>
+          </section>
+
+          <!-- 4. Food & Activity Ideas -->
+          <section class="wiki-section" id="food-ideas">
+            <h2><span class="wiki-section-num">4</span>Offline Food Catalog &amp; Activity Ideas</h2>
+            <p>
+              Ships with <strong>24 pre-seeded everyday foods</strong> plus unlimited custom items (archivable without affecting historical logs). When food is logged today, <strong>More &rarr; Activity Ideas</strong> computes practical 5-minute-step movement options across 9 sports, automatically subtracting already-logged workouts and updating live the instant food changes.
+            </p>
+            <ul>
+              <li><strong>Weight-Adjusted MET Scaling:</strong> Optional toggle under <strong>Settings &rarr; Journal</strong> neutrally scales MET estimates to your latest logged weight.</li>
+              <li><strong>3 Modes:</strong> <strong>Balance</strong> (<code>~0</code> rough net estimate), <strong>Extra active</strong> (<code>-100</code> / <code>-200</code> / <code>-300 kcal</code>), or <strong>Off</strong>.</li>
+            </ul>
+
+            <div class="notion-callout notion-callout-warn">
+              <span class="notion-callout-icon" aria-hidden="true">⚠</span>
+              <div>
+                <strong>Non-medical approximate estimate notice</strong>
+                <p>All calorie, activity burn, caffeine, and adult BMI figures in Daylog are rough personal reference estimates only — never clinical, medical, or nutritional advice.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5. Medications & Books -->
+          <section class="wiki-section" id="medications-books">
+            <h2><span class="wiki-section-num">5</span>Medications, Temporary Courses &amp; Book Reading Tracker</h2>
+            <h3>Medications &amp; Supplements (More &rarr; Medications)</h3>
+            <ul>
+              <li><strong>Regular &amp; Temporary Courses:</strong> Configure daily supplements or temporary illness/antibiotic courses (3, 5, 7, 10, or 14 days — auto-completes when done) with multiple daily slots and weekday filters.</li>
+              <li><strong>Offline Pre-Dose Reminders:</strong> Native Android <code>AlarmManager</code> notifications (default <strong>20 min before</strong> each slot) that run 100% offline and survive device reboots.</li>
+            </ul>
+
+            <h3>Book Reading Tracker (More &rarr; Books &amp; Daily Journal)</h3>
+            <ul>
+              <li>Register any book with title and total pages, log today's page in Daily Journal or Smart Log, and inspect wavy completion bars &amp; daily pages-read deltas in Analytics.</li>
+              <li>When tracking more than 3 active books, Daylog neatly collapses extra titles into an expandable drawer so Home and Analytics stay clean.</li>
+            </ul>
+          </section>
+
+          <!-- 6. Daily Target Rings & BMI -->
+          <section class="wiki-section" id="rings-bmi">
+            <h2><span class="wiki-section-num">6</span>Daily Target Rings &amp; Informational Adult BMI</h2>
+            <p>
+              Four animated concentric rings on Home visualize today's personal targets for <strong>Water</strong>, <strong>Sleep</strong>, <strong>Steps</strong>, and <strong>Habits</strong> — without punitive streak guilt, and completely toggleable in Settings.
+            </p>
+            <p>
+              When both Weight and Height exist for a day, Daylog optionally shows the computed Body Mass Index with the 6-tier adult-only reference scale (<code>&lt; 18.5</code> Underweight, <code>18.5–24.9</code> Normal, <code>25.0–29.9</code> Overweight, <code>30.0–34.9</code> Class I, <code>35.0–39.9</code> Class II, <code>&ge; 40.0</code> Class III) alongside an explicit non-medical disclaimer.
+            </p>
+          </section>
+
+          <!-- 7. History & Honest Analytics -->
+          <section class="wiki-section" id="history-analytics">
+            <h2><span class="wiki-section-num">7</span>History, Tag Filters &amp; Honest Analytics</h2>
+            <p>
+              Browse entries via the monthly calendar or chronological <strong>All Entries</strong> view with instant local full-text search (notes, mood, foods, activities, caffeine, tags) and 1-tap <strong>Day Tag filter chips</strong>.
+            </p>
+            <p>
+              <strong>Analytics</strong> covers <strong>Week (7D)</strong>, <strong>Month (30D)</strong>, <strong>90D</strong>, and <strong>Year (12-Month Overview)</strong> — including <strong>late caffeine (<code>&ge; 14:00</code>) vs. sleep</strong> comparison and top tag frequency bars. Unrecorded days always render as genuine gaps (<code>FlSpot.nullSpot</code>), and averages strictly count recorded days.
+            </p>
+          </section>
+
+          <section class="wiki-see-also">
+            <h2>See also</h2>
+            <ul>
+              <li><a href="docs-getting-started.html#customizable-dashboard">Customizable Dashboard (10 Stats &amp; Presets)</a></li>
+              <li><a href="docs-android.html#steps-screentime">Hardware Steps &amp; Offline Screen Time</a></li>
+              <li><a href="docs-privacy-backup.html#json-backup">JSON Backup v7 (Export &amp; Import)</a></li>
+              <li><a href="docs-developer.html#sqlite-schema">Drift SQLite Schema v7 (11 Tables)</a></li>
+            </ul>
+          </section>
+
+          <nav class="docs-pager" aria-label="Guide pagination">
+            <a class="docs-pager-card" href="docs-getting-started.html">
+              <span class="docs-pager-dir">&larr; Previous Article</span>
+              <strong>01 · Getting Started &amp; Setup</strong>
+            </a>
+            <a class="docs-pager-card is-next" href="docs-android.html">
+              <span class="docs-pager-dir">Next Article &rarr;</span>
+              <strong>03 · Widgets, Quick Tiles, Sensors &amp; UI</strong>
+            </a>
+          </nav>
+        </div>
+      </article>
+
+      <aside class="wiki-outline-rail" aria-label="On this page">
+        <p class="wiki-outline-title">On this page</p>
+        <ul class="docs-toc">
+          <li><a href="#smart-log" class="is-active">1. Offline Smart Log</a></li>
+          <li><a href="#daily-journal">2. Daily Journal &amp; Rules</a></li>
+          <li><a href="#caffeine-tags">3. Caffeine &amp; Day Tags</a></li>
+          <li><a href="#food-ideas">4. Food &amp; Activity Ideas</a></li>
+          <li><a href="#medications-books">5. Medications &amp; Books</a></li>
+          <li><a href="#rings-bmi">6. Target Rings &amp; BMI</a></li>
+          <li><a href="#history-analytics">7. History &amp; Analytics</a></li>
+        </ul>
+      </aside>
     </div>
   </main>
 
@@ -458,7 +437,7 @@
       </div>
       <div class="footer-links">
         <div>
-          <h4>Documentation</h4>
+          <h4>Daylog Wiki</h4>
           <ul>
             <li><a href="docs-getting-started.html">01 · Getting Started</a></li>
             <li><a href="docs-features.html">02 · Smart Log &amp; Features</a></li>
