@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Documentation — Daylog User &amp; Developer Guide</title>
+  <title>Documentation — Daylog v3.0.0 "Clarity" User &amp; Developer Guide</title>
   <meta
     name="description"
-    content="Complete documentation for Daylog: installation, distribution &amp; Obtainium updates, journal fields, Activity Ideas, honest analytics, JSON/SQLite backup, architecture, and building from source."
+    content="Complete multi-page documentation for Daylog v3.0.0 Clarity: installation, 7-step setup, offline Smart Log, Daily Journal, Caffeine &amp; Tags, Widgets, Quick Settings Tiles, Privacy, Backups, SQLite v7 schema, and building from source."
   />
   <meta name="theme-color" content="#2B6A58" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0F1512" media="(prefers-color-scheme: dark)" />
@@ -93,427 +93,220 @@
   </header>
 
   <main id="main-content">
+    <!-- Docs Hub Hero -->
     <section class="page-hero">
-      <div class="container page-hero-inner">
-        <div>
-          <span class="eyebrow">User &amp; Developer Guide</span>
-          <h1>Daylog Documentation</h1>
-          <p>
-            Everything about installing, using, backing up, verifying, and building Daylog from source. Written for everyday users and open-source contributors alike.
+      <div class="container">
+        <div class="page-hero-inner">
+          <div>
+            <span class="eyebrow">Documentation Portal · Daylog v3.0.0 "Clarity"</span>
+            <h1>Daylog Documentation</h1>
+            <p>
+              Deep, structured guides for everyday users and open-source contributors — covering installation, <strong>Smart Log</strong>, every tracking module, Android Widgets &amp; Quick Tiles, zero-network privacy, SQLite v7 schema, and reproducible builds from source.
+            </p>
+          </div>
+          <div class="page-hero-actions">
+            <a class="btn btn-primary btn-sm" href="docs-getting-started.html">Start Reading &rarr;</a>
+            <a class="btn btn-tonal btn-sm" href="docs-features.html#smart-log">Smart Log Syntax</a>
+            <a class="btn btn-outlined btn-sm" href="https://github.com/DenisVargaeu/daylog" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+          </div>
+        </div>
+
+        <!-- Live Multi-Page Docs Search -->
+        <div class="docs-search-box" role="search" aria-label="Search all documentation guides">
+          <div class="docs-search-input-wrap">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input
+              type="search"
+              id="docs-hub-search"
+              class="docs-search-input"
+              placeholder="Search all 5 guides (e.g. Smart Log, caffeine, Quick Tiles, SQLite v7, Obtainium, BMI, PIN)…"
+              aria-label="Search Daylog documentation"
+              autocomplete="off"
+            />
+            <button type="button" id="docs-hub-clear" class="docs-search-clear" hidden aria-label="Clear search">&times;</button>
+          </div>
+          <div class="docs-search-chips" aria-label="Popular topics">
+            <button type="button" class="docs-quick-chip" data-docs-query="Smart Log">Smart Log</button>
+            <button type="button" class="docs-quick-chip" data-docs-query="Quick Tiles">Quick Tiles</button>
+            <button type="button" class="docs-quick-chip" data-docs-query="Caffeine">Caffeine &amp; Tags</button>
+            <button type="button" class="docs-quick-chip" data-docs-query="SQLite">SQLite v7</button>
+            <button type="button" class="docs-quick-chip" data-docs-query="Obtainium">Obtainium</button>
+            <button type="button" class="docs-quick-chip" data-docs-query="Medications">Medications</button>
+          </div>
+          <div id="docs-hub-results" class="docs-search-results" hidden aria-live="polite"></div>
+        </div>
+
+        <!-- At-a-Glance Technical KPI Strip -->
+        <dl class="releases-kpi-strip" aria-label="Daylog v3.0.0 technical overview">
+          <div class="kpi-tile">
+            <dt>Current Version</dt>
+            <dd>v3.0.0 <span style="font-size:0.78rem;color:var(--on-surface-variant);font-weight:700;">"Clarity" · build 38</span></dd>
+          </div>
+          <div class="kpi-tile">
+            <dt>Database &amp; Backup</dt>
+            <dd>SQLite v7 · JSON v7</dd>
+          </div>
+          <div class="kpi-tile">
+            <dt>Automated Tests</dt>
+            <dd>110 Passing (22 Suites)</dd>
+          </div>
+          <div class="kpi-tile">
+            <dt>Network Access</dt>
+            <dd>0 Internet Permissions</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 5 Deep-Dive Guide Cards -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header-inline reveal">
+          <div>
+            <span class="eyebrow">5 Dedicated Guides</span>
+            <h2>Browse by Topic</h2>
+          </div>
+          <p class="section-side-copy">
+            Every guide includes a sticky table of contents, copyable commands, tables, and Next/Previous guide navigation.
           </p>
         </div>
-        <div class="page-hero-actions">
-          <a class="btn btn-tonal btn-sm" href="gallery.html">View Screenshots</a>
-          <a class="btn btn-outlined btn-sm" href="https://github.com/DenisVargaeu/daylog" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+
+        <div class="docs-hub-grid">
+          <article class="docs-hub-card reveal">
+            <div class="docs-hub-card-top">
+              <div class="feature-icon cat-hydration" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3v12"></path>
+                  <path d="m7 10 5 5 5-5"></path>
+                  <path d="M5 20h14"></path>
+                </svg>
+              </div>
+              <span class="pill pill-primary">Guide 01</span>
+            </div>
+            <h3><a href="docs-getting-started.html">Getting Started, Setup &amp; Dashboard</a></h3>
+            <p>
+              Install signed per-ABI APKs, configure Obtainium auto-updates, walk through the <strong>7-Step Setup Guide</strong>, master the 5-slot center-plus navbar, and customize Home stats &amp; presets.
+            </p>
+            <ul class="docs-hub-links">
+              <li><a href="docs-getting-started.html#installation">Installation &amp; APK Variants</a></li>
+              <li><a href="docs-getting-started.html#obtainium">Distribution &amp; Obtainium Updates</a></li>
+              <li><a href="docs-getting-started.html#setup-guide">7-Step First-Time Setup Guide</a></li>
+              <li><a href="docs-getting-started.html#customizable-dashboard">Customizable Dashboard &amp; Navigation</a></li>
+            </ul>
+            <a class="hub-link" href="docs-getting-started.html">Open Getting Started &rarr;</a>
+          </article>
+
+          <article class="docs-hub-card reveal">
+            <div class="docs-hub-card-top">
+              <div class="feature-icon cat-activity" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20h9"></path>
+                  <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"></path>
+                </svg>
+              </div>
+              <span class="pill pill-primary">Guide 02 · New in 3.0</span>
+            </div>
+            <h3><a href="docs-features.html">Smart Log, Daily Journal &amp; Modules</a></h3>
+            <p>
+              Complete <strong>Offline Smart Log</strong> SK/EN/DE cheat sheet, Daily Journal sliders &amp; validation rules, Caffeine &amp; 12 Day Tags, Food &amp; Activity Ideas, Medications, Books, Rings, BMI, and Analytics.
+            </p>
+            <ul class="docs-hub-links">
+              <li><a href="docs-features.html#smart-log">Offline Smart Log (11 Extractors)</a></li>
+              <li><a href="docs-features.html#caffeine-tags">Caffeine Tracker &amp; 12 Day Tags</a></li>
+              <li><a href="docs-features.html#medications-books">Medications, Courses &amp; Book Reading</a></li>
+              <li><a href="docs-features.html#history-analytics">History Tag Filters &amp; Honest Analytics</a></li>
+            </ul>
+            <a class="hub-link" href="docs-features.html">Open Features Guide &rarr;</a>
+          </article>
+
+          <article class="docs-hub-card reveal">
+            <div class="docs-hub-card-top">
+              <div class="feature-icon cat-mood" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                  <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                  <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                  <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                </svg>
+              </div>
+              <span class="pill pill-surface">Guide 03</span>
+            </div>
+            <h3><a href="docs-android.html">Android Widgets, Quick Tiles, Sensors &amp; UI</a></h3>
+            <p>
+              4 Material 3 Home Screen Widgets, 5 Control Center <strong>Quick Settings Tiles</strong>, hardware Step Counter, offline Screen Time via UsageStatsManager, Theme Studio, and <strong>DaylogMotion</strong>.
+            </p>
+            <ul class="docs-hub-links">
+              <li><a href="docs-android.html#widgets">4 Native Material 3 Home Widgets</a></li>
+              <li><a href="docs-android.html#quick-tiles">5 Android Quick Settings Tiles</a></li>
+              <li><a href="docs-android.html#steps-screentime">Hardware Steps &amp; Offline Screen Time</a></li>
+              <li><a href="docs-android.html#themes-motion">Theme Studio &amp; DaylogMotion</a></li>
+            </ul>
+            <a class="hub-link" href="docs-android.html">Open Android Integration &rarr;</a>
+          </article>
+
+          <article class="docs-hub-card reveal">
+            <div class="docs-hub-card-top">
+              <div class="feature-icon cat-body" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="3"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+              </div>
+              <span class="pill pill-surface">Guide 04</span>
+            </div>
+            <h3><a href="docs-privacy-backup.html">Privacy, App Lock, Backups &amp; Units</a></h3>
+            <p>
+              How to audit Daylog's zero-network guarantees, salted SHA-256 PIN + Biometric App Lock, <strong>JSON v7</strong> Merge/Replace backups, atomic <strong><code>.sqlite</code></strong> restore, units, and EN/SK/DE localization.
+            </p>
+            <ul class="docs-hub-links">
+              <li><a href="docs-privacy-backup.html#privacy-audit">Zero-Network Proof &amp; APK Audit</a></li>
+              <li><a href="docs-privacy-backup.html#app-lock">PIN &amp; Biometric App Lock Security</a></li>
+              <li><a href="docs-privacy-backup.html#json-backup">JSON v7 Export &amp; Import (v1–v7)</a></li>
+              <li><a href="docs-privacy-backup.html#sqlite-backup">Raw SQLite VACUUM Backup &amp; Units</a></li>
+            </ul>
+            <a class="hub-link" href="docs-privacy-backup.html">Open Privacy &amp; Backup &rarr;</a>
+          </article>
+
+          <article class="docs-hub-card docs-hub-card-wide reveal">
+            <div class="docs-hub-card-top">
+              <div class="feature-icon cat-sleep" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <span class="pill pill-surface">Guide 05 · Developers</span>
+            </div>
+            <h3><a href="docs-developer.html">Architecture, SQLite v7 Schema &amp; Build From Source</a></h3>
+            <p>
+              Full feature-first repository tree (14 Flutter features + 10 native Kotlin bridges), all <strong>11 Drift SQLite tables</strong> &amp; migrations (v1 &rarr; v7), compiling unmodified Public Domain <strong>SQLite 3.52.0</strong> from C source via NDK, pinned Flutter 3.47.7 build commands, and all 22 automated test suites (110 tests).
+            </p>
+            <ul class="docs-hub-links docs-hub-links-2col">
+              <li><a href="docs-developer.html#architecture">Feature-First Architecture &amp; Kotlin Bridges</a></li>
+              <li><a href="docs-developer.html#sqlite-schema">Complete SQLite v7 Schema (11 Tables)</a></li>
+              <li><a href="docs-developer.html#from-source-sqlite">100% From-Source SQLite 3.52.0 via NDK</a></li>
+              <li><a href="docs-developer.html#build-from-source">Pinned Toolchain, Build &amp; 110 Tests</a></li>
+            </ul>
+            <a class="hub-link" href="docs-developer.html">Open Developer Guide &rarr;</a>
+          </article>
         </div>
       </div>
     </section>
 
-    <div class="container docs-layout">
-      <!-- Sticky Sidebar TOC -->
-      <aside class="docs-sidebar" aria-label="Documentation sections">
-        <h2 class="docs-sidebar-title">On this page</h2>
-        <ul class="docs-toc">
-          <li><a href="#installation" class="is-active">Installation &amp; Upgrades</a></li>
-          <li><a href="#distribution">Distribution &amp; Updates</a></li>
-          <li><a href="#daily-journal">Daily Journal &amp; Fields</a></li>
-          <li><a href="#food-and-ideas">Food Catalog &amp; Activity Ideas</a></li>
-          <li><a href="#history-analytics">History &amp; Honest Analytics</a></li>
-          <li><a href="#backup-portability">Backup, Export &amp; Units</a></li>
-          <li><a href="#privacy-security">Privacy &amp; Security</a></li>
-          <li><a href="#architecture">Architecture &amp; Database</a></li>
-          <li><a href="#build-from-source">Building From Source</a></li>
-        </ul>
-      </aside>
-
-      <!-- Main Documentation Content -->
-      <div class="docs-content">
-        <!-- 1. Installation -->
-        <article class="doc-section" id="installation">
-          <span class="eyebrow">01 · Getting Started</span>
-          <h2>Installation &amp; Seamless Upgrades</h2>
+    <!-- Quick Reference Card -->
+    <section class="section section-tinted">
+      <div class="container">
+        <div class="callout callout-tip" style="margin: 0;">
+          <strong>Looking for APK downloads, SHA-256 digests, or the full version history?</strong>
           <p>
-            Daylog targets <strong>Android 7.0+ (API 24–35)</strong> and ships as a single universal APK signed with the official Daylog personal release certificate.
+            Visit <a href="releases.html"><strong>Releases &amp; Changelog</strong></a> to download verified signed <code>v3.0.0</code> per-ABI APKs, inspect checksums interactively, or search all 32 releases from <code>v1.0.0</code> to <code>v3.0.0 "Clarity"</code>.
           </p>
-          <ol>
-            <li>Download the latest signed APK from <a href="releases.html">Releases</a> (<code>daylog-v3.0.0-arm64-v8a.apk</code>).</li>
-            <li>Optional but recommended: verify the SHA-256 file hash and signing certificate fingerprint before installing.</li>
-            <li>Open the downloaded <code>.apk</code> file on Android and confirm installation (enable <em>Install unknown apps</em> for your browser or file manager if prompted).</li>
-          </ol>
-
-          <h3>4-Widget Android Home Screen Suite (v2.1.0)</h3>
-          <p>
-            Pin any of Daylog's <strong>4 native Material 3 Android widgets</strong> directly from <strong>Settings &rarr; Home screen widget</strong>: <strong>Today Overview (4&times;2)</strong>, <strong>Quick Hydration (2&times;2)</strong> with offline <code>+250 ml</code> &amp; <code>+500 ml</code> taps, <strong>Quick Mood (4&times;1)</strong> with 1-tap offline 5-level mood check-in, and <strong>Energy &amp; Habits (4&times;2)</strong> with rough intake/burn, habits, and an Activity Ideas shortcut. All 4 stay live-synced together and respect Monet wallpaper colors and App Lock privacy masking.
-          </p>
-
-          <h3>Daylog 2.0 Privacy &amp; Stability Hardening (v2.0.0)</h3>
-          <p>
-            Daylog 2.0 explicitly disables Android OS cloud Auto Backup (<code>android:allowBackup="false"</code>) so your SQLite journal and salted PIN hash stay strictly on-device, protects unsaved journal edits with discard confirmations when changing dates or leaving an entry, validates and restores SQLite backups atomically via staged temp copies, and refreshes the Android Home Screen Widget across midnight rollovers.
-          </p>
-
-          <h3>Custom Color Themes, AMOLED Dark &amp; Quick UX (v1.10.0)</h3>
-          <p>
-            Choose from <strong>6 curated Material 3 color palettes</strong> (Forest, Ocean, Clay, Indigo, Sage, Amber) or enable true <strong><code>#000000</code> AMOLED pure-black dark mode</strong> from <strong>Settings &rarr; Appearance</strong>, the First-Time Setup Guide, or the 1-tap palette button right on Home. Log today's mood in a single tap on Home and jump straight to any Settings group with the quick-jump bar.
-          </p>
-
-          <h3>Android Home Screen Widget (v1.9.0)</h3>
-          <p>
-            Pin Daylog's native Material 3 widget right from <strong>Settings &rarr; Home screen widget</strong> (or long-press your Android launcher) to see today's hydration, mood, movement, and habits at a glance — with Android 12+ Monet wallpaper colors, instant offline <strong><code>+250 ml</code></strong> water taps that sync into SQLite on next launch, and optional privacy masking when App Lock is enabled.
-          </p>
-
-          <h3>App Lock (PIN &amp; Biometrics) &amp; Weight-Adjusted MET (v1.8.0)</h3>
-          <p>
-            Enable a local <strong>4-digit PIN</strong> (stored offline as a randomly salted SHA-256 hash — never plaintext) and optional <strong>Fingerprint / Face unlock</strong> under <strong>Settings &rarr; Security</strong> to automatically lock Daylog on launch and background transitions. You can also toggle <strong>Weight-adjusted burn estimates</strong> under <strong>Settings &rarr; Journal</strong> so rough MET calorie estimates and Activity Ideas durations scale neutrally with your latest logged weight.
-          </p>
-
-          <h3>First-Time Setup Guide &amp; Languages (v1.7.0)</h3>
-          <p>
-            On first launch, Daylog opens a calm 4-step <strong>First-Time Setup Guide</strong> (with one-tap <strong>Skip</strong>). Step 1 lets you choose your display language — <strong>English</strong> (default), <strong>Slovenčina</strong> (Slovak), or <strong>Deutsch</strong> (German) — translating the entire app live, followed by theme &amp; Monet Dynamic Color, units, Activity Ideas mode, and starter/custom habits. You can switch languages or replay the guide anytime in <strong>Settings</strong>.
-          </p>
-
-          <div class="callout callout-tip">
-            <strong>Upgrading without losing data</strong>
-            <p>
-              All GitHub Releases from <code>v1.0.1</code> onward share the same signing certificate (<code>0a6257a0a0381b150e848353bdc3fd534c636304036d190bad98fe3737d9f1db</code>) and monotonically increasing <code>versionCode</code>. Simply install the newer APK over your current Daylog installation — your local SQLite database is preserved and migrated automatically.
-            </p>
-          </div>
-        </article>
-
-        <!-- 2. Distribution -->
-        <article class="doc-section" id="distribution">
-          <span class="eyebrow">02 · Distribution</span>
-          <h2>Distribution &amp; Automatic Updates</h2>
-          <div class="callout callout-tip">
-            <strong>Direct GitHub Releases Only (Not on F-Droid or Play Store)</strong>
-            <p>
-              Daylog is distributed exclusively as verified signed APKs on <a href="https://github.com/DenisVargaeu/daylog/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a> (or built directly from open source). It is <strong>not</strong> listed on F-Droid or Google Play.
-            </p>
-          </div>
-          <h3>Getting automatic updates on Android with Obtainium</h3>
-          <ul>
-            <li><strong>GitHub Releases:</strong> Every feature release and bug fix (<code>v1.x.y</code>) publishes immediately to GitHub Releases with a verifiable SHA-256 digest and the exact same signing key.</li>
-            <li><strong>Obtainium:</strong> Install <strong>Obtainium</strong> on Android and add <code>https://github.com/DenisVargaeu/daylog</code> — it will automatically detect, download, and update Daylog directly from official GitHub Releases without any store intermediary.</li>
-            <li><strong>From source:</strong> You can always clone the repository and build your own APK locally using standard Flutter &amp; Android NDK tools.</li>
-          </ul>
-        </article>
-
-        <!-- 3. Daily Journal -->
-        <article class="doc-section" id="daily-journal">
-          <span class="eyebrow">03 · Core Workflow</span>
-          <h2>Daily Journal &amp; Input Validation</h2>
-          <p>
-            Every field in Daylog is strictly optional. You can record a single glass of water from the Home screen or fill out a complete daily reflection. Daily Journal groups fields into focused tabs (<strong>All</strong>, <strong>Check-in</strong>, <strong>Food</strong>, <strong>Activity</strong>, <strong>Habits &amp; Notes</strong>) with distinct semantic category colors (introduced in <code>v1.4.0</code>).
-          </p>
-
-          <h3>Canonical Storage &amp; Validation Rules</h3>
-          <p>
-            All measurements are stored canonically in metric units inside SQLite and converted dynamically according to your unit preferences — switching between metric and imperial never corrupts historical precision.
-          </p>
-
-          <div class="table-wrap">
-            <table class="doc-table">
-              <thead>
-                <tr>
-                  <th>Field</th>
-                  <th>Stored Format</th>
-                  <th>Valid Range</th>
-                  <th>Required</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Date</td>
-                  <td><code>YYYY-MM-DD</code> (local day)</td>
-                  <td>Any valid calendar date up to today</td>
-                  <td>Auto-filled</td>
-                </tr>
-                <tr>
-                  <td>Mood</td>
-                  <td><code>INTEGER</code> (1–5)</td>
-                  <td>1 (Very low) – 5 (Great)</td>
-                  <td>Optional</td>
-                </tr>
-                <tr>
-                  <td>Sleep Duration</td>
-                  <td><code>INTEGER</code> (minutes)</td>
-                  <td>1 – 1440 min (15-min steps)</td>
-                  <td>Optional</td>
-                </tr>
-                <tr>
-                  <td>Sleep Quality</td>
-                  <td><code>INTEGER</code> (1–5)</td>
-                  <td>1 (Restless) – 5 (Restorative)</td>
-                  <td>Optional</td>
-                </tr>
-                <tr>
-                  <td>Hydration</td>
-                  <td><code>INTEGER</code> (milliliters)</td>
-                  <td>0 – 15,000 ml (presets + custom)</td>
-                  <td>Optional</td>
-                </tr>
-                <tr>
-                  <td>Food Catalog Item</td>
-                  <td><code>INTEGER</code> (approx. kcal/serving)</td>
-                  <td>0 – 5,000 kcal (editable &amp; custom)</td>
-                  <td>Optional</td>
-                </tr>
-                <tr>
-                  <td>Food Servings</td>
-                  <td><code>REAL</code> multiplier</td>
-                  <td>0.1× – 50× (quick 0.5×–3× chips)</td>
-                  <td>Optional</td>
-                </tr>
-                <tr>
-                  <td>Activity Session</td>
-                  <td>Type + duration + optional intensity</td>
-                  <td>10 activity types · 1 – 1440 min · 0..N/day</td>
-                  <td>Optional</td>
-                </tr>
-                <tr>
-                  <td>Weight / Height</td>
-                  <td><code>REAL</code> (kg / cm)</td>
-                  <td>Neutral optional log, metric canonical</td>
-                  <td>Optional</td>
-                </tr>
-                <tr>
-                  <td>Daily Habits &amp; Notes</td>
-                  <td>Boolean links / UTF-8 text</td>
-                  <td>Custom archivable habits + freeform notes</td>
-                  <td>Optional</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </article>
-
-        <!-- 4. Food Catalog & Activity Ideas -->
-        <article class="doc-section" id="food-and-ideas">
-          <span class="eyebrow">04 · Nutrition &amp; Movement</span>
-          <h2>Offline Food Catalog &amp; Activity Ideas (v1.5.0)</h2>
-          <p>
-            Daylog ships with a local SQLite food &amp; snack catalog seeded with <strong>24 everyday foods and snacks</strong>. You can add unlimited custom items (name, serving size label, category, approximate kcal per serving), edit existing items, or archive old ones without affecting historical logs.
-          </p>
-
-          <h3>How Activity Ideas works</h3>
-          <p>
-            When you log food or snacks today, the optional <strong>Ideas</strong> tab in the bottom navigation dock computes approximate movement options (such as Walk, Cycling, Run, Swimming, Strength, Sport, Hike, Yoga, or Mobility) with suggested effort level and duration rounded to practical 5-minute steps.
-          </p>
-          <ul>
-            <li><strong>Already-logged sports are subtracted automatically:</strong> If you already went for a 30-minute run today, Activity Ideas adjusts the remaining estimate automatically.</li>
-            <li><strong>Effort filters &amp; 1-tap Log:</strong> Filter by <em>Recommended pace</em>, <em>Light</em>, <em>Moderate</em>, or <em>Vigorous</em>, and tap <strong>Log</strong> on any option to open the prefilled activity editor.</li>
-          </ul>
-
-          <h3>Configurable Modes (Settings &rarr; Activity ideas)</h3>
-          <div class="table-wrap">
-            <table class="doc-table">
-              <thead>
-                <tr>
-                  <th>Mode</th>
-                  <th>Behavior</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Balance</strong> (default)</td>
-                  <td>Suggests movement options roughly matching today's logged food calories (<code>~0</code> net estimate).</td>
-                </tr>
-                <tr>
-                  <td><strong>Extra active</strong></td>
-                  <td>Adds an optional extra active margin (<code>-100</code>, <code>-200</code>, or <code>-300 kcal</code>) on top of today's logged intake.</td>
-                </tr>
-                <tr>
-                  <td><strong>Off</strong></td>
-                  <td>Turns off suggestions and hides the <strong>Ideas</strong> tab from the bottom navigation dock completely.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="callout callout-warn">
-            <strong>Non-medical approximate estimate notice</strong>
-            <p>
-              Daylog is a neutral personal journal and is <strong>not</strong> a medical, clinical, or nutritional advice tool. All food calorie values and activity burn estimates are rough approximations only and are never exact.
-            </p>
-          </div>
-        </article>
-
-        <!-- 5. History & Analytics -->
-        <article class="doc-section" id="history-analytics">
-          <span class="eyebrow">05 · Reflection &amp; Trends</span>
-          <h2>History, Search &amp; Honest Analytics</h2>
-          <h3>History Calendar &amp; Full-Text Search</h3>
-          <p>
-            Browse every recorded day via the monthly calendar or switch to the chronological <strong>All Entries</strong> view. Local search matches personal notes, mood labels, logged food names, activity types, and dates immediately with zero network requests. Archived habits and food items remain preserved in past day reports so history never breaks.
-          </p>
-
-          <h3>Honest Missing-Data Analytics</h3>
-          <p>
-            Analytics supports four period ranges — <strong>Week (7D)</strong>, <strong>Month (30D)</strong>, <strong>90D</strong>, and <strong>Year (12-Month Overview)</strong> — with category filter chips (<em>All</em>, <em>Sleep</em>, <em>Activity &amp; Energy</em>, <em>Mood</em>, <em>Habits &amp; Body</em>).
-          </p>
-          <ul>
-            <li><strong>Never fabricates zeros:</strong> Unrecorded days render as genuine gaps (<code>FlSpot.nullSpot</code>) on line charts and blank slots on bar charts.</li>
-            <li><strong>True recorded averages:</strong> Averages and min/max ranges are computed strictly over days where that metric was actually recorded.</li>
-            <li><strong>Weight log neutrality:</strong> Shown only when weight measurements exist in the selected period — no BMI labels, no ideal-weight targets, no red/green body judgments.</li>
-          </ul>
-        </article>
-
-        <!-- 6. Backup & Portability -->
-        <article class="doc-section" id="backup-portability">
-          <span class="eyebrow">06 · Data Ownership</span>
-          <h2>Backup, Export &amp; Unit Preferences</h2>
-          <p>Your journal belongs exclusively to you. Daylog offers two portable, offline backup formats directly inside <strong>Settings</strong>:</p>
-          <ul>
-            <li><strong>Versioned JSON Export / Import (<code>schemaVersion: 2</code>):</strong> Human-readable JSON containing daily entries, habits, habit logs, custom food items, food logs, and activity burn estimates. Backward-compatible with <code>v1</code> exports and supports both <strong>Merge</strong> and <strong>Replace</strong> import strategies.</li>
-            <li><strong>Raw SQLite Backup / Restore (<code>daylog.sqlite</code>):</strong> Atomic local copy of your full SQLite database file, inspectable with any standard SQLite viewer.</li>
-          </ul>
-          <h3>Supported Unit Preferences</h3>
-          <p>
-            Configure weight (<code>kg</code> / <code>lb</code>), height (<code>cm</code> / <code>ft &amp; in</code>), and hydration (<code>ml / L</code> / <code>fl oz</code>) independently in Settings. Every screen, quick-add preset, and chart updates immediately.
-          </p>
-        </article>
-
-        <!-- 7. Privacy & Security -->
-        <article class="doc-section" id="privacy-security">
-          <span class="eyebrow">07 · Privacy by Architecture</span>
-          <h2>Privacy &amp; Security Guarantees</h2>
-          <ul>
-            <li><strong>Zero <code>INTERNET</code> permission:</strong> Verified via <code>aapt2 dump badging</code> on every release APK — Android OS itself prevents any network socket from opening.</li>
-            <li><strong>Zero telemetry, analytics, or ads:</strong> No Firebase, no Crashlytics, no Sentry, no Google Play Services, and no third-party tracking SDKs.</li>
-            <li><strong>Reproducible Android builds:</strong> Google Play <code>dependenciesInfo</code> signing metadata block is explicitly disabled (<code>includeInApk = false</code>, <code>includeInBundle = false</code>) in <code>android/app/build.gradle</code>.</li>
-            <li><strong>App-private database:</strong> Stored in the OS-protected application documents directory (<code>daylog.sqlite</code>) unless you explicitly export a backup file.</li>
-          </ul>
-        </article>
-
-        <!-- 8. Architecture & Database -->
-        <article class="doc-section" id="architecture">
-          <span class="eyebrow">08 · For Developers</span>
-          <h2>Architecture &amp; From-Source SQLite</h2>
-          <p>
-            Daylog follows a clean, feature-first Flutter architecture with strict separation between UI widgets, Riverpod providers, domain logic, and Drift repositories.
-          </p>
-
-          <div class="code-block">
-            <div class="code-block-head">
-              <span>Project Structure</span>
-            </div>
-            <pre><code>lib/
-├── app/                   # Root app widget &amp; launch overlay
-├── core/
-│   ├── database/          # Drift AppDatabase (schemaVersion 2) &amp; providers
-│   ├── l10n/              # Offline EN / SK / DE translation dictionaries (v1.7.0)
-│   ├── router/            # GoRouter routes &amp; floating pill AppShell
-│   ├── theme/             # Material 3 Expressive theme, shapes &amp; SectionColors
-│   ├── utils/             # Date, unit conversion &amp; validation utilities
-│   └── version/           # App version info &amp; fallback
-├── features/
-│   ├── dashboard/         # Home overview &amp; 1-tap quick logging
-│   ├── onboarding/        # 4-step First-Time Setup Guide (v1.6.0)
-│   ├── journal/           # Daily Journal editor, Food &amp; Activity sheets
-│   ├── suggestions/       # Activity Ideas engine &amp; screen (v1.5.0)
-│   ├── security/          # Offline salted-PIN &amp; Biometric App Lock (v1.8.0)
-│   ├── widget/            # Native Android Home Screen Widget sync bridge (v1.9.0)
-│   ├── history/           # Monthly calendar, Day report &amp; local search
-│   ├── analytics/         # fl_chart visualizations &amp; range calculators
-│   └── settings/          # Preferences, Monet, Backup/Restore, Privacy &amp; About
-├── shared/
-│   ├── models/            # Domain models &amp; UserPreferences
-│   └── widgets/           # ExpressiveWavyProgress, ExpressiveIconBadge, etc.
-third_party/
-└── sqlite3/               # Unmodified Public Domain SQLite 3.52.0 C amalgamation</code></pre>
-          </div>
-
-          <h3>SQLite Tables (<code>AppDatabase</code> · <code>schemaVersion = 2</code>)</h3>
-          <div class="table-wrap">
-            <table class="doc-table">
-              <thead>
-                <tr>
-                  <th>Table</th>
-                  <th>Purpose</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><code>daily_entries</code></td>
-                  <td>Primary daily record keyed uniquely by local <code>date_key</code> (<code>YYYY-MM-DD</code>).</td>
-                </tr>
-                <tr>
-                  <td><code>activity_logs</code></td>
-                  <td>0..N physical activity sessions per entry with type, duration, intensity, and rough calorie estimate.</td>
-                </tr>
-                <tr>
-                  <td><code>food_items</code></td>
-                  <td>Offline food &amp; snack catalog (24 seeded + custom user items, archivable).</td>
-                </tr>
-                <tr>
-                  <td><code>food_logs</code></td>
-                  <td>0..N logged food &amp; snack entries per day with serving multiplier and snapshot kcal.</td>
-                </tr>
-                <tr>
-                  <td><code>habits</code></td>
-                  <td>Starter and custom user habits with sort order and soft-archive flag.</td>
-                </tr>
-                <tr>
-                  <td><code>habit_logs</code></td>
-                  <td>Unique completion link between a daily entry and a habit.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <h3>100% From-Source SQLite (Zero Prebuilt Blobs)</h3>
-          <p>
-            <code>sqlite3_flutter_libs</code> is intentionally excluded. Instead, Daylog vendors the unmodified Public Domain <strong>SQLite 3.52.0</strong> C amalgamation in <code>third_party/sqlite3/</code> and compiles <code>libsqlite3.so</code> directly from C source via Dart build hooks (<code>hooks.user_defines.sqlite3</code>) and Android NDK <code>28.2.13676358</code>.
-          </p>
-        </article>
-
-        <!-- 9. Building From Source -->
-        <article class="doc-section" id="build-from-source">
-          <span class="eyebrow">09 · Reproducible Build</span>
-          <h2>Building Daylog From Source</h2>
-          <p>
-            Pinned toolchain: <strong>Flutter 3.47.7</strong> (Dart <code>3.13.5</code>), <strong>Java 21</strong>, <strong>Gradle 9.1.0</strong>, <strong>AGP 9.0.1</strong>, <strong>Kotlin 2.3.20</strong>, Android SDK <code>platforms/android-36</code>, and NDK <code>28.2.13676358</code>.
-          </p>
-
-          <div class="code-block">
-            <div class="code-block-head">
-              <span>Clone, validate &amp; build release APK</span>
-              <button
-                type="button"
-                class="copy-btn"
-                data-copy="git clone https://github.com/DenisVargaeu/daylog.git&#10;cd daylog&#10;flutter pub get&#10;dart format --output=none --set-exit-if-changed .&#10;flutter analyze&#10;flutter test&#10;flutter build apk --release"
-              >
-                Copy
-              </button>
-            </div>
-            <pre><code>git clone https://github.com/DenisVargaeu/daylog.git
-cd daylog
-flutter pub get
-dart format --output=none --set-exit-if-changed .
-flutter analyze
-flutter test
-flutter build apk --release</code></pre>
-          </div>
-
-          <div class="code-block">
-            <div class="code-block-head">
-              <span>Regenerate Drift database code (only after schema edits)</span>
-              <button
-                type="button"
-                class="copy-btn"
-                data-copy='dart run build_runner build --force-jit --build-filter="lib/core/database/**" --delete-conflicting-outputs'
-              >
-                Copy
-              </button>
-            </div>
-            <pre><code>dart run build_runner build --force-jit --build-filter="lib/core/database/**" --delete-conflicting-outputs</code></pre>
-          </div>
-
-          <p>
-            When <code>android/key.properties</code> is absent (such as on CI), <code>android/app/build.gradle</code> builds a clean unsigned release APK with zero private credential dependencies.
-          </p>
-        </article>
+        </div>
       </div>
-    </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -532,28 +325,29 @@ flutter build apk --release</code></pre>
 
       <div class="footer-links">
         <div>
-          <h4>Pages</h4>
+          <h4>Documentation</h4>
           <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="gallery.html">Screenshot Gallery</a></li>
-            <li><a href="docs.html">Documentation</a></li>
-            <li><a href="releases.html">Releases &amp; Downloads</a></li>
+            <li><a href="docs-getting-started.html">01 · Getting Started</a></li>
+            <li><a href="docs-features.html">02 · Smart Log &amp; Features</a></li>
+            <li><a href="docs-android.html">03 · Widgets, Tiles &amp; UI</a></li>
+            <li><a href="docs-privacy-backup.html">04 · Privacy &amp; Backups</a></li>
+            <li><a href="docs-developer.html">05 · Architecture &amp; Build</a></li>
           </ul>
         </div>
         <div>
           <h4>Project</h4>
           <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="gallery.html">Screenshot Gallery</a></li>
+            <li><a href="releases.html">Releases &amp; Downloads</a></li>
             <li><a href="https://github.com/DenisVargaeu/daylog" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
-            <li><a href="https://github.com/DenisVargaeu/daylog/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a></li>
-            <li><a href="https://github.com/DenisVargaeu/daylog/issues" target="_blank" rel="noopener noreferrer">Report an Issue</a></li>
-            <li><a href="https://github.com/DenisVargaeu/daylog/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a></li>
           </ul>
         </div>
       </div>
     </div>
 
     <div class="container footer-bottom">
-      <span>Built with Flutter, Material 3 Expressive, Riverpod &amp; SQLite.</span>
+      <span>Built with Flutter, Material 3 Expressive, Riverpod &amp; SQLite 3.52.0.</span>
       <span>Zero trackers on the app · Zero trackers on this website.</span>
     </div>
   </footer>

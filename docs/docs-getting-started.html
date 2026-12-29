@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Getting Started &amp; Setup — Daylog v3.0.0 Documentation</title>
+  <meta
+    name="description"
+    content="Install Daylog v3.0.0 on Android, verify APK signatures, set up Obtainium auto-updates, complete the 7-Step Setup Guide, and customize your Home Dashboard."
+  />
+  <meta name="theme-color" content="#2B6A58" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0F1512" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="assets/daylog-icon.svg" />
+  <script>
+    (function () {
+      try {
+        var r = document.documentElement;
+        var saved = localStorage.getItem('daylog-theme');
+        if (saved === 'dark' || saved === 'light') {
+          r.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          r.setAttribute('data-theme', 'dark');
+        } else {
+          r.setAttribute('data-theme', 'light');
+        }
+        r.setAttribute('data-palette', localStorage.getItem('daylog-palette') || 'forest');
+        r.setAttribute('data-amoled', localStorage.getItem('daylog-amoled') === 'true' ? 'true' : 'false');
+        r.setAttribute('data-corners', localStorage.getItem('daylog-corners') || 'balanced');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Daylog home">
+        <img src="assets/daylog-icon.svg" alt="" width="38" height="38" class="brand-icon" />
+        <span class="brand-text">
+          <span class="brand-name">Daylog</span>
+          <span class="brand-version">v3.0.0</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="docs.html" aria-current="page">Docs</a>
+        <a href="releases.html">Releases</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch color theme" title="Switch light / dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+          </svg>
+        </button>
+
+        <a class="btn btn-primary btn-sm header-download" href="https://github.com/DenisVargaeu/daylog/releases/download/v3.0.0/daylog-v3.0.0-arm64-v8a.apk">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12"></path>
+            <path d="m7 10 5 5 5-5"></path>
+            <path d="M5 20h14"></path>
+          </svg>
+          <span>Download APK</span>
+        </a>
+
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+      <a href="index.html">Home</a>
+      <a href="gallery.html">Gallery (12 Screenshots)</a>
+      <a href="docs.html" aria-current="page">Documentation</a>
+      <a href="releases.html">Releases &amp; Download</a>
+      <a class="btn btn-primary mobile-download" href="https://github.com/DenisVargaeu/daylog/releases/download/v3.0.0/daylog-v3.0.0-arm64-v8a.apk">
+        Download APK (v3.0.0)
+      </a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="docs-breadcrumb" aria-label="Breadcrumb">
+          <a href="docs.html">Documentation</a>
+          <span aria-hidden="true">/</span>
+          <span>01 · Getting Started</span>
+        </nav>
+        <div class="page-hero-inner">
+          <div>
+            <span class="eyebrow">Guide 01 of 05 · Daylog v3.0.0 "Clarity"</span>
+            <h1>Getting Started, Setup &amp; Dashboard</h1>
+            <p>
+              Choose the right APK architecture, verify signatures, configure automatic updates with Obtainium, complete the 7-Step Setup Guide, and tailor your Home screen.
+            </p>
+          </div>
+          <div class="page-hero-actions">
+            <a class="btn btn-primary btn-sm" href="releases.html">Download v3.0.0</a>
+            <a class="btn btn-outlined btn-sm" href="docs.html">All Guides</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container docs-layout">
+      <aside class="docs-sidebar" aria-label="Documentation navigation">
+        <div class="docs-sidebar-group">
+          <h2 class="docs-sidebar-title">Guides</h2>
+          <ul class="docs-guide-nav">
+            <li><a href="docs.html">Overview &amp; Search</a></li>
+            <li><a href="docs-getting-started.html" class="is-current" aria-current="page">01 · Getting Started</a></li>
+            <li><a href="docs-features.html">02 · Smart Log &amp; Features</a></li>
+            <li><a href="docs-android.html">03 · Widgets, Tiles &amp; UI</a></li>
+            <li><a href="docs-privacy-backup.html">04 · Privacy &amp; Backups</a></li>
+            <li><a href="docs-developer.html">05 · Architecture &amp; Build</a></li>
+          </ul>
+        </div>
+        <div class="docs-sidebar-group">
+          <h2 class="docs-sidebar-title">On this page</h2>
+          <ul class="docs-toc">
+            <li><a href="#installation" class="is-active">Installation &amp; APK Variants</a></li>
+            <li><a href="#obtainium">Distribution &amp; Obtainium</a></li>
+            <li><a href="#setup-guide">7-Step First-Time Setup</a></li>
+            <li><a href="#navigation">5-Slot Navbar &amp; More Hub</a></li>
+            <li><a href="#customizable-dashboard">Customizable Dashboard</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <div class="docs-content">
+        <!-- 1. Installation -->
+        <article class="doc-section" id="installation">
+          <span class="eyebrow">01.1 · Installation</span>
+          <h2>Installation &amp; Choosing Your APK</h2>
+          <p>
+            Daylog supports <strong>Android 7.0+ (API 24)</strong> through <strong>Android 16 (compileSdk 36 / targetSdk 35)</strong>. Every GitHub Release publishes 3 compact per-architecture APKs plus 1 Universal APK — all signed with the exact same persistent personal release key.
+          </p>
+
+          <div class="table-wrap">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th>APK File</th>
+                  <th>Size</th>
+                  <th><code>versionCode</code></th>
+                  <th>Best For</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>daylog-v3.0.0-arm64-v8a.apk</code></td>
+                  <td><strong>25.0 MB</strong></td>
+                  <td><code>2038</code></td>
+                  <td><strong>Recommended:</strong> 99% of modern 64-bit Android smartphones &amp; tablets.</td>
+                </tr>
+                <tr>
+                  <td><code>daylog-v3.0.0-armeabi-v7a.apk</code></td>
+                  <td>22.8 MB</td>
+                  <td><code>1038</code></td>
+                  <td>Older 32-bit ARM Android phones.</td>
+                </tr>
+                <tr>
+                  <td><code>daylog-v3.0.0-x86_64.apk</code></td>
+                  <td>26.5 MB</td>
+                  <td><code>4038</code></td>
+                  <td>Chromebooks (ARC++), Android-x86, and desktop emulators.</td>
+                </tr>
+                <tr>
+                  <td><code>daylog-v3.0.0-universal.apk</code></td>
+                  <td>71.2 MB</td>
+                  <td><code>38</code></td>
+                  <td>Single fat APK containing all ABIs if you are unsure of your CPU.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Step-by-step install</h3>
+          <ol>
+            <li>Download your preferred APK from <a href="releases.html">Releases &amp; Downloads</a> (usually <code>daylog-v3.0.0-arm64-v8a.apk</code>).</li>
+            <li><em>Optional but recommended:</em> verify the file SHA-256 and signing certificate fingerprint against the values published on <a href="releases.html#verify">Releases &rarr; Verify</a>.</li>
+            <li>Tap the downloaded <code>.apk</code> on Android and confirm installation (allow <em>Install unknown apps</em> for your browser or file manager if Android prompts).</li>
+          </ol>
+
+          <div class="callout callout-tip">
+            <strong>Seamless in-place upgrades (zero data loss)</strong>
+            <p>
+              Every release from <code>v1.0.1</code> onward shares the same signing certificate (<code>0a6257a0a0381b150e848353bdc3fd534c636304036d190bad98fe3737d9f1db</code>) and monotonically increasing <code>versionCode</code>. Simply install the new APK over your existing installation — Drift automatically migrates your local SQLite database (<code>v1 &rarr; v7</code>) while preserving every past entry.
+            </p>
+          </div>
+        </article>
+
+        <!-- 2. Distribution & Obtainium -->
+        <article class="doc-section" id="obtainium">
+          <span class="eyebrow">01.2 · Distribution &amp; Auto-Updates</span>
+          <h2>GitHub Releases &amp; Obtainium Auto-Updates</h2>
+          <p>
+            Daylog is published exclusively as direct signed <strong>GitHub Releases</strong> (plus open-source self-builds). It is <strong>not</strong> distributed on F-Droid or Google Play — meaning zero app-store tracking, zero review delays, and reproducible builds directly from source.
+          </p>
+
+          <h3>Set up automatic Android updates with Obtainium</h3>
+          <ol>
+            <li>Install <a href="https://github.com/ImranR98/Obtainium" target="_blank" rel="noopener noreferrer"><strong>Obtainium</strong></a> on your Android device.</li>
+            <li>Tap <strong>Add App</strong> and paste the repository URL:</li>
+          </ol>
+
+          <div class="code-block">
+            <div class="code-block-head">
+              <span>Obtainium Repository URL</span>
+              <button type="button" class="copy-btn" data-copy="https://github.com/DenisVargaeu/daylog">Copy</button>
+            </div>
+            <pre><code>https://github.com/DenisVargaeu/daylog</code></pre>
+          </div>
+
+          <ul>
+            <li>Obtainium automatically detects your device CPU architecture (e.g. <code>arm64-v8a</code>) and pulls the matching compact per-ABI APK whenever a new release drops.</li>
+            <li>Prefer manual control? Bookmark <a href="releases.html">Releases</a> or watch the repository on GitHub.</li>
+          </ul>
+        </article>
+
+        <!-- 3. 7-Step Setup Guide -->
+        <article class="doc-section" id="setup-guide">
+          <span class="eyebrow">01.3 · First Launch</span>
+          <h2>The 7-Step First-Time Setup Guide</h2>
+          <p>
+            On first launch, Daylog welcomes you with a calm, completely optional <strong>7-step Setup Guide</strong> (you can tap <strong>Skip</strong> at any point, or replay the full wizard anytime from <strong>Settings &rarr; Replay setup guide</strong>).
+          </p>
+
+          <div class="table-wrap">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th>Step</th>
+                  <th>What You Configure</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Step 1 · Language</strong></td>
+                  <td><strong>English</strong> (default), <strong>Slovenčina</strong>, or <strong>Deutsch</strong></td>
+                  <td>Translates the entire interface live immediately — no restart required.</td>
+                </tr>
+                <tr>
+                  <td><strong>Step 2 · Personalize</strong></td>
+                  <td>Optional first name &amp; optional gender</td>
+                  <td>Stored strictly locally to personalize your Home greeting. Completely optional.</td>
+                </tr>
+                <tr>
+                  <td><strong>Step 3 · Appearance</strong></td>
+                  <td>Light/Dark/System, 6 Color Palettes, Monet Dynamic Color, AMOLED Pure Black &amp; Corner Style</td>
+                  <td>Live instant preview while choosing your look.</td>
+                </tr>
+                <tr>
+                  <td><strong>Step 4 · Units &amp; Ideas</strong></td>
+                  <td>Weight (<code>kg</code>/<code>lb</code>), Height (<code>cm</code>/<code>ft-in</code>), Water (<code>ml</code>/<code>fl oz</code>), Activity Ideas mode</td>
+                  <td>Canonical storage stays metric so switching units never degrades precision.</td>
+                </tr>
+                <tr>
+                  <td><strong>Step 5 · Daily Goals</strong></td>
+                  <td>Personal targets for Water, Sleep, Steps &amp; Daily Target Rings toggle</td>
+                  <td>Goals power your Home Rings &amp; dashed reference lines in Analytics.</td>
+                </tr>
+                <tr>
+                  <td><strong>Step 6 · Habits</strong></td>
+                  <td>Keep, customize, or add starter daily habits</td>
+                  <td>Habits can be added, reordered, or soft-archived anytime later.</td>
+                </tr>
+                <tr>
+                  <td><strong>Step 7 · Permissions Hub</strong></td>
+                  <td>Optional Android permissions: <strong>Notifications</strong> (medication reminders), <strong>Physical Activity</strong> (hardware step counter), <strong>Usage Access</strong> (offline Screen Time)</td>
+                  <td>Grant individually or tap <strong>Allow all permissions</strong>. Status refreshes automatically when returning from Android Settings. <strong>Zero internet permission is ever requested.</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- 4. Navigation & More Hub -->
+        <article class="doc-section" id="navigation">
+          <span class="eyebrow">01.4 · Interface Layout</span>
+          <h2>5-Slot Center-Plus Navbar &amp; More Hub</h2>
+          <p>
+            Daylog organizes its entire feature set cleanly so the bottom bar never feels crowded — featuring a centered circular <strong><code>+</code> Add to Journal</strong> hero button flanked symmetrically by four destinations:
+          </p>
+
+          <div class="table-wrap">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th>Navbar Slot</th>
+                  <th>Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Home</strong></td>
+                  <td>Your customizable daily overview, Smart Log quick-entry bar, Daily Target Rings, Today's stats grid, quick mood &amp; water actions, and 7-day rhythm strip.</td>
+                </tr>
+                <tr>
+                  <td><strong>2. History</strong></td>
+                  <td>Interactive monthly calendar + chronological <strong>All Entries</strong> list with full-text local search and 1-tap Day Tag filter chips.</td>
+                </tr>
+                <tr>
+                  <td><strong>3. Center <code>+</code> Journal</strong></td>
+                  <td>Prominent centered circular action button jumping straight into today's <strong>Daily Journal</strong> editor.</td>
+                </tr>
+                <tr>
+                  <td><strong>4. Analytics</strong></td>
+                  <td><code>7D / 30D / 90D / Year</code> missing-data-honest charts for Sleep, Water, Caffeine vs. Sleep, Mood, Activity &amp; Energy, Steps, Screen Time, Books, Habits, Weight, and Day Tags.</td>
+                </tr>
+                <tr>
+                  <td><strong>5. More</strong></td>
+                  <td>Organized hub for secondary modules: <strong>Activity Ideas</strong>, <strong>Medications</strong>, <strong>Steps</strong>, <strong>Screen Time</strong>, <strong>Books</strong>, <strong>Settings</strong>, and <strong>About</strong>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            On tablets and wide screens, Daylog automatically adapts the bottom bar into a native Material 3 <code>NavigationRail</code>.
+          </p>
+        </article>
+
+        <!-- 5. Customizable Dashboard -->
+        <article class="doc-section" id="customizable-dashboard">
+          <span class="eyebrow">01.5 · Personalize Home</span>
+          <h2>Customizable Dashboard</h2>
+          <p>
+            No two people track the same routine. Tap the <strong>Customize dashboard</strong> button in the Home header (or at the bottom of Home, or in <strong>Settings &rarr; Customize dashboard</strong>) to shape Home to fit your exact workflow:
+          </p>
+
+          <h3>10 Selectable Stats for Today's Grid</h3>
+          <p>
+            Pick any combination of metrics to display in the adaptive 2-column stats grid:
+          </p>
+          <ul>
+            <li><strong>Mood</strong> · <strong>Sleep</strong> · <strong>Water</strong> · <strong>Caffeine</strong> (total <code>~mg</code> + latest drink time) · <strong>Energy</strong> (intake vs. burn) · <strong>Activity</strong> · <strong>Habits</strong> · <strong>Weight</strong> (today's or latest recorded) · <strong>Steps</strong> · <strong>Screen time</strong>.</li>
+          </ul>
+
+          <h3>12 Toggleable &amp; Drag-Reorderable Home Sections</h3>
+          <p>
+            Turn any Home section on or off and drag handles to arrange your preferred vertical order:
+          </p>
+          <ol>
+            <li>Today's overview card</li>
+            <li>Quick log buttons (Water / Food / Activity) &amp; Smart Log bar</li>
+            <li>Daily Target Rings</li>
+            <li>Quick 1-tap Mood check-in</li>
+            <li>Today's stats grid</li>
+            <li>Hardware Steps progress bar</li>
+            <li>Offline Screen Time bar</li>
+            <li>Today's scheduled Medications</li>
+            <li>Currently reading Books</li>
+            <li>7-day rhythm strip</li>
+            <li>30-day highlights</li>
+            <li>Recent journal entries</li>
+          </ol>
+
+          <h3>4 One-Tap Quick Presets</h3>
+          <ul>
+            <li><strong>All (Default):</strong> Full balanced layout across all active modules.</li>
+            <li><strong>Minimal:</strong> Clean focus view with only essential check-in stats and quick actions.</li>
+            <li><strong>Active:</strong> Prioritizes Steps, Activity, Energy, Water, and Target Rings.</li>
+            <li><strong>Wellness:</strong> Highlights Sleep, Mood, Caffeine, Medications, Habits, and Reading.</li>
+          </ul>
+          <p>
+            Tap <strong>Reset</strong> anytime to restore defaults. All layout preferences are saved strictly locally in <code>SharedPreferences</code>.
+          </p>
+        </article>
+
+        <!-- Next/Prev Guide Navigation -->
+        <nav class="docs-pager" aria-label="Guide pagination">
+          <a class="docs-pager-card" href="docs.html">
+            <span class="docs-pager-dir">&larr; Back to Hub</span>
+            <strong>Documentation Overview</strong>
+          </a>
+          <a class="docs-pager-card is-next" href="docs-features.html">
+            <span class="docs-pager-dir">Next Guide &rarr;</span>
+            <strong>02 · Smart Log, Daily Journal &amp; Modules</strong>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <img src="assets/daylog-icon.svg" alt="" width="34" height="34" class="brand-icon" />
+          <span class="brand-name">Daylog</span>
+        </a>
+        <p class="footer-tagline">Calm, privacy-first daily health &amp; lifestyle journal for Android.</p>
+        <p class="footer-credit">
+          Made by <a href="https://denisvarga.eu" target="_blank" rel="noopener noreferrer"><strong>Denis Varga</strong> (denisvarga.eu)</a>
+          · Open source under the <a href="https://github.com/DenisVargaeu/daylog/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>.
+        </p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h4>Documentation</h4>
+          <ul>
+            <li><a href="docs-getting-started.html">01 · Getting Started</a></li>
+            <li><a href="docs-features.html">02 · Smart Log &amp; Features</a></li>
+            <li><a href="docs-android.html">03 · Widgets, Tiles &amp; UI</a></li>
+            <li><a href="docs-privacy-backup.html">04 · Privacy &amp; Backups</a></li>
+            <li><a href="docs-developer.html">05 · Architecture &amp; Build</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Project</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="gallery.html">Screenshot Gallery</a></li>
+            <li><a href="releases.html">Releases &amp; Downloads</a></li>
+            <li><a href="https://github.com/DenisVargaeu/daylog" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>Built with Flutter, Material 3 Expressive, Riverpod &amp; SQLite 3.52.0.</span>
+      <span>Zero trackers on the app · Zero trackers on this website.</span>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

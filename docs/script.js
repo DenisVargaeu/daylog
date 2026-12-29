@@ -791,4 +791,240 @@
 
     window.requestAnimationFrame(render);
   })();
+
+  // Multi-Page Docs Hub Instant Search (docs.html)
+  const docsSearchInput = document.getElementById('docs-hub-search');
+  const docsSearchResults = document.getElementById('docs-hub-results');
+  const docsSearchClear = document.getElementById('docs-hub-clear');
+  if (docsSearchInput && docsSearchResults) {
+    const DOCS_INDEX = [
+      {
+        guide: '01 · Getting Started',
+        title: 'Installation & Per-ABI APK Variants',
+        href: 'docs-getting-started.html#installation',
+        desc: 'Choose arm64-v8a (25.0 MB), armeabi-v7a, x86_64, or universal APK and upgrade seamlessly without data loss.',
+        keywords: 'install apk arm64 armeabi x86_64 universal upgrade android versioncode'
+      },
+      {
+        guide: '01 · Getting Started',
+        title: 'GitHub Releases & Obtainium Auto-Updates',
+        href: 'docs-getting-started.html#obtainium',
+        desc: 'Add github.com/DenisVargaeu/daylog in Obtainium for automatic signed Android updates (not on F-Droid or Play Store).',
+        keywords: 'obtainium updates github releases fdroid google play distribution'
+      },
+      {
+        guide: '01 · Getting Started',
+        title: '7-Step First-Time Setup Guide & Permissions Hub',
+        href: 'docs-getting-started.html#setup-guide',
+        desc: 'Configure language (EN/SK/DE), name, appearance, units, daily goals, starter habits, and Step 7 optional permissions.',
+        keywords: 'setup onboarding first launch permissions notifications activity usage access language'
+      },
+      {
+        guide: '01 · Getting Started',
+        title: '5-Slot Center-Plus Navbar & More Hub',
+        href: 'docs-getting-started.html#navigation',
+        desc: 'Home, History, center + Journal button, Analytics, and More hub (Ideas, Medications, Steps, Screen Time, Books, Settings).',
+        keywords: 'navbar navigation bottom bar more hub center plus rail tablet'
+      },
+      {
+        guide: '01 · Getting Started',
+        title: 'Customizable Dashboard (10 Stats, 12 Sections, 4 Presets)',
+        href: 'docs-getting-started.html#customizable-dashboard',
+        desc: 'Pick today stats, toggle and drag-reorder 12 Home sections, or apply All, Minimal, Active, and Wellness presets.',
+        keywords: 'customizable dashboard home stats reorder presets minimal active wellness'
+      },
+      {
+        guide: '02 · Smart Log & Features',
+        title: 'Offline Smart Log — Natural-Language Quick Entry (v3.0)',
+        href: 'docs-features.html#smart-log',
+        desc: 'Type or dictate SK/EN/DE sentences to parse water, sleep, mood, caffeine + times, workouts, food, tags, weight, steps, and books in < 2 ms.',
+        keywords: 'smart log nlp ai local offline parser slovak english german sentence dictate chips optional'
+      },
+      {
+        guide: '02 · Smart Log & Features',
+        title: 'Daily Journal, Expressive Wavy Sliders & Validation Rules',
+        href: 'docs-features.html#daily-journal',
+        desc: 'All optional journal fields, canonical metric storage, previous-day weight/height slider defaults, and input bounds.',
+        keywords: 'daily journal sliders wavy hydration sleep weight height validation canonical ranges'
+      },
+      {
+        guide: '02 · Smart Log & Features',
+        title: 'Caffeine Tracker & 12 Neutral Feelings / Day Tags',
+        href: 'docs-features.html#caffeine-tags',
+        desc: 'Log 7 built-in or custom caffeinated drinks with timestamps, compare late caffeine >= 14:00 vs sleep, and tag days.',
+        keywords: 'caffeine espresso coffee latte tea matcha energy cola tags feelings headache fatigue stressed'
+      },
+      {
+        guide: '02 · Smart Log & Features',
+        title: 'Offline Food Catalog & Activity Ideas (MET Scaling)',
+        href: 'docs-features.html#food-ideas',
+        desc: '24 seeded + custom foods, 10 sports, weight-adjusted rough MET burn estimates, Balance / Extra Active / Off modes.',
+        keywords: 'food catalog calories snacks activity ideas met workouts balance extra active'
+      },
+      {
+        guide: '02 · Smart Log & Features',
+        title: 'Medications, Temporary Courses & Book Reading Tracker',
+        href: 'docs-features.html#medications-books',
+        desc: 'Regular supplements, short-term illness/antibiotic courses (3–14d), offline AlarmManager pre-dose reminders, and reading page tracker.',
+        keywords: 'medications pills supplements antibiotics temporary course alarmmanager reminders books reading pages'
+      },
+      {
+        guide: '02 · Smart Log & Features',
+        title: 'Daily Target Rings & Informational Adult BMI',
+        href: 'docs-features.html#rings-bmi',
+        desc: '4 concentric target rings (Water, Sleep, Steps, Habits) and optional adult-only 6-tier BMI reference with non-medical warning.',
+        keywords: 'rings goals targets apple health google fit bmi weight height adult non-medical'
+      },
+      {
+        guide: '02 · Smart Log & Features',
+        title: 'History Tag Filters, Full-Text Search & Honest Analytics',
+        href: 'docs-features.html#history-analytics',
+        desc: 'Calendar, local search, 1-tap tag filtering, and 7D/30D/90D/Year fl_chart graphs with real missing-day gaps.',
+        keywords: 'history calendar search analytics charts fl_chart gaps missing data nullspot'
+      },
+      {
+        guide: '03 · Widgets, Tiles & UI',
+        title: '4 Native Material 3 Home Screen Widgets',
+        href: 'docs-android.html#widgets',
+        desc: 'Today Overview (4x2), Quick Hydration (2x2), Quick Mood (4x1), and Energy & Habits (4x2) with Monet colors & offline tap queues.',
+        keywords: 'widgets home screen launcher remoteviews monet hydration mood energy overview'
+      },
+      {
+        guide: '03 · Widgets, Tiles & UI',
+        title: '5 Android Control Center Quick Settings Tiles',
+        href: 'docs-android.html#quick-tiles',
+        desc: '+ Water, - Water, Add Sleep, Daylog Entry, and Daylog Steps right next to Wi-Fi and Bluetooth.',
+        keywords: 'quick settings tiles control center notification shade tileservice water sleep steps'
+      },
+      {
+        guide: '03 · Widgets, Tiles & UI',
+        title: 'Hardware Step Counter & Offline Screen Time',
+        href: 'docs-android.html#steps-screentime',
+        desc: 'Low-power TYPE_STEP_COUNTER sensor sync (zero GPS) and local UsageStatsManager screen time + top apps.',
+        keywords: 'steps pedometer sensor screen time digital wellbeing usagestatsmanager'
+      },
+      {
+        guide: '03 · Widgets, Tiles & UI',
+        title: 'Theme Studio (6 Palettes, AMOLED) & DaylogMotion',
+        href: 'docs-android.html#themes-motion',
+        desc: 'Forest, Ocean, Clay, Indigo, Sage, Amber palettes, Monet Dynamic Color, AMOLED #000000, and HyperOS/M3 Expressive animations.',
+        keywords: 'themes palette amoled dark mode monet dynamic color daylogmotion animations hyperos reduced motion'
+      },
+      {
+        guide: '04 · Privacy & Backups',
+        title: 'Zero-Network Proof & Local APK Audit Commands',
+        href: 'docs-privacy-backup.html#privacy-audit',
+        desc: 'Verify zero INTERNET permission, allowBackup=false, SHA-256 digest, and signing certificate with aapt2 & apksigner.',
+        keywords: 'privacy zero internet permission allowbackup audit apksigner aapt2 sha256 security'
+      },
+      {
+        guide: '04 · Privacy & Backups',
+        title: 'Local PIN & Biometric App Lock',
+        href: 'docs-privacy-backup.html#app-lock',
+        desc: 'Salted SHA-256 4-digit PIN, constant-time check, Android BiometricPrompt, auto-lock, and widget/tile privacy masking.',
+        keywords: 'app lock pin biometric fingerprint face sha256 salt masking security'
+      },
+      {
+        guide: '04 · Privacy & Backups',
+        title: 'JSON Backup v7 (Merge / Replace, v1–v7 Compatible)',
+        href: 'docs-privacy-backup.html#json-backup',
+        desc: 'Export/import all 11 tables in portable JSON v7 with full backward compatibility back to v1.0.0.',
+        keywords: 'json backup export import merge replace portability migration'
+      },
+      {
+        guide: '04 · Privacy & Backups',
+        title: 'Raw SQLite Backup (VACUUM INTO) & Atomic Restore',
+        href: 'docs-privacy-backup.html#sqlite-backup',
+        desc: 'Export daylog.sqlite cleanly via VACUUM INTO and restore atomically with integrity checks and live reload.',
+        keywords: 'sqlite backup vacuum restore database file daylog.sqlite'
+      },
+      {
+        guide: '04 · Privacy & Backups',
+        title: 'Independent Metric/Imperial Units & EN/SK/DE Languages',
+        href: 'docs-privacy-backup.html#units-languages',
+        desc: 'Switch kg/lb, cm/ft-in, ml/fl oz and live English, Slovak, and German translations anytime.',
+        keywords: 'units metric imperial kg lb cm ft ml fl oz languages slovak german english localization'
+      },
+      {
+        guide: '05 · Architecture & Build',
+        title: 'Feature-First Architecture & 10 Kotlin Bridges',
+        href: 'docs-developer.html#architecture',
+        desc: 'Complete lib/ (14 features) and Android Kotlin directory tree plus race-free reactive SQLite stream coalescing.',
+        keywords: 'architecture riverpod gorouter kotlin methodchannel repository structure'
+      },
+      {
+        guide: '05 · Architecture & Build',
+        title: 'Drift SQLite Schema v7 (All 11 Tables)',
+        href: 'docs-developer.html#sqlite-schema',
+        desc: 'Full table reference for daily_entries, activity_logs, food_items/logs, habits/logs, books/logs, medications/logs, and caffeine_logs.',
+        keywords: 'sqlite schema v7 drift tables daily_entries caffeine_logs medication_items books migrations'
+      },
+      {
+        guide: '05 · Architecture & Build',
+        title: '100% From-Source SQLite 3.52.0 via Android NDK',
+        href: 'docs-developer.html#from-source-sqlite',
+        desc: 'Compiling unmodified Public Domain sqlite3.c from third_party/sqlite3/ with zero prebuilt binary blobs.',
+        keywords: 'sqlite3 from source ndk c amalgamation third_party hooks user_defines'
+      },
+      {
+        guide: '05 · Architecture & Build',
+        title: 'Pinned Toolchain (Flutter 3.47.7), Build Commands & 110 Tests',
+        href: 'docs-developer.html#build-from-source',
+        desc: 'Gradle 9.1.0, Java 21, build_runner, per-ABI & universal APK builds, and all 22 automated test suites.',
+        keywords: 'build from source flutter 3.47.7 gradle java 21 build_runner tests ci contribute'
+      }
+    ];
+
+    const renderDocsResults = (rawQuery) => {
+      const q = rawQuery.trim().toLowerCase();
+      if (docsSearchClear) docsSearchClear.hidden = q.length === 0;
+      if (!q) {
+        docsSearchResults.hidden = true;
+        docsSearchResults.innerHTML = '';
+        return;
+      }
+
+      const terms = q.split(/\s+/).filter(Boolean);
+      const matches = DOCS_INDEX.filter((item) => {
+        const hay = `${item.guide} ${item.title} ${item.desc} ${item.keywords}`.toLowerCase();
+        return terms.every((t) => hay.includes(t));
+      });
+
+      docsSearchResults.hidden = false;
+      if (matches.length === 0) {
+        docsSearchResults.innerHTML =
+          '<div class="docs-search-empty">No matching documentation sections found. Try keywords like <strong>Smart Log</strong>, <strong>Quick Tiles</strong>, <strong>Caffeine</strong>, <strong>SQLite</strong>, or <strong>Obtainium</strong>.</div>';
+        return;
+      }
+
+      docsSearchResults.innerHTML = matches
+        .slice(0, 8)
+        .map(
+          (item) => `
+            <a class="docs-search-result-item" href="${item.href}">
+              <span class="docs-search-result-meta">${item.guide}</span>
+              <span class="docs-search-result-title">${item.title}</span>
+              <span class="docs-search-result-desc">${item.desc}</span>
+            </a>
+          `
+        )
+        .join('');
+    };
+
+    docsSearchInput.addEventListener('input', () => renderDocsResults(docsSearchInput.value));
+    if (docsSearchClear) {
+      docsSearchClear.addEventListener('click', () => {
+        docsSearchInput.value = '';
+        renderDocsResults('');
+        docsSearchInput.focus();
+      });
+    }
+    document.querySelectorAll('.docs-quick-chip[data-docs-query]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        docsSearchInput.value = chip.dataset.docsQuery || '';
+        renderDocsResults(docsSearchInput.value);
+        docsSearchInput.focus();
+      });
+    });
+  }
 })();
