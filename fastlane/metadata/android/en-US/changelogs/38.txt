@@ -1,0 +1,4 @@
+Daylog 3.0 "Clarity" — Offline Smart Log (v3.0.0):
+• Type or dictate a natural sentence in EN/SK/DE to log water, sleep, mood, caffeine + times, workouts, food, tags, weight, steps, and books locally (< 2 ms).
+• Interactive tap-to-exclude chip preview before saving, plus optional attach-to-notes toggle.
+• 100% optional (toggle anytime in Settings) and 100% offline with zero INTERNET permission.

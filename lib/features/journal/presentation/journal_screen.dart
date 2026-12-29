@@ -29,6 +29,7 @@ import '../data/journal_repository.dart';
 import '../../medications/presentation/medication_editor_sheet.dart';
 import '../../screen_time/data/screen_time_service.dart';
 import '../../settings/data/preferences_repository.dart';
+import '../../smart_log/presentation/smart_log_sheet.dart';
 import '../../steps/data/step_counter_service.dart';
 import 'widgets/activity_editor_sheet.dart';
 import 'widgets/body_measurements_section.dart';
@@ -716,6 +717,28 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                 : l10n.t('journal_title'),
           ),
           actions: [
+            if (prefs.smartLogEnabled)
+              IconButton(
+                onPressed: _saving
+                    ? null
+                    : () async {
+                        final saved = await SmartLogSheet.show(
+                          context,
+                          dateKey: currentDateKey,
+                        );
+                        if (saved && mounted) {
+                          await _loadDate(_selectedDate);
+                          if (context.mounted) {
+                            showDaylogFeedback(
+                              context,
+                              message: context.l10n.t('smart_log_saved_msg'),
+                            );
+                          }
+                        }
+                      },
+                tooltip: l10n.t('smart_log_title'),
+                icon: Icon(Icons.auto_awesome_rounded, color: scheme.primary),
+              ),
             if (_existingRecord != null)
               IconButton(
                 onPressed: _saving ? null : _deleteEntry,

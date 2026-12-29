@@ -1,0 +1,4 @@
+Daylog 3.0 „Clarity“ — Offline Smart Log (v3.0.0):
+• Napíš alebo nadiktuj bežnú vetu v SK/EN/DE a Daylog za < 2 ms offline zapíše vodu, spánok, náladu, kofeín s časmi, aktivity, jedlá, štítky, váhu, kroky aj knihy.
+• Živý náhľad rozpoznaných položiek s možnosťou vyradenia ťuknutím pred uložením.
+• 100 % voliteľné (prepínač v Nastaveniach) a 100 % offline bez INTERNET povolenia.

@@ -1001,6 +1001,32 @@ const Map<String, String> translationsEn = {
   'analytics_caff_sleep_other': 'Other sleep days',
   'analytics_tags_top_title': 'Most frequent day tags',
 
+  // Smart Log (Offline Natural-Language Quick Log)
+  'smart_log_title': 'Smart Log',
+  'smart_log_offline_badge': '100% offline',
+  'smart_log_subtitle': 'Type or dictate a sentence — parsed locally on device',
+  'smart_log_home_prompt': 'Write what you did today… (water, sleep, coffee)',
+  'smart_log_hint':
+      'e.g. Slept 7.5h, drank 2L water, 2 espressos at 9:00 and 14:30, ran 30 min, feeling great',
+  'smart_log_examples_label': 'Try a quick example:',
+  'smart_log_example_1':
+      'Slept 7.5h, drank 2L water, espresso at 9:00, good mood',
+  'smart_log_example_2':
+      'Ran 35 min, ate 2 apples, 10500 steps, great focus, outdoors',
+  'smart_log_example_3':
+      '2 glasses of water, matcha at 14:30, weight 78.4 kg, slight headache',
+  'smart_log_nothing_detected':
+      'Keep typing — mention water, sleep, coffee, sport duration, foods, mood, weight, steps, or feelings.',
+  'smart_log_detected_header': 'Detected ({count})',
+  'smart_log_tap_toggle_hint': 'Tap any chip to exclude',
+  'smart_log_attach_note': 'Also save this text to today\'s notes',
+  'smart_log_apply_btn': 'Log to day',
+  'smart_log_apply_count': 'Log {count} items',
+  'smart_log_saved_msg': 'Smart Log saved to your journal',
+  'smart_log_settings_title': 'Smart Log (sentence quick-entry)',
+  'smart_log_settings_sub':
+      'Optional offline natural-language bar on Home & Journal',
+
   // Plural helpers
   'entry_one': '{n} entry',
   'entry_many': '{n} entries',

@@ -40,6 +40,7 @@ class PreferencesRepository {
   static const _kDashboardSectionOrder = 'daylog_dashboard_section_order';
   static const _kDashboardHiddenSections = 'daylog_dashboard_hidden_sections';
   static const _kDashboardStats = 'daylog_dashboard_stats';
+  static const _kSmartLogEnabled = 'daylog_smart_log_enabled';
 
   static List<DashboardSectionId> _parseSectionOrder(List<String>? raw) {
     final result = <DashboardSectionId>[];
@@ -147,6 +148,7 @@ class PreferencesRepository {
           _parseHiddenSections(_prefs.getStringList(_kDashboardHiddenSections)),
       dashboardStats:
           _parseDashboardStats(_prefs.getStringList(_kDashboardStats)),
+      smartLogEnabled: _prefs.getBool(_kSmartLogEnabled) ?? true,
     );
   }
 
@@ -284,6 +286,10 @@ class PreferencesRepository {
       _kDashboardStats,
       stats.map((e) => e.key).toList(),
     );
+  }
+
+  Future<void> setSmartLogEnabled(bool value) async {
+    await _prefs.setBool(_kSmartLogEnabled, value);
   }
 }
 
@@ -609,6 +615,11 @@ class PreferencesNotifier extends StateNotifier<UserPreferences> {
 
   Future<void> resetDashboardLayout() async {
     await applyDashboardPreset(DashboardPreset.balanced);
+  }
+
+  Future<void> setSmartLogEnabled(bool enabled) async {
+    state = state.copyWith(smartLogEnabled: enabled);
+    await _repo.setSmartLogEnabled(enabled);
   }
 }
 

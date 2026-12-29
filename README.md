@@ -11,7 +11,7 @@
 <br /><br />
 
 <p>
-  <a href="https://github.com/DenisVargaeu/daylog/releases/download/v2.19.0/daylog-v2.19.0-arm64-v8a.apk"><img src="https://img.shields.io/badge/Download_APK-v2.19.0-2B6A58?style=for-the-badge&logo=android&logoColor=white" alt="Download Daylog v2.19.0 APK" /></a>
+  <a href="https://github.com/DenisVargaeu/daylog/releases/download/v3.0.0/daylog-v3.0.0-arm64-v8a.apk"><img src="https://img.shields.io/badge/Download_APK-v3.0.0_Clarity-2B6A58?style=for-the-badge&logo=android&logoColor=white" alt="Download Daylog v3.0.0 Clarity APK" /></a>
   <a href="https://denisvargaeu.github.io/daylog/"><img src="https://img.shields.io/badge/Website-Docs_%26_Gallery-357F6A?style=for-the-badge&logo=githubpages&logoColor=white" alt="Daylog Website" /></a>
   <a href="https://github.com/DenisVargaeu/daylog/releases"><img src="https://img.shields.io/badge/Releases-GitHub_%2B_Obtainium-215546?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Releases" /></a>
   <a href="PRIVACY_POLICY.txt"><img src="https://img.shields.io/badge/Internet_Permission-Zero-0D4E73?style=for-the-badge&logo=shield&logoColor=white" alt="Zero Internet Permission" /></a>
@@ -68,10 +68,10 @@ Most health apps turn everyday life into a noisy leaderboard — demanding accou
 
 | Detail | Value |
 | --- | --- |
-| **Latest Release** | [**`v2.19.0`** (`versionCode 37` / split `2037`)](https://github.com/DenisVargaeu/daylog/releases/tag/v2.19.0) |
-| **Direct Signed APK** | [`daylog-v2.19.0-arm64-v8a.apk`](https://github.com/DenisVargaeu/daylog/releases/download/v2.19.0/daylog-v2.19.0-arm64-v8a.apk) *(24.9 MB · `armeabi-v7a`, `x86_64` & [Universal `71.0 MB`](https://github.com/DenisVargaeu/daylog/releases/download/v2.19.0/daylog-v2.19.0-universal.apk) on GitHub Releases)* |
-| **APK SHA-256 (`arm64-v8a`)** | `1d582e8b4a686d9da6661abf4b6174b56054e3fd125499ca5108e1d5c10d1a44` |
-| **APK SHA-256 (`universal`)** | `95dfe979497cefabbd9e651c49c4a5fee0649193e370ddf295c980a788378c00` |
+| **Latest Release** | [**`v3.0.0` — "Clarity"** (`versionCode 38` / split `2038`)](https://github.com/DenisVargaeu/daylog/releases/tag/v3.0.0) |
+| **Direct Signed APK** | [`daylog-v3.0.0-arm64-v8a.apk`](https://github.com/DenisVargaeu/daylog/releases/download/v3.0.0/daylog-v3.0.0-arm64-v8a.apk) *(25.0 MB · `armeabi-v7a`, `x86_64` & [Universal `71.2 MB`](https://github.com/DenisVargaeu/daylog/releases/download/v3.0.0/daylog-v3.0.0-universal.apk) on GitHub Releases)* |
+| **APK SHA-256 (`arm64-v8a`)** | `d06365de591f36f8217504cd0b5a07eb83f881f4506860059b3fe3d91a516c67` |
+| **APK SHA-256 (`universal`)** | `e653540c03e23d7760905133182bcf46a69b81e1f560512691dd017274d725e0` |
 | **Signing Cert SHA-256** | `0a6257a0a0381b150e848353bdc3fd534c636304036d190bad98fe3737d9f1db` |
 | **Website & Full Docs** | [denisvargaeu.github.io/daylog](https://denisvargaeu.github.io/daylog/) |
 | **Distribution** | Signed **GitHub Releases**, **Obtainium**, and open-source self-builds *(not on F-Droid or Google Play)* |
@@ -353,7 +353,7 @@ flutter build apk --release
 
 *(When modifying Drift tables, run `dart run build_runner build --force-jit --build-filter="lib/core/database/**" --delete-conflicting-outputs`. For local release signing, create a gitignored `android/key.properties` with `storePassword`, `keyPassword`, `keyAlias`, and `storeFile`.)*
 
-### Test Suite Coverage (`69` passing tests under `test/`)
+### Test Suite Coverage (`110` passing tests under `test/`)
 - `test/unit_converter_and_validators_test.dart` — Unit conversions, input range validation & calendar grids
 - `test/database_and_backup_test.dart` & `test/backup_and_bugfixes_test.dart` — SQLite CRUD, JSON v1/v2/v3 round-trips, atomic backup validation, `setMood`
 - `test/book_reading_tracker_test.dart` — Book CRUD, daily page logging, reading progress deltas, missing-day gaps & JSON v3 round-trip
@@ -372,7 +372,7 @@ flutter build apk --release
 
 ## Community & License
 
-- **[CHANGELOG.md](CHANGELOG.md)** — Full version history from `v1.0.0` to `v2.19.0`
+- **[CHANGELOG.md](CHANGELOG.md)** — Full version history from `v1.0.0` to `v3.0.0`
 - **[PRIVACY_POLICY.txt](PRIVACY_POLICY.txt)** — Plain-English zero-collection privacy policy
 - **[CONTRIBUTING.md](CONTRIBUTING.md)** — Architecture guidelines and PR workflow
 - **[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)** — Contributor Covenant v2.1

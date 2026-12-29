@@ -1,0 +1,4 @@
+Daylog 3.0 „Clarity“ — Offline Smart Log (v3.0.0):
+• Tippe oder diktiere einen Satz auf DE/EN/SK, um Wasser, Schlaf, Stimmung, Koffein + Uhrzeiten, Sport, Essen, Tags, Gewicht, Schritte & Bücher lokal (< 2 ms) zu erfassen.
+• Live-Vorschau mit Antippen zum Ausschließen vor dem Speichern.
+• 100 % optional (jederzeit in den Einstellungen umschaltbar) und 100 % offline ohne INTERNET-Berechtigung.

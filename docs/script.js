@@ -478,24 +478,24 @@
   if (verifyTabs.length > 0) {
     const ABI_DATA = {
       arm64: {
-        pill: 'v2.19.0 · versionCode 2037',
-        file: 'daylog-v2.19.0-arm64-v8a.apk',
-        sha256: '1d582e8b4a686d9da6661abf4b6174b56054e3fd125499ca5108e1d5c10d1a44'
+        pill: 'v3.0.0 · versionCode 2038',
+        file: 'daylog-v3.0.0-arm64-v8a.apk',
+        sha256: 'd06365de591f36f8217504cd0b5a07eb83f881f4506860059b3fe3d91a516c67'
       },
       armv7: {
-        pill: 'v2.19.0 · versionCode 1037',
-        file: 'daylog-v2.19.0-armeabi-v7a.apk',
-        sha256: '040a01c72e7584cf08216f74ebb11f23418d77c13541ff4e9b19122a8bc0b1a4'
+        pill: 'v3.0.0 · versionCode 1038',
+        file: 'daylog-v3.0.0-armeabi-v7a.apk',
+        sha256: '253b25f5ebabd46f8cafd34c8bca9ea2cbedda2226c6cb8485adc7f13ee4d128'
       },
       x86_64: {
-        pill: 'v2.19.0 · versionCode 4037',
-        file: 'daylog-v2.19.0-x86_64.apk',
-        sha256: '9c29f1b22646f991f594bfd0586d3dc7b1bfde95ea34266439525b25af431129'
+        pill: 'v3.0.0 · versionCode 4038',
+        file: 'daylog-v3.0.0-x86_64.apk',
+        sha256: '690e3e0261f953af515ee70133230ae185242355b4fc11cfe82d0e9888d595a6'
       },
       universal: {
-        pill: 'v2.19.0 · versionCode 37',
-        file: 'daylog-v2.19.0-universal.apk',
-        sha256: '95dfe979497cefabbd9e651c49c4a5fee0649193e370ddf295c980a788378c00'
+        pill: 'v3.0.0 · versionCode 38',
+        file: 'daylog-v3.0.0-universal.apk',
+        sha256: 'e653540c03e23d7760905133182bcf46a69b81e1f560512691dd017274d725e0'
       }
     };
 

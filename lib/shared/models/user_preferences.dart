@@ -306,6 +306,7 @@ class UserPreferences {
     this.dashboardSectionOrder = defaultDashboardSectionOrder,
     this.hiddenDashboardSections = const <DashboardSectionId>{},
     this.dashboardStats = defaultDashboardStats,
+    this.smartLogEnabled = true,
   });
 
   static const int defaultTargetHydrationMl = 2000;
@@ -354,6 +355,7 @@ class UserPreferences {
   final List<DashboardSectionId> dashboardSectionOrder;
   final Set<DashboardSectionId> hiddenDashboardSections;
   final List<DashboardStatId> dashboardStats;
+  final bool smartLogEnabled;
 
   String? get trimmedUserName {
     final trimmed = userName?.trim();
@@ -403,6 +405,7 @@ class UserPreferences {
     List<DashboardSectionId>? dashboardSectionOrder,
     Set<DashboardSectionId>? hiddenDashboardSections,
     List<DashboardStatId>? dashboardStats,
+    bool? smartLogEnabled,
   }) {
     return UserPreferences(
       language: language ?? this.language,
@@ -442,6 +445,7 @@ class UserPreferences {
       hiddenDashboardSections:
           hiddenDashboardSections ?? this.hiddenDashboardSections,
       dashboardStats: dashboardStats ?? this.dashboardStats,
+      smartLogEnabled: smartLogEnabled ?? this.smartLogEnabled,
     );
   }
 
@@ -478,7 +482,8 @@ class UserPreferences {
             highContrastBorders == other.highContrastBorders &&
             listEquals(dashboardSectionOrder, other.dashboardSectionOrder) &&
             setEquals(hiddenDashboardSections, other.hiddenDashboardSections) &&
-            listEquals(dashboardStats, other.dashboardStats);
+            listEquals(dashboardStats, other.dashboardStats) &&
+            smartLogEnabled == other.smartLogEnabled;
   }
 
   @override
@@ -513,5 +518,6 @@ class UserPreferences {
         Object.hashAll(dashboardSectionOrder),
         Object.hashAllUnordered(hiddenDashboardSections),
         Object.hashAll(dashboardStats),
+        smartLogEnabled,
       ]);
 }

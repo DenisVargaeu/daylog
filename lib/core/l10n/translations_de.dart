@@ -1016,6 +1016,32 @@ const Map<String, String> translationsDe = {
   'analytics_caff_sleep_other': 'Andere Schlaftage',
   'analytics_tags_top_title': 'Häufigste Tages-Tags',
 
+  // Smart Log (Offline Natural-Language Quick Log)
+  'smart_log_title': 'Smart Log',
+  'smart_log_offline_badge': '100 % offline',
+  'smart_log_subtitle': 'Schreibe oder diktiere einen Satz — lokal verarbeitet',
+  'smart_log_home_prompt': 'Schreibe, was du heute gemacht hast…',
+  'smart_log_hint':
+      'z. B. 7,5h geschlafen, 2L Wasser getrunken, Espresso um 9:00, 30 min laufen, gute Stimmung',
+  'smart_log_examples_label': 'Schnelles Beispiel testen:',
+  'smart_log_example_1':
+      '7,5h geschlafen, 2L Wasser getrunken, Espresso um 9:00, gute Stimmung',
+  'smart_log_example_2':
+      '35 min laufen, 2 Äpfel gegessen, 10500 Schritte, konzentriert, draußen',
+  'smart_log_example_3':
+      '2 Gläser Wasser, Matcha um 14:30, Gewicht 78,4 kg, Kopfschmerzen',
+  'smart_log_nothing_detected':
+      'Tippe weiter — erwähne Wasser, Schlaf, Kaffee, Sportdauer, Essen, Stimmung, Gewicht, Schritte oder Gefühle.',
+  'smart_log_detected_header': 'Erkannt ({count})',
+  'smart_log_tap_toggle_hint': 'Tippen zum Abwählen',
+  'smart_log_attach_note': 'Text auch als Tagesnotiz speichern',
+  'smart_log_apply_btn': 'Eintragen',
+  'smart_log_apply_count': '{count} Einträge speichern',
+  'smart_log_saved_msg': 'Smart Log im Tagebuch gespeichert',
+  'smart_log_settings_title': 'Smart Log (Schnelleingabe per Satz)',
+  'smart_log_settings_sub':
+      'Optionale Offline-Texteingabe auf Startseite & im Tagebuch',
+
   // Plural helpers
   'entry_one': '{n} Eintrag',
   'entry_many': '{n} Einträge',

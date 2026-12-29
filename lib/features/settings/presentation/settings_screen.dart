@@ -963,6 +963,17 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       trailing: const Icon(Icons.chevron_right_rounded),
                       onTap: () => CustomizeDashboardSheet.show(context),
                     ),
+                    SwitchListTile(
+                      secondary: ExpressiveIconBadge(
+                        icon: Icons.auto_awesome_rounded,
+                        backgroundColor: scheme.primaryContainer,
+                        foregroundColor: scheme.onPrimaryContainer,
+                      ),
+                      title: Text(l10n.t('smart_log_settings_title')),
+                      subtitle: Text(l10n.t('smart_log_settings_sub')),
+                      value: prefs.smartLogEnabled,
+                      onChanged: prefsNotifier.setSmartLogEnabled,
+                    ),
                     ListTile(
                       leading: ExpressiveIconBadge(
                         icon: Icons.person_outline_rounded,

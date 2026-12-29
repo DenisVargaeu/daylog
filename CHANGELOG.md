@@ -4,6 +4,17 @@ All notable changes to **Daylog** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.0.0] - 2026-12-29 — "Clarity"
+
+**Daylog 3.0 "Clarity"** marks the full major release milestone — uniting natural-language offline Smart Log, Customizable Dashboard, DaylogMotion animations, Caffeine & Day Tags, hardware Steps & Screen Time, Android Quick Settings Tiles, and 100% local SQLite privacy with zero `INTERNET` permission.
+
+### Added
+- **Smart Log — 100% Offline Natural-Language Quick Entry (Optional):**
+  - Type or voice-dictate a single natural sentence in **Slovak** (with or without diacritics), **English**, or **German** — e.g. *"Slept 7.5h, drank 2L water, 2 espressos at 9:00 and 14:30, ran 35 min, ate 2 apples, good mood, slight headache"* — and Daylog deterministically extracts structured journal entries in milliseconds (< 2 ms, zero cloud/LLM bloat, zero `INTERNET` permission)
+  - Supports **Hydration** (liters, ml, dl, fl oz, glasses/bottles, or generic water mention), **Sleep** (duration + quality), **Caffeine** (all 7 drinks with counts, custom mg, and timestamps), **Physical Activities** (all 9 sports + duration & effort), **Foods & Snacks** (matched against your offline food catalog + SK/EN/DE aliases & serving counts), **Mood** (with negation handling), **12 Day Tags / Feelings**, **Weight**, **Height**, **Steps**, and **Book reading page progress**
+  - **Live Interactive Preview:** Every detected item appears in real time as a color-coded chip you can tap to exclude before saving, plus an optional toggle to attach the original text to today's notes
+  - **100% Optional:** Accessible from a clean bar on **Home** and the sparkle button in **Daily Journal**, and can be completely toggled off/on anytime in **Settings → Smart Log**
+
 ## [2.19.0] - 2026-12-29
 
 ### Added

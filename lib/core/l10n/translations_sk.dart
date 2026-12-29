@@ -1004,6 +1004,33 @@ const Map<String, String> translationsSk = {
   'analytics_caff_sleep_other': 'Ostatné dni',
   'analytics_tags_top_title': 'Najčastejšie štítky dňa',
 
+  // Smart Log (Offline Natural-Language Quick Log)
+  'smart_log_title': 'Smart Log',
+  'smart_log_offline_badge': '100 % offline',
+  'smart_log_subtitle':
+      'Napíš alebo nadiktuj vetu — spracuje sa lokálne v mobile',
+  'smart_log_home_prompt': 'Napíš, čo si dnes robil… (voda, spánok, káva)',
+  'smart_log_hint':
+      'napr. Spal som 7,5h, vypil 2l vody, 2 espressa o 9:00 a 14:30, behal 30 min, skvelá nálada',
+  'smart_log_examples_label': 'Vyskúšaj rýchly príklad:',
+  'smart_log_example_1':
+      'Spal som 7,5h, vypil 2l vody, espresso o 9:00, dobrá nálada',
+  'smart_log_example_2':
+      'Behal som 35 min, zjedol 2 jablká, 10500 krokov, skvelý fokus, vonku',
+  'smart_log_example_3':
+      '2 poháre vody, matcha o 14:30, váha 78,4 kg, bolí ma hlava',
+  'smart_log_nothing_detected':
+      'Píš ďalej — spomeň vodu, spánok, kávu, pohyb s časom, jedlo, náladu, váhu, kroky alebo pocity.',
+  'smart_log_detected_header': 'Rozpoznané ({count})',
+  'smart_log_tap_toggle_hint': 'Ťuknutím položku odškrtneš',
+  'smart_log_attach_note': 'Priložiť tento text aj do poznámok dňa',
+  'smart_log_apply_btn': 'Zapísať do dňa',
+  'smart_log_apply_count': 'Zapísať ({count})',
+  'smart_log_saved_msg': 'Smart Log bol zapísaný do denníka',
+  'smart_log_settings_title': 'Smart Log (rýchly zápis vetou)',
+  'smart_log_settings_sub':
+      'Voliteľný offline zápis vetou na Úvode a v Denníku',
+
   // Plural helpers
   'entry_one': '{n} záznam',
   'entry_many': '{n} záznamov',

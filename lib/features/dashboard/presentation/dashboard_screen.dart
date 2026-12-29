@@ -30,6 +30,7 @@ import '../../screen_time/data/screen_time_service.dart';
 import '../../settings/data/preferences_repository.dart';
 import '../../settings/presentation/daily_targets_sheet.dart';
 import '../../settings/presentation/theme_picker_widgets.dart';
+import '../../smart_log/presentation/smart_log_sheet.dart';
 import '../../steps/data/step_counter_service.dart';
 import '../domain/dashboard_summary.dart';
 import 'customize_dashboard_sheet.dart';
@@ -194,15 +195,42 @@ class DashboardScreen extends ConsumerWidget {
                   );
 
                 case DashboardSectionId.quickActions:
-                  return _QuickActionsRow(
-                    waterLabel: UnitConverter.quickHydrationStepLabel(
-                      prefs.hydrationUnit,
-                    ),
-                    onQuickWater: () =>
-                        _quickAddWater(context, ref, todayKey, prefs),
-                    onQuickFood: () => _quickAddFood(context, ref, todayKey),
-                    onQuickActivity: () =>
-                        _quickAddActivity(context, ref, todayKey),
+                  return Column(
+                    children: [
+                      _QuickActionsRow(
+                        waterLabel: UnitConverter.quickHydrationStepLabel(
+                          prefs.hydrationUnit,
+                        ),
+                        onQuickWater: () =>
+                            _quickAddWater(context, ref, todayKey, prefs),
+                        onQuickFood: () =>
+                            _quickAddFood(context, ref, todayKey),
+                        onQuickActivity: () =>
+                            _quickAddActivity(context, ref, todayKey),
+                      ),
+                      if (prefs.smartLogEnabled) ...[
+                        const SizedBox(height: 10),
+                        _SmartLogHomeBar(
+                          onTap: () async {
+                            final saved = await SmartLogSheet.show(
+                              context,
+                              dateKey: todayKey,
+                            );
+                            if (saved && context.mounted) {
+                              ScaffoldMessenger.of(context)
+                                ..hideCurrentSnackBar()
+                                ..showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                      context.l10n.t('smart_log_saved_msg'),
+                                    ),
+                                  ),
+                                );
+                            }
+                          },
+                        ),
+                      ],
+                    ],
                   );
 
                 case DashboardSectionId.dailyRings:
@@ -930,6 +958,61 @@ class _QuickActionsRow extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+class _SmartLogHomeBar extends StatelessWidget {
+  const _SmartLogHomeBar({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final l10n = context.l10n;
+
+    return DaylogSpringPress(
+      onTap: onTap,
+      child: Material(
+        color: scheme.surfaceContainerLow,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14),
+          side: BorderSide(
+            color: scheme.outlineVariant.withValues(alpha: 0.35),
+          ),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+          child: Row(
+            children: [
+              Icon(
+                Icons.auto_awesome_rounded,
+                size: 18,
+                color: scheme.primary,
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  l10n.t('smart_log_home_prompt'),
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              Icon(
+                Icons.arrow_forward_rounded,
+                size: 17,
+                color: scheme.primary,
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
