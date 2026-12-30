@@ -292,8 +292,55 @@ class AppDatabase extends _$AppDatabase {
         },
         beforeOpen: (OpeningDetails details) async {
           await customStatement('PRAGMA foreign_keys = ON;');
+          await _ensurePerformanceIndexes();
         },
       );
+
+  /// Canonical list of secondary foreign-key indexes maintained by Daylog.
+  static const List<String> performanceIndexNames = [
+    'idx_activity_logs_entry_id',
+    'idx_food_logs_entry_id',
+    'idx_habit_logs_entry_id',
+    'idx_habit_logs_habit_id',
+    'idx_book_reading_logs_entry_id',
+    'idx_book_reading_logs_book_id',
+    'idx_medication_logs_entry_id',
+    'idx_medication_logs_medication_id',
+    'idx_caffeine_logs_entry_id',
+  ];
+
+  /// Idempotently creates indexes on all foreign-key lookup columns so
+  /// multi-year journal queries, joins, and cascade deletes stay fast on both
+  /// freshly created and migrated databases without requiring a schema bump.
+  Future<void> _ensurePerformanceIndexes() async {
+    const statements = [
+      'CREATE INDEX IF NOT EXISTS idx_activity_logs_entry_id ON activity_logs (entry_id);',
+      'CREATE INDEX IF NOT EXISTS idx_food_logs_entry_id ON food_logs (entry_id);',
+      'CREATE INDEX IF NOT EXISTS idx_habit_logs_entry_id ON habit_logs (entry_id);',
+      'CREATE INDEX IF NOT EXISTS idx_habit_logs_habit_id ON habit_logs (habit_id);',
+      'CREATE INDEX IF NOT EXISTS idx_book_reading_logs_entry_id ON book_reading_logs (entry_id);',
+      'CREATE INDEX IF NOT EXISTS idx_book_reading_logs_book_id ON book_reading_logs (book_id);',
+      'CREATE INDEX IF NOT EXISTS idx_medication_logs_entry_id ON medication_logs (entry_id);',
+      'CREATE INDEX IF NOT EXISTS idx_medication_logs_medication_id ON medication_logs (medication_id);',
+      'CREATE INDEX IF NOT EXISTS idx_caffeine_logs_entry_id ON caffeine_logs (entry_id);',
+    ];
+    for (final sql in statements) {
+      await customStatement(sql);
+    }
+  }
+
+  /// Runs SQLite `PRAGMA quick_check` to verify structural B-tree and index
+  /// integrity. Returns `true` only when SQLite reports a single `'ok'` row.
+  Future<bool> checkIntegrity() async {
+    try {
+      final rows = await customSelect('PRAGMA quick_check;').get();
+      if (rows.length != 1) return false;
+      final value = rows.first.data.values.first?.toString().toLowerCase();
+      return value == 'ok';
+    } catch (_) {
+      return false;
+    }
+  }
 
   Future<void> _seedStarterHabits() async {
     final existing = await select(habits).get();

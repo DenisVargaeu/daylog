@@ -4,6 +4,22 @@ All notable changes to **Daylog** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.4.0] - 2026-12-30
+
+### Security, Architecture, Database & Quality
+- **Optional 6-Digit App Lock PIN (1,000,000 Combinations):**
+  - Users can now choose between a **4-digit** or **6-digit** PIN when enabling or changing App Lock (`PinSetupSheet`), with 100% backward compatibility for existing 4-digit PINs
+  - Hardened PIN verifier fails closed on tampered/corrupted hashes and rejects invalid PIN formats; verified restart-persistent lockout cooldowns in automated negative security tests
+- **SQLite Performance Indexes, Integrity Checks & Migration Tests:**
+  - Automatically ensures 9 secondary foreign-key indexes across all child log tables (`activity_logs`, `food_logs`, `habit_logs`, `book_reading_logs`, `medication_logs`, `caffeine_logs`) via idempotent `CREATE INDEX IF NOT EXISTS` on database open — zero risky schema version bump required
+  - Added `AppDatabase.checkIntegrity()` (`PRAGMA quick_check`) and real SQLite migration tests (`test/database_migration_test.dart`) migrating genuine legacy `v1` and `v8` SQLite databases to `v9` with full data-preservation and cascade verification
+- **Modularized Android Native Channel Bridges (`DaylogChannelBridge.kt`):**
+  - Extracted MethodChannel & EventChannel handlers out of `MainActivity.kt` into `DaylogChannelBridge.kt` with uniform `try/catch` native error propagation (`NATIVE_ERROR`) while preserving every channel name, method, and behavior identically
+- **CI Coverage, Privacy Gate & Release Verification:**
+  - Upgraded `.github/workflows/ci.yml` to run `flutter test --coverage`, publish a Dart line-coverage summary in GitHub Actions, and enforce a strict `aapt2` zero-`INTERNET`-permission gate on every built APK
+  - Added `scripts/verify_release_apks.sh` to verify `versionName`/`versionCode`, official signing certificate SHA-256, zero `INTERNET` permission, and generate Markdown SHA-256 checksum tables for all 4 release APKs
+  - Updated `SECURITY.md` and `CONTRIBUTING.md` to `v3.4.x`, SQLite/JSON Schema `v9` (12 tables + 9 FK indexes), `.dlmod` data-only security model, and `DenisVargaeu/daylog-modules`
+
 ## [3.3.0] - 2026-12-30
 
 ### Added

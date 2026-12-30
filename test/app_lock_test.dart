@@ -1,3 +1,6 @@
+@Timeout(Duration(minutes: 2))
+library;
+
 import 'package:daylog/features/security/data/app_lock_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -196,9 +199,101 @@ void main() {
       await notifier.enableWithPin('5555');
       expect(notifier.state.isEnabled, isTrue);
       expect(notifier.state.isUnlocked, isTrue);
+      expect(notifier.state.pinLength, 4);
 
       notifier.lockNow();
       expect(notifier.state.shouldShowLockScreen, isTrue);
+    });
+
+    test('supports 6-digit PINs and switching between 4-digit and 6-digit PINs',
+        () async {
+      SharedPreferences.setMockInitialValues({});
+      final prefs = await SharedPreferences.getInstance();
+      final service = AppLockService(prefs);
+      final notifier = AppLockNotifier(service);
+
+      await notifier.enableWithPin('194827');
+      expect(service.configuredPinLength, 6);
+      expect(notifier.state.pinLength, 6);
+      expect(service.verifyPin('194827'), isTrue);
+      expect(service.verifyPin('1948'), isFalse);
+
+      // Re-creating service/notifier preserves 6-digit length across restarts
+      final restartedNotifier = AppLockNotifier(AppLockService(prefs));
+      expect(restartedNotifier.state.pinLength, 6);
+      expect(restartedNotifier.unlockWithPin('194827'), isTrue);
+
+      // Switching back to 4-digit PIN updates length cleanly
+      await restartedNotifier.changePin('8024');
+      expect(restartedNotifier.state.pinLength, 4);
+      expect(service.configuredPinLength, 4);
+      expect(service.verifyPin('8024'), isTrue);
+      expect(service.verifyPin('194827'), isFalse);
+    });
+
+    test('rejects invalid PIN lengths and non-numeric inputs', () async {
+      SharedPreferences.setMockInitialValues({});
+      final prefs = await SharedPreferences.getInstance();
+      final service = AppLockService(prefs);
+
+      for (final invalid in ['', '123', '12345', '1234567', 'abcd', '12 4']) {
+        expect(AppLockService.isValidPin(invalid), isFalse);
+        await expectLater(
+          service.setPinAndEnable(invalid),
+          throwsArgumentError,
+        );
+      }
+      expect(service.isEnabled, isFalse);
+    });
+
+    test('fails closed on corrupted or tampered stored hashes', () async {
+      final tamperedHashes = <String>[
+        '',
+        'not-a-valid-hash',
+        'pbkdf2_sha256\$100000\$tooshort',
+        'pbkdf2_sha256\$abc\$${'a' * 64}',
+        'pbkdf2_sha256\$10\$${'a' * 64}',
+        'pbkdf2_sha256\$100000\$${'z' * 64}',
+        'pbkdf2_sha256\$100000\$${'a' * 64}\$extra',
+      ];
+
+      for (final badHash in tamperedHashes) {
+        SharedPreferences.setMockInitialValues({
+          'daylog_lock_enabled': true,
+          'daylog_lock_pin_salt': 'valid-salt-value',
+          'daylog_lock_pin_hash': badHash,
+        });
+        final prefs = await SharedPreferences.getInstance();
+        final service = AppLockService(prefs);
+        expect(service.verifyPin('1234'), isFalse, reason: 'Hash: $badHash');
+      }
+    });
+
+    test('persists active lockout cooldown across full service restart',
+        () async {
+      var now = DateTime(2026, 12, 30, 12, 0, 0);
+      SharedPreferences.setMockInitialValues({});
+      final prefs = await SharedPreferences.getInstance();
+      final service1 = AppLockService(prefs, null, () => now);
+      await service1.setPinAndEnable('654321');
+
+      for (var i = 0; i < 5; i++) {
+        expect(service1.verifyPin('000000'), isFalse);
+        await Future<void>.delayed(Duration.zero);
+      }
+      expect(service1.isLockedOut, isTrue);
+
+      // Simulate app restart 10 seconds later with fresh service + notifier
+      now = now.add(const Duration(seconds: 10));
+      final service2 = AppLockService(prefs, null, () => now);
+      final notifier2 = AppLockNotifier(service2);
+      expect(service2.isLockedOut, isTrue);
+      expect(notifier2.remainingLockoutSeconds(), 20);
+      expect(notifier2.unlockWithPin('654321'), isFalse);
+
+      // After remaining 20s pass, unlock works again
+      now = now.add(const Duration(seconds: 21));
+      expect(notifier2.unlockWithPin('654321'), isTrue);
     });
   });
 }

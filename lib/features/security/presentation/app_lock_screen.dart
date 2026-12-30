@@ -129,14 +129,15 @@ class _AppLockScreenState extends ConsumerState<_AppLockScreen> {
   }
 
   void _onDigit(String digit) {
-    if (_cooldownSeconds > 0 || _pin.length >= AppLockService.pinLength) return;
+    final targetLength = ref.read(appLockProvider).pinLength;
+    if (_cooldownSeconds > 0 || _pin.length >= targetLength) return;
     HapticFeedback.lightImpact();
     setState(() {
       _hasError = false;
       _pin += digit;
     });
 
-    if (_pin.length == AppLockService.pinLength) {
+    if (_pin.length == targetLength) {
       final unlocked = ref.read(appLockProvider.notifier).unlockWithPin(_pin);
       if (!unlocked) {
         HapticFeedback.heavyImpact();
@@ -200,7 +201,10 @@ class _AppLockScreenState extends ConsumerState<_AppLockScreen> {
                             )
                           : (_hasError
                               ? l10n.t('lock_wrong_pin')
-                              : l10n.t('lock_enter_pin')),
+                              : l10n.tf(
+                                  'lock_enter_pin_n',
+                                  {'digits': '${lockState.pinLength}'},
+                                )),
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color:
                             _hasError ? scheme.error : scheme.onSurfaceVariant,
@@ -209,7 +213,7 @@ class _AppLockScreenState extends ConsumerState<_AppLockScreen> {
                     ),
                     const SizedBox(height: 26),
                     PinDotsIndicator(
-                      length: AppLockService.pinLength,
+                      length: lockState.pinLength,
                       filled: _pin.length,
                       isError: _hasError,
                     ),
@@ -270,7 +274,7 @@ class PinDotsIndicator extends StatelessWidget {
               ),
             ),
           ),
-          if (i < length - 1) const SizedBox(width: 18),
+          if (i < length - 1) SizedBox(width: length > 4 ? 14 : 18),
         ],
       ],
     );

@@ -452,14 +452,15 @@ const Map<String, String> translationsSk = {
   'settings_section_security_sub':
       'Chráňte svoj lokálny denník PIN kódom alebo biometriou',
   'settings_app_lock': 'Zamknutie aplikácie (PIN)',
-  'settings_app_lock_sub': 'Vyžadovať 4-miestny PIN pri otvorení Daylogu',
+  'settings_app_lock_sub':
+      'Vyžadovať 4- alebo 6-miestny PIN pri otvorení Daylogu',
   'settings_biometric_lock': 'Odomknutie biometriou',
   'settings_biometric_lock_sub':
       'Použiť odtlačok prsta alebo tvár spolu s PIN-om',
   'settings_biometric_unavailable':
       'Na tomto zariadení nie je dostupná alebo nastavená biometria',
   'settings_change_pin': 'Zmeniť PIN',
-  'settings_change_pin_sub': 'Nastaviť nový 4-miestny PIN kód',
+  'settings_change_pin_sub': 'Nastaviť nový 4- alebo 6-miestny PIN kód',
   'settings_app_lock_scope_title':
       'Zamknutie aplikácie vs. šifrovanie databázy',
   'settings_app_lock_scope_sub':
@@ -468,13 +469,18 @@ const Map<String, String> translationsSk = {
       'Príliš veľa nesprávnych pokusov. Počkajte {seconds} s.',
   'lock_screen_title': 'Daylog je zamknutý',
   'lock_enter_pin': 'Zadajte svoj 4-miestny PIN',
+  'lock_enter_pin_n': 'Zadajte svoj {digits}-miestny PIN',
   'lock_wrong_pin': 'Nesprávny PIN. Skúste to znova.',
   'lock_use_biometrics': 'Odomknúť biometriou',
   'lock_biometric_reason': 'Odomknite svoj súkromný denník Daylog',
   'lock_create_pin_title': 'Nastavte 4-miestny PIN',
-  'lock_create_pin_sub': 'PIN sa ukladá len lokálne ako solený hash',
+  'lock_create_pin_title_n': 'Nastavte {digits}-miestny PIN',
+  'lock_create_pin_sub': 'PIN sa ukladá len lokálne cez PBKDF2-HMAC-SHA256',
   'lock_confirm_pin_title': 'Potvrďte svoj PIN',
   'lock_confirm_pin_sub': 'Zadajte rovnaký 4-miestny PIN ešte raz',
+  'lock_confirm_pin_sub_n': 'Zadajte rovnaký {digits}-miestny PIN ešte raz',
+  'lock_pin_length_4': '4 číslice',
+  'lock_pin_length_6': '6 číslic (silnejší)',
   'lock_verify_current_pin': 'Overiť aktuálny PIN',
   'lock_pin_mismatch': 'PIN kódy sa nezhodujú. Skúste znova.',
   'lock_enabled_msg': 'Zamknutie aplikácie zapnuté',

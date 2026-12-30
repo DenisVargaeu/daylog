@@ -227,7 +227,10 @@ void main() {
     expect(loaded?.pulseBpm, 66);
 
     final json = await backup.buildJsonExport();
-    expect(json, contains('"schemaVersion": 8'));
+    expect(
+      json,
+      contains('"schemaVersion": ${BackupService.currentExportVersion}'),
+    );
     expect(json, contains('"pulseBpm": 66'));
 
     final db2 = AppDatabase(NativeDatabase.memory());

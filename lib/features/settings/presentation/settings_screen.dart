@@ -325,6 +325,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   Future<void> _toggleAppLock(bool enable) async {
     final l10n = context.l10n;
     final lockNotifier = ref.read(appLockProvider.notifier);
+    final currentPinLength = ref.read(appLockProvider).pinLength;
 
     if (enable) {
       final newPin = await PinSetupSheet.showCreate(context);
@@ -335,6 +336,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       final verified = await PinSetupSheet.showVerify(
         context,
         verify: lockNotifier.verifyPin,
+        pinLength: currentPinLength,
       );
       if (!verified) return;
       await lockNotifier.disableLock();
@@ -345,13 +347,18 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   Future<void> _changePin() async {
     final l10n = context.l10n;
     final lockNotifier = ref.read(appLockProvider.notifier);
+    final currentPinLength = ref.read(appLockProvider).pinLength;
     final verified = await PinSetupSheet.showVerify(
       context,
       verify: lockNotifier.verifyPin,
+      pinLength: currentPinLength,
     );
     if (!verified || !mounted) return;
 
-    final nextPin = await PinSetupSheet.showCreate(context);
+    final nextPin = await PinSetupSheet.showCreate(
+      context,
+      initialPinLength: currentPinLength,
+    );
     if (nextPin == null) return;
     await lockNotifier.changePin(nextPin);
     if (mounted) _showMessage(l10n.t('lock_pin_changed_msg'));

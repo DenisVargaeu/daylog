@@ -43,15 +43,28 @@ class AppLockService {
   static const _kLockEnabled = 'daylog_lock_enabled';
   static const _kPinHash = 'daylog_lock_pin_hash';
   static const _kPinSalt = 'daylog_lock_pin_salt';
+  static const _kPinLength = 'daylog_lock_pin_length';
   static const _kBiometricEnabled = 'daylog_lock_biometric';
   static const _kFailedAttempts = 'daylog_lock_failed_attempts';
   static const _kLockoutUntilMs = 'daylog_lock_lockout_until_ms';
 
+  /// Default PIN length (retained for backward compatibility with existing
+  /// 4-digit PINs).
   static const int pinLength = 4;
+
+  /// Supported numeric PIN lengths (4 digits = 10,000 combos, 6 digits = 1,000,000 combos).
+  static const List<int> supportedPinLengths = [4, 6];
+  static final RegExp _digitsOnlyPattern = RegExp(r'^\d+$');
+  static final RegExp _hexOnlyPattern = RegExp(r'^[0-9a-fA-F]+$');
   static const String pbkdf2SchemePrefix = 'pbkdf2_sha256';
   static const int pbkdf2Iterations = 100000;
   static const int pbkdf2KeyLengthBytes = 32;
   static const int maxFailedAttemptsBeforeCooldown = 5;
+
+  /// Returns `true` when [pin] has a supported length (4 or 6) and digits only.
+  static bool isValidPin(String pin) =>
+      supportedPinLengths.contains(pin.length) &&
+      _digitsOnlyPattern.hasMatch(pin);
 
   bool get isEnabled =>
       (_prefs.getBool(_kLockEnabled) ?? false) && hasPinConfigured;
@@ -59,6 +72,15 @@ class AppLockService {
   bool get hasPinConfigured =>
       (_prefs.getString(_kPinHash)?.isNotEmpty ?? false) &&
       (_prefs.getString(_kPinSalt)?.isNotEmpty ?? false);
+
+  /// Configured PIN length (`4` or `6`). Defaults to `4` for legacy installs.
+  int get configuredPinLength {
+    final stored = _prefs.getInt(_kPinLength);
+    if (stored != null && supportedPinLengths.contains(stored)) {
+      return stored;
+    }
+    return pinLength;
+  }
 
   bool get isBiometricEnabled =>
       isEnabled && (_prefs.getBool(_kBiometricEnabled) ?? false);
@@ -165,10 +187,16 @@ class AppLockService {
   }
 
   Future<void> setPinAndEnable(String pin) async {
+    if (!isValidPin(pin)) {
+      throw ArgumentError(
+        'PIN must be one of $supportedPinLengths numeric digits.',
+      );
+    }
     final salt = generateSalt();
     final hash = hashPin(pin, salt);
     await _prefs.setString(_kPinSalt, salt);
     await _prefs.setString(_kPinHash, hash);
+    await _prefs.setInt(_kPinLength, pin.length);
     await _prefs.setBool(_kLockEnabled, true);
     await _resetFailedAttempts();
   }
@@ -201,15 +229,24 @@ class AppLockService {
   }
 
   static bool _verifyAgainstStored(String pin, String salt, String storedHash) {
+    if (pin.isEmpty || salt.isEmpty || storedHash.isEmpty) return false;
     if (storedHash.startsWith('$pbkdf2SchemePrefix\$')) {
       final parts = storedHash.split('\$');
       if (parts.length != 3) return false;
       final iterations = int.tryParse(parts[1]);
+      final hexDigest = parts[2];
       if (iterations == null || iterations < 1000) return false;
+      if (hexDigest.length != pbkdf2KeyLengthBytes * 2 ||
+          !_hexOnlyPattern.hasMatch(hexDigest)) {
+        return false;
+      }
       final candidate = hashPin(pin, salt, iterations: iterations);
       return _constantTimeEquals(candidate, storedHash);
     }
-    // Legacy v1 single-pass salted SHA-256 fallback.
+    // Legacy v1 single-pass salted SHA-256 fallback (64-char hex digest).
+    if (storedHash.length != 64 || !_hexOnlyPattern.hasMatch(storedHash)) {
+      return false;
+    }
     final legacyCandidate = legacyHashPin(pin, salt);
     return _constantTimeEquals(legacyCandidate, storedHash);
   }
@@ -248,6 +285,7 @@ class AppLockService {
     await _prefs.setBool(_kBiometricEnabled, false);
     await _prefs.remove(_kPinHash);
     await _prefs.remove(_kPinSalt);
+    await _prefs.remove(_kPinLength);
     await _resetFailedAttempts();
   }
 
@@ -300,11 +338,13 @@ class AppLockState {
     required this.isEnabled,
     required this.biometricEnabled,
     required this.isUnlocked,
+    this.pinLength = AppLockService.pinLength,
   });
 
   final bool isEnabled;
   final bool biometricEnabled;
   final bool isUnlocked;
+  final int pinLength;
 
   bool get shouldShowLockScreen => isEnabled && !isUnlocked;
 
@@ -312,11 +352,13 @@ class AppLockState {
     bool? isEnabled,
     bool? biometricEnabled,
     bool? isUnlocked,
+    int? pinLength,
   }) {
     return AppLockState(
       isEnabled: isEnabled ?? this.isEnabled,
       biometricEnabled: biometricEnabled ?? this.biometricEnabled,
       isUnlocked: isUnlocked ?? this.isUnlocked,
+      pinLength: pinLength ?? this.pinLength,
     );
   }
 }
@@ -328,6 +370,7 @@ class AppLockNotifier extends StateNotifier<AppLockState> {
             isEnabled: _service.isEnabled,
             biometricEnabled: _service.isBiometricEnabled,
             isUnlocked: !_service.isEnabled,
+            pinLength: _service.configuredPinLength,
           ),
         );
 
@@ -343,12 +386,17 @@ class AppLockNotifier extends StateNotifier<AppLockState> {
     state = state.copyWith(
       isEnabled: true,
       isUnlocked: true,
+      pinLength: pin.length,
     );
   }
 
   Future<void> changePin(String pin) async {
     await _service.setPinAndEnable(pin);
-    state = state.copyWith(isEnabled: true, isUnlocked: true);
+    state = state.copyWith(
+      isEnabled: true,
+      isUnlocked: true,
+      pinLength: pin.length,
+    );
   }
 
   Future<void> disableLock() async {
@@ -357,6 +405,7 @@ class AppLockNotifier extends StateNotifier<AppLockState> {
       isEnabled: false,
       biometricEnabled: false,
       isUnlocked: true,
+      pinLength: AppLockService.pinLength,
     );
   }
 

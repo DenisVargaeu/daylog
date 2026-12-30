@@ -11,7 +11,7 @@
 <br /><br />
 
 <p>
-  <a href="https://github.com/DenisVargaeu/daylog/releases/download/v3.3.0/daylog-v3.3.0-arm64-v8a.apk"><img src="https://img.shields.io/badge/Download_APK-v3.3.0-2B6A58?style=for-the-badge&logo=android&logoColor=white" alt="Download Daylog v3.3.0 APK" /></a>
+  <a href="https://github.com/DenisVargaeu/daylog/releases/download/v3.4.0/daylog-v3.4.0-arm64-v8a.apk"><img src="https://img.shields.io/badge/Download_APK-v3.4.0-2B6A58?style=for-the-badge&logo=android&logoColor=white" alt="Download Daylog v3.4.0 APK" /></a>
   <a href="https://denisvargaeu.github.io/daylog/docs.html"><img src="https://img.shields.io/badge/Docs-5_Multi--Page_Guides-357F6A?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Daylog Multi-Page Documentation" /></a>
   <a href="https://github.com/DenisVargaeu/daylog-modules"><img src="https://img.shields.io/badge/Modules_.dlmod-Official_Repo-1D6F5B?style=for-the-badge&logo=github&logoColor=white" alt="Daylog Official .dlmod Modules Repository" /></a>
   <a href="https://github.com/DenisVargaeu/daylog/releases"><img src="https://img.shields.io/badge/Releases-GitHub_%2B_Obtainium-215546?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Releases" /></a>
@@ -36,13 +36,13 @@
 
 ## Why Daylog?
 
-Most health apps turn everyday life into a noisy leaderboard — demanding accounts, subscriptions, cloud uploads, and guilt-inducing calorie pressure while distorting charts by turning unlogged days into `0`. **Daylog 3.3 is built to be the calm, 100% offline opposite.**
+Most health apps turn everyday life into a noisy leaderboard — demanding accounts, subscriptions, cloud uploads, and guilt-inducing calorie pressure while distorting charts by turning unlogged days into `0`. **Daylog 3.4 is built to be the calm, 100% offline opposite.**
 
 <table>
   <tr>
     <td width="50%" valign="top">
       <h3>100% Offline &amp; Zero Cloud</h3>
-      No accounts, no ads, no analytics, and strictly <strong>zero <code>INTERNET</code> permission</strong>. Android OS cloud Auto Backup is explicitly disabled (<code>allowBackup="false"</code>) so your SQLite v8 journal never leaves your phone.
+      No accounts, no ads, no analytics, and strictly <strong>zero <code>INTERNET</code> permission</strong>. Android OS cloud Auto Backup is explicitly disabled (<code>allowBackup="false"</code>) so your SQLite v9 journal never leaves your phone.
     </td>
     <td width="50%" valign="top">
       <h3>15/15 Smart Log &amp; Pulse Check (Camera + BLE)</h3>
@@ -56,7 +56,7 @@ Most health apps turn everyday life into a noisy leaderboard — demanding accou
     </td>
     <td width="50%" valign="top">
       <h3>Private, Local &amp; Portable</h3>
-      Lock Daylog with a <strong>PBKDF2-HMAC-SHA256</strong> (100k iterations) <strong>4-digit PIN + Biometric</strong> UI lock, switch live between <strong>English, Slovenčina, and Deutsch</strong>, and export anytime as <strong>JSON v8</strong> or raw <strong><code>.sqlite</code></strong>.
+      Lock Daylog with a <strong>PBKDF2-HMAC-SHA256</strong> (100k iterations) <strong>4- or 6-digit PIN + Biometric</strong> UI lock, switch live between <strong>English, Slovenčina, and Deutsch</strong>, and export anytime as <strong>JSON v9</strong> or raw <strong><code>.sqlite</code></strong>.
     </td>
   </tr>
 </table>
@@ -70,11 +70,11 @@ Most health apps turn everyday life into a noisy leaderboard — demanding accou
 
 | Detail | Value |
 | --- | --- |
-| **Latest Release** | [**`v3.3.0`** (`versionCode 44` / split `2044`)](https://github.com/DenisVargaeu/daylog/releases/tag/v3.3.0) |
-| **Recommended APK (`arm64-v8a`)** | [`daylog-v3.3.0-arm64-v8a.apk`](https://github.com/DenisVargaeu/daylog/releases/download/v3.3.0/daylog-v3.3.0-arm64-v8a.apk) *(25.5 MB · modern 64-bit Android phones)* |
-| **Other Architectures** | [`armeabi-v7a` (`23.4 MB`)](https://github.com/DenisVargaeu/daylog/releases/download/v3.3.0/daylog-v3.3.0-armeabi-v7a.apk) · [`x86_64` (`27.0 MB`)](https://github.com/DenisVargaeu/daylog/releases/download/v3.3.0/daylog-v3.3.0-x86_64.apk) · [`universal` (`72.7 MB`)](https://github.com/DenisVargaeu/daylog/releases/download/v3.3.0/daylog-v3.3.0-universal.apk) |
-| **APK SHA-256 (`arm64-v8a`)** | `2ac25186646e084364d8908b5d17d8fc206b1bf372fbf325d6ea17927d23aab3` |
-| **APK SHA-256 (`universal`)** | `5416dab8c84135f46a0dba6bb9b2487e000b3ec23da775b1c0eb4c6945a7c13e` |
+| **Latest Release** | [**`v3.4.0`** (`versionCode 45` / split `2045`)](https://github.com/DenisVargaeu/daylog/releases/tag/v3.4.0) |
+| **Recommended APK (`arm64-v8a`)** | [`daylog-v3.4.0-arm64-v8a.apk`](https://github.com/DenisVargaeu/daylog/releases/download/v3.4.0/daylog-v3.4.0-arm64-v8a.apk) *(24.3 MB · modern 64-bit Android phones)* |
+| **Other Architectures** | [`armeabi-v7a` (`22.3 MB`)](https://github.com/DenisVargaeu/daylog/releases/download/v3.4.0/daylog-v3.4.0-armeabi-v7a.apk) · [`x86_64` (`25.7 MB`)](https://github.com/DenisVargaeu/daylog/releases/download/v3.4.0/daylog-v3.4.0-x86_64.apk) · [`universal` (`69.3 MB`)](https://github.com/DenisVargaeu/daylog/releases/download/v3.4.0/daylog-v3.4.0-universal.apk) |
+| **APK SHA-256 (`arm64-v8a`)** | `195741ab42fd71473d4f5ff505cb4f22be20a78170c2cb526643f9b50ac77dc6` |
+| **APK SHA-256 (`universal`)** | `f8ff41b18ea3c85118b8dd201eb7a1790177b6b1bffca3d493f5b4545ef81150` |
 | **Signing Cert SHA-256** | `0a6257a0a0381b150e848353bdc3fd534c636304036d190bad98fe3737d9f1db` |
 | **Website & Multi-Page Docs** | [denisvargaeu.github.io/daylog](https://denisvargaeu.github.io/daylog/) · [5-Guide Documentation Portal](https://denisvargaeu.github.io/daylog/docs.html) |
 | **Official `.dlmod` Modules** | [**`DenisVargaeu/daylog-modules`**](https://github.com/DenisVargaeu/daylog-modules) · [Web `.dlmod` Library](https://denisvarga.eu/daylog/modules.html) *(mandatory EN/SK/DE packs)* |

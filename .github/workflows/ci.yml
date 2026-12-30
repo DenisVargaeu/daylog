@@ -39,11 +39,43 @@ jobs:
       - name: Run static analysis
         run: flutter analyze
 
-      - name: Run unit and widget tests
-        run: flutter test
+      - name: Run unit and widget tests with coverage
+        run: flutter test --coverage
+
+      - name: Publish test coverage summary
+        if: always() && hashFiles('coverage/lcov.info') != ''
+        run: |
+          python3 - <<'PY'
+          import os
+          lh = lf = 0
+          with open('coverage/lcov.info', 'r', encoding='utf-8') as f:
+              for line in f:
+                  if line.startswith('LH:'):
+                      lh += int(line[3:].strip())
+                  elif line.startswith('LF:'):
+                      lf += int(line[3:].strip())
+          pct = (lh / lf * 100.0) if lf else 0.0
+          summary = f"### Dart Line Coverage\n\n- Covered lines: **{lh} / {lf}** (**{pct:.1f}%**)\n"
+          print(summary)
+          out = os.environ.get('GITHUB_STEP_SUMMARY')
+          if out:
+              with open(out, 'a', encoding='utf-8') as s:
+                  s.write(summary)
+          PY
 
       - name: Build Android release APK
         run: flutter build apk --release
+
+      - name: Verify zero INTERNET permission in built APK
+        run: |
+          AAPT2="$(find "$ANDROID_HOME/build-tools" -name aapt2 | sort -V | tail -n 1)"
+          if [ -n "$AAPT2" ]; then
+            if "$AAPT2" dump permissions build/app/outputs/flutter-apk/app-release.apk | grep -q "android.permission.INTERNET"; then
+              echo "::error::APK must never declare android.permission.INTERNET"
+              exit 1
+            fi
+            echo "Verified: zero INTERNET permission in release APK."
+          fi
 
       - name: Upload release APK artifact
         uses: actions/upload-artifact@v4
