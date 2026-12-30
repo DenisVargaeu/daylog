@@ -20,6 +20,7 @@ import '../../../shared/models/user_preferences.dart';
 import '../../../shared/widgets/daylog_logo.dart';
 import '../../../shared/widgets/expressive_loading_screen.dart';
 import '../../../shared/widgets/expressive_section.dart';
+import '../../analytics/presentation/widgets/weight_goal_widgets.dart';
 import '../../dashboard/presentation/customize_dashboard_sheet.dart';
 import '../../journal/data/journal_repository.dart';
 import '../../security/data/app_lock_service.dart';
@@ -380,6 +381,35 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ? l10n.t('settings_qs_added_msg')
           : l10n.t('settings_qs_manual_hint'),
     );
+  }
+
+  String _formatWeightGoalSubtitle(
+    UserPreferences prefs,
+    AppLocalizations l10n,
+  ) {
+    if (!prefs.weightGoalEnabled) {
+      return l10n.t('weight_goal_settings_off');
+    }
+    final targetPart = prefs.weightGoalType == WeightGoalType.bmi
+        ? (prefs.targetBmi != null
+            ? 'BMI ${prefs.targetBmi!.toStringAsFixed(1)}'
+            : l10n.t('weight_goal_settings_off'))
+        : (prefs.targetWeightKg != null
+            ? UnitConverter.formatWeight(
+                prefs.targetWeightKg!,
+                prefs.weightUnit,
+              )
+            : l10n.t('weight_goal_settings_off'));
+    if (!prefs.weightGoalNotifyEnabled) {
+      return targetPart;
+    }
+    final timeStr = formatWeightGoalTime(
+      prefs.weightGoalNotifyHour,
+      prefs.weightGoalNotifyMinute,
+    );
+    return '$targetPart · ${l10n.tf('weight_goal_notify_badge', {
+          'time': timeStr
+        })}';
   }
 
   @override
@@ -943,6 +973,23 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       ),
                       trailing: const Icon(Icons.chevron_right_rounded),
                       onTap: () => DailyTargetsSheet.show(context),
+                    ),
+                    ListTile(
+                      leading: ExpressiveIconBadge(
+                        icon: Icons.flag_outlined,
+                        backgroundColor:
+                            SectionColors.body(theme.brightness).container,
+                        foregroundColor:
+                            SectionColors.body(theme.brightness).onContainer,
+                      ),
+                      title: Text(l10n.t('weight_goal_settings_title')),
+                      subtitle: Text(
+                        _formatWeightGoalSubtitle(prefs, l10n),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: () => WeightGoalSheet.show(context),
                     ),
                     ListTile(
                       leading: ExpressiveIconBadge(

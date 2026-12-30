@@ -26,6 +26,8 @@ import '../../../shared/widgets/expressive_section.dart';
 import '../../../shared/widgets/expressive_transitions.dart';
 import '../../../shared/widgets/metric_pill.dart';
 import '../data/journal_repository.dart';
+import '../../analytics/domain/weight_goal_calculator.dart';
+import '../../analytics/presentation/widgets/weight_goal_widgets.dart';
 import '../../medications/presentation/medication_editor_sheet.dart';
 import '../../screen_time/data/screen_time_service.dart';
 import '../../settings/data/preferences_repository.dart';
@@ -1652,6 +1654,48 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                 _heightCm = val;
                               }),
                             ),
+                            if (prefs.weightGoalEnabled &&
+                                _weightKg != null) ...[
+                              const SizedBox(height: 12),
+                              Builder(
+                                builder: (context) {
+                                  final existingAll = ref
+                                          .watch(allRecordsProvider)
+                                          .valueOrNull ??
+                                      const <DailyRecord>[];
+                                  final now = DateTime.now();
+                                  final merged = <DailyRecord>[
+                                    for (final r in existingAll)
+                                      if (r.dateKey != currentDateKey) r,
+                                    DailyRecord(
+                                      id: _existingRecord?.id,
+                                      dateKey: currentDateKey,
+                                      weightKg: _weightKg,
+                                      heightCm: _heightCm,
+                                      createdAt:
+                                          _existingRecord?.createdAt ?? now,
+                                      updatedAt: now,
+                                    ),
+                                  ];
+                                  final projection =
+                                      WeightGoalCalculator.calculate(
+                                    prefs: prefs,
+                                    records: merged,
+                                    now: _selectedDate,
+                                  );
+                                  if (!projection.isActive) {
+                                    return const SizedBox.shrink();
+                                  }
+                                  return WeightGoalProjectionCard(
+                                    projection: projection,
+                                    prefs: prefs,
+                                    compact: true,
+                                    onConfigure: () =>
+                                        WeightGoalSheet.show(context),
+                                  );
+                                },
+                              ),
+                            ],
                             const FlatSectionDivider(height: 28),
 
                             // Personal notes (flat on canvas)

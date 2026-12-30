@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 import '../core/l10n/app_localizations.dart';
 import '../core/router/app_router.dart';
 import '../core/theme/app_theme.dart';
+import '../features/analytics/presentation/weight_goal_sync_gate.dart';
 import '../features/medications/presentation/medication_reminder_sync_gate.dart';
 import '../features/screen_time/presentation/screen_time_sync_gate.dart';
 import '../features/security/presentation/app_lock_screen.dart';
@@ -68,9 +69,11 @@ class DaylogApp extends ConsumerWidget {
               child: AppLockGate(
                 child: HomeWidgetSyncGate(
                   child: MedicationReminderSyncGate(
-                    child: StepCounterSyncGate(
-                      child: ScreenTimeSyncGate(
-                        child: child ?? const SizedBox.shrink(),
+                    child: WeightGoalSyncGate(
+                      child: StepCounterSyncGate(
+                        child: ScreenTimeSyncGate(
+                          child: child ?? const SizedBox.shrink(),
+                        ),
                       ),
                     ),
                   ),

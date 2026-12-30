@@ -151,6 +151,14 @@ class MainActivity : FlutterFragmentActivity(), SensorEventListener {
                     result.success(true)
                 }
 
+                "syncWeightGoalReminder" -> {
+                    val payload = call.arguments as? String
+                    if (payload != null) {
+                        WeightGoalReminderScheduler.syncReminder(this, payload)
+                    }
+                    result.success(true)
+                }
+
                 "hasNotificationPermission" -> {
                     result.success(
                         MedicationReminderScheduler.hasNotificationPermission(this),
@@ -513,6 +521,7 @@ class MainActivity : FlutterFragmentActivity(), SensorEventListener {
             pendingNotifPermissionResult = null
             if (granted) {
                 MedicationReminderScheduler.rescheduleAll(this)
+                WeightGoalReminderScheduler.reschedule(this)
             }
             return
         }
@@ -579,6 +588,7 @@ class MainActivity : FlutterFragmentActivity(), SensorEventListener {
         val route = intent?.getStringExtra(DaylogHomeWidgetProvider.EXTRA_ROUTE)
         if (route == "/home" ||
             route == "/journal" ||
+            route == "/analytics" ||
             route == "/ideas" ||
             route == "/more/medications" ||
             route == "/more/steps" ||

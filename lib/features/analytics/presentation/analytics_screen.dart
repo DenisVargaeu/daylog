@@ -22,8 +22,10 @@ import '../../settings/data/preferences_repository.dart';
 import '../../settings/presentation/daily_targets_sheet.dart';
 import '../domain/analytics_calculator.dart';
 import '../domain/reading_analytics.dart';
+import '../domain/weight_goal_calculator.dart';
 import 'widgets/analytics_charts.dart';
 import 'widgets/reading_analytics_section.dart';
+import 'widgets/weight_goal_widgets.dart';
 
 enum _AnalyticsCategory {
   all('analytics_cat_all', Icons.dashboard_outlined),
@@ -387,16 +389,53 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
                                   : null,
                             ),
                           ),
-                          if (snapshot.weightDaysCount > 0) ...[
-                            const SizedBox(height: 14),
-                            DaylogChartReveal(
-                              delayIndex: 5,
-                              child: WeightLogChart(
-                                snapshot: snapshot,
-                                unit: prefs.weightUnit,
-                              ),
-                            ),
-                          ],
+                          Builder(
+                            builder: (context) {
+                              final weightGoalProjection =
+                                  WeightGoalCalculator.calculate(
+                                prefs: prefs,
+                                records: records,
+                              );
+                              return Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  if (snapshot.weightDaysCount > 0) ...[
+                                    const SizedBox(height: 14),
+                                    DaylogChartReveal(
+                                      delayIndex: 5,
+                                      child: WeightLogChart(
+                                        snapshot: snapshot,
+                                        unit: prefs.weightUnit,
+                                        targetWeightKg:
+                                            weightGoalProjection.targetWeightKg,
+                                      ),
+                                    ),
+                                  ],
+                                  if (weightGoalProjection.isActive) ...[
+                                    const SizedBox(height: 14),
+                                    DaylogChartReveal(
+                                      delayIndex: 5,
+                                      child: WeightGoalProjectionCard(
+                                        projection: weightGoalProjection,
+                                        prefs: prefs,
+                                        onConfigure: () =>
+                                            WeightGoalSheet.show(context),
+                                      ),
+                                    ),
+                                  ] else if (snapshot.weightDaysCount > 0) ...[
+                                    const SizedBox(height: 14),
+                                    DaylogChartReveal(
+                                      delayIndex: 5,
+                                      child: WeightGoalPromptCard(
+                                        onConfigure: () =>
+                                            WeightGoalSheet.show(context),
+                                      ),
+                                    ),
+                                  ],
+                                ],
+                              );
+                            },
+                          ),
                           Builder(
                             builder: (context) {
                               final latestWeight =

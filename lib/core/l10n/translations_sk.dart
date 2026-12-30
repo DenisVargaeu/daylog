@@ -1129,6 +1129,67 @@ const Map<String, String> translationsSk = {
   'journal_hours_label': 'Hodiny',
   'journal_minutes_label': 'Minúty',
 
+  // Weight & BMI trend goal (optional, neutral, offline)
+  'weight_goal_notif_channel_name': 'Súhrn trendu váhy a BMI',
+  'weight_goal_notif_channel_desc':
+      'Voliteľný offline denný súhrn tvojho osobného cieľa váhy alebo BMI',
+  'weight_goal_notif_title': 'Daylog súhrn trendu',
+  'weight_goal_missing_height':
+      'Pridaj meranie výšky, aby sa dala vypočítať cieľová váha pre tvoje BMI.',
+  'weight_goal_no_weight_data':
+      'Zadaj váhu v Dennom zápise a zobrazí sa ti odhad tvojho trendu.',
+  'weight_goal_reached_summary':
+      'Tvoja posledná zapísaná váha je už priamo v okolí tvojho cieľa {target}.',
+  'weight_goal_insufficient_summary':
+      'Na odhad tempa treba aspoň {required} zapísané váženia za posledných 30 dní (zapísané {count}/{required}).',
+  'weight_goal_on_track_summary':
+      'Pri tvojom nedávnom tempe sa k cieľu {target} dostaneš cca o {days} dní (~{date}).',
+  'weight_goal_not_trending_summary':
+      'Nedávny trend stagnuje alebo ide iným smerom než cieľ {target}, preto sa teraz nedá odhadnúť termín dosiahnutia.',
+  'weight_goal_notif_unlogged':
+      'Zadaj dnešnú váhu v Daylogu a pozri si aktualizovaný súhrn trendu.',
+  'weight_goal_notif_unlogged_height':
+      'Zadaj váhu a výšku v Daylogu pre zobrazenie súhrnu BMI trendu.',
+  'weight_goal_journal_title': 'Súhrn trendu',
+  'weight_goal_card_title': 'Cieľ váhy / BMI',
+  'weight_goal_target_chip': 'Cieľ: {target}',
+  'weight_goal_edit_action': 'Upraviť cieľ',
+  'weight_goal_remaining_pill': 'Rozdiel {delta}',
+  'weight_goal_pace_pill': '{pace} / týž.',
+  'weight_goal_eta_pill': '~{date}',
+  'weight_goal_height_used': 'Výška {height}',
+  'weight_goal_disclaimer':
+      'Orientačný matematický trend len z tvojich zapísaných dní — nejde o lekársku radu.',
+  'weight_goal_notify_badge': 'Súhrn o {time}',
+  'weight_goal_prompt_title': 'Osobný cieľ váhy alebo BMI',
+  'weight_goal_prompt_sub':
+      'Zobrazí prerušovanú cieľovú čiaru v grafe a orientačný odhad tempa.',
+  'weight_goal_set_action': 'Nastaviť',
+  'weight_goal_sheet_title': 'Cieľ váhy / BMI',
+  'weight_goal_sheet_sub':
+      '100 % voliteľné a offline. Počíta orientačné tempo z tvojich reálnych vážení.',
+  'weight_goal_enable_label': 'Zapnúť osobný cieľ',
+  'weight_goal_enable_sub':
+      'Zobraziť prerušovanú čiaru v Analytike a súhrn po zadaní váhy',
+  'weight_goal_mode_weight': 'Cieľová váha',
+  'weight_goal_mode_bmi': 'Cieľové BMI',
+  'weight_goal_weight_input_label': 'Cieľová váha ({unit})',
+  'weight_goal_bmi_input_label': 'Cieľové BMI (dospelí)',
+  'weight_goal_bmi_preview': 'Zodpovedá cca {weight} pri výške {height}',
+  'weight_goal_bmi_range_hint': 'Orientačný rozsah pre dospelých: 18,5 – 40,0',
+  'weight_goal_invalid_weight':
+      'Zadaj platnú váhu medzi 30 kg a 250 kg (66 – 551 lb).',
+  'weight_goal_invalid_bmi': 'Zadaj BMI pre dospelých medzi 18,5 a 40,0.',
+  'weight_goal_notify_title': 'Denná offline notifikácia súhrnu',
+  'weight_goal_notify_sub':
+      'V zvolenom čase pošle aktuálny odhad trendu (alebo pokojné pripomenutie zapísať váhu)',
+  'weight_goal_notify_time_label': 'Čas notifikácie',
+  'weight_goal_notif_permission_denied':
+      'Povolenie pre notifikácie nebolo udelené. Môžeš ho zapnúť v nastaveniach Androidu.',
+  'weight_goal_saved_msg': 'Cieľ váhy / BMI bol uložený',
+  'weight_goal_settings_title': 'Cieľ váhy / BMI',
+  'weight_goal_settings_off': 'Vypnuté (voliteľné)',
+
   // Plural helpers
   'entry_one': '{n} záznam',
   'entry_many': '{n} záznamov',

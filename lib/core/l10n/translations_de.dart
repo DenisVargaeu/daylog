@@ -1137,6 +1137,68 @@ const Map<String, String> translationsDe = {
   'journal_hours_label': 'Stunden',
   'journal_minutes_label': 'Minuten',
 
+  // Weight & BMI trend goal (optional, neutral, offline)
+  'weight_goal_notif_channel_name': 'Gewichts- & BMI-Trendübersicht',
+  'weight_goal_notif_channel_desc':
+      'Optionale tägliche Offline-Zusammenfassung deines persönlichen Gewichts- oder BMI-Trends',
+  'weight_goal_notif_title': 'Daylog-Trendübersicht',
+  'weight_goal_missing_height':
+      'Füge eine Größenmessung hinzu, um das Zielgewicht für deinen Ziel-BMI zu berechnen.',
+  'weight_goal_no_weight_data':
+      'Trage dein Gewicht im Tagesjournal ein, um deine Trendprognose zu sehen.',
+  'weight_goal_reached_summary':
+      'Dein zuletzt eingetragenes Gewicht liegt bereits im Bereich deines Ziels {target}.',
+  'weight_goal_insufficient_summary':
+      'Für eine Tempo-Schätzung werden mindestens {required} Gewichtseinträge in den letzten 30 Tagen benötigt ({count}/{required} erfasst).',
+  'weight_goal_on_track_summary':
+      'Bei deinem aktuellen Tempo erreichst du {target} in etwa {days} Tagen (~{date}).',
+  'weight_goal_not_trending_summary':
+      'Dein aktueller Trend stagniert oder bewegt sich von {target} weg, sodass derzeit kein Zieldatum geschätzt werden kann.',
+  'weight_goal_notif_unlogged':
+      'Trage das heutige Gewicht in Daylog ein, um deine aktuelle Trendübersicht zu sehen.',
+  'weight_goal_notif_unlogged_height':
+      'Trage Gewicht und Größe in Daylog ein, um deine BMI-Trendübersicht zu sehen.',
+  'weight_goal_journal_title': 'Trendübersicht',
+  'weight_goal_card_title': 'Gewichts- / BMI-Trendziel',
+  'weight_goal_target_chip': 'Ziel: {target}',
+  'weight_goal_edit_action': 'Ziel bearbeiten',
+  'weight_goal_remaining_pill': 'Differenz {delta}',
+  'weight_goal_pace_pill': '{pace} / Wo.',
+  'weight_goal_eta_pill': '~{date}',
+  'weight_goal_height_used': 'Größe {height}',
+  'weight_goal_disclaimer':
+      'Ungefähre mathematische Trendlinie nur aus deinen eingetragenen Tagen — keine medizinische Beratung.',
+  'weight_goal_notify_badge': 'Übersicht um {time}',
+  'weight_goal_prompt_title': 'Persönliches Gewichts- oder BMI-Ziel',
+  'weight_goal_prompt_sub':
+      'Zeigt eine gestrichelte Ziellinie im Diagramm und eine ruhige Tempo-Schätzung.',
+  'weight_goal_set_action': 'Festlegen',
+  'weight_goal_sheet_title': 'Gewichts- / BMI-Trendziel',
+  'weight_goal_sheet_sub':
+      '100 % optional und offline. Schätzt das Tempo nur aus deinen echten Einträgen.',
+  'weight_goal_enable_label': 'Persönliches Ziel aktivieren',
+  'weight_goal_enable_sub':
+      'Gestrichelte Ziellinie in Analysen und Trendübersicht nach Gewichtseingabe anzeigen',
+  'weight_goal_mode_weight': 'Zielgewicht',
+  'weight_goal_mode_bmi': 'Ziel-BMI',
+  'weight_goal_weight_input_label': 'Zielgewicht ({unit})',
+  'weight_goal_bmi_input_label': 'Ziel-BMI (Erwachsene)',
+  'weight_goal_bmi_preview': 'Entspricht ca. {weight} bei {height}',
+  'weight_goal_bmi_range_hint': 'Referenzbereich Erwachsene: 18,5 – 40,0',
+  'weight_goal_invalid_weight':
+      'Gib ein gültiges Gewicht zwischen 30 kg und 250 kg (66 – 551 lb) ein.',
+  'weight_goal_invalid_bmi':
+      'Gib einen Erwachsenen-BMI zwischen 18,5 und 40,0 ein.',
+  'weight_goal_notify_title': 'Tägliche Offline-Trendbenachrichtigung',
+  'weight_goal_notify_sub':
+      'Sendet zur gewählten Zeit deine aktuelle Trendübersicht (oder eine ruhige Erinnerung zum Eintragen)',
+  'weight_goal_notify_time_label': 'Benachrichtigungszeit',
+  'weight_goal_notif_permission_denied':
+      'Benachrichtigungsberechtigung nicht erteilt. Du kannst sie in den Android-Einstellungen aktivieren.',
+  'weight_goal_saved_msg': 'Gewichts- / BMI-Ziel gespeichert',
+  'weight_goal_settings_title': 'Gewichts- / BMI-Trendziel',
+  'weight_goal_settings_off': 'Aus (optional)',
+
   // Plural helpers
   'entry_one': '{n} Eintrag',
   'entry_many': '{n} Einträge',

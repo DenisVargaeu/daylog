@@ -11,7 +11,7 @@
 <br /><br />
 
 <p>
-  <a href="https://github.com/DenisVargaeu/daylog/releases/download/v3.1.3/daylog-v3.1.3-arm64-v8a.apk"><img src="https://img.shields.io/badge/Download_APK-v3.1.3-2B6A58?style=for-the-badge&logo=android&logoColor=white" alt="Download Daylog v3.1.3 APK" /></a>
+  <a href="https://github.com/DenisVargaeu/daylog/releases/download/v3.2.0/daylog-v3.2.0-arm64-v8a.apk"><img src="https://img.shields.io/badge/Download_APK-v3.2.0-2B6A58?style=for-the-badge&logo=android&logoColor=white" alt="Download Daylog v3.2.0 APK" /></a>
   <a href="https://denisvargaeu.github.io/daylog/docs.html"><img src="https://img.shields.io/badge/Docs-5_Multi--Page_Guides-357F6A?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Daylog Multi-Page Documentation" /></a>
   <a href="https://github.com/DenisVargaeu/daylog/releases"><img src="https://img.shields.io/badge/Releases-GitHub_%2B_Obtainium-215546?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Releases" /></a>
   <a href="PRIVACY_POLICY.txt"><img src="https://img.shields.io/badge/Internet_Permission-Zero-0D4E73?style=for-the-badge&logo=shield&logoColor=white" alt="Zero Internet Permission" /></a>
@@ -35,7 +35,7 @@
 
 ## Why Daylog?
 
-Most health apps turn everyday life into a noisy leaderboard — demanding accounts, subscriptions, cloud uploads, and guilt-inducing calorie pressure while distorting charts by turning unlogged days into `0`. **Daylog 3.1 is built to be the calm, 100% offline opposite.**
+Most health apps turn everyday life into a noisy leaderboard — demanding accounts, subscriptions, cloud uploads, and guilt-inducing calorie pressure while distorting charts by turning unlogged days into `0`. **Daylog 3.2 is built to be the calm, 100% offline opposite.**
 
 <table>
   <tr>
@@ -69,11 +69,11 @@ Most health apps turn everyday life into a noisy leaderboard — demanding accou
 
 | Detail | Value |
 | --- | --- |
-| **Latest Release** | [**`v3.1.3`** (`versionCode 42` / split `2042`)](https://github.com/DenisVargaeu/daylog/releases/tag/v3.1.3) |
-| **Recommended APK (`arm64-v8a`)** | [`daylog-v3.1.3-arm64-v8a.apk`](https://github.com/DenisVargaeu/daylog/releases/download/v3.1.3/daylog-v3.1.3-arm64-v8a.apk) *(25.1 MB · modern 64-bit Android phones)* |
-| **Other Architectures** | [`armeabi-v7a` (`23.0 MB`)](https://github.com/DenisVargaeu/daylog/releases/download/v3.1.3/daylog-v3.1.3-armeabi-v7a.apk) · [`x86_64` (`26.7 MB`)](https://github.com/DenisVargaeu/daylog/releases/download/v3.1.3/daylog-v3.1.3-x86_64.apk) · [`universal` (`71.7 MB`)](https://github.com/DenisVargaeu/daylog/releases/download/v3.1.3/daylog-v3.1.3-universal.apk) |
-| **APK SHA-256 (`arm64-v8a`)** | `abed0b1275824ac716ecdeb1df98aa69bd4f82063f8064eb9e942476f9ee4677` |
-| **APK SHA-256 (`universal`)** | `855cf9abb4a1d1048712b118068a54dd653cbd84c451edb7a63a1400a545eefb` |
+| **Latest Release** | [**`v3.2.0`** (`versionCode 43` / split `2043`)](https://github.com/DenisVargaeu/daylog/releases/tag/v3.2.0) |
+| **Recommended APK (`arm64-v8a`)** | [`daylog-v3.2.0-arm64-v8a.apk`](https://github.com/DenisVargaeu/daylog/releases/download/v3.2.0/daylog-v3.2.0-arm64-v8a.apk) *(25.3 MB · modern 64-bit Android phones)* |
+| **Other Architectures** | [`armeabi-v7a` (`23.1 MB`)](https://github.com/DenisVargaeu/daylog/releases/download/v3.2.0/daylog-v3.2.0-armeabi-v7a.apk) · [`x86_64` (`26.8 MB`)](https://github.com/DenisVargaeu/daylog/releases/download/v3.2.0/daylog-v3.2.0-x86_64.apk) · [`universal` (`72.0 MB`)](https://github.com/DenisVargaeu/daylog/releases/download/v3.2.0/daylog-v3.2.0-universal.apk) |
+| **APK SHA-256 (`arm64-v8a`)** | `59cc23d15c162f8c2d35ffdb20611edc1caa1f91cf166194b5c9f8a64b1aaee3` |
+| **APK SHA-256 (`universal`)** | `f0f1d34e22caba23d312af992e32d2fd365cc4214994a8b3e04043bc7bf46e5b` |
 | **Signing Cert SHA-256** | `0a6257a0a0381b150e848353bdc3fd534c636304036d190bad98fe3737d9f1db` |
 | **Website & Multi-Page Docs** | [denisvargaeu.github.io/daylog](https://denisvargaeu.github.io/daylog/) · [5-Guide Documentation Portal](https://denisvargaeu.github.io/daylog/docs.html) |
 | **Distribution** | Signed **GitHub Releases**, **Obtainium**, and open-source self-builds *(Google Play planned by end of 2027 · not on F-Droid)* |
@@ -105,8 +105,8 @@ Daylog's deterministic local parser extracts structured entries in **`< 2 ms`** 
       Choose from <strong>10 Today's stats</strong> (Mood, Sleep, Water, Caffeine, Energy, Activity, Habits, Weight, Steps, Screen time), toggle &amp; drag-reorder <strong>12 Home sections</strong>, apply <strong>4 Quick Presets</strong> (All, Minimal, Active, Wellness), and track 4 concentric target rings (Water, Sleep, Steps, Habits).
     </td>
     <td width="50%" valign="top">
-      <strong>Focused Daily Journal &amp; Expressive Sliders</strong><br />
-      Category tabs (<code>All</code>, <code>Check-in</code>, <code>Food</code>, <code>Activity</code>, <code>Habits &amp; Notes</code>), Material 3 wavy sliders for hydration/sleep/weight/height, smart previous-day measurement defaults (without inventing logs), instant food/activity/caffeine persistence, and optional adult-only 6-tier BMI reference info.
+      <strong>Focused Daily Journal, Weight / BMI Goal &amp; Sliders</strong><br />
+      Category tabs (<code>All</code>, <code>Check-in</code>, <code>Food</code>, <code>Activity</code>, <code>Habits &amp; Notes</code>), Material 3 wavy sliders, smart previous-day measurement defaults (without inventing logs), optional <strong>Weight / adult BMI trend goal</strong> with dashed chart line, instant post-weigh-in pace summary, and optional offline Android daily summary notification.
     </td>
   </tr>
   <tr>

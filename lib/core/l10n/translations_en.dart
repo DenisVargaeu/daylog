@@ -1121,6 +1121,67 @@ const Map<String, String> translationsEn = {
   'journal_hours_label': 'Hours',
   'journal_minutes_label': 'Minutes',
 
+  // Weight & BMI trend goal (optional, neutral, offline)
+  'weight_goal_notif_channel_name': 'Weight & BMI trend summary',
+  'weight_goal_notif_channel_desc':
+      'Optional offline daily summary of your personal weight or BMI trend',
+  'weight_goal_notif_title': 'Daylog trend summary',
+  'weight_goal_missing_height':
+      'Add a height measurement to calculate your BMI goal target weight.',
+  'weight_goal_no_weight_data':
+      'Log your weight in Daily Journal to start seeing your trend projection.',
+  'weight_goal_reached_summary':
+      'Your latest logged weight is already right around your {target} goal.',
+  'weight_goal_insufficient_summary':
+      'Need at least {required} logged weigh-ins in the last 30 days to estimate a pace ({count}/{required} logged).',
+  'weight_goal_on_track_summary':
+      'At your recent pace, you would reach {target} in about {days} days (~{date}).',
+  'weight_goal_not_trending_summary':
+      'Your recent trend is steady or moving away from {target}, so an arrival date cannot be estimated right now.',
+  'weight_goal_notif_unlogged':
+      'Log today’s weight in Daylog to see your updated trend summary.',
+  'weight_goal_notif_unlogged_height':
+      'Log your weight and height in Daylog to see your BMI trend summary.',
+  'weight_goal_journal_title': 'Trend summary',
+  'weight_goal_card_title': 'Weight / BMI trend goal',
+  'weight_goal_target_chip': 'Goal: {target}',
+  'weight_goal_edit_action': 'Edit goal',
+  'weight_goal_remaining_pill': 'Delta {delta}',
+  'weight_goal_pace_pill': '{pace} / wk',
+  'weight_goal_eta_pill': '~{date}',
+  'weight_goal_height_used': 'Height {height}',
+  'weight_goal_disclaimer':
+      'Approximate mathematical trend from your recorded days only — not medical advice.',
+  'weight_goal_notify_badge': 'Summary at {time}',
+  'weight_goal_prompt_title': 'Personal weight or BMI goal',
+  'weight_goal_prompt_sub':
+      'See an optional dashed target line on your chart and a calm pace estimate.',
+  'weight_goal_set_action': 'Set goal',
+  'weight_goal_sheet_title': 'Weight / BMI trend goal',
+  'weight_goal_sheet_sub':
+      '100% optional and offline. Tracks approximate pace from your logged weigh-ins.',
+  'weight_goal_enable_label': 'Enable personal goal',
+  'weight_goal_enable_sub':
+      'Show dashed target line in Analytics and trend summary after logging weight',
+  'weight_goal_mode_weight': 'Target weight',
+  'weight_goal_mode_bmi': 'Target BMI',
+  'weight_goal_weight_input_label': 'Target weight ({unit})',
+  'weight_goal_bmi_input_label': 'Target adult BMI',
+  'weight_goal_bmi_preview': 'Corresponds to ~{weight} at {height}',
+  'weight_goal_bmi_range_hint': 'Adult reference range: 18.5 – 40.0',
+  'weight_goal_invalid_weight':
+      'Enter a valid weight between 30 kg and 250 kg (66 – 551 lb).',
+  'weight_goal_invalid_bmi': 'Enter an adult BMI between 18.5 and 40.0.',
+  'weight_goal_notify_title': 'Daily offline summary notification',
+  'weight_goal_notify_sub':
+      'Sends your latest trend summary (or a gentle check-in if unlogged) at your chosen time',
+  'weight_goal_notify_time_label': 'Notification time',
+  'weight_goal_notif_permission_denied':
+      'Notification permission was not granted. You can enable it in Android settings.',
+  'weight_goal_saved_msg': 'Weight / BMI goal updated',
+  'weight_goal_settings_title': 'Weight / BMI trend goal',
+  'weight_goal_settings_off': 'Off (optional)',
+
   // Plural helpers
   'entry_one': '{n} entry',
   'entry_many': '{n} entries',

@@ -933,15 +933,19 @@ class WeightLogChart extends StatelessWidget {
     super.key,
     required this.snapshot,
     required this.unit,
+    this.targetWeightKg,
   });
 
   final AnalyticsSnapshot snapshot;
   final WeightUnit unit;
+  final double? targetWeightKg;
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final bodyTone = SectionColors.body(theme.brightness);
 
     if (snapshot.weightDaysCount == 0) {
       return const SizedBox.shrink();
@@ -959,6 +963,14 @@ class WeightLogChart extends StatelessWidget {
         maxVal = maxVal == null ? display : math.max(maxVal, display);
         spots.add(FlSpot(b.index.toDouble(), display));
       }
+    }
+
+    final targetDisplay = targetWeightKg != null
+        ? UnitConverter.weightFromKg(targetWeightKg!, unit)
+        : null;
+    if (targetDisplay != null) {
+      minVal = math.min(minVal!, targetDisplay);
+      maxVal = math.max(maxVal!, targetDisplay);
     }
 
     final padding = math.max(2.0, ((maxVal! - minVal!) * 0.25));
@@ -985,6 +997,41 @@ class WeightLogChart extends StatelessWidget {
                 maxX: math.max(1, snapshot.buckets.length - 1).toDouble(),
                 minY: minY,
                 maxY: maxY,
+                extraLinesData: targetDisplay != null
+                    ? ExtraLinesData(
+                        horizontalLines: [
+                          HorizontalLine(
+                            y: targetDisplay,
+                            color: bodyTone.accent.withValues(alpha: 0.85),
+                            strokeWidth: 1.8,
+                            dashArray: const [6, 4],
+                            label: HorizontalLineLabel(
+                              show: true,
+                              alignment: Alignment.topRight,
+                              padding: const EdgeInsets.only(
+                                right: 4,
+                                bottom: 2,
+                              ),
+                              style: AppTypography.tabular(
+                                theme.textTheme.labelSmall?.copyWith(
+                                  color: bodyTone.accent,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              labelResolver: (_) => l10n.tf(
+                                'targets_chart_line',
+                                {
+                                  'value': UnitConverter.formatWeight(
+                                    targetWeightKg!,
+                                    unit,
+                                  ),
+                                },
+                              ),
+                            ),
+                          ),
+                        ],
+                      )
+                    : const ExtraLinesData(),
                 gridData: FlGridData(
                   show: true,
                   drawVerticalLine: false,

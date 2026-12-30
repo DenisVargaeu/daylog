@@ -41,6 +41,13 @@ class PreferencesRepository {
   static const _kDashboardHiddenSections = 'daylog_dashboard_hidden_sections';
   static const _kDashboardStats = 'daylog_dashboard_stats';
   static const _kSmartLogEnabled = 'daylog_smart_log_enabled';
+  static const _kWeightGoalEnabled = 'daylog_weight_goal_enabled';
+  static const _kWeightGoalType = 'daylog_weight_goal_type';
+  static const _kTargetWeightKg = 'daylog_target_weight_kg';
+  static const _kTargetBmi = 'daylog_target_bmi';
+  static const _kWeightGoalNotifyEnabled = 'daylog_weight_goal_notify_enabled';
+  static const _kWeightGoalNotifyHour = 'daylog_weight_goal_notify_hour';
+  static const _kWeightGoalNotifyMinute = 'daylog_weight_goal_notify_minute';
 
   static List<DashboardSectionId> _parseSectionOrder(List<String>? raw) {
     final result = <DashboardSectionId>[];
@@ -111,6 +118,23 @@ class PreferencesRepository {
     final targetScreenTime = (_prefs.getInt(_kTargetScreenTimeMinutes) ??
             UserPreferences.defaultTargetScreenTimeMinutes)
         .clamp(30, 720);
+    final rawTargetWeight = _prefs.getDouble(_kTargetWeightKg);
+    final targetWeightKg = (rawTargetWeight != null &&
+            rawTargetWeight >= 30.0 &&
+            rawTargetWeight <= 250.0)
+        ? rawTargetWeight
+        : null;
+    final rawTargetBmi = _prefs.getDouble(_kTargetBmi);
+    final targetBmi =
+        (rawTargetBmi != null && rawTargetBmi >= 18.5 && rawTargetBmi <= 40.0)
+            ? rawTargetBmi
+            : null;
+    final weightGoalNotifyHour = (_prefs.getInt(_kWeightGoalNotifyHour) ??
+            UserPreferences.defaultWeightGoalNotifyHour)
+        .clamp(0, 23);
+    final weightGoalNotifyMinute = (_prefs.getInt(_kWeightGoalNotifyMinute) ??
+            UserPreferences.defaultWeightGoalNotifyMinute)
+        .clamp(0, 59);
 
     return UserPreferences(
       language: AppLanguage.fromCode(_prefs.getString(_kLanguage)),
@@ -149,6 +173,15 @@ class PreferencesRepository {
       dashboardStats:
           _parseDashboardStats(_prefs.getStringList(_kDashboardStats)),
       smartLogEnabled: _prefs.getBool(_kSmartLogEnabled) ?? true,
+      weightGoalEnabled: _prefs.getBool(_kWeightGoalEnabled) ?? false,
+      weightGoalType:
+          WeightGoalType.fromKey(_prefs.getString(_kWeightGoalType)),
+      targetWeightKg: targetWeightKg,
+      targetBmi: targetBmi,
+      weightGoalNotifyEnabled:
+          _prefs.getBool(_kWeightGoalNotifyEnabled) ?? false,
+      weightGoalNotifyHour: weightGoalNotifyHour,
+      weightGoalNotifyMinute: weightGoalNotifyMinute,
     );
   }
 
@@ -290,6 +323,35 @@ class PreferencesRepository {
 
   Future<void> setSmartLogEnabled(bool value) async {
     await _prefs.setBool(_kSmartLogEnabled, value);
+  }
+
+  Future<void> setWeightGoalConfig({
+    required bool enabled,
+    required WeightGoalType goalType,
+    double? targetWeightKg,
+    double? targetBmi,
+    required bool notifyEnabled,
+    required int notifyHour,
+    required int notifyMinute,
+  }) async {
+    await _prefs.setBool(_kWeightGoalEnabled, enabled);
+    await _prefs.setString(_kWeightGoalType, goalType.key);
+    if (targetWeightKg == null) {
+      await _prefs.remove(_kTargetWeightKg);
+    } else {
+      await _prefs.setDouble(
+        _kTargetWeightKg,
+        targetWeightKg.clamp(30.0, 250.0),
+      );
+    }
+    if (targetBmi == null) {
+      await _prefs.remove(_kTargetBmi);
+    } else {
+      await _prefs.setDouble(_kTargetBmi, targetBmi.clamp(18.5, 40.0));
+    }
+    await _prefs.setBool(_kWeightGoalNotifyEnabled, notifyEnabled);
+    await _prefs.setInt(_kWeightGoalNotifyHour, notifyHour.clamp(0, 23));
+    await _prefs.setInt(_kWeightGoalNotifyMinute, notifyMinute.clamp(0, 59));
   }
 }
 
@@ -620,6 +682,41 @@ class PreferencesNotifier extends StateNotifier<UserPreferences> {
   Future<void> setSmartLogEnabled(bool enabled) async {
     state = state.copyWith(smartLogEnabled: enabled);
     await _repo.setSmartLogEnabled(enabled);
+  }
+
+  Future<void> setWeightGoalConfig({
+    required bool enabled,
+    required WeightGoalType goalType,
+    double? targetWeightKg,
+    double? targetBmi,
+    required bool notifyEnabled,
+    required int notifyHour,
+    required int notifyMinute,
+  }) async {
+    final safeWeight = targetWeightKg?.clamp(30.0, 250.0).toDouble();
+    final safeBmi = targetBmi?.clamp(18.5, 40.0).toDouble();
+    final safeHour = notifyHour.clamp(0, 23);
+    final safeMinute = notifyMinute.clamp(0, 59);
+    state = state.copyWith(
+      weightGoalEnabled: enabled,
+      weightGoalType: goalType,
+      targetWeightKg: safeWeight,
+      clearTargetWeightKg: safeWeight == null,
+      targetBmi: safeBmi,
+      clearTargetBmi: safeBmi == null,
+      weightGoalNotifyEnabled: notifyEnabled,
+      weightGoalNotifyHour: safeHour,
+      weightGoalNotifyMinute: safeMinute,
+    );
+    await _repo.setWeightGoalConfig(
+      enabled: enabled,
+      goalType: goalType,
+      targetWeightKg: safeWeight,
+      targetBmi: safeBmi,
+      notifyEnabled: notifyEnabled,
+      notifyHour: safeHour,
+      notifyMinute: safeMinute,
+    );
   }
 }
 

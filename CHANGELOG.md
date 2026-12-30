@@ -4,6 +4,17 @@ All notable changes to **Daylog** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.2.0] - 2026-12-30
+
+### Added
+- **Optional Weight / BMI Trend Goal & Daily Offline Summary (`Analytics`, `Daily Journal`, `Settings`):**
+  - **Personal Target Weight or Adult BMI (`18.5–40.0`):** Choose either a target weight (`kg`/`lb`) or a target adult BMI (automatically resolved using today's logged height or falling back cleanly to the latest recorded height)
+  - **Missing-Data-Safe Linear Pace Projection (`WeightGoalCalculator`):** Uses ordinary least squares (OLS) over real logged weigh-ins from the last 14 days (expanding to 30 days if fewer than 3 entries exist; unlogged days are never invented or treated as zero) to estimate approximate days and target date — with calm, neutral, non-medical messaging when stagnating or trending in another direction
+  - **Dashed Target Line on Weight Chart (`WeightLogChart`):** Renders a labeled dashed target line directly on the Analytics Weight chart whenever a Weight or BMI goal is active, expanding chart bounds so the line is always visible
+  - **Instant Post-Weigh-In Summary in Daily Journal:** Displays a live compact trend summary card right below Body Measurements as soon as weight is logged for the day
+  - **100% Offline Daily Notification (`WeightGoalReminderScheduler.kt`):** Optional native Android `AlarmManager` notification at any user-chosen time (e.g., `08:00`, `20:00`, `21:00`, or custom `HH:mm`) showing today's latest trend summary or a calm check-in prompt — survives reboots & timezone changes with zero `INTERNET` permission
+  - **Full Localization:** Complete English, Slovak, and German translations and unit/widget test coverage
+
 ## [3.1.3] - 2026-12-29
 
 ### Security & Documentation

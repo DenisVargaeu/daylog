@@ -261,6 +261,20 @@ enum DashboardStatId {
   }
 }
 
+/// Optional personal weight / adult-BMI trend target mode.
+enum WeightGoalType {
+  weight('weight'),
+  bmi('bmi');
+
+  const WeightGoalType(this.key);
+
+  final String key;
+
+  static WeightGoalType fromKey(String? key) {
+    return values.firstWhere((e) => e.key == key, orElse: () => weight);
+  }
+}
+
 /// Curated one-tap dashboard layout presets.
 enum DashboardPreset {
   balanced('balanced'),
@@ -307,6 +321,13 @@ class UserPreferences {
     this.hiddenDashboardSections = const <DashboardSectionId>{},
     this.dashboardStats = defaultDashboardStats,
     this.smartLogEnabled = true,
+    this.weightGoalEnabled = false,
+    this.weightGoalType = WeightGoalType.weight,
+    this.targetWeightKg,
+    this.targetBmi,
+    this.weightGoalNotifyEnabled = false,
+    this.weightGoalNotifyHour = defaultWeightGoalNotifyHour,
+    this.weightGoalNotifyMinute = 0,
   });
 
   static const int defaultTargetHydrationMl = 2000;
@@ -314,6 +335,8 @@ class UserPreferences {
   static const int defaultTargetActivityMinutes = 30;
   static const int defaultTargetDailySteps = 8000;
   static const int defaultTargetScreenTimeMinutes = 180; // 3h 0m
+  static const int defaultWeightGoalNotifyHour = 20; // 20:00 (8:00 PM)
+  static const int defaultWeightGoalNotifyMinute = 0;
 
   static const List<DashboardSectionId> defaultDashboardSectionOrder =
       DashboardSectionId.values;
@@ -356,6 +379,13 @@ class UserPreferences {
   final Set<DashboardSectionId> hiddenDashboardSections;
   final List<DashboardStatId> dashboardStats;
   final bool smartLogEnabled;
+  final bool weightGoalEnabled;
+  final WeightGoalType weightGoalType;
+  final double? targetWeightKg;
+  final double? targetBmi;
+  final bool weightGoalNotifyEnabled;
+  final int weightGoalNotifyHour;
+  final int weightGoalNotifyMinute;
 
   String? get trimmedUserName {
     final trimmed = userName?.trim();
@@ -406,6 +436,15 @@ class UserPreferences {
     Set<DashboardSectionId>? hiddenDashboardSections,
     List<DashboardStatId>? dashboardStats,
     bool? smartLogEnabled,
+    bool? weightGoalEnabled,
+    WeightGoalType? weightGoalType,
+    double? targetWeightKg,
+    bool clearTargetWeightKg = false,
+    double? targetBmi,
+    bool clearTargetBmi = false,
+    bool? weightGoalNotifyEnabled,
+    int? weightGoalNotifyHour,
+    int? weightGoalNotifyMinute,
   }) {
     return UserPreferences(
       language: language ?? this.language,
@@ -446,6 +485,16 @@ class UserPreferences {
           hiddenDashboardSections ?? this.hiddenDashboardSections,
       dashboardStats: dashboardStats ?? this.dashboardStats,
       smartLogEnabled: smartLogEnabled ?? this.smartLogEnabled,
+      weightGoalEnabled: weightGoalEnabled ?? this.weightGoalEnabled,
+      weightGoalType: weightGoalType ?? this.weightGoalType,
+      targetWeightKg:
+          clearTargetWeightKg ? null : (targetWeightKg ?? this.targetWeightKg),
+      targetBmi: clearTargetBmi ? null : (targetBmi ?? this.targetBmi),
+      weightGoalNotifyEnabled:
+          weightGoalNotifyEnabled ?? this.weightGoalNotifyEnabled,
+      weightGoalNotifyHour: weightGoalNotifyHour ?? this.weightGoalNotifyHour,
+      weightGoalNotifyMinute:
+          weightGoalNotifyMinute ?? this.weightGoalNotifyMinute,
     );
   }
 
@@ -483,7 +532,14 @@ class UserPreferences {
             listEquals(dashboardSectionOrder, other.dashboardSectionOrder) &&
             setEquals(hiddenDashboardSections, other.hiddenDashboardSections) &&
             listEquals(dashboardStats, other.dashboardStats) &&
-            smartLogEnabled == other.smartLogEnabled;
+            smartLogEnabled == other.smartLogEnabled &&
+            weightGoalEnabled == other.weightGoalEnabled &&
+            weightGoalType == other.weightGoalType &&
+            targetWeightKg == other.targetWeightKg &&
+            targetBmi == other.targetBmi &&
+            weightGoalNotifyEnabled == other.weightGoalNotifyEnabled &&
+            weightGoalNotifyHour == other.weightGoalNotifyHour &&
+            weightGoalNotifyMinute == other.weightGoalNotifyMinute;
   }
 
   @override
@@ -519,5 +575,12 @@ class UserPreferences {
         Object.hashAllUnordered(hiddenDashboardSections),
         Object.hashAll(dashboardStats),
         smartLogEnabled,
+        weightGoalEnabled,
+        weightGoalType,
+        targetWeightKg,
+        targetBmi,
+        weightGoalNotifyEnabled,
+        weightGoalNotifyHour,
+        weightGoalNotifyMinute,
       ]);
 }

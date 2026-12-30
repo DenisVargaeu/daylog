@@ -1,0 +1,4 @@
+Daylog v3.2.0 — Optional Weight / BMI Trend Goal & Offline Daily Summary:
+• Set an optional target weight (kg/lb) or adult BMI (18.5–40.0) with automatic today/latest height fallback and missing-data-safe OLS pace estimation.
+• Added a dashed target line to the Analytics Weight chart and a live post-weigh-in summary card directly inside Daily Journal.
+• Added an optional 100% offline Android AlarmManager daily summary notification at your chosen time (08:00, 20:00, 21:00, or custom HH:mm).
