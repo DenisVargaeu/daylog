@@ -1,0 +1,254 @@
+{
+  "format": "daylog.module",
+  "schemaVersion": 1,
+  "id": "daylog.fast-food-takeaway",
+  "name": {
+    "en": "Takeaway & Street Classics",
+    "sk": "Street food a jedlo so sebou",
+    "de": "Takeaway & Streetfood"
+  },
+  "version": "1.0.0",
+  "author": "Daylog Official (Denis Varga)",
+  "description": {
+    "en": "Neutral rough estimates for everyday takeaway meals like burgers, kebab, wraps, fries, and tacos.",
+    "sk": "Neutrálne orientačné hodnoty pre bežný street food ako burger, kebab, wrap, hranolky a tacos.",
+    "de": "Neutrale grobe Schätzwerte für alltägliches Takeaway wie Burger, Döner, Wraps, Pommes und Tacos."
+  },
+  "tags": [
+    "official",
+    "food",
+    "takeaway"
+  ],
+  "foods": [
+    {
+      "name": {
+        "en": "Cheeseburger",
+        "sk": "Cheeseburger",
+        "de": "Cheeseburger"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 burger",
+        "sk": "1 burger",
+        "de": "1 Burger"
+      },
+      "caloriesPerServing": 520,
+      "aliases": [
+        "burger",
+        "cheeseburger"
+      ]
+    },
+    {
+      "name": {
+        "en": "Döner Kebab",
+        "sk": "Kebab v žemli / placke",
+        "de": "Döner Kebab"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 kebab",
+        "sk": "1 kebab",
+        "de": "1 Döner"
+      },
+      "caloriesPerServing": 650,
+      "aliases": [
+        "kebab",
+        "doner",
+        "gyros"
+      ]
+    },
+    {
+      "name": {
+        "en": "Chicken Tortilla Wrap",
+        "sk": "Kurací tortilla wrap",
+        "de": "Hähnchen-Wrap"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 wrap",
+        "sk": "1 wrap",
+        "de": "1 Wrap"
+      },
+      "caloriesPerServing": 460,
+      "aliases": [
+        "kuraci wrap",
+        "tortilla"
+      ]
+    },
+    {
+      "name": {
+        "en": "Beef Burrito",
+        "sk": "Hovädzie burrito",
+        "de": "Rindfleisch-Burrito"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 burrito",
+        "sk": "1 burrito",
+        "de": "1 Burrito"
+      },
+      "caloriesPerServing": 680,
+      "aliases": [
+        "burrito"
+      ]
+    },
+    {
+      "name": {
+        "en": "Tacos (2 pcs)",
+        "sk": "Tacos (2 ks)",
+        "de": "Tacos (2 Stk.)"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "2 tacos",
+        "sk": "2 kusy",
+        "de": "2 Stück"
+      },
+      "caloriesPerServing": 410,
+      "aliases": [
+        "tacos",
+        "taco"
+      ]
+    },
+    {
+      "name": {
+        "en": "French Fries (Medium)",
+        "sk": "Hranolky (stredné)",
+        "de": "Pommes Frites (mittel)"
+      },
+      "category": "snack",
+      "servingLabel": {
+        "en": "1 medium",
+        "sk": "1 stredná porcia",
+        "de": "1 mittel"
+      },
+      "caloriesPerServing": 340,
+      "aliases": [
+        "hranolky",
+        "fries",
+        "pommes"
+      ]
+    },
+    {
+      "name": {
+        "en": "Hot Dog",
+        "sk": "Hot Dog / Párok v rožku",
+        "de": "Hotdog"
+      },
+      "category": "snack",
+      "servingLabel": {
+        "en": "1 piece",
+        "sk": "1 kus",
+        "de": "1 Stück"
+      },
+      "caloriesPerServing": 320,
+      "aliases": [
+        "hotdog",
+        "parok v rozku"
+      ]
+    },
+    {
+      "name": {
+        "en": "Club Sandwich",
+        "sk": "Klubový sendvič",
+        "de": "Club-Sandwich"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 sandwich",
+        "sk": "1 sendvič",
+        "de": "1 Sandwich"
+      },
+      "caloriesPerServing": 510,
+      "aliases": [
+        "club sandwich"
+      ]
+    },
+    {
+      "name": {
+        "en": "Chicken Tenders",
+        "sk": "Kuracie nugetky / stripsy",
+        "de": "Hähnchen-Strips"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "5 pieces",
+        "sk": "5 kusov",
+        "de": "5 Stück"
+      },
+      "caloriesPerServing": 420,
+      "aliases": [
+        "stripsy",
+        "nugetky",
+        "nuggets"
+      ]
+    },
+    {
+      "name": {
+        "en": "Nachos with Dip",
+        "sk": "Nachos s omáčkou",
+        "de": "Nachos mit Dip"
+      },
+      "category": "snack",
+      "servingLabel": {
+        "en": "1 portion",
+        "sk": "1 porcia",
+        "de": "1 Portion"
+      },
+      "caloriesPerServing": 430,
+      "aliases": [
+        "nachos"
+      ]
+    },
+    {
+      "name": {
+        "en": "Onion Rings",
+        "sk": "Cibuľové krúžky",
+        "de": "Zwiebelringe"
+      },
+      "category": "snack",
+      "servingLabel": {
+        "en": "6 pieces",
+        "sk": "6 kusov",
+        "de": "6 Stück"
+      },
+      "caloriesPerServing": 280,
+      "aliases": [
+        "cibulove kruzky"
+      ]
+    },
+    {
+      "name": {
+        "en": "Coleslaw Salad",
+        "sk": "Šalát Coleslaw",
+        "de": "Coleslaw-Salat"
+      },
+      "category": "snack",
+      "servingLabel": {
+        "en": "1 small cup",
+        "sk": "1 malá miska",
+        "de": "1 kleine Schüssel"
+      },
+      "caloriesPerServing": 160,
+      "aliases": [
+        "coleslaw"
+      ]
+    }
+  ],
+  "dayTags": [
+    {
+      "name": {
+        "en": "Takeaway meal",
+        "sk": "Jedlo so sebou",
+        "de": "Essen zum Mitnehmen"
+      },
+      "category": "context",
+      "icon": "travel",
+      "aliases": [
+        "donaska",
+        "delivery",
+        "takeaway"
+      ]
+    }
+  ]
+}

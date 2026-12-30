@@ -1,0 +1,185 @@
+{
+  "format": "daylog.module",
+  "schemaVersion": 1,
+  "id": "daylog.energy-drinks-sodas",
+  "name": {
+    "en": "Energy Drinks, Mate & Iced Drinks",
+    "sk": "Energetické nápoje, maté a ľadové nápoje",
+    "de": "Energy-Drinks, Mate & Eistees"
+  },
+  "version": "1.0.0",
+  "author": "Daylog Official (Denis Varga)",
+  "description": {
+    "en": "12 popular canned energy drinks, mate sodas, pre-workouts, and iced teas with approximate mg caffeine.",
+    "sk": "12 populárnych energetických nápojov, maté limonád, pre-workoutov a ľadových čajov s orientačným kofeínom (mg).",
+    "de": "12 beliebte Energy-Drinks, Mate-Limonaden, Pre-Workouts und Eistees mit ungefähren Koffeinwerten (mg)."
+  },
+  "tags": [
+    "official",
+    "caffeine",
+    "drinks"
+  ],
+  "caffeineDrinks": [
+    {
+      "name": {
+        "en": "Red Bull (250 ml)",
+        "sk": "Red Bull (250 ml)",
+        "de": "Red Bull (250 ml)"
+      },
+      "caffeineMg": 80,
+      "icon": "energy",
+      "aliases": [
+        "redbull"
+      ]
+    },
+    {
+      "name": {
+        "en": "Monster Energy (500 ml)",
+        "sk": "Monster Energy (500 ml)",
+        "de": "Monster Energy (500 ml)"
+      },
+      "caffeineMg": 160,
+      "icon": "energy",
+      "aliases": [
+        "monster"
+      ]
+    },
+    {
+      "name": {
+        "en": "Sugar-Free Energy (250 ml)",
+        "sk": "Energy nápoj bez cukru (250 ml)",
+        "de": "Energy-Drink zuckerfrei (250 ml)"
+      },
+      "caffeineMg": 80,
+      "icon": "energy",
+      "aliases": [
+        "energy zero"
+      ]
+    },
+    {
+      "name": {
+        "en": "Pre-Workout Scoop",
+        "sk": "Pre-workout pred tréningom",
+        "de": "Pre-Workout-Drink"
+      },
+      "caffeineMg": 200,
+      "icon": "energy",
+      "aliases": [
+        "preworkout",
+        "nakopavac"
+      ]
+    },
+    {
+      "name": {
+        "en": "Fritz-Kola (330 ml)",
+        "sk": "Fritz-Kola (330 ml)",
+        "de": "Fritz-Kola (330 ml)"
+      },
+      "caffeineMg": 83,
+      "icon": "drink",
+      "aliases": [
+        "fritz kola"
+      ]
+    },
+    {
+      "name": {
+        "en": "Guarana Shot",
+        "sk": "Guarana shot",
+        "de": "Guarana-Shot"
+      },
+      "caffeineMg": 100,
+      "icon": "energy",
+      "aliases": [
+        "guarana"
+      ]
+    },
+    {
+      "name": {
+        "en": "Iced Black Tea (500 ml)",
+        "sk": "Ľadový čierny čaj (500 ml)",
+        "de": "Schwarzer Eistee (500 ml)"
+      },
+      "caffeineMg": 45,
+      "icon": "ice",
+      "aliases": [
+        "ladovy caj",
+        "eistee",
+        "iced tea"
+      ]
+    },
+    {
+      "name": {
+        "en": "Canned Cold Brew (250 ml)",
+        "sk": "Cold Brew v plechovke",
+        "de": "Cold Brew Dose (250 ml)"
+      },
+      "caffeineMg": 150,
+      "icon": "ice",
+      "aliases": [
+        "cold brew can"
+      ]
+    },
+    {
+      "name": {
+        "en": "Dr Pepper (330 ml)",
+        "sk": "Dr Pepper (330 ml)",
+        "de": "Dr Pepper (330 ml)"
+      },
+      "caffeineMg": 41,
+      "icon": "drink",
+      "aliases": [
+        "dr pepper"
+      ]
+    },
+    {
+      "name": {
+        "en": "Mountain Dew (330 ml)",
+        "sk": "Mountain Dew (330 ml)",
+        "de": "Mountain Dew (330 ml)"
+      },
+      "caffeineMg": 54,
+      "icon": "drink",
+      "aliases": [
+        "mountain dew"
+      ]
+    },
+    {
+      "name": {
+        "en": "Caffeinated Sparkling Water",
+        "sk": "Perlivá voda s kofeínom",
+        "de": "Sprudelwasser mit Koffein"
+      },
+      "caffeineMg": 50,
+      "icon": "ice",
+      "aliases": [
+        "kofeinova voda"
+      ]
+    },
+    {
+      "name": {
+        "en": "Ginger Maté Shot",
+        "sk": "Zázvorovo-maté shot",
+        "de": "Ingwer-Mate-Shot"
+      },
+      "caffeineMg": 60,
+      "icon": "matcha",
+      "aliases": [
+        "mate shot"
+      ]
+    }
+  ],
+  "dayTags": [
+    {
+      "name": {
+        "en": "High caffeine day",
+        "sk": "Viac kofeínu",
+        "de": "Viel Koffein"
+      },
+      "category": "body",
+      "icon": "bolt",
+      "aliases": [
+        "vela kofeinu"
+      ]
+    }
+  ]
+}

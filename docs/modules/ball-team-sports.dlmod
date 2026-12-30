@@ -1,0 +1,211 @@
+{
+  "format": "daylog.module",
+  "schemaVersion": 1,
+  "id": "daylog.ball-team-sports",
+  "name": {
+    "en": "Ball & Team Sports",
+    "sk": "Loptové a tímové športy",
+    "de": "Ball- & Mannschaftssport"
+  },
+  "version": "1.0.0",
+  "author": "Daylog Official (Denis Varga)",
+  "description": {
+    "en": "12 popular court, field, and racket sports with rough kcal/min estimates and match-day tags.",
+    "sk": "12 obľúbených loptových, tímových a raketových športov s orientačným výdajom a tagmi na zápasy.",
+    "de": "12 beliebte Ball-, Team- und Rückschlagsportarten mit groben kcal/min-Werten und Spieltags-Tags."
+  },
+  "tags": [
+    "official",
+    "sports",
+    "team"
+  ],
+  "sports": [
+    {
+      "name": {
+        "en": "Football / Soccer",
+        "sk": "Futbal",
+        "de": "Fußball"
+      },
+      "icon": "soccer",
+      "approxKcalPerMinute": 8.5,
+      "aliases": [
+        "futbal",
+        "soccer",
+        "football"
+      ]
+    },
+    {
+      "name": {
+        "en": "Futsal",
+        "sk": "Futsal / Halový futbal",
+        "de": "Futsal"
+      },
+      "icon": "soccer",
+      "approxKcalPerMinute": 9.2,
+      "aliases": [
+        "futsal"
+      ]
+    },
+    {
+      "name": {
+        "en": "Basketball",
+        "sk": "Basketbal",
+        "de": "Basketball"
+      },
+      "icon": "basketball",
+      "approxKcalPerMinute": 8.4,
+      "aliases": [
+        "basket",
+        "basketbal"
+      ]
+    },
+    {
+      "name": {
+        "en": "Volleyball",
+        "sk": "Volejbal",
+        "de": "Volleyball"
+      },
+      "icon": "volleyball",
+      "approxKcalPerMinute": 5.8,
+      "aliases": [
+        "volejbal"
+      ]
+    },
+    {
+      "name": {
+        "en": "Handball",
+        "sk": "Hádzaná",
+        "de": "Handball"
+      },
+      "icon": "sport",
+      "approxKcalPerMinute": 9.0,
+      "aliases": [
+        "hadzana"
+      ]
+    },
+    {
+      "name": {
+        "en": "Floorball",
+        "sk": "Florbal",
+        "de": "Unihockey / Floorball"
+      },
+      "icon": "hockey",
+      "approxKcalPerMinute": 8.6,
+      "aliases": [
+        "florbal",
+        "floorball"
+      ]
+    },
+    {
+      "name": {
+        "en": "Tennis",
+        "sk": "Tenis",
+        "de": "Tennis"
+      },
+      "icon": "tennis",
+      "approxKcalPerMinute": 7.4,
+      "aliases": [
+        "tenis"
+      ]
+    },
+    {
+      "name": {
+        "en": "Badminton",
+        "sk": "Bedminton",
+        "de": "Badminton"
+      },
+      "icon": "tennis",
+      "approxKcalPerMinute": 6.6,
+      "aliases": [
+        "bedminton",
+        "badminton"
+      ]
+    },
+    {
+      "name": {
+        "en": "Padel",
+        "sk": "Padel",
+        "de": "Padel"
+      },
+      "icon": "tennis",
+      "approxKcalPerMinute": 7.5,
+      "aliases": [
+        "padel"
+      ]
+    },
+    {
+      "name": {
+        "en": "Pickleball",
+        "sk": "Pickleball",
+        "de": "Pickleball"
+      },
+      "icon": "tennis",
+      "approxKcalPerMinute": 5.8,
+      "aliases": [
+        "pickleball"
+      ]
+    },
+    {
+      "name": {
+        "en": "Ultimate Frisbee",
+        "sk": "Ultimate Frisbee",
+        "de": "Ultimate Frisbee"
+      },
+      "icon": "sport",
+      "approxKcalPerMinute": 7.8,
+      "aliases": [
+        "frisbee"
+      ]
+    },
+    {
+      "name": {
+        "en": "Golf (Walking)",
+        "sk": "Golf (chôdza)",
+        "de": "Golf (zu Fuß)"
+      },
+      "icon": "golf",
+      "approxKcalPerMinute": 4.5,
+      "aliases": [
+        "golf"
+      ]
+    }
+  ],
+  "habits": [
+    {
+      "name": {
+        "en": "Dynamic warm-up",
+        "sk": "Dynamická rozcvička",
+        "de": "Dynamisches Aufwärmen"
+      },
+      "icon": "stretch"
+    }
+  ],
+  "dayTags": [
+    {
+      "name": {
+        "en": "Match day",
+        "sk": "Zápasový deň",
+        "de": "Spieltag"
+      },
+      "category": "context",
+      "icon": "bolt",
+      "aliases": [
+        "zapas",
+        "turnaj",
+        "match"
+      ]
+    },
+    {
+      "name": {
+        "en": "Team practice",
+        "sk": "Tímový tréning",
+        "de": "Mannschaftstraining"
+      },
+      "category": "context",
+      "icon": "social",
+      "aliases": [
+        "timovy trening"
+      ]
+    }
+  ]
+}

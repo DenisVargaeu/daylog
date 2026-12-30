@@ -1,0 +1,258 @@
+{
+  "format": "daylog.module",
+  "schemaVersion": 1,
+  "id": "daylog.german-austrian-kitchen",
+  "name": {
+    "en": "German & Austrian Classics",
+    "sk": "Nemecká a rakúska kuchyňa",
+    "de": "Deutsche & österreichische Küche"
+  },
+  "version": "1.0.0",
+  "author": "Daylog Official (Denis Varga)",
+  "description": {
+    "en": "Classic DACH region meals, pastries, and café favorites with rough per-serving estimates.",
+    "sk": "Klasické nemecké a rakúske jedlá, múčniky a viedenské kaviarenské špeciality.",
+    "de": "Klassische Gerichte aus Deutschland und Österreich, Mehlspeisen und Wiener Kaffeehaus-Klassiker."
+  },
+  "tags": [
+    "official",
+    "food",
+    "german",
+    "austrian"
+  ],
+  "foods": [
+    {
+      "name": {
+        "en": "Wiener Schnitzel",
+        "sk": "Viedenský rezeň",
+        "de": "Wiener Schnitzel"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 plate",
+        "sk": "1 tanier",
+        "de": "1 Teller"
+      },
+      "caloriesPerServing": 650,
+      "aliases": [
+        "viedensky rezen"
+      ]
+    },
+    {
+      "name": {
+        "en": "Käsespätzle",
+        "sk": "Syrové špecle (Käsespätzle)",
+        "de": "Käsespätzle"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 plate",
+        "sk": "1 tanier",
+        "de": "1 Teller"
+      },
+      "caloriesPerServing": 640,
+      "aliases": [
+        "spatzle",
+        "specle"
+      ]
+    },
+    {
+      "name": {
+        "en": "Kaiserschmarrn",
+        "sk": "Cisársky trhanec (Kaiserschmarrn)",
+        "de": "Kaiserschmarrn"
+      },
+      "category": "sweet",
+      "servingLabel": {
+        "en": "1 plate",
+        "sk": "1 tanier",
+        "de": "1 Teller"
+      },
+      "caloriesPerServing": 590,
+      "aliases": [
+        "trhanec",
+        "kaiserschmarrn"
+      ]
+    },
+    {
+      "name": {
+        "en": "Apple Strudel",
+        "sk": "Jablková štrúdľa",
+        "de": "Apfelstrudel"
+      },
+      "category": "sweet",
+      "servingLabel": {
+        "en": "1 slice",
+        "sk": "1 kúsok",
+        "de": "1 Stück"
+      },
+      "caloriesPerServing": 310,
+      "aliases": [
+        "jablkova strudla",
+        "apfelstrudel"
+      ]
+    },
+    {
+      "name": {
+        "en": "Bratwurst with Roll",
+        "sk": "Klobása v žemli (Bratwurst)",
+        "de": "Bratwurst im Brötchen"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 piece",
+        "sk": "1 kus",
+        "de": "1 Stück"
+      },
+      "caloriesPerServing": 460,
+      "aliases": [
+        "bratwurst"
+      ]
+    },
+    {
+      "name": {
+        "en": "Currywurst & Fries",
+        "sk": "Currywurst s hranolkami",
+        "de": "Currywurst mit Pommes"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 portion",
+        "sk": "1 porcia",
+        "de": "1 Portion"
+      },
+      "caloriesPerServing": 680,
+      "aliases": [
+        "currywurst"
+      ]
+    },
+    {
+      "name": {
+        "en": "Potato Salad",
+        "sk": "Zemiakový šalát",
+        "de": "Kartoffelsalat"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 bowl (200 g)",
+        "sk": "1 miska (200 g)",
+        "de": "1 Schüssel (200 g)"
+      },
+      "caloriesPerServing": 280,
+      "aliases": [
+        "zemiakovy salat"
+      ]
+    },
+    {
+      "name": {
+        "en": "Leberkäse Roll",
+        "sk": "Leberkäse v žemli",
+        "de": "Leberkäsesemmel"
+      },
+      "category": "snack",
+      "servingLabel": {
+        "en": "1 roll",
+        "sk": "1 žemľa",
+        "de": "1 Semmel"
+      },
+      "caloriesPerServing": 430,
+      "aliases": [
+        "leberkase",
+        "leberkas"
+      ]
+    },
+    {
+      "name": {
+        "en": "Flammkuchen",
+        "sk": "Alsaský koláč (Flammkuchen)",
+        "de": "Flammkuchen"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1/2 piece",
+        "sk": "1/2 kusu",
+        "de": "1/2 Stück"
+      },
+      "caloriesPerServing": 420,
+      "aliases": [
+        "flammkuchen"
+      ]
+    },
+    {
+      "name": {
+        "en": "Goulash Soup",
+        "sk": "Gulášová polievka",
+        "de": "Gulaschsuppe"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 bowl",
+        "sk": "1 miska",
+        "de": "1 Schüssel"
+      },
+      "caloriesPerServing": 270,
+      "aliases": [
+        "gulasova polievka"
+      ]
+    },
+    {
+      "name": {
+        "en": "Bread Dumplings",
+        "sk": "Žemľové knedle",
+        "de": "Semmelknödel"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "2 dumplings",
+        "sk": "2 knedle",
+        "de": "2 Knödel"
+      },
+      "caloriesPerServing": 320,
+      "aliases": [
+        "zemlove knedle"
+      ]
+    }
+  ],
+  "caffeineDrinks": [
+    {
+      "name": {
+        "en": "Wiener Melange",
+        "sk": "Viedenská Melange",
+        "de": "Wiener Melange"
+      },
+      "caffeineMg": 75,
+      "icon": "latte",
+      "aliases": [
+        "melange"
+      ]
+    },
+    {
+      "name": {
+        "en": "Spezi (Cola-Orange)",
+        "sk": "Spezi (Cola-Pomaranč)",
+        "de": "Spezi"
+      },
+      "caffeineMg": 30,
+      "icon": "drink",
+      "aliases": [
+        "spezi",
+        "mezzo mix"
+      ]
+    }
+  ],
+  "dayTags": [
+    {
+      "name": {
+        "en": "Alpine hut",
+        "sk": "Horská chata",
+        "de": "Almhütte"
+      },
+      "category": "context",
+      "icon": "nature",
+      "aliases": [
+        "chata",
+        "alm"
+      ]
+    }
+  ]
+}

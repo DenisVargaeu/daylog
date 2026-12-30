@@ -1,0 +1,208 @@
+{
+  "format": "daylog.module",
+  "schemaVersion": 1,
+  "id": "daylog.dance-creative-movement",
+  "name": {
+    "en": "Dance, Skating & Creative Arts",
+    "sk": "Tanec, skate a kreatívny pohyb",
+    "de": "Tanz, Skating & Kreativität"
+  },
+  "version": "1.0.0",
+  "author": "Daylog Official (Denis Varga)",
+  "description": {
+    "en": "10 expressive movement & urban wheel sports plus creative habits and cultural day tags.",
+    "sk": "10 tanečných a kolieskových športov, kreatívne návyky a kultúrne tagy dňa.",
+    "de": "10 Tanz- und Rollsportarten sowie kreative Gewohnheiten und Kultur-Tags."
+  },
+  "tags": [
+    "official",
+    "sports",
+    "dance",
+    "creative"
+  ],
+  "sports": [
+    {
+      "name": {
+        "en": "Salsa / Bachata",
+        "sk": "Salsa / Bachata",
+        "de": "Salsa / Bachata"
+      },
+      "icon": "dance",
+      "approxKcalPerMinute": 5.8,
+      "aliases": [
+        "salsa",
+        "bachata"
+      ]
+    },
+    {
+      "name": {
+        "en": "Hip-Hop / Street Dance",
+        "sk": "Hip-Hop / Street Dance",
+        "de": "Hip-Hop-Tanz"
+      },
+      "icon": "dance",
+      "approxKcalPerMinute": 7.2,
+      "aliases": [
+        "hip hop",
+        "street dance"
+      ]
+    },
+    {
+      "name": {
+        "en": "Contemporary Dance",
+        "sk": "Súčasný tanec",
+        "de": "Zeitgenössischer Tanz"
+      },
+      "icon": "dance",
+      "approxKcalPerMinute": 6.2,
+      "aliases": [
+        "tanec",
+        "tancoval"
+      ]
+    },
+    {
+      "name": {
+        "en": "Ballroom Dancing",
+        "sk": "Spoločenský tanec",
+        "de": "Gesellschaftstanz"
+      },
+      "icon": "dance",
+      "approxKcalPerMinute": 5.0,
+      "aliases": [
+        "spolocensky tanec",
+        "valcik"
+      ]
+    },
+    {
+      "name": {
+        "en": "Zumba",
+        "sk": "Zumba",
+        "de": "Zumba"
+      },
+      "icon": "dance",
+      "approxKcalPerMinute": 7.6,
+      "aliases": [
+        "zumba"
+      ]
+    },
+    {
+      "name": {
+        "en": "Skateboarding",
+        "sk": "Skateboarding",
+        "de": "Skateboarden"
+      },
+      "icon": "sport",
+      "approxKcalPerMinute": 6.0,
+      "aliases": [
+        "skate",
+        "skejtbord"
+      ]
+    },
+    {
+      "name": {
+        "en": "Longboarding",
+        "sk": "Longboarding",
+        "de": "Longboarden"
+      },
+      "icon": "sport",
+      "approxKcalPerMinute": 5.5,
+      "aliases": [
+        "longboard"
+      ]
+    },
+    {
+      "name": {
+        "en": "Inline Skating",
+        "sk": "Kolieskové korčule",
+        "de": "Inlineskaten"
+      },
+      "icon": "skate",
+      "approxKcalPerMinute": 7.4,
+      "aliases": [
+        "inline",
+        "kolieskove korcule"
+      ]
+    },
+    {
+      "name": {
+        "en": "Parkour / Freerunning",
+        "sk": "Parkour",
+        "de": "Parkour"
+      },
+      "icon": "run",
+      "approxKcalPerMinute": 8.8,
+      "aliases": [
+        "parkour"
+      ]
+    },
+    {
+      "name": {
+        "en": "Trampoline Jumping",
+        "sk": "Skákanie na trampolíne",
+        "de": "Trampolinspringen"
+      },
+      "icon": "bolt",
+      "approxKcalPerMinute": 6.4,
+      "aliases": [
+        "trampolina"
+      ]
+    }
+  ],
+  "habits": [
+    {
+      "name": {
+        "en": "Practice instrument",
+        "sk": "Cvičiť na hudobný nástroj",
+        "de": "Instrument üben"
+      },
+      "icon": "music"
+    },
+    {
+      "name": {
+        "en": "15 min sketching / art",
+        "sk": "15 min kreslenie / tvorba",
+        "de": "15 Min. Zeichnen / Kunst"
+      },
+      "icon": "journal"
+    }
+  ],
+  "dayTags": [
+    {
+      "name": {
+        "en": "Concert / Live music",
+        "sk": "Koncert / Živá hudba",
+        "de": "Konzert / Livemusik"
+      },
+      "category": "context",
+      "icon": "music",
+      "aliases": [
+        "koncert"
+      ]
+    },
+    {
+      "name": {
+        "en": "Rehearsal",
+        "sk": "Skúška / Tréning",
+        "de": "Probe"
+      },
+      "category": "context",
+      "icon": "music",
+      "aliases": [
+        "skuska hudby"
+      ]
+    },
+    {
+      "name": {
+        "en": "Museum / Gallery",
+        "sk": "Múzeum / Galéria",
+        "de": "Museum / Galerie"
+      },
+      "category": "context",
+      "icon": "study",
+      "aliases": [
+        "muzeum",
+        "galeria"
+      ]
+    }
+  ]
+}

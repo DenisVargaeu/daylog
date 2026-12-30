@@ -1,0 +1,263 @@
+{
+  "format": "daylog.module",
+  "schemaVersion": 1,
+  "id": "daylog.breakfast-bakery",
+  "name": {
+    "en": "Breakfast & Bakery Classics",
+    "sk": "Raňajky a pekáreň",
+    "de": "Frühstück & Bäckerei"
+  },
+  "version": "1.0.0",
+  "author": "Daylog Official (Denis Varga)",
+  "description": {
+    "en": "Morning favorites, eggs, pancakes, waffles, bagels, and fresh bakery items with rough estimates.",
+    "sk": "Obľúbené raňajky, lievance, vafle, bagel a čerstvé pečivo z pekárne s orientačnými kalóriami.",
+    "de": "Frühstücksklassiker, Pfannkuchen, Waffeln, Bagels und frische Backwaren mit groben Schätzwerten."
+  },
+  "tags": [
+    "official",
+    "food",
+    "breakfast",
+    "bakery"
+  ],
+  "foods": [
+    {
+      "name": {
+        "en": "Three-Egg Omelette",
+        "sk": "Omeleta z 3 vajec",
+        "de": "Omelett aus 3 Eiern"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 omelette",
+        "sk": "1 omeleta",
+        "de": "1 Omelett"
+      },
+      "caloriesPerServing": 290,
+      "aliases": [
+        "omeleta",
+        "omelet"
+      ]
+    },
+    {
+      "name": {
+        "en": "Shakshuka",
+        "sk": "Šakšuka",
+        "de": "Shakshuka"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 pan",
+        "sk": "1 panvička",
+        "de": "1 Pfanne"
+      },
+      "caloriesPerServing": 360,
+      "aliases": [
+        "saksuka"
+      ]
+    },
+    {
+      "name": {
+        "en": "American Pancakes",
+        "sk": "Lievance s javorovým sirupom",
+        "de": "Pancakes mit Ahornsirup"
+      },
+      "category": "sweet",
+      "servingLabel": {
+        "en": "3 pieces",
+        "sk": "3 kusy",
+        "de": "3 Stück"
+      },
+      "caloriesPerServing": 440,
+      "aliases": [
+        "lievance",
+        "pancakes"
+      ]
+    },
+    {
+      "name": {
+        "en": "Belgian Waffle",
+        "sk": "Belgická vafla",
+        "de": "Belgische Waffel"
+      },
+      "category": "sweet",
+      "servingLabel": {
+        "en": "1 waffle",
+        "sk": "1 vafla",
+        "de": "1 Waffel"
+      },
+      "caloriesPerServing": 370,
+      "aliases": [
+        "vafla",
+        "vafle",
+        "waffle"
+      ]
+    },
+    {
+      "name": {
+        "en": "French Toast",
+        "sk": "Francúzsky toast",
+        "de": "French Toast"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "2 slices",
+        "sk": "2 plátky",
+        "de": "2 Scheiben"
+      },
+      "caloriesPerServing": 390,
+      "aliases": [
+        "francuzsky toast"
+      ]
+    },
+    {
+      "name": {
+        "en": "Cream Cheese Bagel",
+        "sk": "Bagel so smotanovým syrom",
+        "de": "Bagel mit Frischkäse"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 bagel",
+        "sk": "1 bagel",
+        "de": "1 Bagel"
+      },
+      "caloriesPerServing": 380,
+      "aliases": [
+        "bagel"
+      ]
+    },
+    {
+      "name": {
+        "en": "Granola & Yogurt Bowl",
+        "sk": "Granola s jogurtom",
+        "de": "Granola-Joghurt-Bowl"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 bowl",
+        "sk": "1 miska",
+        "de": "1 Schüssel"
+      },
+      "caloriesPerServing": 360,
+      "aliases": [
+        "granola",
+        "musli"
+      ]
+    },
+    {
+      "name": {
+        "en": "Soft Pretzel",
+        "sk": "Čerstvý praclík",
+        "de": "Laugenbrezel"
+      },
+      "category": "snack",
+      "servingLabel": {
+        "en": "1 piece",
+        "sk": "1 kus",
+        "de": "1 Stück"
+      },
+      "caloriesPerServing": 270,
+      "aliases": [
+        "praclik",
+        "brezel"
+      ]
+    },
+    {
+      "name": {
+        "en": "Kaiser Roll",
+        "sk": "Kaiserková žemľa",
+        "de": "Kaisersemmel"
+      },
+      "category": "snack",
+      "servingLabel": {
+        "en": "1 roll",
+        "sk": "1 žemľa",
+        "de": "1 Brötchen"
+      },
+      "caloriesPerServing": 160,
+      "aliases": [
+        "zemla",
+        "kaiserka"
+      ]
+    },
+    {
+      "name": {
+        "en": "Poppy Seed Strudel",
+        "sk": "Maková štrúdľa",
+        "de": "Mohnstrudel"
+      },
+      "category": "sweet",
+      "servingLabel": {
+        "en": "1 slice",
+        "sk": "1 kúsok",
+        "de": "1 Stück"
+      },
+      "caloriesPerServing": 290,
+      "aliases": [
+        "strudla",
+        "makova strudla"
+      ]
+    },
+    {
+      "name": {
+        "en": "Cheese Pastry",
+        "sk": "Tvarohový koláčik",
+        "de": "Quarktasche"
+      },
+      "category": "sweet",
+      "servingLabel": {
+        "en": "1 piece",
+        "sk": "1 kus",
+        "de": "1 Stück"
+      },
+      "caloriesPerServing": 310,
+      "aliases": [
+        "tvarohovy kolac",
+        "satocka"
+      ]
+    },
+    {
+      "name": {
+        "en": "Sourdough Toast & Butter",
+        "sk": "Kváskový chlieb s maslom",
+        "de": "Sauerteigbrot mit Butter"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "2 slices",
+        "sk": "2 krajce",
+        "de": "2 Scheiben"
+      },
+      "caloriesPerServing": 280,
+      "aliases": [
+        "kvaskovy chlieb",
+        "sourdough"
+      ]
+    }
+  ],
+  "habits": [
+    {
+      "name": {
+        "en": "Unhurried breakfast",
+        "sk": "Pokojné raňajky",
+        "de": "Entspanntes Frühstück"
+      },
+      "icon": "sun"
+    }
+  ],
+  "dayTags": [
+    {
+      "name": {
+        "en": "Brunch",
+        "sk": "Brunch",
+        "de": "Brunch"
+      },
+      "category": "context",
+      "icon": "social",
+      "aliases": [
+        "brunch"
+      ]
+    }
+  ]
+}

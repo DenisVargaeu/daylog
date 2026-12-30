@@ -1,0 +1,214 @@
+{
+  "format": "daylog.module",
+  "schemaVersion": 1,
+  "id": "daylog.cycling-endurance",
+  "name": {
+    "en": "Cycling & Endurance Pack",
+    "sk": "Cyklistika a vytrvalosť",
+    "de": "Radsport & Ausdauer"
+  },
+  "version": "1.0.0",
+  "author": "Daylog Official (Denis Varga)",
+  "description": {
+    "en": "Road, gravel, MTB, indoor cycling, and endurance running sessions plus fueling snacks and race tags.",
+    "sk": "Cestná, gravel, MTB a halová cyklistika, vytrvalostný beh, energia na cestu a vytrvalostné tagy.",
+    "de": "Rennrad, Gravel, MTB, Indoor-Cycling und Ausdauerlauf sowie Energie-Snacks und Ausdauer-Tags."
+  },
+  "tags": [
+    "official",
+    "sports",
+    "cycling",
+    "endurance"
+  ],
+  "foods": [
+    {
+      "name": {
+        "en": "Energy Gel",
+        "sk": "Energetický gél",
+        "de": "Energie-Gel"
+      },
+      "category": "snack",
+      "servingLabel": {
+        "en": "1 packet (40 g)",
+        "sk": "1 vrecko (40 g)",
+        "de": "1 Beutel (40 g)"
+      },
+      "caloriesPerServing": 100,
+      "aliases": [
+        "gel",
+        "energy gel"
+      ]
+    },
+    {
+      "name": {
+        "en": "Isotonic Sports Drink",
+        "sk": "Iontový nápoj",
+        "de": "Isotonisches Getränk"
+      },
+      "category": "drink",
+      "servingLabel": {
+        "en": "1 bottle (500 ml)",
+        "sk": "1 fľaša (500 ml)",
+        "de": "1 Flasche (500 ml)"
+      },
+      "caloriesPerServing": 125,
+      "aliases": [
+        "iontak",
+        "isotonic"
+      ]
+    },
+    {
+      "name": {
+        "en": "Oat Flapjack",
+        "sk": "Ovsený flapjack",
+        "de": "Hafer-Flapjack"
+      },
+      "category": "snack",
+      "servingLabel": {
+        "en": "1 bar (70 g)",
+        "sk": "1 tyčinka (70 g)",
+        "de": "1 Riegel (70 g)"
+      },
+      "caloriesPerServing": 290,
+      "aliases": [
+        "flapjack"
+      ]
+    }
+  ],
+  "sports": [
+    {
+      "name": {
+        "en": "Road Cycling",
+        "sk": "Cestná cyklistika",
+        "de": "Rennradfahren"
+      },
+      "icon": "cycle",
+      "approxKcalPerMinute": 9.0,
+      "aliases": [
+        "cestny bicykel",
+        "road bike"
+      ]
+    },
+    {
+      "name": {
+        "en": "Mountain Biking (MTB)",
+        "sk": "Horská cyklistika (MTB)",
+        "de": "Mountainbiken (MTB)"
+      },
+      "icon": "cycle",
+      "approxKcalPerMinute": 8.8,
+      "aliases": [
+        "mtb",
+        "horsky bicykel"
+      ]
+    },
+    {
+      "name": {
+        "en": "Gravel Cycling",
+        "sk": "Gravel cyklistika",
+        "de": "Gravelbike"
+      },
+      "icon": "cycle",
+      "approxKcalPerMinute": 8.4,
+      "aliases": [
+        "gravel"
+      ]
+    },
+    {
+      "name": {
+        "en": "Indoor Spinning",
+        "sk": "Spinning / Trenažér",
+        "de": "Indoor-Spinning"
+      },
+      "icon": "cycle",
+      "approxKcalPerMinute": 8.6,
+      "aliases": [
+        "spinning",
+        "zwift",
+        "trenazer"
+      ]
+    },
+    {
+      "name": {
+        "en": "Tempo Run",
+        "sk": "Tempový beh",
+        "de": "Tempolauf"
+      },
+      "icon": "run",
+      "approxKcalPerMinute": 11.2,
+      "aliases": [
+        "tempo beh",
+        "intervaly"
+      ]
+    },
+    {
+      "name": {
+        "en": "Long Easy Run",
+        "sk": "Dlhý pomalý beh",
+        "de": "Langer Dauerlauf"
+      },
+      "icon": "run",
+      "approxKcalPerMinute": 9.2,
+      "aliases": [
+        "dlhy beh",
+        "long run"
+      ]
+    },
+    {
+      "name": {
+        "en": "Nordic Walking",
+        "sk": "Nordic Walking",
+        "de": "Nordic Walking"
+      },
+      "icon": "walk",
+      "approxKcalPerMinute": 5.6,
+      "aliases": [
+        "nordic walking",
+        "palicky"
+      ]
+    },
+    {
+      "name": {
+        "en": "Elliptical Trainer",
+        "sk": "Eliptický trenažér",
+        "de": "Crosstrainer"
+      },
+      "icon": "run",
+      "approxKcalPerMinute": 7.0,
+      "aliases": [
+        "elipticky",
+        "orbitrek",
+        "crosstrainer"
+      ]
+    }
+  ],
+  "dayTags": [
+    {
+      "name": {
+        "en": "Long ride / run",
+        "sk": "Dlhý výjazd / beh",
+        "de": "Lange Ausfahrt / Lauf"
+      },
+      "category": "context",
+      "icon": "bolt",
+      "aliases": [
+        "vyjazd",
+        "long ride"
+      ]
+    },
+    {
+      "name": {
+        "en": "Race day",
+        "sk": "Preteky",
+        "de": "Wettkampftag"
+      },
+      "category": "context",
+      "icon": "bolt",
+      "aliases": [
+        "preteky",
+        "maraton",
+        "race"
+      ]
+    }
+  ]
+}

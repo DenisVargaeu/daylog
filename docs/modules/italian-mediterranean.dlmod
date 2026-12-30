@@ -1,0 +1,297 @@
+{
+  "format": "daylog.module",
+  "schemaVersion": 1,
+  "id": "daylog.italian-mediterranean",
+  "name": {
+    "en": "Italian & Mediterranean Cuisine",
+    "sk": "Talianska a stredomorská kuchyňa",
+    "de": "Italienische & mediterrane Küche"
+  },
+  "version": "1.0.0",
+  "author": "Daylog Official (Denis Varga)",
+  "description": {
+    "en": "Classic Italian pasta, pizza, risotto, and Mediterranean plates with rough per-serving estimates and trilingual aliases.",
+    "sk": "Klasické talianske cestoviny, pizza, rizoto a stredomorské jedlá s orientačnými kalóriami a trojjazyčnými aliasmi.",
+    "de": "Klassische italienische Pasta, Pizza, Risotto und mediterrane Gerichte mit groben Kalorienschätzungen."
+  },
+  "tags": [
+    "official",
+    "food",
+    "italian",
+    "mediterranean"
+  ],
+  "foods": [
+    {
+      "name": {
+        "en": "Pizza Margherita",
+        "sk": "Pizza Margherita",
+        "de": "Pizza Margherita"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1/2 pizza",
+        "sk": "1/2 pizze",
+        "de": "1/2 Pizza"
+      },
+      "caloriesPerServing": 440,
+      "aliases": [
+        "margherita"
+      ]
+    },
+    {
+      "name": {
+        "en": "Spaghetti Carbonara",
+        "sk": "Špagety Carbonara",
+        "de": "Spaghetti Carbonara"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 plate",
+        "sk": "1 tanier",
+        "de": "1 Teller"
+      },
+      "caloriesPerServing": 590,
+      "aliases": [
+        "carbonara"
+      ]
+    },
+    {
+      "name": {
+        "en": "Spaghetti Bolognese",
+        "sk": "Špagety Bolognese",
+        "de": "Spaghetti Bolognese"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 plate",
+        "sk": "1 tanier",
+        "de": "1 Teller"
+      },
+      "caloriesPerServing": 540,
+      "aliases": [
+        "bolognese",
+        "bolonske spagety"
+      ]
+    },
+    {
+      "name": {
+        "en": "Lasagne",
+        "sk": "Lasagne",
+        "de": "Lasagne"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 portion",
+        "sk": "1 porcia",
+        "de": "1 Portion"
+      },
+      "caloriesPerServing": 580,
+      "aliases": [
+        "lazane"
+      ]
+    },
+    {
+      "name": {
+        "en": "Mushroom Risotto",
+        "sk": "Hríbové rizoto",
+        "de": "Pilzrisotto"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 plate",
+        "sk": "1 tanier",
+        "de": "1 Teller"
+      },
+      "caloriesPerServing": 470,
+      "aliases": [
+        "rizoto",
+        "risotto"
+      ]
+    },
+    {
+      "name": {
+        "en": "Gnocchi with Pesto",
+        "sk": "Gnocchi s pestom",
+        "de": "Gnocchi mit Pesto"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 plate",
+        "sk": "1 tanier",
+        "de": "1 Teller"
+      },
+      "caloriesPerServing": 510,
+      "aliases": [
+        "gnocchi",
+        "noky"
+      ]
+    },
+    {
+      "name": {
+        "en": "Caprese Salad",
+        "sk": "Šalát Caprese",
+        "de": "Caprese-Salat"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 plate",
+        "sk": "1 tanier",
+        "de": "1 Teller"
+      },
+      "caloriesPerServing": 310,
+      "aliases": [
+        "caprese",
+        "mozzarella"
+      ]
+    },
+    {
+      "name": {
+        "en": "Bruschetta",
+        "sk": "Bruschetta",
+        "de": "Bruschetta"
+      },
+      "category": "snack",
+      "servingLabel": {
+        "en": "2 slices",
+        "sk": "2 kusy",
+        "de": "2 Scheiben"
+      },
+      "caloriesPerServing": 220,
+      "aliases": [
+        "bruscheta"
+      ]
+    },
+    {
+      "name": {
+        "en": "Focaccia",
+        "sk": "Focaccia",
+        "de": "Focaccia"
+      },
+      "category": "snack",
+      "servingLabel": {
+        "en": "1 piece (80 g)",
+        "sk": "1 kus (80 g)",
+        "de": "1 Stück (80 g)"
+      },
+      "caloriesPerServing": 240,
+      "aliases": [
+        "fokaca"
+      ]
+    },
+    {
+      "name": {
+        "en": "Minestrone Soup",
+        "sk": "Polievka Minestrone",
+        "de": "Minestrone-Suppe"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 bowl",
+        "sk": "1 miska",
+        "de": "1 Schüssel"
+      },
+      "caloriesPerServing": 190,
+      "aliases": [
+        "minestrone"
+      ]
+    },
+    {
+      "name": {
+        "en": "Greek Salad",
+        "sk": "Grécky šalát",
+        "de": "Griechischer Salat"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 bowl",
+        "sk": "1 miska",
+        "de": "1 Schüssel"
+      },
+      "caloriesPerServing": 280,
+      "aliases": [
+        "grecky salat",
+        "feta"
+      ]
+    },
+    {
+      "name": {
+        "en": "Falafel Pita",
+        "sk": "Falafel v pite",
+        "de": "Falafel-Pita"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 pita",
+        "sk": "1 pita",
+        "de": "1 Pita"
+      },
+      "caloriesPerServing": 490,
+      "aliases": [
+        "falafel"
+      ]
+    },
+    {
+      "name": {
+        "en": "Tiramisu",
+        "sk": "Tiramisu",
+        "de": "Tiramisu"
+      },
+      "category": "sweet",
+      "servingLabel": {
+        "en": "1 piece",
+        "sk": "1 kúsok",
+        "de": "1 Stück"
+      },
+      "caloriesPerServing": 360,
+      "aliases": [
+        "tiramisu"
+      ]
+    },
+    {
+      "name": {
+        "en": "Italian Gelato",
+        "sk": "Talianska zmrzlina (Gelato)",
+        "de": "Italienisches Gelato"
+      },
+      "category": "sweet",
+      "servingLabel": {
+        "en": "2 scoops",
+        "sk": "2 kopčeky",
+        "de": "2 Kugeln"
+      },
+      "caloriesPerServing": 240,
+      "aliases": [
+        "gelato"
+      ]
+    }
+  ],
+  "caffeineDrinks": [
+    {
+      "name": {
+        "en": "Espresso Macchiato",
+        "sk": "Espresso Macchiato",
+        "de": "Espresso Macchiato"
+      },
+      "caffeineMg": 65,
+      "icon": "coffee",
+      "aliases": [
+        "macchiato"
+      ]
+    }
+  ],
+  "dayTags": [
+    {
+      "name": {
+        "en": "Restaurant dinner",
+        "sk": "Večera v reštaurácii",
+        "de": "Restaurantbesuch"
+      },
+      "category": "context",
+      "icon": "social",
+      "aliases": [
+        "v restauracii",
+        "dinner out"
+      ]
+    }
+  ]
+}

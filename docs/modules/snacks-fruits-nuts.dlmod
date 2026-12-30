@@ -1,0 +1,303 @@
+{
+  "format": "daylog.module",
+  "schemaVersion": 1,
+  "id": "daylog.snacks-fruits-nuts",
+  "name": {
+    "en": "Fruits, Nuts & Light Snacks",
+    "sk": "Ovocie, orechy a ľahké snacky",
+    "de": "Obst, Nüsse & leichte Snacks"
+  },
+  "version": "1.0.0",
+  "author": "Daylog Official (Denis Varga)",
+  "description": {
+    "en": "16 fresh fruits, nuts, seeds, and simple everyday snacks with rough portion estimates.",
+    "sk": "16 druhov čerstvého ovocia, orechov, semienok a jednoduchých každodenných snackov.",
+    "de": "16 frische Obstsorten, Nüsse, Kerne und einfache Snacks für zwischendurch."
+  },
+  "tags": [
+    "official",
+    "food",
+    "fruit",
+    "snacks"
+  ],
+  "foods": [
+    {
+      "name": {
+        "en": "Strawberries",
+        "sk": "Jahody",
+        "de": "Erdbeeren"
+      },
+      "category": "fruit",
+      "servingLabel": {
+        "en": "1 bowl (150 g)",
+        "sk": "1 miska (150 g)",
+        "de": "1 Schüssel (150 g)"
+      },
+      "caloriesPerServing": 50,
+      "aliases": [
+        "jahody"
+      ]
+    },
+    {
+      "name": {
+        "en": "Blueberries",
+        "sk": "Čučoriedky",
+        "de": "Heidelbeeren"
+      },
+      "category": "fruit",
+      "servingLabel": {
+        "en": "1 bowl (125 g)",
+        "sk": "1 miska (125 g)",
+        "de": "1 Schüssel (125 g)"
+      },
+      "caloriesPerServing": 70,
+      "aliases": [
+        "cucoriedky",
+        "blaubeeren"
+      ]
+    },
+    {
+      "name": {
+        "en": "Watermelon",
+        "sk": "Červený melón",
+        "de": "Wassermelone"
+      },
+      "category": "fruit",
+      "servingLabel": {
+        "en": "1 slice (250 g)",
+        "sk": "1 plátok (250 g)",
+        "de": "1 Scheibe (250 g)"
+      },
+      "caloriesPerServing": 75,
+      "aliases": [
+        "melon"
+      ]
+    },
+    {
+      "name": {
+        "en": "Grapes",
+        "sk": "Hrozno",
+        "de": "Weintrauben"
+      },
+      "category": "fruit",
+      "servingLabel": {
+        "en": "1 bowl (150 g)",
+        "sk": "1 miska (150 g)",
+        "de": "1 Schüssel (150 g)"
+      },
+      "caloriesPerServing": 105,
+      "aliases": [
+        "hrozno",
+        "trauben"
+      ]
+    },
+    {
+      "name": {
+        "en": "Pear",
+        "sk": "Hruška",
+        "de": "Birne"
+      },
+      "category": "fruit",
+      "servingLabel": {
+        "en": "1 medium",
+        "sk": "1 stredná",
+        "de": "1 mittelgroß"
+      },
+      "caloriesPerServing": 100,
+      "aliases": [
+        "hruska"
+      ]
+    },
+    {
+      "name": {
+        "en": "Peach / Nectarine",
+        "sk": "Broskyňa / Nektárinka",
+        "de": "Pfirsich / Nektarine"
+      },
+      "category": "fruit",
+      "servingLabel": {
+        "en": "1 medium",
+        "sk": "1 stredná",
+        "de": "1 mittelgroß"
+      },
+      "caloriesPerServing": 65,
+      "aliases": [
+        "broskyna",
+        "nektarinka"
+      ]
+    },
+    {
+      "name": {
+        "en": "Kiwi",
+        "sk": "Kiwi",
+        "de": "Kiwi"
+      },
+      "category": "fruit",
+      "servingLabel": {
+        "en": "2 pieces",
+        "sk": "2 kusy",
+        "de": "2 Stück"
+      },
+      "caloriesPerServing": 90,
+      "aliases": [
+        "kivi"
+      ]
+    },
+    {
+      "name": {
+        "en": "Fresh Mango",
+        "sk": "Čerstvé mango",
+        "de": "Frische Mango"
+      },
+      "category": "fruit",
+      "servingLabel": {
+        "en": "1/2 mango",
+        "sk": "1/2 manga",
+        "de": "1/2 Mango"
+      },
+      "caloriesPerServing": 100,
+      "aliases": [
+        "mango"
+      ]
+    },
+    {
+      "name": {
+        "en": "Almonds",
+        "sk": "Mandle",
+        "de": "Mandeln"
+      },
+      "category": "snack",
+      "servingLabel": {
+        "en": "1 handful (30 g)",
+        "sk": "1 hrsť (30 g)",
+        "de": "1 Handvoll (30 g)"
+      },
+      "caloriesPerServing": 175,
+      "aliases": [
+        "mandle"
+      ]
+    },
+    {
+      "name": {
+        "en": "Walnuts",
+        "sk": "Vlašské orechy",
+        "de": "Walnüsse"
+      },
+      "category": "snack",
+      "servingLabel": {
+        "en": "1 handful (30 g)",
+        "sk": "1 hrsť (30 g)",
+        "de": "1 Handvoll (30 g)"
+      },
+      "caloriesPerServing": 195,
+      "aliases": [
+        "vlasske orechy"
+      ]
+    },
+    {
+      "name": {
+        "en": "Cashews",
+        "sk": "Kešu orechy",
+        "de": "Cashewkerne"
+      },
+      "category": "snack",
+      "servingLabel": {
+        "en": "1 handful (30 g)",
+        "sk": "1 hrsť (30 g)",
+        "de": "1 Handvoll (30 g)"
+      },
+      "caloriesPerServing": 165,
+      "aliases": [
+        "kesu"
+      ]
+    },
+    {
+      "name": {
+        "en": "Pistachios",
+        "sk": "Pistácie",
+        "de": "Pistazien"
+      },
+      "category": "snack",
+      "servingLabel": {
+        "en": "1 handful (30 g)",
+        "sk": "1 hrsť (30 g)",
+        "de": "1 Handvoll (30 g)"
+      },
+      "caloriesPerServing": 170,
+      "aliases": [
+        "pistacie"
+      ]
+    },
+    {
+      "name": {
+        "en": "Boiled Egg",
+        "sk": "Varené vajíčko",
+        "de": "Gekochtes Ei"
+      },
+      "category": "snack",
+      "servingLabel": {
+        "en": "1 egg",
+        "sk": "1 vajce",
+        "de": "1 Ei"
+      },
+      "caloriesPerServing": 75,
+      "aliases": [
+        "varene vajce",
+        "vajicko"
+      ]
+    },
+    {
+      "name": {
+        "en": "Kefir Drink",
+        "sk": "Kefír",
+        "de": "Kefir"
+      },
+      "category": "drink",
+      "servingLabel": {
+        "en": "1 glass (250 ml)",
+        "sk": "1 pohár (250 ml)",
+        "de": "1 Glas (250 ml)"
+      },
+      "caloriesPerServing": 130,
+      "aliases": [
+        "kefir",
+        "acidko"
+      ]
+    },
+    {
+      "name": {
+        "en": "Air-Popped Popcorn",
+        "sk": "Popcorn",
+        "de": "Popcorn"
+      },
+      "category": "snack",
+      "servingLabel": {
+        "en": "1 bowl (30 g)",
+        "sk": "1 miska (30 g)",
+        "de": "1 Schüssel (30 g)"
+      },
+      "caloriesPerServing": 120,
+      "aliases": [
+        "popcorn",
+        "pukance"
+      ]
+    },
+    {
+      "name": {
+        "en": "85% Dark Chocolate",
+        "sk": "Horká čokoláda 85 %",
+        "de": "Zartbitterschokolade 85 %"
+      },
+      "category": "sweet",
+      "servingLabel": {
+        "en": "2 squares (20 g)",
+        "sk": "2 kocky (20 g)",
+        "de": "2 Stück (20 g)"
+      },
+      "caloriesPerServing": 120,
+      "aliases": [
+        "horka 85"
+      ]
+    }
+  ]
+}

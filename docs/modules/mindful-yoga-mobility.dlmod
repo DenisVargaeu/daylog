@@ -1,0 +1,184 @@
+{
+  "format": "daylog.module",
+  "schemaVersion": 1,
+  "id": "daylog.mindful-yoga-mobility",
+  "name": {
+    "en": "Mindfulness, Yoga & Mobility",
+    "sk": "Všímavosť, joga a mobilita",
+    "de": "Achtsamkeit, Yoga & Mobilität"
+  },
+  "version": "1.0.0",
+  "author": "Daylog Official (Denis Varga)",
+  "description": {
+    "en": "Gentle movement styles, breathwork, calm daily habits, and reflective mood tags.",
+    "sk": "Jemné pohybové cvičenia, dychové techniky, pokojné denné návyky a všímavé tagy.",
+    "de": "Sanfte Bewegungsformen, Atemübungen, ruhige Alltagsgewohnheiten und achtsame Tags."
+  },
+  "tags": [
+    "official",
+    "habits",
+    "sports",
+    "mindfulness"
+  ],
+  "sports": [
+    {
+      "name": {
+        "en": "Vinyasa Yoga",
+        "sk": "Vinyasa joga",
+        "de": "Vinyasa-Yoga"
+      },
+      "icon": "yoga",
+      "approxKcalPerMinute": 4.4,
+      "aliases": [
+        "vinyasa"
+      ]
+    },
+    {
+      "name": {
+        "en": "Yin / Restorative Yoga",
+        "sk": "Jin / Relaxačná joga",
+        "de": "Yin-Yoga"
+      },
+      "icon": "yoga",
+      "approxKcalPerMinute": 2.4,
+      "aliases": [
+        "yin yoga",
+        "relaxacna joga"
+      ]
+    },
+    {
+      "name": {
+        "en": "Foam Rolling",
+        "sk": "Valcovanie (Foam Roller)",
+        "de": "Faszienrolle"
+      },
+      "icon": "yoga",
+      "approxKcalPerMinute": 2.2,
+      "aliases": [
+        "roller",
+        "valcovanie",
+        "faszien"
+      ]
+    },
+    {
+      "name": {
+        "en": "Tai Chi",
+        "sk": "Tai Chi",
+        "de": "Tai Chi"
+      },
+      "icon": "yoga",
+      "approxKcalPerMinute": 3.2,
+      "aliases": [
+        "tai chi",
+        "taichi"
+      ]
+    },
+    {
+      "name": {
+        "en": "Core & Posture Routine",
+        "sk": "Stred tela a držanie tela",
+        "de": "Core- & Haltungstraining"
+      },
+      "icon": "gym",
+      "approxKcalPerMinute": 4.2,
+      "aliases": [
+        "core",
+        "chrbat"
+      ]
+    }
+  ],
+  "habits": [
+    {
+      "name": {
+        "en": "5 min breathwork",
+        "sk": "5 min dychové cvičenie",
+        "de": "5 Min. Atemübung"
+      },
+      "icon": "mindful"
+    },
+    {
+      "name": {
+        "en": "10 min meditation",
+        "sk": "10 min meditácia",
+        "de": "10 Min. Meditation"
+      },
+      "icon": "mindful"
+    },
+    {
+      "name": {
+        "en": "Gratitude note",
+        "sk": "Poznámka vďačnosti",
+        "de": "Dankbarkeitsnotiz"
+      },
+      "icon": "journal"
+    },
+    {
+      "name": {
+        "en": "Tech-free walk",
+        "sk": "Prechádzka bez mobilu",
+        "de": "Spaziergang ohne Handy"
+      },
+      "icon": "walk"
+    },
+    {
+      "name": {
+        "en": "Evening shoulder stretch",
+        "sk": "Večerný strečing ramien",
+        "de": "Schultern dehnen am Abend"
+      },
+      "icon": "stretch"
+    }
+  ],
+  "dayTags": [
+    {
+      "name": {
+        "en": "Meditated",
+        "sk": "Meditácia",
+        "de": "Meditiert"
+      },
+      "category": "mind",
+      "icon": "spa",
+      "aliases": [
+        "meditoval",
+        "meditacia"
+      ]
+    },
+    {
+      "name": {
+        "en": "Grateful",
+        "sk": "Vďačnosť",
+        "de": "Dankbar"
+      },
+      "category": "mind",
+      "icon": "heart",
+      "aliases": [
+        "vdacny",
+        "vdacnost"
+      ]
+    },
+    {
+      "name": {
+        "en": "Grounded",
+        "sk": "Vnútorný pokoj",
+        "de": "Geerdet"
+      },
+      "category": "mind",
+      "icon": "spa",
+      "aliases": [
+        "vyrovnany"
+      ]
+    },
+    {
+      "name": {
+        "en": "Digital detox",
+        "sk": "Digitálny oddych",
+        "de": "Digital Detox"
+      },
+      "category": "context",
+      "icon": "nature",
+      "aliases": [
+        "bez mobilu"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "format": "daylog.module",
+  "schemaVersion": 1,
+  "id": "daylog.outdoor-home-lifestyle",
+  "name": {
+    "en": "Home, Garden & Everyday Movement",
+    "sk": "Domov, záhrada a bežný pohyb",
+    "de": "Haus, Garten & Alltagsbewegung"
+  },
+  "version": "1.0.0",
+  "author": "Daylog Official (Denis Varga)",
+  "description": {
+    "en": "Practical everyday physical activities (dog walking, gardening, chores, DIY) plus simple home habits and weather tags.",
+    "sk": "Praktické každodenné aktivity (venčenie psa, záhrada, upratovanie, kutilstvo), domáce návyky a tagy počasia.",
+    "de": "Alltägliche Bewegung (Gassi gehen, Gartenarbeit, Hausarbeit, Heimwerken) sowie Haushaltsgewohnheiten und Wetter-Tags."
+  },
+  "tags": [
+    "official",
+    "sports",
+    "habits",
+    "tags",
+    "lifestyle"
+  ],
+  "sports": [
+    {
+      "name": {
+        "en": "Dog Walking",
+        "sk": "Venčenie psa",
+        "de": "Gassi gehen"
+      },
+      "icon": "walk",
+      "approxKcalPerMinute": 3.8,
+      "aliases": [
+        "vencenie",
+        "so psom",
+        "dog walk"
+      ]
+    },
+    {
+      "name": {
+        "en": "Gardening",
+        "sk": "Práca v záhrade",
+        "de": "Gartenarbeit"
+      },
+      "icon": "walk",
+      "approxKcalPerMinute": 4.6,
+      "aliases": [
+        "zahrada",
+        "zahradkarcenie",
+        "gardening"
+      ]
+    },
+    {
+      "name": {
+        "en": "Lawn Mowing",
+        "sk": "Kosenie trávnika",
+        "de": "Rasenmähen"
+      },
+      "icon": "walk",
+      "approxKcalPerMinute": 5.5,
+      "aliases": [
+        "kosenie",
+        "kosil"
+      ]
+    },
+    {
+      "name": {
+        "en": "House Cleaning",
+        "sk": "Upratovanie domu",
+        "de": "Hausputz"
+      },
+      "icon": "walk",
+      "approxKcalPerMinute": 3.6,
+      "aliases": [
+        "upratovanie",
+        "upratoval",
+        "cleaning"
+      ]
+    },
+    {
+      "name": {
+        "en": "Snow Shoveling",
+        "sk": "Odhŕňanie snehu",
+        "de": "Schneeschippen"
+      },
+      "icon": "gym",
+      "approxKcalPerMinute": 6.8,
+      "aliases": [
+        "odhrnanie snehu",
+        "lopatovanie"
+      ]
+    },
+    {
+      "name": {
+        "en": "Wood Chopping",
+        "sk": "Rúbanie dreva",
+        "de": "Holzhacken"
+      },
+      "icon": "gym",
+      "approxKcalPerMinute": 6.6,
+      "aliases": [
+        "rubanie dreva",
+        "drevo"
+      ]
+    },
+    {
+      "name": {
+        "en": "DIY / Workshop",
+        "sk": "Kutilstvo / Dielňa",
+        "de": "Heimwerken / Werkstatt"
+      },
+      "icon": "gym",
+      "approxKcalPerMinute": 3.8,
+      "aliases": [
+        "dielna",
+        "kutilstvo",
+        "diy"
+      ]
+    },
+    {
+      "name": {
+        "en": "Carrying Groceries",
+        "sk": "Nákup a nosenie tašiek",
+        "de": "Einkäufe tragen"
+      },
+      "icon": "walk",
+      "approxKcalPerMinute": 4.2,
+      "aliases": [
+        "nakupovanie",
+        "groceries"
+      ]
+    }
+  ],
+  "habits": [
+    {
+      "name": {
+        "en": "Make bed",
+        "sk": "Ustlať posteľ",
+        "de": "Bett machen"
+      },
+      "icon": "check"
+    },
+    {
+      "name": {
+        "en": "10 min tidy-up",
+        "sk": "10 min upratanie",
+        "de": "10 Min. aufräumen"
+      },
+      "icon": "check"
+    },
+    {
+      "name": {
+        "en": "Water plants",
+        "sk": "Poliať rastliny",
+        "de": "Pflanzen gießen"
+      },
+      "icon": "leaf"
+    },
+    {
+      "name": {
+        "en": "Evening walk outside",
+        "sk": "Večerná prechádzka vonku",
+        "de": "Abendspaziergang draußen"
+      },
+      "icon": "walk"
+    }
+  ],
+  "dayTags": [
+    {
+      "name": {
+        "en": "Sunny day",
+        "sk": "Slnečný deň",
+        "de": "Sonniger Tag"
+      },
+      "category": "context",
+      "icon": "sun",
+      "aliases": [
+        "slnecno",
+        "slnko"
+      ]
+    },
+    {
+      "name": {
+        "en": "Rainy day",
+        "sk": "Daždivý deň",
+        "de": "Regentag"
+      },
+      "category": "context",
+      "icon": "water",
+      "aliases": [
+        "dazd",
+        "prsalo",
+        "rain"
+      ]
+    },
+    {
+      "name": {
+        "en": "Chores done",
+        "sk": "Domáce práce hotové",
+        "de": "Hausarbeit erledigt"
+      },
+      "category": "mind",
+      "icon": "home",
+      "aliases": [
+        "upratane"
+      ]
+    },
+    {
+      "name": {
+        "en": "Weekend recharge",
+        "sk": "Víkendový oddych",
+        "de": "Wochenend-Erholung"
+      },
+      "category": "mind",
+      "icon": "spa",
+      "aliases": [
+        "vikend",
+        "relax"
+      ]
+    }
+  ]
+}

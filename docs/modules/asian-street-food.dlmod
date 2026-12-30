@@ -1,0 +1,298 @@
+{
+  "format": "daylog.module",
+  "schemaVersion": 1,
+  "id": "daylog.asian-street-food",
+  "name": {
+    "en": "Asian Kitchen & Street Food",
+    "sk": "Ázijská kuchyňa a street food",
+    "de": "Asiatische Küche & Streetfood"
+  },
+  "version": "1.0.0",
+  "author": "Daylog Official (Denis Varga)",
+  "description": {
+    "en": "Popular Japanese, Vietnamese, Thai, and Korean dishes with rough estimates, plus Asian teas.",
+    "sk": "Obľúbené japonské, vietnamské, thajské a kórejské jedlá s orientačnými hodnotami a ázijskými čajmi.",
+    "de": "Beliebte japanische, vietnamesische, thailändische und koreanische Gerichte mit groben Schätzwerten sowie asiatischen Tees."
+  },
+  "tags": [
+    "official",
+    "food",
+    "asian"
+  ],
+  "foods": [
+    {
+      "name": {
+        "en": "Pho Bo Soup",
+        "sk": "Polievka Pho Bo",
+        "de": "Pho-Bo-Suppe"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 large bowl",
+        "sk": "1 veľká miska",
+        "de": "1 große Schüssel"
+      },
+      "caloriesPerServing": 450,
+      "aliases": [
+        "pho",
+        "pho bo"
+      ]
+    },
+    {
+      "name": {
+        "en": "Tonkotsu Ramen",
+        "sk": "Ramen Tonkotsu",
+        "de": "Tonkotsu-Ramen"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 bowl",
+        "sk": "1 miska",
+        "de": "1 Schüssel"
+      },
+      "caloriesPerServing": 580,
+      "aliases": [
+        "ramen"
+      ]
+    },
+    {
+      "name": {
+        "en": "Sushi Maki Roll",
+        "sk": "Sushi Maki rolka",
+        "de": "Sushi-Maki-Rolle"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "8 pieces",
+        "sk": "8 kúskov",
+        "de": "8 Stück"
+      },
+      "caloriesPerServing": 280,
+      "aliases": [
+        "sushi",
+        "maki"
+      ]
+    },
+    {
+      "name": {
+        "en": "Salmon Poke Bowl",
+        "sk": "Lososová Poke miska",
+        "de": "Lachs-Poke-Bowl"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 bowl",
+        "sk": "1 miska",
+        "de": "1 Schüssel"
+      },
+      "caloriesPerServing": 540,
+      "aliases": [
+        "poke",
+        "poke bowl"
+      ]
+    },
+    {
+      "name": {
+        "en": "Pad Thai",
+        "sk": "Pad Thai",
+        "de": "Pad Thai"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 plate",
+        "sk": "1 tanier",
+        "de": "1 Teller"
+      },
+      "caloriesPerServing": 590,
+      "aliases": [
+        "pad thai"
+      ]
+    },
+    {
+      "name": {
+        "en": "Bun Bo Nam Bo",
+        "sk": "Bun Bo Nam Bo",
+        "de": "Bun Bo Nam Bo"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 bowl",
+        "sk": "1 miska",
+        "de": "1 Schüssel"
+      },
+      "caloriesPerServing": 560,
+      "aliases": [
+        "bun bo",
+        "bun bo nam bo"
+      ]
+    },
+    {
+      "name": {
+        "en": "Chicken Curry with Rice",
+        "sk": "Kuracie kari s ryžou",
+        "de": "Hähnchen-Curry mit Reis"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 plate",
+        "sk": "1 tanier",
+        "de": "1 Teller"
+      },
+      "caloriesPerServing": 610,
+      "aliases": [
+        "kari",
+        "curry"
+      ]
+    },
+    {
+      "name": {
+        "en": "Egg Fried Rice",
+        "sk": "Opekaná ryža s vajíčkom",
+        "de": "Gebratener Reis mit Ei"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 plate",
+        "sk": "1 tanier",
+        "de": "1 Teller"
+      },
+      "caloriesPerServing": 480,
+      "aliases": [
+        "opekana ryza",
+        "fried rice"
+      ]
+    },
+    {
+      "name": {
+        "en": "Gyoza Dumplings",
+        "sk": "Gyoza taštičky",
+        "de": "Gyoza-Teigtaschen"
+      },
+      "category": "snack",
+      "servingLabel": {
+        "en": "6 pieces",
+        "sk": "6 kusov",
+        "de": "6 Stück"
+      },
+      "caloriesPerServing": 310,
+      "aliases": [
+        "gyoza",
+        "gioza"
+      ]
+    },
+    {
+      "name": {
+        "en": "Fresh Spring Rolls",
+        "sk": "Čerstvé jarné rolky",
+        "de": "Sommerrollen"
+      },
+      "category": "snack",
+      "servingLabel": {
+        "en": "2 rolls",
+        "sk": "2 rolky",
+        "de": "2 Rollen"
+      },
+      "caloriesPerServing": 210,
+      "aliases": [
+        "jarne rolky",
+        "spring rolls"
+      ]
+    },
+    {
+      "name": {
+        "en": "Bibimbap",
+        "sk": "Bibimbap",
+        "de": "Bibimbap"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 bowl",
+        "sk": "1 miska",
+        "de": "1 Schüssel"
+      },
+      "caloriesPerServing": 550,
+      "aliases": [
+        "bibimbap"
+      ]
+    },
+    {
+      "name": {
+        "en": "Banh Mi Sandwich",
+        "sk": "Sendvič Bánh Mì",
+        "de": "Banh-Mi-Sandwich"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 baguette",
+        "sk": "1 bageta",
+        "de": "1 Baguette"
+      },
+      "caloriesPerServing": 470,
+      "aliases": [
+        "banh mi"
+      ]
+    },
+    {
+      "name": {
+        "en": "Miso Soup",
+        "sk": "Miso polievka",
+        "de": "Misosuppe"
+      },
+      "category": "snack",
+      "servingLabel": {
+        "en": "1 bowl",
+        "sk": "1 miska",
+        "de": "1 Schüssel"
+      },
+      "caloriesPerServing": 75,
+      "aliases": [
+        "miso"
+      ]
+    },
+    {
+      "name": {
+        "en": "Mango Sticky Rice",
+        "sk": "Mango Sticky Rice",
+        "de": "Mango-Klebreis"
+      },
+      "category": "sweet",
+      "servingLabel": {
+        "en": "1 portion",
+        "sk": "1 porcia",
+        "de": "1 Portion"
+      },
+      "caloriesPerServing": 380,
+      "aliases": [
+        "sticky rice"
+      ]
+    }
+  ],
+  "caffeineDrinks": [
+    {
+      "name": {
+        "en": "Jasmine Green Tea",
+        "sk": "Jazmínový zelený čaj",
+        "de": "Jasmin-Grüntee"
+      },
+      "caffeineMg": 35,
+      "icon": "tea",
+      "aliases": [
+        "jazminovy caj",
+        "jasmine tea"
+      ]
+    },
+    {
+      "name": {
+        "en": "Milk Bubble Tea",
+        "sk": "Mliečny Bubble Tea",
+        "de": "Milch-Bubble-Tea"
+      },
+      "caffeineMg": 60,
+      "icon": "ice",
+      "aliases": [
+        "bubble tea",
+        "boba"
+      ]
+    }
+  ]
+}

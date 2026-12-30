@@ -1,0 +1,270 @@
+{
+  "format": "daylog.module",
+  "schemaVersion": 1,
+  "id": "daylog.plant-based-vegan",
+  "name": {
+    "en": "Plant-Based & Vegan Pantry",
+    "sk": "Rastlinná a vegánska strava",
+    "de": "Pflanzliche & vegane Küche"
+  },
+  "version": "1.0.0",
+  "author": "Daylog Official (Denis Varga)",
+  "description": {
+    "en": "Everyday plant-based meals, legumes, tofu dishes, oat breakfasts, and gentle plant-forward habits.",
+    "sk": "Každodenné rastlinné jedlá, strukoviny, tofu, ovsené raňajky a rastlinné návyky.",
+    "de": "Alltägliche pflanzliche Gerichte, Hülsenfrüchte, Tofu, Haferfrühstück und pflanzenbasierte Gewohnheiten."
+  },
+  "tags": [
+    "official",
+    "food",
+    "vegan",
+    "plant-based"
+  ],
+  "foods": [
+    {
+      "name": {
+        "en": "Tofu Scramble",
+        "sk": "Tofu praženica",
+        "de": "Tofu-Rührei"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 plate",
+        "sk": "1 tanier",
+        "de": "1 Teller"
+      },
+      "caloriesPerServing": 270,
+      "aliases": [
+        "tofu prazenica",
+        "tofu"
+      ]
+    },
+    {
+      "name": {
+        "en": "Red Lentil Dahl",
+        "sk": "Šošovicový dhal",
+        "de": "Rotes Linsen-Dal"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 bowl",
+        "sk": "1 miska",
+        "de": "1 Schüssel"
+      },
+      "caloriesPerServing": 390,
+      "aliases": [
+        "dhal",
+        "dahl",
+        "sosovica"
+      ]
+    },
+    {
+      "name": {
+        "en": "Chickpea Curry",
+        "sk": "Cícerové kari",
+        "de": "Kichererbsen-Curry"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 plate",
+        "sk": "1 tanier",
+        "de": "1 Teller"
+      },
+      "caloriesPerServing": 440,
+      "aliases": [
+        "cicer",
+        "chickpea"
+      ]
+    },
+    {
+      "name": {
+        "en": "Tempeh Stir-Fry",
+        "sk": "Restovaný tempeh so zeleninou",
+        "de": "Tempeh-Gemüsepfanne"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 plate",
+        "sk": "1 tanier",
+        "de": "1 Teller"
+      },
+      "caloriesPerServing": 460,
+      "aliases": [
+        "tempeh"
+      ]
+    },
+    {
+      "name": {
+        "en": "Overnight Oats",
+        "sk": "Nočná ovsená kaša",
+        "de": "Overnight Oats"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 jar",
+        "sk": "1 pohár",
+        "de": "1 Glas"
+      },
+      "caloriesPerServing": 340,
+      "aliases": [
+        "nocna kasa",
+        "overnight oats"
+      ]
+    },
+    {
+      "name": {
+        "en": "Chia Pudding",
+        "sk": "Chia puding",
+        "de": "Chia-Pudding"
+      },
+      "category": "snack",
+      "servingLabel": {
+        "en": "1 cup",
+        "sk": "1 pohár",
+        "de": "1 Becher"
+      },
+      "caloriesPerServing": 240,
+      "aliases": [
+        "chia"
+      ]
+    },
+    {
+      "name": {
+        "en": "Quinoa Veggie Bowl",
+        "sk": "Quinoa miska so zeleninou",
+        "de": "Quinoa-Gemüse-Bowl"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 bowl",
+        "sk": "1 miska",
+        "de": "1 Schüssel"
+      },
+      "caloriesPerServing": 430,
+      "aliases": [
+        "quinoa"
+      ]
+    },
+    {
+      "name": {
+        "en": "Plant Burger",
+        "sk": "Rastlinný burger",
+        "de": "Veggie-Burger"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 burger",
+        "sk": "1 burger",
+        "de": "1 Burger"
+      },
+      "caloriesPerServing": 520,
+      "aliases": [
+        "veggie burger",
+        "vegansky burger"
+      ]
+    },
+    {
+      "name": {
+        "en": "Guacamole & Tortilla",
+        "sk": "Guacamole s tortillou",
+        "de": "Guacamole mit Tortilla"
+      },
+      "category": "snack",
+      "servingLabel": {
+        "en": "1 bowl",
+        "sk": "1 miska",
+        "de": "1 Schüssel"
+      },
+      "caloriesPerServing": 290,
+      "aliases": [
+        "guacamole",
+        "avokado"
+      ]
+    },
+    {
+      "name": {
+        "en": "Steamed Edamame",
+        "sk": "Varené edamame",
+        "de": "Gedämpfte Edamame"
+      },
+      "category": "snack",
+      "servingLabel": {
+        "en": "1 cup (150 g)",
+        "sk": "1 miska (150 g)",
+        "de": "1 Schüssel (150 g)"
+      },
+      "caloriesPerServing": 180,
+      "aliases": [
+        "edamame"
+      ]
+    },
+    {
+      "name": {
+        "en": "Plant Protein Shake",
+        "sk": "Rastlinný proteínový shake",
+        "de": "Pflanzlicher Proteinshake"
+      },
+      "category": "drink",
+      "servingLabel": {
+        "en": "1 scoop",
+        "sk": "1 odmerka",
+        "de": "1 Messlöffel"
+      },
+      "caloriesPerServing": 130,
+      "aliases": [
+        "vegansky protein"
+      ]
+    },
+    {
+      "name": {
+        "en": "Roasted Sweet Potato",
+        "sk": "Pečený batat",
+        "de": "Gebackene Süßkartoffel"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 medium",
+        "sk": "1 stredný",
+        "de": "1 mittelgroß"
+      },
+      "caloriesPerServing": 190,
+      "aliases": [
+        "batat",
+        "bataty",
+        "sweet potato"
+      ]
+    }
+  ],
+  "habits": [
+    {
+      "name": {
+        "en": "Eat colorful veggies",
+        "sk": "Zjesť farebnú zeleninu",
+        "de": "Buntes Gemüse essen"
+      },
+      "icon": "leaf"
+    },
+    {
+      "name": {
+        "en": "Plant-based meal",
+        "sk": "Rastlinné jedlo dňa",
+        "de": "Pflanzliche Mahlzeit"
+      },
+      "icon": "leaf"
+    }
+  ],
+  "dayTags": [
+    {
+      "name": {
+        "en": "Plant-based day",
+        "sk": "Rastlinný deň",
+        "de": "Pflanzlicher Tag"
+      },
+      "category": "context",
+      "icon": "nature",
+      "aliases": [
+        "vegansky den"
+      ]
+    }
+  ]
+}

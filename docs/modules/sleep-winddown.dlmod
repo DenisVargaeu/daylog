@@ -1,0 +1,151 @@
+{
+  "format": "daylog.module",
+  "schemaVersion": 1,
+  "id": "daylog.sleep-winddown",
+  "name": {
+    "en": "Better Sleep & Evening Routine",
+    "sk": "Lepší spánok a večerná rutina",
+    "de": "Besserer Schlaf & Abendroutine"
+  },
+  "version": "1.0.0",
+  "author": "Daylog Official (Denis Varga)",
+  "description": {
+    "en": "Calm sleep hygiene habits and neutral sleep-context tags to spot what helps you wake up rested.",
+    "sk": "Pokojné návyky spánkovej hygieny a neutrálne tagy na sledovanie toho, čo ti zlepšuje spánok.",
+    "de": "Ruhige Schlafhygiene-Gewohnheiten und neutrale Schlaf-Tags, um Erholung besser zu verstehen."
+  },
+  "tags": [
+    "official",
+    "habits",
+    "tags",
+    "sleep"
+  ],
+  "habits": [
+    {
+      "name": {
+        "en": "Morning sunlight (10 min)",
+        "sk": "Ranné denné svetlo (10 min)",
+        "de": "Morgenlicht (10 Min.)"
+      },
+      "icon": "sun"
+    },
+    {
+      "name": {
+        "en": "Dim lights 1h before bed",
+        "sk": "Stlmiť svetlá 1h pred spaním",
+        "de": "Licht 1 Std. vor Schlaf dimmen"
+      },
+      "icon": "moon"
+    },
+    {
+      "name": {
+        "en": "No phone in bed",
+        "sk": "Žiadny mobil v posteli",
+        "de": "Kein Handy im Bett"
+      },
+      "icon": "moon"
+    },
+    {
+      "name": {
+        "en": "Cool bedroom",
+        "sk": "Vyvetraná chladná izba",
+        "de": "Kühles Schlafzimmer"
+      },
+      "icon": "moon"
+    },
+    {
+      "name": {
+        "en": "Consistent bedtime",
+        "sk": "Pravidelný čas spánku",
+        "de": "Feste Schlafenszeit"
+      },
+      "icon": "moon"
+    },
+    {
+      "name": {
+        "en": "Read before sleep",
+        "sk": "Čítanie pred spaním",
+        "de": "Lesen vor dem Schlafen"
+      },
+      "icon": "book"
+    }
+  ],
+  "dayTags": [
+    {
+      "name": {
+        "en": "Woke up rested",
+        "sk": "Oddýchnuté ráno",
+        "de": "Erholt aufgewacht"
+      },
+      "category": "body",
+      "icon": "sun",
+      "aliases": [
+        "vyspaty",
+        "oddych"
+      ]
+    },
+    {
+      "name": {
+        "en": "Power nap",
+        "sk": "Krátky šlofík",
+        "de": "Powernap"
+      },
+      "category": "body",
+      "icon": "moon",
+      "aliases": [
+        "slofik",
+        "zdriemol",
+        "nap"
+      ]
+    },
+    {
+      "name": {
+        "en": "Late dinner",
+        "sk": "Neskorá večera",
+        "de": "Spätes Abendessen"
+      },
+      "category": "context",
+      "icon": "moon",
+      "aliases": [
+        "neskora vecera"
+      ]
+    },
+    {
+      "name": {
+        "en": "Night wake-up",
+        "sk": "Nočné budenie",
+        "de": "Nachts aufgewacht"
+      },
+      "category": "body",
+      "icon": "moon",
+      "aliases": [
+        "zobudil som sa v noci"
+      ]
+    },
+    {
+      "name": {
+        "en": "Vivid dreams",
+        "sk": "Živé sny",
+        "de": "Lebhafte Träume"
+      },
+      "category": "mind",
+      "icon": "moon",
+      "aliases": [
+        "sny",
+        "snivalo"
+      ]
+    },
+    {
+      "name": {
+        "en": "Blue-light glasses",
+        "sk": "Okuliare proti modrému svetlu",
+        "de": "Blaulichtbrille"
+      },
+      "category": "context",
+      "icon": "moon",
+      "aliases": [
+        "modre svetlo"
+      ]
+    }
+  ]
+}

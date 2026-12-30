@@ -1,0 +1,229 @@
+{
+  "format": "daylog.module",
+  "schemaVersion": 1,
+  "id": "daylog.summer-water-sports",
+  "name": {
+    "en": "Summer & Water Sports",
+    "sk": "Letné a vodné športy",
+    "de": "Sommer- & Wassersport"
+  },
+  "version": "1.0.0",
+  "author": "Daylog Official (Denis Varga)",
+  "description": {
+    "en": "12 lake, pool, river, and ocean activities with rough burn rates, summer hydration habits, and outdoor tags.",
+    "sk": "12 vodných a letných aktivít s orientačným výdajom, letnými návykmi hydratácie a tagmi.",
+    "de": "12 Wasser- und Sommeraktivitäten mit groben Verbrauchswerten, Sommer-Gewohnheiten und Outdoor-Tags."
+  },
+  "tags": [
+    "official",
+    "sports",
+    "water",
+    "summer"
+  ],
+  "sports": [
+    {
+      "name": {
+        "en": "Open-Water Swimming",
+        "sk": "Plávanie na otvorenej vode",
+        "de": "Freiwasserschwimmen"
+      },
+      "icon": "swim",
+      "approxKcalPerMinute": 8.8,
+      "aliases": [
+        "plavanie v jazere",
+        "open water"
+      ]
+    },
+    {
+      "name": {
+        "en": "Kayaking",
+        "sk": "Kajakovanie",
+        "de": "Kajakfahren"
+      },
+      "icon": "kayak",
+      "approxKcalPerMinute": 6.2,
+      "aliases": [
+        "kajak",
+        "kajakovanie",
+        "kayak"
+      ]
+    },
+    {
+      "name": {
+        "en": "Paddleboarding (SUP)",
+        "sk": "Paddleboard (SUP)",
+        "de": "Stand-Up-Paddling (SUP)"
+      },
+      "icon": "surf",
+      "approxKcalPerMinute": 5.4,
+      "aliases": [
+        "paddleboard",
+        "sup"
+      ]
+    },
+    {
+      "name": {
+        "en": "Surfing",
+        "sk": "Surfovanie",
+        "de": "Surfen"
+      },
+      "icon": "surf",
+      "approxKcalPerMinute": 5.8,
+      "aliases": [
+        "surf",
+        "surfovanie"
+      ]
+    },
+    {
+      "name": {
+        "en": "Windsurfing",
+        "sk": "Windsurfing",
+        "de": "Windsurfen"
+      },
+      "icon": "surf",
+      "approxKcalPerMinute": 6.5,
+      "aliases": [
+        "windsurf"
+      ]
+    },
+    {
+      "name": {
+        "en": "Kitesurfing",
+        "sk": "Kitesurfing",
+        "de": "Kitesurfen"
+      },
+      "icon": "surf",
+      "approxKcalPerMinute": 7.2,
+      "aliases": [
+        "kite",
+        "kitesurf"
+      ]
+    },
+    {
+      "name": {
+        "en": "Canoeing",
+        "sk": "Kanoistika / Splav",
+        "de": "Kanufahren"
+      },
+      "icon": "row",
+      "approxKcalPerMinute": 5.6,
+      "aliases": [
+        "splav",
+        "kanoe",
+        "canoe"
+      ]
+    },
+    {
+      "name": {
+        "en": "Snorkeling",
+        "sk": "Šnorchlovanie",
+        "de": "Schnorcheln"
+      },
+      "icon": "swim",
+      "approxKcalPerMinute": 5.2,
+      "aliases": [
+        "snorchlovanie",
+        "snorkel"
+      ]
+    },
+    {
+      "name": {
+        "en": "Sailing",
+        "sk": "Jachting / Plachtenie",
+        "de": "Segeln"
+      },
+      "icon": "surf",
+      "approxKcalPerMinute": 4.0,
+      "aliases": [
+        "jachting",
+        "plachtenie",
+        "sailing"
+      ]
+    },
+    {
+      "name": {
+        "en": "Water Polo",
+        "sk": "Vodné pólo",
+        "de": "Wasserball"
+      },
+      "icon": "swim",
+      "approxKcalPerMinute": 9.6,
+      "aliases": [
+        "vodne polo"
+      ]
+    },
+    {
+      "name": {
+        "en": "Beach Volleyball",
+        "sk": "Plážový volejbal",
+        "de": "Beachvolleyball"
+      },
+      "icon": "volleyball",
+      "approxKcalPerMinute": 7.8,
+      "aliases": [
+        "beach",
+        "plazovy volejbal"
+      ]
+    },
+    {
+      "name": {
+        "en": "Wakeboarding",
+        "sk": "Wakeboarding",
+        "de": "Wakeboarden"
+      },
+      "icon": "surf",
+      "approxKcalPerMinute": 6.8,
+      "aliases": [
+        "wakeboard"
+      ]
+    }
+  ],
+  "habits": [
+    {
+      "name": {
+        "en": "Apply sunscreen",
+        "sk": "Použiť opaľovací krém",
+        "de": "Sonnencreme auftragen"
+      },
+      "icon": "sun"
+    },
+    {
+      "name": {
+        "en": "Extra water in heat",
+        "sk": "Extra voda v teple",
+        "de": "Extra Wasser bei Hitze"
+      },
+      "icon": "water"
+    }
+  ],
+  "dayTags": [
+    {
+      "name": {
+        "en": "Beach / Lake",
+        "sk": "Pláž / Jazero",
+        "de": "Strand / See"
+      },
+      "category": "context",
+      "icon": "sun",
+      "aliases": [
+        "plaz",
+        "jazero",
+        "pri vode"
+      ]
+    },
+    {
+      "name": {
+        "en": "Hot weather",
+        "sk": "Horúce počasie",
+        "de": "Heißes Wetter"
+      },
+      "category": "context",
+      "icon": "sun",
+      "aliases": [
+        "horuco",
+        "teplo",
+        "heat"
+      ]
+    }
+  ]
+}

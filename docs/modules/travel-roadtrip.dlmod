@@ -1,0 +1,204 @@
+{
+  "format": "daylog.module",
+  "schemaVersion": 1,
+  "id": "daylog.travel-roadtrip",
+  "name": {
+    "en": "Travel, Flights & Road Trips",
+    "sk": "Cestovanie, lety a výlety",
+    "de": "Reisen, Flüge & Roadtrips"
+  },
+  "version": "1.0.0",
+  "author": "Daylog Official (Denis Varga)",
+  "description": {
+    "en": "On-the-go walking activities, travel snacks, hydration habits, and trip tags for days away from home.",
+    "sk": "Pohyb na cestách, cestovné snacky, návyky na cestu a tagy pre dni mimo domova.",
+    "de": "Bewegung unterwegs, Reisesnacks, Reisegewohnheiten und Tags für Tage fern von zu Hause."
+  },
+  "tags": [
+    "official",
+    "tags",
+    "foods",
+    "travel"
+  ],
+  "foods": [
+    {
+      "name": {
+        "en": "Airport Sandwich",
+        "sk": "Cestovný sendvič",
+        "de": "Reise-Sandwich"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 pack",
+        "sk": "1 balenie",
+        "de": "1 Packung"
+      },
+      "caloriesPerServing": 410,
+      "aliases": [
+        "cestovny sendvic"
+      ]
+    },
+    {
+      "name": {
+        "en": "Protein Travel Bar",
+        "sk": "Proteínová tyčinka",
+        "de": "Proteinriegel"
+      },
+      "category": "snack",
+      "servingLabel": {
+        "en": "1 bar (55 g)",
+        "sk": "1 tyčinka (55 g)",
+        "de": "1 Riegel (55 g)"
+      },
+      "caloriesPerServing": 210,
+      "aliases": [
+        "proteinova tycinka"
+      ]
+    },
+    {
+      "name": {
+        "en": "Pretzel Sticks",
+        "sk": "Slané tyčinky",
+        "de": "Salzstangen"
+      },
+      "category": "snack",
+      "servingLabel": {
+        "en": "1 small pack (45 g)",
+        "sk": "1 balíček (45 g)",
+        "de": "1 Packung (45 g)"
+      },
+      "caloriesPerServing": 175,
+      "aliases": [
+        "tycinky",
+        "solene tycinky"
+      ]
+    }
+  ],
+  "sports": [
+    {
+      "name": {
+        "en": "City Sightseeing Walk",
+        "sk": "Prehliadka mesta pešo",
+        "de": "Stadtbesichtigung zu Fuß"
+      },
+      "icon": "walk",
+      "approxKcalPerMinute": 4.2,
+      "aliases": [
+        "sightseeing",
+        "prehliadka"
+      ]
+    },
+    {
+      "name": {
+        "en": "Luggage & Airport Walk",
+        "sk": "Presun na letisku s batožinou",
+        "de": "Flughafen-Fußweg"
+      },
+      "icon": "walk",
+      "approxKcalPerMinute": 4.6,
+      "aliases": [
+        "letisko"
+      ]
+    }
+  ],
+  "habits": [
+    {
+      "name": {
+        "en": "Stretch after transit",
+        "sk": "Pretiahnutie po ceste",
+        "de": "Dehnen nach der Fahrt"
+      },
+      "icon": "stretch"
+    },
+    {
+      "name": {
+        "en": "Refill travel bottle",
+        "sk": "Doplniť fľašu na cestu",
+        "de": "Reiseflasche auffüllen"
+      },
+      "icon": "water"
+    }
+  ],
+  "caffeineDrinks": [
+    {
+      "name": {
+        "en": "Gas Station Coffee",
+        "sk": "Káva z pumpy / automatu",
+        "de": "Tankstellenkaffee"
+      },
+      "caffeineMg": 90,
+      "icon": "cafe",
+      "aliases": [
+        "kava z pumpy"
+      ]
+    }
+  ],
+  "dayTags": [
+    {
+      "name": {
+        "en": "Flight day",
+        "sk": "Let / Letisko",
+        "de": "Flugtag"
+      },
+      "category": "context",
+      "icon": "travel",
+      "aliases": [
+        "let",
+        "lietadlo",
+        "flight"
+      ]
+    },
+    {
+      "name": {
+        "en": "Road trip",
+        "sk": "Cesta autom",
+        "de": "Roadtrip"
+      },
+      "category": "context",
+      "icon": "travel",
+      "aliases": [
+        "cesta autom",
+        "soferoval"
+      ]
+    },
+    {
+      "name": {
+        "en": "Hotel stay",
+        "sk": "Pobyt v hoteli",
+        "de": "Hotelaufenthalt"
+      },
+      "category": "context",
+      "icon": "travel",
+      "aliases": [
+        "hotel",
+        "ubytovanie"
+      ]
+    },
+    {
+      "name": {
+        "en": "Jet lag",
+        "sk": "Časový posun (Jet lag)",
+        "de": "Jetlag"
+      },
+      "category": "body",
+      "icon": "moon",
+      "aliases": [
+        "jetlag",
+        "casovy posun"
+      ]
+    },
+    {
+      "name": {
+        "en": "New city",
+        "sk": "Nové mesto",
+        "de": "Neue Stadt"
+      },
+      "category": "context",
+      "icon": "travel",
+      "aliases": [
+        "nove mesto",
+        "vylet"
+      ]
+    }
+  ]
+}

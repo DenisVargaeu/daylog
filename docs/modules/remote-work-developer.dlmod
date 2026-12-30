@@ -1,0 +1,166 @@
+{
+  "format": "daylog.module",
+  "schemaVersion": 1,
+  "id": "daylog.remote-work-developer",
+  "name": {
+    "en": "Remote Work & Tech Maker",
+    "sk": "Home office a IT tvorcovia",
+    "de": "Homeoffice & Tech-Maker"
+  },
+  "version": "1.0.0",
+  "author": "Daylog Official (Denis Varga)",
+  "description": {
+    "en": "Desk-friendly health habits, coder beverages, and workday context tags for remote workers and developers.",
+    "sk": "Zdravé návyky k počítaču, obľúbené nápoje programátorov a pracovné tagy pre home office.",
+    "de": "Gesunde Gewohnheiten am Schreibtisch, Entwickler-Getränke und Arbeitstags-Tags fürs Homeoffice."
+  },
+  "tags": [
+    "official",
+    "habits",
+    "tags",
+    "caffeine",
+    "work"
+  ],
+  "habits": [
+    {
+      "name": {
+        "en": "Stand up every hour",
+        "sk": "Postaviť sa každú hodinu",
+        "de": "Jede Stunde aufstehen"
+      },
+      "icon": "stretch"
+    },
+    {
+      "name": {
+        "en": "20-20-20 eye break",
+        "sk": "Pauza pre oči (20-20-20)",
+        "de": "20-20-20 Augenpause"
+      },
+      "icon": "mindful"
+    },
+    {
+      "name": {
+        "en": "Walk after work",
+        "sk": "Prechádzka po práci",
+        "de": "Spaziergang nach Feierabend"
+      },
+      "icon": "walk"
+    },
+    {
+      "name": {
+        "en": "Shutdown ritual",
+        "sk": "Ukončiť prácu načas",
+        "de": "Feierabend-Ritual"
+      },
+      "icon": "check"
+    }
+  ],
+  "caffeineDrinks": [
+    {
+      "name": {
+        "en": "Club-Mate (500 ml)",
+        "sk": "Club-Mate (500 ml)",
+        "de": "Club-Mate (500 ml)"
+      },
+      "caffeineMg": 100,
+      "icon": "drink",
+      "aliases": [
+        "club mate",
+        "clubmate"
+      ]
+    },
+    {
+      "name": {
+        "en": "Espresso Tonic",
+        "sk": "Espresso Tonic",
+        "de": "Espresso Tonic"
+      },
+      "caffeineMg": 65,
+      "icon": "ice",
+      "aliases": [
+        "espresso tonic"
+      ]
+    },
+    {
+      "name": {
+        "en": "Large Filter Mug",
+        "sk": "Veľký hrnček filtrovanej kávy",
+        "de": "Großer Filterkaffee"
+      },
+      "caffeineMg": 140,
+      "icon": "cafe",
+      "aliases": [
+        "velka kava"
+      ]
+    }
+  ],
+  "dayTags": [
+    {
+      "name": {
+        "en": "Home office",
+        "sk": "Home office",
+        "de": "Homeoffice"
+      },
+      "category": "context",
+      "icon": "home",
+      "aliases": [
+        "wfh",
+        "praca z domu"
+      ]
+    },
+    {
+      "name": {
+        "en": "Office day",
+        "sk": "Deň v kancelárii",
+        "de": "Bürotag"
+      },
+      "category": "context",
+      "icon": "work",
+      "aliases": [
+        "v kancelarii",
+        "v praci"
+      ]
+    },
+    {
+      "name": {
+        "en": "Meeting-heavy",
+        "sk": "Veľa mítingov",
+        "de": "Viele Meetings"
+      },
+      "category": "mind",
+      "icon": "work",
+      "aliases": [
+        "mitingy",
+        "cally",
+        "meetings"
+      ]
+    },
+    {
+      "name": {
+        "en": "Shipped feature",
+        "sk": "Hotová funkcia / Release",
+        "de": "Feature veröffentlicht"
+      },
+      "category": "mind",
+      "icon": "bolt",
+      "aliases": [
+        "release",
+        "shipped",
+        "nasadil"
+      ]
+    },
+    {
+      "name": {
+        "en": "Bug hunt",
+        "sk": "Ladenie bugov",
+        "de": "Fehlersuche"
+      },
+      "category": "mind",
+      "icon": "work",
+      "aliases": [
+        "debug",
+        "bugy"
+      ]
+    }
+  ]
+}
