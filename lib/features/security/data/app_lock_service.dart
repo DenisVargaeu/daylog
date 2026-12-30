@@ -57,7 +57,9 @@ class AppLockService {
   static final RegExp _digitsOnlyPattern = RegExp(r'^\d+$');
   static final RegExp _hexOnlyPattern = RegExp(r'^[0-9a-fA-F]+$');
   static const String pbkdf2SchemePrefix = 'pbkdf2_sha256';
+  static const int pbkdf2MinIterations = 1000;
   static const int pbkdf2Iterations = 100000;
+  static const int pbkdf2MaxIterations = 1000000;
   static const int pbkdf2KeyLengthBytes = 32;
   static const int maxFailedAttemptsBeforeCooldown = 5;
 
@@ -225,7 +227,9 @@ class AppLockService {
     final parts = storedHash.split('\$');
     if (parts.length != 3 || parts[0] != pbkdf2SchemePrefix) return false;
     final iters = int.tryParse(parts[1]);
-    return iters != null && iters >= pbkdf2Iterations;
+    return iters != null &&
+        iters >= pbkdf2Iterations &&
+        iters <= pbkdf2MaxIterations;
   }
 
   static bool _verifyAgainstStored(String pin, String salt, String storedHash) {
@@ -235,7 +239,11 @@ class AppLockService {
       if (parts.length != 3) return false;
       final iterations = int.tryParse(parts[1]);
       final hexDigest = parts[2];
-      if (iterations == null || iterations < 1000) return false;
+      if (iterations == null ||
+          iterations < pbkdf2MinIterations ||
+          iterations > pbkdf2MaxIterations) {
+        return false;
+      }
       if (hexDigest.length != pbkdf2KeyLengthBytes * 2 ||
           !_hexOnlyPattern.hasMatch(hexDigest)) {
         return false;

@@ -4,6 +4,18 @@ All notable changes to **Daylog** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.4.1] - 2026-12-30
+
+### Security, Testing & Release Tooling
+- **Bounded PBKDF2 Iteration Verification (`AppLockService`):**
+  - Added a strict safe upper bound (`pbkdf2MaxIterations = 1,000,000`, alongside `pbkdf2MinIterations = 1,000`) in `_verifyAgainstStored` and `_isCurrentPbkdf2Format` so corrupted or tampered stored verifiers with extreme iteration counts fail closed immediately without CPU exhaustion
+  - Added boundary security unit tests (`999`, `1,000`, `1,000,001`, `999,999,999` iterations) in `test/app_lock_test.dart`
+- **Complete SQLite Migration Test Coverage (`test/database_migration_test.dart`):**
+  - Added dedicated real SQLite migration tests for **`v4 → v9`** (foods, books, medications preserved) and **`v7 → v9`** (steps, screen time, caffeine, day tags preserved) in addition to `v1 → v9` and `v8 → v9`
+- **Strict Fail-Fast APK Release Verifier (`scripts/verify_release_apks.sh`):**
+  - Enforced that both `aapt2` and `apksigner` must be present and executable (fails immediately if missing instead of skipping checks)
+  - Enforced that all 4 release APKs (`arm64-v8a`, `armeabi-v7a`, `x86_64`, `universal`) must be present and pass version, zero-`INTERNET`, and signing certificate checks
+
 ## [3.4.0] - 2026-12-30
 
 ### Security, Architecture, Database & Quality

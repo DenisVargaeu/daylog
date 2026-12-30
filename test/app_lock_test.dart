@@ -253,6 +253,9 @@ void main() {
         'pbkdf2_sha256\$100000\$tooshort',
         'pbkdf2_sha256\$abc\$${'a' * 64}',
         'pbkdf2_sha256\$10\$${'a' * 64}',
+        'pbkdf2_sha256\$999\$${'a' * 64}',
+        'pbkdf2_sha256\$${AppLockService.pbkdf2MaxIterations + 1}\$${'a' * 64}',
+        'pbkdf2_sha256\$999999999\$${'a' * 64}',
         'pbkdf2_sha256\$100000\$${'z' * 64}',
         'pbkdf2_sha256\$100000\$${'a' * 64}\$extra',
       ];
@@ -265,8 +268,66 @@ void main() {
         });
         final prefs = await SharedPreferences.getInstance();
         final service = AppLockService(prefs);
+        final sw = Stopwatch()..start();
         expect(service.verifyPin('1234'), isFalse, reason: 'Hash: $badHash');
+        sw.stop();
+        // Rejecting out-of-range iterations must fail closed immediately (no DoS).
+        expect(sw.elapsedMilliseconds, lessThan(2000),
+            reason: 'Slow fail on: $badHash');
       }
+    });
+
+    test('enforces PBKDF2 iteration lower/upper boundary behavior accurately',
+        () async {
+      const salt = 'boundary-salt-16b';
+
+      // Exactly pbkdf2MinIterations (1,000) is accepted and upgraded in-place.
+      final minHash = AppLockService.hashPin(
+        '4242',
+        salt,
+        iterations: AppLockService.pbkdf2MinIterations,
+      );
+      SharedPreferences.setMockInitialValues({
+        'daylog_lock_enabled': true,
+        'daylog_lock_pin_salt': salt,
+        'daylog_lock_pin_hash': minHash,
+      });
+      final prefsMin = await SharedPreferences.getInstance();
+      final serviceMin = AppLockService(prefsMin);
+      expect(serviceMin.verifyPin('4242'), isTrue);
+      await Future<void>.delayed(Duration.zero);
+      expect(
+        prefsMin.getString('daylog_lock_pin_hash'),
+        startsWith('pbkdf2_sha256\$${AppLockService.pbkdf2Iterations}\$'),
+      );
+
+      // pbkdf2MinIterations - 1 (999) is strictly rejected even with matching digest.
+      final belowMinHash = AppLockService.hashPin(
+        '4242',
+        salt,
+        iterations: AppLockService.pbkdf2MinIterations - 1,
+      );
+      SharedPreferences.setMockInitialValues({
+        'daylog_lock_enabled': true,
+        'daylog_lock_pin_salt': salt,
+        'daylog_lock_pin_hash': belowMinHash,
+      });
+      final prefsBelow = await SharedPreferences.getInstance();
+      expect(AppLockService(prefsBelow).verifyPin('4242'), isFalse);
+
+      // pbkdf2MaxIterations + 1 is strictly rejected immediately without running PBKDF2.
+      final aboveMaxHash =
+          'pbkdf2_sha256\$${AppLockService.pbkdf2MaxIterations + 1}\$${'b' * 64}';
+      SharedPreferences.setMockInitialValues({
+        'daylog_lock_enabled': true,
+        'daylog_lock_pin_salt': salt,
+        'daylog_lock_pin_hash': aboveMaxHash,
+      });
+      final prefsAbove = await SharedPreferences.getInstance();
+      final sw = Stopwatch()..start();
+      expect(AppLockService(prefsAbove).verifyPin('4242'), isFalse);
+      sw.stop();
+      expect(sw.elapsedMilliseconds, lessThan(500));
     });
 
     test('persists active lockout cooldown across full service restart',

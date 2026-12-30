@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:daylog/core/database/app_database.dart';
+import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
@@ -190,6 +191,384 @@ void main() {
           );
       final mods = await db.select(db.installedModules).get();
       expect(mods, hasLength(1));
+    });
+
+    test(
+        'migrates real SQLite schema v4 -> v9 preserving foods, books & medications',
+        () async {
+      final dbFile = File(p.join(tempDir.path, 'legacy_v4.sqlite'));
+      final raw = raw_sqlite.sqlite3.open(dbFile.path);
+      try {
+        raw.execute('''
+          CREATE TABLE daily_entries (
+            id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+            date_key TEXT NOT NULL UNIQUE,
+            weight_kg REAL NULL,
+            height_cm REAL NULL,
+            sleep_minutes INTEGER NULL,
+            sleep_quality INTEGER NULL,
+            hydration_ml INTEGER NULL,
+            mood_score INTEGER NULL,
+            notes TEXT NULL,
+            created_at INTEGER NOT NULL DEFAULT (CAST(strftime('%s', CURRENT_TIMESTAMP) AS INTEGER)),
+            updated_at INTEGER NOT NULL DEFAULT (CAST(strftime('%s', CURRENT_TIMESTAMP) AS INTEGER))
+          );
+        ''');
+        raw.execute('''
+          CREATE TABLE activity_logs (
+            id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+            entry_id INTEGER NOT NULL REFERENCES daily_entries (id) ON DELETE CASCADE,
+            activity_type TEXT NOT NULL,
+            duration_minutes INTEGER NOT NULL,
+            intensity INTEGER NULL,
+            estimated_calories INTEGER NULL,
+            note TEXT NULL
+          );
+        ''');
+        raw.execute('''
+          CREATE TABLE food_items (
+            id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL,
+            category TEXT NOT NULL DEFAULT 'snack',
+            serving_label TEXT NOT NULL DEFAULT '1 serving',
+            calories_per_serving INTEGER NOT NULL,
+            is_custom INTEGER NOT NULL DEFAULT 1,
+            is_archived INTEGER NOT NULL DEFAULT 0,
+            created_at INTEGER NOT NULL DEFAULT (CAST(strftime('%s', CURRENT_TIMESTAMP) AS INTEGER))
+          );
+        ''');
+        raw.execute('''
+          CREATE TABLE food_logs (
+            id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+            entry_id INTEGER NOT NULL REFERENCES daily_entries (id) ON DELETE CASCADE,
+            food_item_id INTEGER NULL REFERENCES food_items (id) ON DELETE SET NULL,
+            food_name TEXT NOT NULL,
+            serving_label TEXT NOT NULL,
+            servings REAL NOT NULL DEFAULT 1.0,
+            calories_per_serving INTEGER NOT NULL,
+            total_calories INTEGER NOT NULL,
+            note TEXT NULL
+          );
+        ''');
+        raw.execute('''
+          CREATE TABLE habits (
+            id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL,
+            icon_key TEXT NOT NULL DEFAULT 'check',
+            sort_order INTEGER NOT NULL DEFAULT 0,
+            is_archived INTEGER NOT NULL DEFAULT 0,
+            created_at INTEGER NOT NULL DEFAULT (CAST(strftime('%s', CURRENT_TIMESTAMP) AS INTEGER))
+          );
+        ''');
+        raw.execute('''
+          CREATE TABLE habit_logs (
+            id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+            entry_id INTEGER NOT NULL REFERENCES daily_entries (id) ON DELETE CASCADE,
+            habit_id INTEGER NOT NULL REFERENCES habits (id) ON DELETE CASCADE,
+            completed INTEGER NOT NULL DEFAULT 1,
+            UNIQUE (entry_id, habit_id)
+          );
+        ''');
+        raw.execute('''
+          CREATE TABLE books (
+            id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+            title TEXT NOT NULL,
+            total_pages INTEGER NOT NULL,
+            is_archived INTEGER NOT NULL DEFAULT 0,
+            created_at INTEGER NOT NULL DEFAULT (CAST(strftime('%s', CURRENT_TIMESTAMP) AS INTEGER))
+          );
+        ''');
+        raw.execute('''
+          CREATE TABLE book_reading_logs (
+            id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+            entry_id INTEGER NOT NULL REFERENCES daily_entries (id) ON DELETE CASCADE,
+            book_id INTEGER NOT NULL REFERENCES books (id) ON DELETE CASCADE,
+            page_number INTEGER NOT NULL,
+            updated_at INTEGER NOT NULL DEFAULT (CAST(strftime('%s', CURRENT_TIMESTAMP) AS INTEGER)),
+            UNIQUE (entry_id, book_id)
+          );
+        ''');
+        raw.execute('''
+          CREATE TABLE medication_items (
+            id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL,
+            dosage TEXT NULL,
+            schedule_times_csv TEXT NOT NULL DEFAULT '08:00',
+            days_of_week_csv TEXT NOT NULL DEFAULT '1,2,3,4,5,6,7',
+            reminder_enabled INTEGER NOT NULL DEFAULT 1,
+            reminder_minutes_before INTEGER NOT NULL DEFAULT 20,
+            is_temporary INTEGER NOT NULL DEFAULT 0,
+            start_date_key TEXT NULL,
+            end_date_key TEXT NULL,
+            notes TEXT NULL,
+            is_archived INTEGER NOT NULL DEFAULT 0,
+            created_at INTEGER NOT NULL DEFAULT (CAST(strftime('%s', CURRENT_TIMESTAMP) AS INTEGER))
+          );
+        ''');
+        raw.execute('''
+          CREATE TABLE medication_logs (
+            id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+            entry_id INTEGER NOT NULL REFERENCES daily_entries (id) ON DELETE CASCADE,
+            medication_id INTEGER NOT NULL REFERENCES medication_items (id) ON DELETE CASCADE,
+            scheduled_time TEXT NOT NULL,
+            taken_at INTEGER NOT NULL DEFAULT (CAST(strftime('%s', CURRENT_TIMESTAMP) AS INTEGER)),
+            UNIQUE (entry_id, medication_id, scheduled_time)
+          );
+        ''');
+
+        raw.execute('''
+          INSERT INTO daily_entries (id, date_key, weight_kg, hydration_ml, mood_score, notes)
+          VALUES (1, '2026-06-10', 76.2, 2300, 5, 'Legacy v4 entry');
+        ''');
+        raw.execute('''
+          INSERT INTO food_items (id, name, category, serving_label, calories_per_serving)
+          VALUES (1, 'Oatmeal', 'breakfast', '1 bowl', 310);
+        ''');
+        raw.execute('''
+          INSERT INTO food_logs (entry_id, food_item_id, food_name, serving_label, servings, calories_per_serving, total_calories)
+          VALUES (1, 1, 'Oatmeal', '1 bowl', 1.0, 310, 310);
+        ''');
+        raw.execute('''
+          INSERT INTO books (id, title, total_pages)
+          VALUES (1, 'Deep Work', 304);
+        ''');
+        raw.execute('''
+          INSERT INTO book_reading_logs (entry_id, book_id, page_number)
+          VALUES (1, 1, 120);
+        ''');
+        raw.execute('''
+          INSERT INTO medication_items (id, name, dosage, schedule_times_csv)
+          VALUES (1, 'Magnesium', '400 mg', '20:00');
+        ''');
+        raw.execute('''
+          INSERT INTO medication_logs (entry_id, medication_id, scheduled_time)
+          VALUES (1, 1, '20:00');
+        ''');
+        raw.execute('PRAGMA user_version = 4;');
+      } finally {
+        raw.close();
+      }
+
+      final db = AppDatabase(NativeDatabase(dbFile));
+      addTearDown(db.close);
+
+      expect(await readUserVersion(db), 9);
+      expect(await db.checkIntegrity(), isTrue);
+
+      final entry = await (db.select(db.dailyEntries)
+            ..where((t) => t.dateKey.equals('2026-06-10')))
+          .getSingle();
+      expect(entry.weightKg, 76.2);
+      expect(entry.notes, 'Legacy v4 entry');
+      expect(entry.steps, isNull);
+      expect(entry.screenTimeMinutes, isNull);
+      expect(entry.dayTagsCsv, isNull);
+      expect(entry.pulseBpm, isNull);
+
+      expect((await db.select(db.foodLogs).get()).single.foodName, 'Oatmeal');
+      expect(
+          (await db.select(db.bookReadingLogs).get()).single.pageNumber, 120);
+      expect(
+        (await db.select(db.medicationLogs).get()).single.scheduledTime,
+        '20:00',
+      );
+
+      // Post-v4 tables and columns are present and writable
+      await db.into(db.caffeineLogs).insert(
+            CaffeineLogsCompanion.insert(
+              entryId: entry.id,
+              drinkType: 'filter_coffee',
+              caffeineMg: 120,
+              timeOfDay: '09:00',
+            ),
+          );
+      expect(await db.select(db.caffeineLogs).get(), hasLength(1));
+
+      final tables = await listTableNames(db);
+      expect(
+          tables, containsAll(<String>['caffeine_logs', 'installed_modules']));
+
+      final indexes = await listIndexNames(db);
+      expect(indexes, containsAll(AppDatabase.performanceIndexNames));
+    });
+
+    test(
+        'migrates real SQLite schema v7 -> v9 preserving steps, screen time, caffeine & tags',
+        () async {
+      final dbFile = File(p.join(tempDir.path, 'legacy_v7.sqlite'));
+      final raw = raw_sqlite.sqlite3.open(dbFile.path);
+      try {
+        raw.execute('''
+          CREATE TABLE daily_entries (
+            id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+            date_key TEXT NOT NULL UNIQUE,
+            weight_kg REAL NULL,
+            height_cm REAL NULL,
+            sleep_minutes INTEGER NULL,
+            sleep_quality INTEGER NULL,
+            hydration_ml INTEGER NULL,
+            steps INTEGER NULL,
+            screen_time_minutes INTEGER NULL,
+            mood_score INTEGER NULL,
+            notes TEXT NULL,
+            day_tags_csv TEXT NULL,
+            created_at INTEGER NOT NULL DEFAULT (CAST(strftime('%s', CURRENT_TIMESTAMP) AS INTEGER)),
+            updated_at INTEGER NOT NULL DEFAULT (CAST(strftime('%s', CURRENT_TIMESTAMP) AS INTEGER))
+          );
+        ''');
+        raw.execute('''
+          CREATE TABLE activity_logs (
+            id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+            entry_id INTEGER NOT NULL REFERENCES daily_entries (id) ON DELETE CASCADE,
+            activity_type TEXT NOT NULL,
+            duration_minutes INTEGER NOT NULL,
+            intensity INTEGER NULL,
+            estimated_calories INTEGER NULL,
+            note TEXT NULL
+          );
+        ''');
+        raw.execute('''
+          CREATE TABLE food_items (
+            id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL,
+            category TEXT NOT NULL DEFAULT 'snack',
+            serving_label TEXT NOT NULL DEFAULT '1 serving',
+            calories_per_serving INTEGER NOT NULL,
+            is_custom INTEGER NOT NULL DEFAULT 1,
+            is_archived INTEGER NOT NULL DEFAULT 0,
+            created_at INTEGER NOT NULL DEFAULT (CAST(strftime('%s', CURRENT_TIMESTAMP) AS INTEGER))
+          );
+        ''');
+        raw.execute('''
+          CREATE TABLE food_logs (
+            id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+            entry_id INTEGER NOT NULL REFERENCES daily_entries (id) ON DELETE CASCADE,
+            food_item_id INTEGER NULL REFERENCES food_items (id) ON DELETE SET NULL,
+            food_name TEXT NOT NULL,
+            serving_label TEXT NOT NULL,
+            servings REAL NOT NULL DEFAULT 1.0,
+            calories_per_serving INTEGER NOT NULL,
+            total_calories INTEGER NOT NULL,
+            note TEXT NULL
+          );
+        ''');
+        raw.execute('''
+          CREATE TABLE habits (
+            id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL,
+            icon_key TEXT NOT NULL DEFAULT 'check',
+            sort_order INTEGER NOT NULL DEFAULT 0,
+            is_archived INTEGER NOT NULL DEFAULT 0,
+            created_at INTEGER NOT NULL DEFAULT (CAST(strftime('%s', CURRENT_TIMESTAMP) AS INTEGER))
+          );
+        ''');
+        raw.execute('''
+          CREATE TABLE habit_logs (
+            id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+            entry_id INTEGER NOT NULL REFERENCES daily_entries (id) ON DELETE CASCADE,
+            habit_id INTEGER NOT NULL REFERENCES habits (id) ON DELETE CASCADE,
+            completed INTEGER NOT NULL DEFAULT 1,
+            UNIQUE (entry_id, habit_id)
+          );
+        ''');
+        raw.execute('''
+          CREATE TABLE books (
+            id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+            title TEXT NOT NULL,
+            total_pages INTEGER NOT NULL,
+            is_archived INTEGER NOT NULL DEFAULT 0,
+            created_at INTEGER NOT NULL DEFAULT (CAST(strftime('%s', CURRENT_TIMESTAMP) AS INTEGER))
+          );
+        ''');
+        raw.execute('''
+          CREATE TABLE book_reading_logs (
+            id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+            entry_id INTEGER NOT NULL REFERENCES daily_entries (id) ON DELETE CASCADE,
+            book_id INTEGER NOT NULL REFERENCES books (id) ON DELETE CASCADE,
+            page_number INTEGER NOT NULL,
+            updated_at INTEGER NOT NULL DEFAULT (CAST(strftime('%s', CURRENT_TIMESTAMP) AS INTEGER)),
+            UNIQUE (entry_id, book_id)
+          );
+        ''');
+        raw.execute('''
+          CREATE TABLE medication_items (
+            id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL,
+            dosage TEXT NULL,
+            schedule_times_csv TEXT NOT NULL DEFAULT '08:00',
+            days_of_week_csv TEXT NOT NULL DEFAULT '1,2,3,4,5,6,7',
+            reminder_enabled INTEGER NOT NULL DEFAULT 1,
+            reminder_minutes_before INTEGER NOT NULL DEFAULT 20,
+            is_temporary INTEGER NOT NULL DEFAULT 0,
+            start_date_key TEXT NULL,
+            end_date_key TEXT NULL,
+            notes TEXT NULL,
+            is_archived INTEGER NOT NULL DEFAULT 0,
+            created_at INTEGER NOT NULL DEFAULT (CAST(strftime('%s', CURRENT_TIMESTAMP) AS INTEGER))
+          );
+        ''');
+        raw.execute('''
+          CREATE TABLE medication_logs (
+            id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+            entry_id INTEGER NOT NULL REFERENCES daily_entries (id) ON DELETE CASCADE,
+            medication_id INTEGER NOT NULL REFERENCES medication_items (id) ON DELETE CASCADE,
+            scheduled_time TEXT NOT NULL,
+            taken_at INTEGER NOT NULL DEFAULT (CAST(strftime('%s', CURRENT_TIMESTAMP) AS INTEGER)),
+            UNIQUE (entry_id, medication_id, scheduled_time)
+          );
+        ''');
+        raw.execute('''
+          CREATE TABLE caffeine_logs (
+            id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+            entry_id INTEGER NOT NULL REFERENCES daily_entries (id) ON DELETE CASCADE,
+            drink_type TEXT NOT NULL,
+            caffeine_mg INTEGER NOT NULL,
+            time_of_day TEXT NOT NULL,
+            note TEXT NULL
+          );
+        ''');
+
+        raw.execute('''
+          INSERT INTO daily_entries (id, date_key, steps, screen_time_minutes, day_tags_csv, notes)
+          VALUES (1, '2026-11-20', 11200, 95, 'focus,outdoor', 'Legacy v7 entry');
+        ''');
+        raw.execute('''
+          INSERT INTO caffeine_logs (entry_id, drink_type, caffeine_mg, time_of_day)
+          VALUES (1, 'matcha', 65, '10:15');
+        ''');
+        raw.execute('PRAGMA user_version = 7;');
+      } finally {
+        raw.close();
+      }
+
+      final db = AppDatabase(NativeDatabase(dbFile));
+      addTearDown(db.close);
+
+      expect(await readUserVersion(db), 9);
+      expect(await db.checkIntegrity(), isTrue);
+
+      final entry = await (db.select(db.dailyEntries)
+            ..where((t) => t.dateKey.equals('2026-11-20')))
+          .getSingle();
+      expect(entry.steps, 11200);
+      expect(entry.screenTimeMinutes, 95);
+      expect(entry.dayTagsCsv, 'focus,outdoor');
+      expect(entry.pulseBpm, isNull);
+
+      final caffeine = await db.select(db.caffeineLogs).get();
+      expect(caffeine.single.drinkType, 'matcha');
+      expect(caffeine.single.caffeineMg, 65);
+
+      // v8 pulse_bpm column & v9 installed_modules table are usable after upgrade
+      await (db.update(db.dailyEntries)..where((t) => t.id.equals(entry.id)))
+          .write(const DailyEntriesCompanion(pulseBpm: Value(64)));
+      final updated = await (db.select(db.dailyEntries)
+            ..where((t) => t.id.equals(entry.id)))
+          .getSingle();
+      expect(updated.pulseBpm, 64);
+
+      final indexes = await listIndexNames(db);
+      expect(indexes, containsAll(AppDatabase.performanceIndexNames));
     });
 
     test(

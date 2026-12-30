@@ -21,7 +21,7 @@ Daylog is built from the ground up as a **100% offline-first, privacy-first** An
 - **Zero OS Cloud Backup:** `android:allowBackup="false"` and `android:fullBackupContent="false"` are explicitly enforced so Android never uploads your private SQLite journal or lock preferences to third-party cloud backups.
 - **Local App Lock (UI Access Barrier) & Biometrics:**
   - Users can configure either a **4-digit** (10,000 combinations) or **6-digit** (1,000,000 combinations) numeric PIN. PINs are never stored in plaintext.
-  - PINs are derived locally using RFC 2898 **PBKDF2-HMAC-SHA256** (`100,000` iterations, random 16-byte CSPRNG salt, 32-byte derived key, constant-time verification) and stored in self-describing format (`pbkdf2_sha256$<iterations>$<hex>`). Corrupted or tampered stored verifiers fail closed.
+  - PINs are derived locally using RFC 2898 **PBKDF2-HMAC-SHA256** (`100,000` iterations, random 16-byte CSPRNG salt, 32-byte derived key, constant-time verification) and stored in self-describing format (`pbkdf2_sha256$<iterations>$<hex>`). Corrupted or tampered stored verifiers — including out-of-range iteration counts outside `[1,000 .. 1,000,000]` — fail closed immediately without CPU exhaustion.
   - Legacy pre-`v3.1.3` salted SHA-256 PIN verifiers remain accepted for backward compatibility and are transparently upgraded in-place to PBKDF2-HMAC-SHA256 on the first successful unlock.
   - Repeated wrong PIN attempts trigger a **restart-persistent** escalating local cooldown stored in `SharedPreferences` (30 s after 5 wrong attempts, 60 s after 8, 5 min after 10).
   - Optional Fingerprint / Face unlock delegates entirely to Android's native `BiometricPrompt`. Daylog never accesses, reads, or stores biometric templates or raw sensor data.
