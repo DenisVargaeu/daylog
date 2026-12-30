@@ -92,296 +92,269 @@
     </nav>
   </header>
 
-  <main id="main-content">
-    <!-- Elevated Releases Hero -->
-    <section class="page-hero releases-hero">
+  <main id="main-content" class="releases-v2">
+    <!-- Zone 1: Asymmetric Material 3 Expressive Release Command Center -->
+    <section class="rel-command-hero" id="download">
       <div class="container">
-        <div class="page-hero-inner">
+        <div class="rel-command-head">
           <div>
-            <span class="eyebrow">Signed Android Releases &amp; Version History</span>
+            <span class="eyebrow">Release Center · Signed GitHub Releases</span>
             <h1>Releases &amp; Changelog</h1>
-            <p>
-              Download verified signed APKs directly from GitHub Releases, inspect SHA-256 checksums for every architecture, and explore Daylog's complete evolution from <code>v1.0.0</code> to <code>v3.1.3</code>.
+            <p class="rel-command-lead">
+              Direct signed Android APKs with cryptographic SHA-256 verification, zero network permissions, and the complete version history from <code>v1.0.0</code> to <code>v3.1.3</code>.
             </p>
           </div>
-          <div class="page-hero-actions">
-            <a class="btn btn-primary btn-sm" href="https://github.com/DenisVargaeu/daylog/releases/download/v3.1.3/daylog-v3.1.3-arm64-v8a.apk">Download v3.1.3 (25.1 MB)</a>
-            <a class="btn btn-tonal btn-sm" href="#changelog">Jump to Changelog</a>
-            <a class="btn btn-outlined btn-sm" href="https://github.com/DenisVargaeu/daylog/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
+          <div class="rel-command-links">
+            <a class="btn btn-tonal btn-sm" href="#changelog">36 Releases</a>
+            <a class="btn btn-outlined btn-sm" href="https://github.com/DenisVargaeu/daylog/releases" target="_blank" rel="noopener noreferrer">GitHub Releases &nearr;</a>
           </div>
         </div>
 
-        <dl class="releases-kpi-strip" aria-label="Release summary metrics">
-          <div class="kpi-tile">
-            <dt>Latest version</dt>
-            <dd>v3.1.3 <span style="font-size:0.78rem;color:var(--on-surface-variant);font-weight:700;">build 42</span></dd>
-          </div>
-          <div class="kpi-tile">
-            <dt>Compact ARM64 APK</dt>
-            <dd>25.1 MB</dd>
-          </div>
-          <div class="kpi-tile">
-            <dt>Signing key</dt>
-            <dd>Consistent since v1.0.1</dd>
-          </div>
-          <div class="kpi-tile">
-            <dt>Network access</dt>
-            <dd>0 Permissions</dd>
-          </div>
-        </dl>
-      </div>
-    </section>
-
-    <!-- Download & Architecture Selector -->
-    <section class="section" id="download">
-      <div class="container">
-        <div class="download-layout reveal">
-          <div class="download-card">
-            <div class="download-card-top">
-              <img src="assets/daylog-icon.svg" alt="Daylog icon" width="60" height="60" class="download-icon" />
-              <div>
-                <span class="pill pill-primary">Latest Release · v3.1.3 · 2026-12-29</span>
-                <h2>Daylog for Android</h2>
+        <div class="rel-hero-bento">
+          <!-- Left Spotlight Card: Latest Release + Integrated 4-ABI Selector -->
+          <div class="rel-spotlight-card reveal">
+            <div class="rel-spotlight-top">
+              <div class="rel-spotlight-brand">
+                <img src="assets/daylog-icon.svg" alt="Daylog icon" width="54" height="54" class="rel-spotlight-icon" />
+                <div>
+                  <div class="rel-spotlight-badges">
+                    <span class="pill pill-primary"><span class="status-dot" aria-hidden="true"></span>Latest · v3.1.3</span>
+                    <span class="pill pill-surface">build 42</span>
+                    <span class="pill pill-surface">2026-12-29</span>
+                  </div>
+                  <h2>Daylog for Android</h2>
+                </div>
               </div>
-            </div>
-
-            <p class="download-desc">
-              Android 7.0+ (API 24–35) · Zero <code>INTERNET</code> permission · <code>allowBackup="false"</code>. Signed with Denis Varga's persistent release certificate (<code>0a6257a0…7d9f1db</code>) so upgrading over any previous version keeps all local journal entries intact.
-            </p>
-
-            <div class="download-actions">
               <a
-                class="btn btn-primary btn-lg"
+                class="btn btn-primary btn-lg rel-primary-dl"
                 href="https://github.com/DenisVargaeu/daylog/releases/download/v3.1.3/daylog-v3.1.3-arm64-v8a.apk"
               >
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M12 3v12"></path>
                   <path d="m7 10 5 5 5-5"></path>
                   <path d="M5 20h14"></path>
                 </svg>
-                <span>Download arm64-v8a (25.1 MB)</span>
-              </a>
-
-              <a
-                class="btn btn-outlined btn-lg"
-                href="https://github.com/DenisVargaeu/daylog/releases/tag/v3.1.3"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                View on GitHub
+                <span>Download ARM64 · 25.1 MB</span>
               </a>
             </div>
-          </div>
 
-          <div class="fdroid-status-card" id="distribution">
-            <span class="pill pill-primary">Direct Releases · Obtainium Ready</span>
-            <h3>Distribution &amp; Roadmap</h3>
-            <p>
-              Daylog is published directly via signed <strong>GitHub Releases</strong> (not on F-Droid).
+            <p class="rel-spotlight-summary">
+              <strong>What's new in v3.1.3:</strong> Upgraded App Lock to <strong>PBKDF2-HMAC-SHA256 (100,000 iterations)</strong> with escalating wrong-PIN cooldown and transparent legacy PIN upgrade, plus native tonal floating dock, Optical Camera PPG &amp; BLE Watch Heart Rate, and 15/15 offline Smart Log.
             </p>
-            <ul class="status-steps">
-              <li>
-                <span class="step-badge step-done">Per-ABI</span>
-                <span>Compact per-architecture APKs (23–27 MB) plus a 71.7 MB Universal APK</span>
-              </li>
-              <li>
-                <span class="step-badge step-done">Obtainium</span>
-                <span>Add <code>https://github.com/DenisVargaeu/daylog</code> in Obtainium for automatic Android updates</span>
-              </li>
-              <li>
-                <span class="step-badge step-roadmap">Play Store</span>
-                <span><strong>In progress:</strong> working on bringing Daylog to <strong>Google Play</strong> — planned by the end of <strong>2027</strong></span>
-              </li>
-              <li>
-                <span class="step-badge step-done">Source</span>
-                <span>100% open-source build including SQLite <code>3.52.0</code> compiled from C source via NDK</span>
-              </li>
-            </ul>
-          </div>
-        </div>
 
-        <!-- Per-ABI APK Variants Matrix -->
-        <div class="abi-grid reveal" aria-label="APK architecture variants">
-          <div class="abi-card is-recommended">
-            <div class="abi-card-head">
-              <h4>ARM64 (<code>arm64-v8a</code>)</h4>
-              <span class="pill pill-primary">Recommended</span>
-            </div>
-            <span class="abi-meta">25.1 MB &middot; <code>versionCode 2042</code> &middot; Modern 64-bit Android phones (99% of devices)</span>
-            <div class="abi-actions">
-              <a class="btn btn-primary btn-sm" href="https://github.com/DenisVargaeu/daylog/releases/download/v3.1.3/daylog-v3.1.3-arm64-v8a.apk">Download APK</a>
-              <button type="button" class="copy-btn" data-copy="abed0b1275824ac716ecdeb1df98aa69bd4f82063f8064eb9e942476f9ee4677">Copy SHA-256</button>
+            <!-- Compact 4-Architecture Download Matrix inside the Spotlight -->
+            <div class="rel-abi-matrix" aria-label="APK architecture variants">
+              <div class="rel-abi-row is-recommended">
+                <div class="rel-abi-info">
+                  <div class="rel-abi-title">
+                    <strong>ARM64</strong> <code>arm64-v8a</code>
+                    <span class="pill pill-primary">Recommended</span>
+                  </div>
+                  <span class="rel-abi-sub">25.1 MB · <code>versionCode 2042</code> · 99% of modern 64-bit Android phones</span>
+                </div>
+                <div class="rel-abi-btns">
+                  <a class="btn btn-primary btn-sm" href="https://github.com/DenisVargaeu/daylog/releases/download/v3.1.3/daylog-v3.1.3-arm64-v8a.apk">APK</a>
+                  <button type="button" class="copy-btn" data-copy="abed0b1275824ac716ecdeb1df98aa69bd4f82063f8064eb9e942476f9ee4677">SHA-256</button>
+                </div>
+              </div>
+
+              <div class="rel-abi-row">
+                <div class="rel-abi-info">
+                  <div class="rel-abi-title">
+                    <strong>ARMv7</strong> <code>armeabi-v7a</code>
+                    <span class="pill pill-surface">32-bit</span>
+                  </div>
+                  <span class="rel-abi-sub">23.0 MB · <code>versionCode 1042</code> · Older 32-bit Android phones</span>
+                </div>
+                <div class="rel-abi-btns">
+                  <a class="btn btn-outlined btn-sm" href="https://github.com/DenisVargaeu/daylog/releases/download/v3.1.3/daylog-v3.1.3-armeabi-v7a.apk">APK</a>
+                  <button type="button" class="copy-btn" data-copy="9af02b7cc0307954120d369b6323c8982d96ae9eb0e2fdb147cf3f31c3fce2a8">SHA-256</button>
+                </div>
+              </div>
+
+              <div class="rel-abi-row">
+                <div class="rel-abi-info">
+                  <div class="rel-abi-title">
+                    <strong>x86_64</strong> <code>x86_64</code>
+                    <span class="pill pill-surface">Emulators</span>
+                  </div>
+                  <span class="rel-abi-sub">26.7 MB · <code>versionCode 4042</code> · Chromebooks &amp; x86_64 Android emulators</span>
+                </div>
+                <div class="rel-abi-btns">
+                  <a class="btn btn-outlined btn-sm" href="https://github.com/DenisVargaeu/daylog/releases/download/v3.1.3/daylog-v3.1.3-x86_64.apk">APK</a>
+                  <button type="button" class="copy-btn" data-copy="aa6107bc0c292a9c77cf60e63054c296a509ea2d1efe2b95cb3ebbdfdea7cf83">SHA-256</button>
+                </div>
+              </div>
+
+              <div class="rel-abi-row">
+                <div class="rel-abi-info">
+                  <div class="rel-abi-title">
+                    <strong>Universal</strong> <code>all ABIs</code>
+                    <span class="pill pill-surface">Fat APK</span>
+                  </div>
+                  <span class="rel-abi-sub">71.7 MB · <code>versionCode 42</code> · Works on any Android CPU</span>
+                </div>
+                <div class="rel-abi-btns">
+                  <a class="btn btn-outlined btn-sm" href="https://github.com/DenisVargaeu/daylog/releases/download/v3.1.3/daylog-v3.1.3-universal.apk">APK</a>
+                  <button type="button" class="copy-btn" data-copy="855cf9abb4a1d1048712b118068a54dd653cbd84c451edb7a63a1400a545eefb">SHA-256</button>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="abi-card">
-            <div class="abi-card-head">
-              <h4>ARMv7 (<code>armeabi-v7a</code>)</h4>
-              <span class="pill pill-surface">32-bit ARM</span>
+          <!-- Right Column: Trust Telemetry + Distribution & Google Play 2027 Roadmap -->
+          <div class="rel-side-stack">
+            <div class="rel-side-card rel-trust-card reveal">
+              <div class="rel-side-head">
+                <span class="eyebrow" style="margin:0;">Integrity &amp; Hardware QA</span>
+                <span class="pill pill-primary">Verified</span>
+              </div>
+              <dl class="rel-mini-metrics">
+                <div>
+                  <dt>Internet Perm</dt>
+                  <dd>0</dd>
+                </div>
+                <div>
+                  <dt>Automated Tests</dt>
+                  <dd>124</dd>
+                </div>
+                <div>
+                  <dt>SQLite Schema</dt>
+                  <dd>v8 (C src)</dd>
+                </div>
+              </dl>
+              <div class="rel-cert-box">
+                <div class="rel-cert-head">
+                  <span>Release Signing Cert SHA-256 (since v1.0.1)</span>
+                  <button type="button" class="copy-btn" data-copy="0a6257a0a0381b150e848353bdc3fd534c636304036d190bad98fe3737d9f1db">Copy</button>
+                </div>
+                <code>0a6257a0a0381b150e848353bdc3fd534c636304036d190bad98fe3737d9f1db</code>
+              </div>
+              <p class="rel-device-note">
+                Verified on Android 16 hardware: <strong>CMF Phone 2 Pro</strong> &amp; <strong>Samsung Galaxy A56</strong>.
+              </p>
             </div>
-            <span class="abi-meta">23.0 MB &middot; <code>versionCode 1042</code> &middot; Older 32-bit Android smartphones</span>
-            <div class="abi-actions">
-              <a class="btn btn-outlined btn-sm" href="https://github.com/DenisVargaeu/daylog/releases/download/v3.1.3/daylog-v3.1.3-armeabi-v7a.apk">Download APK</a>
-              <button type="button" class="copy-btn" data-copy="9af02b7cc0307954120d369b6323c8982d96ae9eb0e2fdb147cf3f31c3fce2a8">Copy SHA-256</button>
-            </div>
-          </div>
 
-          <div class="abi-card">
-            <div class="abi-card-head">
-              <h4>x86_64 (<code>x86_64</code>)</h4>
-              <span class="pill pill-surface">x86 / Emulators</span>
-            </div>
-            <span class="abi-meta">26.7 MB &middot; <code>versionCode 4042</code> &middot; Chromebooks &amp; x86_64 Android emulators</span>
-            <div class="abi-actions">
-              <a class="btn btn-outlined btn-sm" href="https://github.com/DenisVargaeu/daylog/releases/download/v3.1.3/daylog-v3.1.3-x86_64.apk">Download APK</a>
-              <button type="button" class="copy-btn" data-copy="aa6107bc0c292a9c77cf60e63054c296a509ea2d1efe2b95cb3ebbdfdea7cf83">Copy SHA-256</button>
-            </div>
-          </div>
-
-          <div class="abi-card">
-            <div class="abi-card-head">
-              <h4>Universal (<code>all ABIs</code>)</h4>
-              <span class="pill pill-surface">All Devices</span>
-            </div>
-            <span class="abi-meta">71.7 MB &middot; <code>versionCode 42</code> &middot; Single fat APK if you are unsure of your CPU</span>
-            <div class="abi-actions">
-              <a class="btn btn-outlined btn-sm" href="https://github.com/DenisVargaeu/daylog/releases/download/v3.1.3/daylog-v3.1.3-universal.apk">Download APK</a>
-              <button type="button" class="copy-btn" data-copy="855cf9abb4a1d1048712b118068a54dd653cbd84c451edb7a63a1400a545eefb">Copy SHA-256</button>
+            <div class="rel-side-card rel-dist-card reveal" id="distribution">
+              <div class="rel-side-head">
+                <span class="eyebrow" style="margin:0;">Distribution Channels</span>
+                <span class="pill pill-roadmap">Play 2027</span>
+              </div>
+              <ul class="status-steps" style="margin-top: 10px;">
+                <li>
+                  <span class="step-badge step-done">GitHub</span>
+                  <span>Direct signed APKs with seamless in-place upgrades</span>
+                </li>
+                <li>
+                  <span class="step-badge step-done">Obtainium</span>
+                  <span>Auto-updates via <code>github.com/DenisVargaeu/daylog</code> <button type="button" class="copy-btn rel-inline-copy" data-copy="https://github.com/DenisVargaeu/daylog">Copy URL</button></span>
+                </li>
+                <li>
+                  <span class="step-badge step-roadmap">Play Store</span>
+                  <span><strong>In progress:</strong> Google Play release planned by the end of <strong>2027</strong></span>
+                </li>
+              </ul>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Cryptographic Verification with Interactive ABI Switcher -->
-    <section class="section section-tinted" id="verify" aria-labelledby="verify-heading">
+    <!-- Zone 2: 2-Column Split-Rail Changelog & Verification Inspector -->
+    <section class="section rel-changelog-section" id="changelog" aria-labelledby="changelog-heading">
       <div class="container">
-        <div class="privacy-grid reveal">
-          <div>
-            <span class="eyebrow">Cryptographic integrity</span>
-            <h2 id="verify-heading" style="margin: 0 0 12px; font-size: clamp(1.7rem, 3vw, 2.3rem); letter-spacing: -0.03em;">Verify your APK before installing</h2>
-            <p class="section-lead" style="margin-bottom: 18px;">
-              Select your downloaded architecture on the right to inspect its exact SHA-256 digest and local verification commands.
-            </p>
-            <div class="privacy-pillars">
-              <div class="pillar-item">
-                <div class="pillar-num">01</div>
-                <div>
-                  <h3>Check file digest</h3>
-                  <p>Run <code id="verify-step-cmd">sha256sum daylog-v3.1.3-arm64-v8a.apk</code> and verify it matches the published digest.</p>
-                </div>
+        <div class="rel-changelog-shell">
+          <!-- Left Sticky Control Rail: Search, Filters, Milestone Jumps & Verify Inspector -->
+          <aside class="rel-control-rail" aria-label="Changelog filters and APK verifier">
+            <div class="rel-rail-card">
+              <div class="rel-rail-title-row">
+                <h2 id="changelog-heading">Version Stream</h2>
+                <a class="text-link" style="font-size:0.8rem;" href="https://github.com/DenisVargaeu/daylog/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Raw &nearr;</a>
               </div>
-              <div class="pillar-item">
-                <div class="pillar-num">02</div>
-                <div>
-                  <h3>Verify signing certificate</h3>
-                  <p>Confirm the APK signer SHA-256 matches <code>0a6257a0…7d9f1db</code> (unchanged across all releases since <code>v1.0.1</code>).</p>
-                </div>
+              <p class="rel-rail-count" id="changelog-count">Showing 36 of 36 releases</p>
+
+              <div class="changelog-search-wrap" style="margin: 12px 0;">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <path d="m21 21-4.3-4.3"></path>
+                </svg>
+                <input
+                  type="search"
+                  id="changelog-search"
+                  class="changelog-search"
+                  placeholder="Filter versions, PBKDF2, PPG…"
+                  aria-label="Search changelog"
+                />
               </div>
-              <div class="pillar-item">
-                <div class="pillar-num">03</div>
-                <div>
-                  <h3>Inspect manifest permissions</h3>
-                  <p>Run <code>aapt2 dump permissions</code> to confirm zero <code>android.permission.INTERNET</code> declaration.</p>
-                </div>
+
+              <div class="rel-rail-filters" role="group" aria-label="Filter releases">
+                <button type="button" class="cl-filter-btn is-active" data-cl-filter="all" aria-pressed="true">All</button>
+                <button type="button" class="cl-filter-btn" data-cl-filter="v3" aria-pressed="false">v3.x</button>
+                <button type="button" class="cl-filter-btn" data-cl-filter="v2" aria-pressed="false">v2.x</button>
+                <button type="button" class="cl-filter-btn" data-cl-filter="v1" aria-pressed="false">v1.x</button>
+                <button type="button" class="cl-filter-btn" data-cl-filter="feature" aria-pressed="false">Features</button>
+                <button type="button" class="cl-filter-btn" data-cl-filter="design" aria-pressed="false">Design</button>
+                <button type="button" class="cl-filter-btn" data-cl-filter="privacy" aria-pressed="false">Security</button>
+                <button type="button" class="cl-filter-btn" data-cl-filter="fix" aria-pressed="false">Fixes</button>
+              </div>
+
+              <div class="rel-milestone-jumps">
+                <span class="rel-rail-label">Key Milestones</span>
+                <a href="#rel-v3-1-3"><span>v3.1.3</span><em>PBKDF2 Lock</em></a>
+                <a href="#rel-v3-1-0"><span>v3.1.0</span><em>Pulse &amp; BLE</em></a>
+                <a href="#rel-v3-0-0"><span>v3.0.0</span><em>Clarity</em></a>
+                <a href="#rel-v2-19-0"><span>v2.19.0</span><em>Caffeine &amp; Tags</em></a>
+                <a href="#rel-v2-14-0"><span>v2.14.0</span><em>DaylogMotion</em></a>
+                <a href="#rel-v2-0-0"><span>v2.0.0</span><em>Platform 2.0</em></a>
+                <a href="#rel-v1-0-0"><span>v1.0.0</span><em>Initial Release</em></a>
               </div>
             </div>
-          </div>
 
-          <aside class="verify-card" aria-label="Release verification hashes">
-            <div class="verify-head">
-              <div class="verify-tabs" role="tablist" aria-label="Choose APK variant to verify">
-                <button type="button" class="verify-tab is-active" role="tab" aria-selected="true" data-abi="arm64">arm64-v8a</button>
-                <button type="button" class="verify-tab" role="tab" aria-selected="false" data-abi="armv7">armeabi-v7a</button>
+            <!-- Compact Interactive Cryptographic Verifier in the Sticky Rail -->
+            <div class="rel-rail-card rel-verify-rail" id="verify" aria-label="Release verification hashes">
+              <div class="rel-rail-title-row">
+                <h3>APK Verifier</h3>
+                <span class="pill pill-primary" id="verify-version-pill" style="font-size:0.7rem;">v3.1.3 · 2042</span>
+              </div>
+
+              <div class="verify-tabs" role="tablist" aria-label="Choose APK variant to verify" style="margin: 10px 0 12px;">
+                <button type="button" class="verify-tab is-active" role="tab" aria-selected="true" data-abi="arm64">arm64</button>
+                <button type="button" class="verify-tab" role="tab" aria-selected="false" data-abi="armv7">armv7</button>
                 <button type="button" class="verify-tab" role="tab" aria-selected="false" data-abi="x86_64">x86_64</button>
-                <button type="button" class="verify-tab" role="tab" aria-selected="false" data-abi="universal">Universal</button>
+                <button type="button" class="verify-tab" role="tab" aria-selected="false" data-abi="universal">All</button>
               </div>
-              <span class="pill pill-primary" id="verify-version-pill">v3.1.3 · versionCode 2042</span>
-              <h3>Official Checksums</h3>
-              <p>Package ID: <code>com.daylog.daylog</code></p>
-            </div>
 
-            <div class="hash-field">
-              <div class="hash-label">
-                <span>APK SHA-256 (<code id="verify-file-label">daylog-v3.1.3-arm64-v8a.apk</code>)</span>
-                <button type="button" class="copy-btn" id="verify-sha-copy" data-copy="abed0b1275824ac716ecdeb1df98aa69bd4f82063f8064eb9e942476f9ee4677">Copy</button>
+              <div class="hash-field">
+                <div class="hash-label">
+                  <span>SHA-256 (<code id="verify-file-label">daylog-v3.1.3-arm64-v8a.apk</code>)</span>
+                  <button type="button" class="copy-btn" id="verify-sha-copy" data-copy="abed0b1275824ac716ecdeb1df98aa69bd4f82063f8064eb9e942476f9ee4677">Copy</button>
+                </div>
+                <code class="hash-value" id="verify-sha-value">abed0b1275824ac716ecdeb1df98aa69bd4f82063f8064eb9e942476f9ee4677</code>
               </div>
-              <code class="hash-value" id="verify-sha-value">abed0b1275824ac716ecdeb1df98aa69bd4f82063f8064eb9e942476f9ee4677</code>
-            </div>
 
-            <div class="hash-field">
-              <div class="hash-label">
-                <span>Signing Certificate SHA-256</span>
-                <button type="button" class="copy-btn" data-copy="0a6257a0a0381b150e848353bdc3fd534c636304036d190bad98fe3737d9f1db">Copy</button>
+              <div class="hash-field">
+                <div class="hash-label">
+                  <span>Verify locally</span>
+                  <button type="button" class="copy-btn" id="verify-cmd-copy" data-copy="apksigner verify --print-certs daylog-v3.1.3-arm64-v8a.apk">Copy</button>
+                </div>
+                <code class="hash-value" id="verify-cmd-value">apksigner verify --print-certs daylog-v3.1.3-arm64-v8a.apk</code>
               </div>
-              <code class="hash-value">0a6257a0a0381b150e848353bdc3fd534c636304036d190bad98fe3737d9f1db</code>
-            </div>
-
-            <div class="hash-field">
-              <div class="hash-label">
-                <span>Verify locally with <code>apksigner</code></span>
-                <button type="button" class="copy-btn" id="verify-cmd-copy" data-copy="apksigner verify --print-certs daylog-v3.1.3-arm64-v8a.apk">Copy</button>
-              </div>
-              <code class="hash-value" id="verify-cmd-value">apksigner verify --print-certs daylog-v3.1.3-arm64-v8a.apk</code>
+              <p class="rel-verify-tip">
+                Check digest: <code id="verify-step-cmd">sha256sum daylog-v3.1.3-arm64-v8a.apk</code>
+              </p>
             </div>
           </aside>
-        </div>
-      </div>
-    </section>
 
-    <!-- Interactive Editorial Changelog Timeline -->
-    <section class="section" id="changelog" aria-labelledby="changelog-heading">
-      <div class="container">
-        <div class="section-header-inline reveal">
-          <div>
-            <span class="eyebrow">Version history · v1.0.0 &rarr; v3.1.3</span>
-            <h2 id="changelog-heading">Interactive Changelog</h2>
-          </div>
-          <a class="text-link" href="https://github.com/DenisVargaeu/daylog/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">
-            View raw CHANGELOG.md &rarr;
-          </a>
-        </div>
+          <!-- Right Editorial Release Feed -->
+          <div class="rel-stream-col">
+            <div class="changelog-empty" id="changelog-empty" hidden>
+              <strong>No matching releases found.</strong>
+              <p style="margin:6px 0 0;">Try clearing your search query or switching back to <em>All</em>.</p>
+            </div>
 
-        <!-- Search & Filter Toolbar -->
-        <div class="changelog-toolbar reveal" role="region" aria-label="Search and filter changelog">
-          <div class="changelog-search-wrap">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="7"></circle>
-              <path d="m21 21-4.3-4.3"></path>
-            </svg>
-            <input
-              type="search"
-              id="changelog-search"
-              class="changelog-search"
-              placeholder="Search versions or features (e.g. rings, widgets, BMI, SQLite)…"
-              aria-label="Search changelog"
-            />
-          </div>
-
-          <div class="changelog-filters" role="group" aria-label="Filter releases">
-            <button type="button" class="cl-filter-btn is-active" data-cl-filter="all" aria-pressed="true">All</button>
-            <button type="button" class="cl-filter-btn" data-cl-filter="v3" aria-pressed="false">v3.x</button>
-            <button type="button" class="cl-filter-btn" data-cl-filter="v2" aria-pressed="false">v2.x</button>
-            <button type="button" class="cl-filter-btn" data-cl-filter="v1" aria-pressed="false">v1.x</button>
-            <button type="button" class="cl-filter-btn" data-cl-filter="feature" aria-pressed="false">Features</button>
-            <button type="button" class="cl-filter-btn" data-cl-filter="design" aria-pressed="false">Design &amp; UI</button>
-            <button type="button" class="cl-filter-btn" data-cl-filter="fix" aria-pressed="false">Fixes</button>
-          </div>
-        </div>
-
-        <div class="changelog-meta-bar">
-          <span id="changelog-count">Showing 36 of 36 releases</span>
-          <span>Semantic Versioning · Monotonic <code>versionCode</code></span>
-        </div>
-
-        <div class="changelog-empty" id="changelog-empty" hidden>
-          <strong>No matching releases found.</strong>
-          <p style="margin:6px 0 0;">Try clearing your search query or switching back to <em>All</em>.</p>
-        </div>
-
-        <div class="timeline-v2">
+            <div class="timeline-v2 rel-stream">
           <!-- v3.1.3 -->
-          <article class="tl-item is-latest reveal" data-tags="v3 privacy fix">
+          <article class="tl-item is-latest reveal" id="rel-v3-1-3" data-tags="v3 privacy fix">
             <div class="tl-head">
               <div class="tl-version-group">
                 <h3 class="tl-version">v3.1.3</h3>
@@ -437,7 +410,7 @@
           </article>
 
           <!-- v3.1.0 -->
-          <article class="tl-item reveal" data-tags="v3 feature design fix">
+          <article class="tl-item reveal" id="rel-v3-1-0" data-tags="v3 feature design fix">
             <div class="tl-head">
               <div class="tl-version-group">
                 <h3 class="tl-version">v3.1.0</h3>
@@ -458,7 +431,7 @@
           </article>
 
           <!-- v3.0.0 "Clarity" -->
-          <article class="tl-item is-major reveal" data-tags="v3 feature design">
+          <article class="tl-item is-major reveal" id="rel-v3-0-0" data-tags="v3 feature design">
             <div class="tl-head">
               <div class="tl-version-group">
                 <h3 class="tl-version">v3.0.0 &mdash; "Clarity"</h3>
@@ -479,7 +452,7 @@
           </article>
 
           <!-- v2.19.0 -->
-          <article class="tl-item reveal" data-tags="v2 feature design">
+          <article class="tl-item reveal" id="rel-v2-19-0" data-tags="v2 feature design">
             <div class="tl-head">
               <div class="tl-version-group">
                 <h3 class="tl-version">v2.19.0</h3>
@@ -596,7 +569,7 @@
           </article>
 
           <!-- v2.14.0 -->
-          <article class="tl-item reveal" data-tags="v2 feature design">
+          <article class="tl-item reveal" id="rel-v2-14-0" data-tags="v2 feature design">
             <div class="tl-head">
               <div class="tl-version-group">
                 <h3 class="tl-version">v2.14.0</h3>
@@ -841,7 +814,7 @@
           </article>
 
           <!-- v2.0.0 -->
-          <article class="tl-item is-major reveal" data-tags="v2 feature privacy fix">
+          <article class="tl-item is-major reveal" id="rel-v2-0-0" data-tags="v2 feature privacy fix">
             <div class="tl-head">
               <div class="tl-version-group">
                 <h3 class="tl-version">v2.0.0</h3>
@@ -984,7 +957,7 @@
           </article>
 
           <!-- v1.0.0 & v1.0.1 -->
-          <article class="tl-item reveal" data-tags="v1 core privacy">
+          <article class="tl-item reveal" id="rel-v1-0-0" data-tags="v1 core privacy">
             <div class="tl-head">
               <div class="tl-version-group">
                 <h3 class="tl-version">v1.0.0 – v1.0.1</h3>
@@ -998,19 +971,24 @@
               <li><span class="chg-badge chg-new">New</span><span><strong>Initial Public Release (<code>v1.0.0</code>):</strong> Home, Daily Journal, Calendar History, Honest Analytics, Monet Dynamic Color, JSON &amp; SQLite backup/restore, zero internet permission.</span></li>
             </ul>
           </article>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- FAQ -->
+    <!-- Zone 3: 2-Column Bento FAQ -->
     <section class="section section-tinted" id="faq" aria-labelledby="faq-heading">
-      <div class="container faq-container reveal">
-        <div class="section-header">
-          <span class="eyebrow">Questions &amp; answers</span>
-          <h2 id="faq-heading">Frequently asked questions</h2>
+      <div class="container reveal">
+        <div class="section-header-inline">
+          <div>
+            <span class="eyebrow">Questions &amp; answers</span>
+            <h2 id="faq-heading">Frequently asked questions</h2>
+          </div>
+          <a class="text-link" href="docs-getting-started.html">Read full installation guide &rarr;</a>
         </div>
 
-        <div class="faq-list">
+        <div class="rel-faq-grid">
           <details class="faq-item" open>
             <summary>Which APK file should I download?</summary>
             <p>

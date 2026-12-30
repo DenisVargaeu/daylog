@@ -119,33 +119,29 @@
     </nav>
   </header>
 
-  <main id="main-content">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="hero-badges">
-            <span class="pill pill-primary">
+  <main id="main-content" class="home-v2">
+    <!-- New Centered Editorial Hero + Unified Material 3 Expressive Showcase Stage -->
+    <section class="hero home-hero-v2">
+      <div class="container">
+        <div class="home-hero-center">
+          <div class="hero-badges home-hero-badges">
+            <a class="pill pill-primary" href="releases.html" style="text-decoration:none;">
               <span class="status-dot" aria-hidden="true"></span>
-              v3.1.3 · Android 7.0+
-            </span>
-            <span class="pill pill-surface">100% Offline</span>
-            <span class="pill pill-surface">EN · SK · DE</span>
+              v3.1.3 · PBKDF2 App Lock &amp; Floating Dock
+            </a>
+            <span class="pill pill-surface">0 Internet Permissions</span>
             <span class="pill pill-roadmap">Google Play · Planned by end of 2027</span>
           </div>
 
-          <h1 class="hero-title">
+          <h1 class="hero-title home-hero-title">
             Your daily health journal, <span class="accent-word">quietly yours.</span>
           </h1>
 
-          <p class="hero-lead">
-            Daylog is a calm, offline-first personal health &amp; lifestyle journal for Android.
-            Track daily target rings, heart rate, sleep, hydration, meals, movement, medications,
-            books, habits, and mood in a crisp, native Android interface —
-            with zero accounts, zero ads, and strictly zero internet permission.
+          <p class="hero-lead home-hero-lead">
+            A calm, 100% offline Android journal for daily target rings, optical &amp; Bluetooth watch heart rate, sleep, hydration, meals, movement, medications, and natural-language Smart Log — zero accounts, zero cloud, zero diet guilt.
           </p>
 
-          <div class="hero-cta">
+          <div class="hero-cta home-hero-cta">
             <a
               class="btn btn-primary btn-lg"
               href="https://github.com/DenisVargaeu/daylog/releases/download/v3.1.3/daylog-v3.1.3-arm64-v8a.apk"
@@ -155,67 +151,22 @@
                 <path d="m7 10 5 5 5-5"></path>
                 <path d="M5 20h14"></path>
               </svg>
-              <span>Download APK · 25.1 MB</span>
+              <span>Download v3.1.3 · 25.1 MB</span>
             </a>
 
-            <a class="btn btn-tonal btn-lg" href="#interactive-studio">
-              Try Live Studio
+            <a class="btn btn-tonal btn-lg" href="releases.html">
+              Release Center &amp; SHA-256
             </a>
 
-            <a
-              class="btn btn-outlined btn-lg"
-              href="https://github.com/DenisVargaeu/daylog"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              GitHub
+            <a class="btn btn-outlined btn-lg" href="#interactive-studio">
+              Live M3 Studio
             </a>
           </div>
-
-          <p class="hero-subnote">
-            Compact signed <code>arm64-v8a</code> APK (25.1 MB) · <code>armeabi-v7a</code>, <code>x86_64</code> &amp; Universal on <a href="releases.html">Releases</a> · Auto-updates with <strong>Obtainium</strong> · Working on <strong>Google Play</strong> availability (planned by end of 2027).
-          </p>
-
-          <dl class="hero-stats" aria-label="Core technical guarantees">
-            <div class="stat-pill">
-              <dt>Internet permission</dt>
-              <dd>0</dd>
-            </div>
-            <div class="stat-pill">
-              <dt>Color themes</dt>
-              <dd>8 + Monet</dd>
-            </div>
-            <div class="stat-pill">
-              <dt>Native widgets</dt>
-              <dd>4</dd>
-            </div>
-            <div class="stat-pill">
-              <dt>Local storage</dt>
-              <dd>SQLite</dd>
-            </div>
-          </dl>
         </div>
 
-        <!-- Interactive Android Showcase -->
-        <div class="hero-showcase" aria-label="Interactive Daylog preview">
-          <div class="showcase-backdrop" aria-hidden="true"></div>
-
-          <div class="phone-stage">
-            <div class="hero-float-badges" aria-hidden="true">
-              <span class="float-chip">
-                <span class="dot" style="background: var(--cat-hydration-accent);"></span>
-                Daily Rings
-              </span>
-              <span class="float-chip">
-                <span class="dot" style="background: var(--cat-activity-accent);"></span>
-                0 Internet Permission
-              </span>
-              <span class="float-chip">
-                <span class="dot" style="background: var(--cat-sleep-accent);"></span>
-                PIN &amp; Biometrics
-              </span>
-            </div>
-
+        <!-- Unified Full-Width Material 3 Expressive Product Stage -->
+        <div class="home-stage-card reveal" aria-label="Interactive Daylog preview">
+          <div class="home-stage-phone">
             <div class="phone-frame hero-phone">
               <div class="phone-bezel">
                 <div class="phone-camera" aria-hidden="true"></div>
@@ -228,25 +179,25 @@
                 />
               </div>
             </div>
+          </div>
 
-            <div class="hero-caption-card">
-              <div class="hero-caption-head">
-                <span class="caption-badge" id="hero-screen-badge">Home</span>
-                <button
-                  type="button"
-                  class="text-btn"
-                  id="hero-zoom-btn"
-                  aria-label="Open current preview full size"
-                >
-                  Inspect full screen
-                </button>
+          <div class="home-stage-panel">
+            <div class="home-stage-head">
+              <div>
+                <span class="eyebrow" style="margin-bottom:4px;">Interactive Android Tour</span>
+                <h2>Inspect real screens</h2>
               </div>
-              <p id="hero-screen-desc">
-                One-tap +250 ml water, + Food, and + Activity buttons, daily target rings, medications, currently reading, and 7-day rhythm strip.
-              </p>
+              <button
+                type="button"
+                class="btn btn-outlined btn-sm"
+                id="hero-zoom-btn"
+                aria-label="Open current preview full size"
+              >
+                Full screen &nearr;
+              </button>
             </div>
 
-            <div class="dock-switcher" role="tablist" aria-label="Switch preview screen">
+            <div class="dock-switcher home-stage-tabs" role="tablist" aria-label="Switch preview screen">
               <button type="button" class="dock-btn is-active" role="tab" aria-selected="true" data-preview="home">Home</button>
               <button type="button" class="dock-btn" role="tab" aria-selected="false" data-preview="journal">Journal</button>
               <button type="button" class="dock-btn" role="tab" aria-selected="false" data-preview="ideas">Ideas</button>
@@ -254,6 +205,35 @@
               <button type="button" class="dock-btn" role="tab" aria-selected="false" data-preview="analytics">Analytics</button>
               <button type="button" class="dock-btn" role="tab" aria-selected="false" data-preview="settings">Settings</button>
             </div>
+
+            <div class="hero-caption-card home-stage-caption">
+              <div class="hero-caption-head">
+                <span class="caption-badge" id="hero-screen-badge">Home</span>
+                <span style="font-size:0.78rem;color:var(--on-surface-variant);font-weight:600;">Click phone to zoom</span>
+              </div>
+              <p id="hero-screen-desc">
+                One-tap +250 ml water, + Food, and + Activity buttons, daily target rings, medications, currently reading, and 7-day rhythm strip.
+              </p>
+            </div>
+
+            <dl class="home-stage-metrics" aria-label="Core technical guarantees">
+              <div class="stat-pill">
+                <dt>Internet Perm</dt>
+                <dd>0</dd>
+              </div>
+              <div class="stat-pill">
+                <dt>PIN KDF</dt>
+                <dd>PBKDF2 100k</dd>
+              </div>
+              <div class="stat-pill">
+                <dt>SQLite C Src</dt>
+                <dd>3.52.0 · v8</dd>
+              </div>
+              <div class="stat-pill">
+                <dt>Android 16 QA</dt>
+                <dd>CMF · A56</dd>
+              </div>
+            </dl>
           </div>
         </div>
       </div>
@@ -499,84 +479,112 @@
       </div>
     </section>
 
-    <!-- Feature Highlights Bento (Updated for v3.1.0) -->
+    <!-- Asymmetric 12-Column Material 3 Expressive Feature Bento (v3.1.3) -->
     <section class="section section-tinted" aria-labelledby="features-heading">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="eyebrow">Daylog v3.1.0 · Offline Pulse, BLE Watch HR &amp; 15/15 Smart Log</span>
-          <h2 id="features-heading">Everything for calm daily awareness — nothing pushing you</h2>
-          <p class="section-lead">
-            Every single field is optional. Log a full day or tap one water preset and close the app.
+        <div class="section-header-inline reveal">
+          <div>
+            <span class="eyebrow">Daylog v3.1.3 · Full Feature Architecture</span>
+            <h2 id="features-heading">Everything for calm awareness — nothing pushing you</h2>
+          </div>
+          <p class="section-side-copy">
+            Every single field is optional. Dictate one natural sentence, stream pulse from your watch, or tap one water preset and close the app.
           </p>
         </div>
 
-        <div class="bento-grid">
-          <article class="bento-card bento-wide reveal">
-            <div class="feature-icon cat-habits" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"></path>
-                <path d="m8.5 8.5 7 7"></path>
-              </svg>
-            </div>
+        <div class="home-bento-12">
+          <!-- Span 7: 15/15 Offline Smart Log -->
+          <article class="bento-card span-7 reveal">
             <div class="bento-top-row">
-              <h3>Medications, Temporary Courses &amp; Offline Reminders</h3>
-              <span class="pill pill-primary">100% Offline</span>
+              <div class="feature-icon cat-activity" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"></path>
+                </svg>
+              </div>
+              <span class="pill pill-primary">15/15 Domains · &lt; 2 ms Offline</span>
             </div>
+            <h3>Offline Natural-Language Smart Log</h3>
             <p>
-              Schedule regular supplements or short-term illness/antibiotic courses (3, 5, 7, 10, or 14 days — auto-completes when done) with multiple daily times, weekday filters, 1-tap check-offs, and local Android <code>AlarmManager</code> pre-dose notifications (default 20 min before) that survive device reboots.
+              Type or dictate one sentence in <strong>Slovak, English, or German</strong> and extract water, sleep, mood, caffeine + times, workouts, food, tags, weight, steps, pulse BPM, screen time, habits, medications, and books locally with tap-to-exclude preview chips.
             </p>
+            <div class="smart-log-sample" aria-label="Example Smart Log sentence">
+              <code>"Slept 7.5h well, 2L water, 2 espressos at 9:00, pulse 66 bpm, ran 30m, took Magnesium"</code>
+              <div class="smart-log-chips">
+                <span class="pill pill-surface">Sleep 7h 30m</span>
+                <span class="pill pill-surface">Water 2.0 L</span>
+                <span class="pill pill-surface">Pulse 66 BPM</span>
+                <span class="pill pill-surface">Run 30m</span>
+                <span class="pill pill-surface">Magnesium &#10003;</span>
+              </div>
+            </div>
           </article>
 
-          <article class="bento-card reveal">
-            <div class="feature-icon cat-food" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
-              </svg>
-            </div>
-            <h3>Book Reading Tracker</h3>
-            <p>
-              Track books with total pages, log today's page, view wavy progress bars and daily page charts — with a neat collapsible drawer when tracking more than 3 books.
-            </p>
-          </article>
-
-          <article class="bento-card reveal">
-            <div class="feature-icon cat-sleep" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 3v18h18"></path>
-                <path d="m7 14 4-4 3 3 5-6"></path>
-              </svg>
-            </div>
-            <h3>Honest Charts &amp; Informational BMI</h3>
-            <p>
-              Week, Month, 90D, and Year charts with dashed target lines that never turn unlogged days into zero — plus optional adult-only BMI reference info with a clear non-medical warning.
-            </p>
-          </article>
-
-          <article class="bento-card reveal">
-            <div class="feature-icon cat-activity" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path>
-              </svg>
-            </div>
-            <h3>Activity Ideas &amp; Food Catalog</h3>
-            <p>
-              Offline food catalog + optional rough movement suggestions comparing today's logged food and activity (Balance, Extra active, or Off with one toggle).
-            </p>
-          </article>
-
-          <article class="bento-card bento-wide reveal">
-            <div class="feature-icon cat-body" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="11" width="18" height="11" rx="3"></rect>
-                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-              </svg>
-            </div>
+          <!-- Span 5: Camera PPG & BLE Watch Heart Rate -->
+          <article class="bento-card span-5 reveal">
             <div class="bento-top-row">
-              <h3>Camera &amp; BLE Heart Rate, 15/15 Smart Log, Customizable Dashboard</h3>
-              <span class="pill pill-primary">New in v3.1.0</span>
+              <div class="feature-icon cat-notes" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+                </svg>
+              </div>
+              <span class="pill pill-surface">Camera PPG + BLE 0x180D</span>
             </div>
+            <h3>Optical &amp; Bluetooth Watch Pulse</h3>
             <p>
-              Measure resting pulse via rear camera PPG or stream live BPM offline from <strong>Huawei Watch</strong>, Garmin &amp; Polar via standard Bluetooth LE (<code>0x180D</code>). Type or dictate a natural sentence in <strong>SK, EN, or DE</strong> and let <strong>Smart Log</strong> parse all 15 dimensions (including pulse, screen time, habits &amp; medications) locally in <code>&lt; 2 ms</code> — alongside <strong>Caffeine &amp; 12 Day Tags</strong>, Control Center Quick Tiles, offline <strong>Steps &amp; Screen Time</strong>, and <strong>JSON (v8)</strong> / <strong><code>.sqlite</code></strong> backups.
+              Measure resting BPM offline via rear camera &amp; LED flash (15 s on-device DSP, zero photos saved) or stream live heart rate from <strong>Huawei Watch</strong>, Garmin, Polar &amp; Wahoo via standard Bluetooth LE with zero location prompt on Android 12+.
+            </p>
+          </article>
+
+          <!-- Span 4: PBKDF2 App Lock & Zero-Network Privacy -->
+          <article class="bento-card span-4 reveal">
+            <div class="bento-top-row">
+              <div class="feature-icon cat-body" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="3"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+              </div>
+              <span class="pill pill-primary">v3.1.3 Hardened</span>
+            </div>
+            <h3>PBKDF2 App Lock &amp; Local SQLite</h3>
+            <p>
+              4-digit PIN hardened with <strong>PBKDF2-HMAC-SHA256 (100k iterations)</strong> + cooldown + Android Biometrics, zero <code>INTERNET</code> permission, <code>allowBackup="false"</code>, and portable <strong>JSON v8</strong> / <strong><code>.sqlite</code></strong> backups.
+            </p>
+          </article>
+
+          <!-- Span 4: Sensors, Quick Tiles & Customizable Home -->
+          <article class="bento-card span-4 reveal">
+            <div class="bento-top-row">
+              <div class="feature-icon cat-hydration" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                  <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                  <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                  <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                </svg>
+              </div>
+              <span class="pill pill-surface">Android 16 Native</span>
+            </div>
+            <h3>Steps, Screen Time &amp; 5 Quick Tiles</h3>
+            <p>
+              Hardware pedometer (<code>TYPE_STEP_COUNTER</code>), local <code>UsageStatsManager</code> Screen Time, 5 Control Center Quick Settings Tiles, Customizable Dashboard, and a native tonal Floating Dock.
+            </p>
+          </article>
+
+          <!-- Span 4: Medications, Caffeine, Books & Honest Charts -->
+          <article class="bento-card span-4 reveal">
+            <div class="bento-top-row">
+              <div class="feature-icon cat-sleep" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 3v18h18"></path>
+                  <path d="m7 14 4-4 3 3 5-6"></path>
+                </svg>
+              </div>
+              <span class="pill pill-surface">Honest Gaps</span>
+            </div>
+            <h3>Medications, Caffeine, Books &amp; Charts</h3>
+            <p>
+              Offline <code>AlarmManager</code> pill &amp; temporary-course reminders, Caffeine vs. Sleep insights, 12 Day Tags, Book Tracker, Activity Ideas, and honest <code>fl_chart</code> graphs that never fake zeroes.
             </p>
           </article>
         </div>
