@@ -13,6 +13,7 @@
 <p>
   <a href="https://github.com/DenisVargaeu/daylog/releases/download/v3.2.0/daylog-v3.2.0-arm64-v8a.apk"><img src="https://img.shields.io/badge/Download_APK-v3.2.0-2B6A58?style=for-the-badge&logo=android&logoColor=white" alt="Download Daylog v3.2.0 APK" /></a>
   <a href="https://denisvargaeu.github.io/daylog/docs.html"><img src="https://img.shields.io/badge/Docs-5_Multi--Page_Guides-357F6A?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Daylog Multi-Page Documentation" /></a>
+  <a href="https://github.com/DenisVargaeu/daylog-modules"><img src="https://img.shields.io/badge/Modules_.dlmod-Official_Repo-1D6F5B?style=for-the-badge&logo=github&logoColor=white" alt="Daylog Official .dlmod Modules Repository" /></a>
   <a href="https://github.com/DenisVargaeu/daylog/releases"><img src="https://img.shields.io/badge/Releases-GitHub_%2B_Obtainium-215546?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Releases" /></a>
   <a href="PRIVACY_POLICY.txt"><img src="https://img.shields.io/badge/Internet_Permission-Zero-0D4E73?style=for-the-badge&logo=shield&logoColor=white" alt="Zero Internet Permission" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-5EB89C?style=for-the-badge&logoColor=white" alt="MIT License" /></a>
@@ -76,6 +77,7 @@ Most health apps turn everyday life into a noisy leaderboard — demanding accou
 | **APK SHA-256 (`universal`)** | `f0f1d34e22caba23d312af992e32d2fd365cc4214994a8b3e04043bc7bf46e5b` |
 | **Signing Cert SHA-256** | `0a6257a0a0381b150e848353bdc3fd534c636304036d190bad98fe3737d9f1db` |
 | **Website & Multi-Page Docs** | [denisvargaeu.github.io/daylog](https://denisvargaeu.github.io/daylog/) · [5-Guide Documentation Portal](https://denisvargaeu.github.io/daylog/docs.html) |
+| **Official `.dlmod` Modules** | [**`DenisVargaeu/daylog-modules`**](https://github.com/DenisVargaeu/daylog-modules) · [Web `.dlmod` Library](https://denisvarga.eu/daylog/modules.html) *(mandatory EN/SK/DE packs)* |
 | **Distribution** | Signed **GitHub Releases**, **Obtainium**, and open-source self-builds *(Google Play planned by end of 2027 · not on F-Droid)* |
 
 All releases from `v1.0.1` onward share the exact same release signing certificate and monotonic `versionCode`, so newer APKs install cleanly over older versions while Drift automatically migrates your local SQLite database (`v1 → v8`) with zero data loss.

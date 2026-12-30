@@ -1,0 +1,190 @@
+{
+  "format": "daylog.module",
+  "schemaVersion": 1,
+  "id": "daylog.winter-mountain-sports",
+  "name": {
+    "en": "Winter & Mountain Sports",
+    "sk": "Zimné a horské športy",
+    "de": "Winter- & Bergsport"
+  },
+  "version": "1.0.0",
+  "author": "Daylog Official (Denis Varga)",
+  "description": {
+    "en": "12 alpine, snow, ice, and climbing sports with rough MET-based kcal/min estimates, recovery habits, and outdoor day tags.",
+    "sk": "12 zimných, ľadových a horských športov s orientačným výdajom kcal/min, regeneračnými návykmi a horskými tagmi dňa.",
+    "de": "12 Winter-, Eis- und Bergsportarten mit groben MET-basierten kcal/min-Werten, Erholungsgewohnheiten und Outdoor-Tags."
+  },
+  "tags": ["official", "sports", "winter", "outdoor"],
+  "sports": [
+    {
+      "name": {
+        "en": "Alpine Skiing",
+        "sk": "Zjazdové lyžovanie",
+        "de": "Ski Alpin"
+      },
+      "icon": "ski",
+      "approxKcalPerMinute": 7.5,
+      "aliases": ["lyzovanie", "lyzoval", "skiing", "skifahren"]
+    },
+    {
+      "name": {
+        "en": "Snowboarding",
+        "sk": "Snowboarding",
+        "de": "Snowboarden"
+      },
+      "icon": "snowboard",
+      "approxKcalPerMinute": 7.2,
+      "aliases": ["snowboard", "snoubording"]
+    },
+    {
+      "name": {
+        "en": "Cross-Country Skiing",
+        "sk": "Bežkovanie",
+        "de": "Langlauf"
+      },
+      "icon": "ski",
+      "approxKcalPerMinute": 9.8,
+      "aliases": ["bezky", "bezkoval", "xc skiing"]
+    },
+    {
+      "name": {
+        "en": "Ski Touring",
+        "sk": "Skialpinizmus",
+        "de": "Skitour"
+      },
+      "icon": "climb",
+      "approxKcalPerMinute": 9.5,
+      "aliases": ["skialp", "skitouring"]
+    },
+    {
+      "name": {
+        "en": "Ice Skating",
+        "sk": "Korčuľovanie",
+        "de": "Schlittschuhlaufen"
+      },
+      "icon": "skate",
+      "approxKcalPerMinute": 6.8,
+      "aliases": ["korcule", "eislaufen"]
+    },
+    {
+      "name": {
+        "en": "Ice Hockey",
+        "sk": "Ľadový hokej",
+        "de": "Eishockey"
+      },
+      "icon": "hockey",
+      "approxKcalPerMinute": 9.2,
+      "aliases": ["hokej"]
+    },
+    {
+      "name": {
+        "en": "Bouldering",
+        "sk": "Bouldering",
+        "de": "Bouldern"
+      },
+      "icon": "climb",
+      "approxKcalPerMinute": 7.0,
+      "aliases": ["boulder", "bouldrovanie"]
+    },
+    {
+      "name": {
+        "en": "Rock Climbing",
+        "sk": "Skalné lezenie",
+        "de": "Klettern"
+      },
+      "icon": "climb",
+      "approxKcalPerMinute": 8.0,
+      "aliases": ["lezenie", "liezol", "climbing"]
+    },
+    {
+      "name": {
+        "en": "Via Ferrata",
+        "sk": "Via ferrata",
+        "de": "Klettersteig"
+      },
+      "icon": "climb",
+      "approxKcalPerMinute": 7.6,
+      "aliases": ["ferrata"]
+    },
+    {
+      "name": {
+        "en": "Trail Running",
+        "sk": "Horský beh (Trail)",
+        "de": "Trailrunning"
+      },
+      "icon": "run",
+      "approxKcalPerMinute": 10.5,
+      "aliases": ["trail", "trail run"]
+    },
+    {
+      "name": {
+        "en": "Snowshoeing",
+        "sk": "Snežnice",
+        "de": "Schneeschuhwandern"
+      },
+      "icon": "walk",
+      "approxKcalPerMinute": 7.4,
+      "aliases": ["sneznice"]
+    },
+    {
+      "name": {
+        "en": "Sledding",
+        "sk": "Sánkovanie",
+        "de": "Rodeln"
+      },
+      "icon": "snowboard",
+      "approxKcalPerMinute": 6.0,
+      "aliases": ["sanky"]
+    }
+  ],
+  "habits": [
+    {
+      "name": {
+        "en": "Post-sport stretching",
+        "sk": "Strečing po športe",
+        "de": "Dehnen nach dem Sport"
+      },
+      "icon": "stretch"
+    },
+    {
+      "name": {
+        "en": "Warm tea hydration",
+        "sk": "Teplý čaj na hydratáciu",
+        "de": "Warmer Tee zur Hydratation"
+      },
+      "icon": "water"
+    }
+  ],
+  "dayTags": [
+    {
+      "name": {
+        "en": "Mountains",
+        "sk": "Hory",
+        "de": "Berge"
+      },
+      "category": "context",
+      "icon": "nature",
+      "aliases": ["na horach", "tatry"]
+    },
+    {
+      "name": {
+        "en": "Cold weather",
+        "sk": "Mrazivé počasie",
+        "de": "Kaltes Wetter"
+      },
+      "category": "context",
+      "icon": "moon",
+      "aliases": ["mraz", "frost"]
+    },
+    {
+      "name": {
+        "en": "Altitude",
+        "sk": "Vyššia nadm. výška",
+        "de": "Höhenlage"
+      },
+      "category": "body",
+      "icon": "bolt",
+      "aliases": ["nadmorska vyska"]
+    }
+  ]
+}

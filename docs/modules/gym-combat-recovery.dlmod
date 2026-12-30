@@ -1,0 +1,291 @@
+{
+  "format": "daylog.module",
+  "schemaVersion": 1,
+  "id": "daylog.gym-combat-recovery",
+  "name": {
+    "en": "Gym, Martial Arts & Recovery",
+    "sk": "Posilka, bojové športy a regenerácia",
+    "de": "Fitness, Kampfsport & Regeneration"
+  },
+  "version": "1.0.0",
+  "author": "Daylog Official (Denis Varga)",
+  "description": {
+    "en": "10 gym, combat, and racket sports, high-protein everyday foods, recovery habits, and training day tags.",
+    "sk": "10 posilňovacích, bojových a raketových športov, proteínové jedlá, regeneračné návyky a tréningové tagy.",
+    "de": "10 Fitness-, Kampf- und Rückschlagsportarten, proteinreiche Speisen, Regenerationsgewohnheiten und Trainingstags."
+  },
+  "tags": ["official", "fitness", "sports", "recovery"],
+  "sports": [
+    {
+      "name": {
+        "en": "Boxing",
+        "sk": "Box",
+        "de": "Boxen"
+      },
+      "icon": "box",
+      "approxKcalPerMinute": 9.5,
+      "aliases": ["boxovanie", "boxoval"]
+    },
+    {
+      "name": {
+        "en": "Kickboxing / Muay Thai",
+        "sk": "Kickbox / Thajský box",
+        "de": "Kickboxen / Muay Thai"
+      },
+      "icon": "martial",
+      "approxKcalPerMinute": 10.2,
+      "aliases": ["kickbox", "muay thai", "thajsky box"]
+    },
+    {
+      "name": {
+        "en": "BJJ / Grappling",
+        "sk": "BJJ / Zápasenie",
+        "de": "BJJ / Grappling"
+      },
+      "icon": "martial",
+      "approxKcalPerMinute": 8.8,
+      "aliases": ["bjj", "jiu jitsu", "judo"]
+    },
+    {
+      "name": {
+        "en": "Calisthenics",
+        "sk": "Kalistenika",
+        "de": "Calisthenics"
+      },
+      "icon": "gym",
+      "approxKcalPerMinute": 6.8,
+      "aliases": ["hrazda", "street workout"]
+    },
+    {
+      "name": {
+        "en": "Kettlebell",
+        "sk": "Kettlebell",
+        "de": "Kettlebell"
+      },
+      "icon": "gym",
+      "approxKcalPerMinute": 8.2,
+      "aliases": ["ketlbel"]
+    },
+    {
+      "name": {
+        "en": "Rowing Machine",
+        "sk": "Veslovací trenažér",
+        "de": "Rudergerät"
+      },
+      "icon": "row",
+      "approxKcalPerMinute": 8.5,
+      "aliases": ["veslovanie", "rowing", "rudern"]
+    },
+    {
+      "name": {
+        "en": "Jump Rope",
+        "sk": "Švihadlo",
+        "de": "Seilspringen"
+      },
+      "icon": "bolt",
+      "approxKcalPerMinute": 11.0
+    },
+    {
+      "name": {
+        "en": "Pilates",
+        "sk": "Pilates",
+        "de": "Pilates"
+      },
+      "icon": "yoga",
+      "approxKcalPerMinute": 4.2
+    },
+    {
+      "name": {
+        "en": "Squash",
+        "sk": "Squash",
+        "de": "Squash"
+      },
+      "icon": "tennis",
+      "approxKcalPerMinute": 9.0,
+      "aliases": ["skvos"]
+    },
+    {
+      "name": {
+        "en": "Table Tennis",
+        "sk": "Stolný tenis",
+        "de": "Tischtennis"
+      },
+      "icon": "tennis",
+      "approxKcalPerMinute": 4.8,
+      "aliases": ["pingpong", "ping pong"]
+    }
+  ],
+  "foods": [
+    {
+      "name": {
+        "en": "Whey Protein Shake",
+        "sk": "Proteínový shake",
+        "de": "Whey-Proteinshake"
+      },
+      "category": "drink",
+      "servingLabel": {
+        "en": "1 scoop (30 g)",
+        "sk": "1 odmerka (30 g)",
+        "de": "1 Messlöffel (30 g)"
+      },
+      "caloriesPerServing": 120,
+      "aliases": ["protein", "whey", "proteinak"]
+    },
+    {
+      "name": {
+        "en": "Skyr / Greek Yogurt",
+        "sk": "Skyr / Grécky jogurt",
+        "de": "Skyr / Griechischer Joghurt"
+      },
+      "category": "snack",
+      "servingLabel": {
+        "en": "1 cup (150 g)",
+        "sk": "1 téglik (150 g)",
+        "de": "1 Becher (150 g)"
+      },
+      "caloriesPerServing": 110,
+      "aliases": ["skyr", "grecky jogurt"]
+    },
+    {
+      "name": {
+        "en": "Cottage Cheese",
+        "sk": "Cottage syr / Tvaroh",
+        "de": "Hüttenkäse"
+      },
+      "category": "snack",
+      "servingLabel": {
+        "en": "1 tub (180 g)",
+        "sk": "1 balenie (180 g)",
+        "de": "1 Becher (180 g)"
+      },
+      "caloriesPerServing": 175,
+      "aliases": ["cottage", "tvaroh"]
+    },
+    {
+      "name": {
+        "en": "Grilled Salmon & Veg",
+        "sk": "Grilovaný losos so zeleninou",
+        "de": "Gegrillter Lachs mit Gemüse"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 plate",
+        "sk": "1 tanier",
+        "de": "1 Teller"
+      },
+      "caloriesPerServing": 510,
+      "aliases": ["losos", "salmon", "lachs"]
+    },
+    {
+      "name": {
+        "en": "Tuna Wrap",
+        "sk": "Tuniakový wrap",
+        "de": "Thunfisch-Wrap"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 wrap",
+        "sk": "1 wrap",
+        "de": "1 Wrap"
+      },
+      "caloriesPerServing": 380,
+      "aliases": ["tuniak"]
+    },
+    {
+      "name": {
+        "en": "Peanut Butter Spoon",
+        "sk": "Lyžica arašidového masla",
+        "de": "Löffel Erdnussbutter"
+      },
+      "category": "snack",
+      "servingLabel": {
+        "en": "1 tbsp (16 g)",
+        "sk": "1 PL (16 g)",
+        "de": "1 EL (16 g)"
+      },
+      "caloriesPerServing": 95,
+      "aliases": ["arasidove maslo", "peanut butter"]
+    },
+    {
+      "name": {
+        "en": "Rice Cakes",
+        "sk": "Ryžové chlebíky",
+        "de": "Reiswaffeln"
+      },
+      "category": "snack",
+      "servingLabel": {
+        "en": "2 pieces",
+        "sk": "2 kusy",
+        "de": "2 Stück"
+      },
+      "caloriesPerServing": 70
+    }
+  ],
+  "habits": [
+    {
+      "name": {
+        "en": "Cold shower",
+        "sk": "Studená sprcha",
+        "de": "Kalte Dusche"
+      },
+      "icon": "water"
+    },
+    {
+      "name": {
+        "en": "10 min mobility",
+        "sk": "10 min mobilita",
+        "de": "10 Min. Mobilität"
+      },
+      "icon": "stretch"
+    },
+    {
+      "name": {
+        "en": "Electrolytes",
+        "sk": "Elektrolyty",
+        "de": "Elektrolyte"
+      },
+      "icon": "water"
+    }
+  ],
+  "dayTags": [
+    {
+      "name": {
+        "en": "Sauna",
+        "sk": "Sauna",
+        "de": "Sauna"
+      },
+      "category": "body",
+      "icon": "spa",
+      "aliases": ["saunoval", "sauning"]
+    },
+    {
+      "name": {
+        "en": "Ice bath",
+        "sk": "Otužovanie",
+        "de": "Eisbad"
+      },
+      "category": "body",
+      "icon": "water",
+      "aliases": ["otuzoval", "cold plunge"]
+    },
+    {
+      "name": {
+        "en": "Rest day",
+        "sk": "Oddychový deň",
+        "de": "Ruhetag"
+      },
+      "category": "context",
+      "icon": "moon"
+    },
+    {
+      "name": {
+        "en": "Great workout",
+        "sk": "Skvelý tréning",
+        "de": "Tolles Training"
+      },
+      "category": "mind",
+      "icon": "bolt",
+      "aliases": ["super trening", "pr day"]
+    }
+  ]
+}

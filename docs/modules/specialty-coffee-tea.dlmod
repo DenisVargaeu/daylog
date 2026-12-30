@@ -1,0 +1,229 @@
+{
+  "format": "daylog.module",
+  "schemaVersion": 1,
+  "id": "daylog.specialty-coffee-tea",
+  "name": {
+    "en": "Specialty Coffee & Tea Bar",
+    "sk": "Výberová káva a čajovňa",
+    "de": "Spezialitätenkaffee & Teebar"
+  },
+  "version": "1.0.0",
+  "author": "Daylog Official (Denis Varga)",
+  "description": {
+    "en": "12 specialty café beverages with approximate mg caffeine values, café pastries, and mindful caffeine habits.",
+    "sk": "12 kaviarenských a čajových nápojov s orientačným obsahom kofeínu (mg), pečivo ku káve a návyk pre pokojný spánok.",
+    "de": "12 Spezialitäten-Kaffee- und Teegetränke mit ungefähren Koffeinwerten (mg), Café-Gebäck und achtsamen Koffein-Gewohnheiten."
+  },
+  "tags": ["official", "caffeine", "coffee", "tea"],
+  "caffeineDrinks": [
+    {
+      "name": {
+        "en": "Flat White",
+        "sk": "Flat White",
+        "de": "Flat White"
+      },
+      "caffeineMg": 130,
+      "icon": "coffee",
+      "aliases": ["flatwhite"]
+    },
+    {
+      "name": {
+        "en": "Double Espresso",
+        "sk": "Dvojité espresso",
+        "de": "Doppelter Espresso"
+      },
+      "caffeineMg": 125,
+      "icon": "coffee",
+      "aliases": ["doppio"]
+    },
+    {
+      "name": {
+        "en": "Cold Brew",
+        "sk": "Cold Brew",
+        "de": "Cold Brew"
+      },
+      "caffeineMg": 180,
+      "icon": "ice",
+      "aliases": ["coldbrew"]
+    },
+    {
+      "name": {
+        "en": "Nitro Cold Brew",
+        "sk": "Nitro Cold Brew",
+        "de": "Nitro Cold Brew"
+      },
+      "caffeineMg": 210,
+      "icon": "ice",
+      "aliases": ["nitro brew"]
+    },
+    {
+      "name": {
+        "en": "Cortado",
+        "sk": "Cortado",
+        "de": "Cortado"
+      },
+      "caffeineMg": 65,
+      "icon": "cafe"
+    },
+    {
+      "name": {
+        "en": "Americano",
+        "sk": "Americano",
+        "de": "Americano"
+      },
+      "caffeineMg": 95,
+      "icon": "cafe",
+      "aliases": ["lungo"]
+    },
+    {
+      "name": {
+        "en": "Iced Latte",
+        "sk": "Ľadové latte",
+        "de": "Eislatte"
+      },
+      "caffeineMg": 80,
+      "icon": "ice",
+      "aliases": ["ladova kava", "eiskaffee"]
+    },
+    {
+      "name": {
+        "en": "Pour-Over (V60)",
+        "sk": "Filtrovaná káva (V60)",
+        "de": "Filterkaffee (V60)"
+      },
+      "caffeineMg": 115,
+      "icon": "cafe",
+      "aliases": ["v60", "pour over", "chemex", "aeropress"]
+    },
+    {
+      "name": {
+        "en": "Yerba Mate",
+        "sk": "Yerba Maté",
+        "de": "Yerba Mate"
+      },
+      "caffeineMg": 85,
+      "icon": "matcha",
+      "aliases": ["yerba", "mate"]
+    },
+    {
+      "name": {
+        "en": "Chai Latte",
+        "sk": "Chai Latte",
+        "de": "Chai Latte"
+      },
+      "caffeineMg": 50,
+      "icon": "tea",
+      "aliases": ["chai"]
+    },
+    {
+      "name": {
+        "en": "Oolong Tea",
+        "sk": "Čaj Oolong",
+        "de": "Oolong-Tee"
+      },
+      "caffeineMg": 45,
+      "icon": "tea",
+      "aliases": ["oolong"]
+    },
+    {
+      "name": {
+        "en": "White Tea",
+        "sk": "Biely čaj",
+        "de": "Weißer Tee"
+      },
+      "caffeineMg": 25,
+      "icon": "tea"
+    }
+  ],
+  "foods": [
+    {
+      "name": {
+        "en": "Butter Croissant",
+        "sk": "Maslový croissant",
+        "de": "Buttercroissant"
+      },
+      "category": "sweet",
+      "servingLabel": {
+        "en": "1 piece (60 g)",
+        "sk": "1 kus (60 g)",
+        "de": "1 Stück (60 g)"
+      },
+      "caloriesPerServing": 250,
+      "aliases": ["croissant", "kroasant"]
+    },
+    {
+      "name": {
+        "en": "Cinnamon Roll",
+        "sk": "Škoricový slimák",
+        "de": "Zimtschnecke"
+      },
+      "category": "sweet",
+      "servingLabel": {
+        "en": "1 piece",
+        "sk": "1 kus",
+        "de": "1 Stück"
+      },
+      "caloriesPerServing": 360
+    },
+    {
+      "name": {
+        "en": "Banana Bread",
+        "sk": "Banánový chlebík",
+        "de": "Bananenbrot"
+      },
+      "category": "sweet",
+      "servingLabel": {
+        "en": "1 slice (70 g)",
+        "sk": "1 plátok (70 g)",
+        "de": "1 Scheibe (70 g)"
+      },
+      "caloriesPerServing": 230
+    },
+    {
+      "name": {
+        "en": "Avocado Toast",
+        "sk": "Avokádový toast",
+        "de": "Avocado-Toast"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 slice",
+        "sk": "1 krajec",
+        "de": "1 Scheibe"
+      },
+      "caloriesPerServing": 290
+    }
+  ],
+  "habits": [
+    {
+      "name": {
+        "en": "No caffeine after 14:00",
+        "sk": "Bez kofeínu po 14:00",
+        "de": "Kein Koffein nach 14:00 Uhr"
+      },
+      "icon": "moon"
+    }
+  ],
+  "dayTags": [
+    {
+      "name": {
+        "en": "Cafe work",
+        "sk": "Práca z kaviarne",
+        "de": "Arbeit im Café"
+      },
+      "category": "context",
+      "icon": "work",
+      "aliases": ["v kaviarni", "coffee shop"]
+    },
+    {
+      "name": {
+        "en": "Caffeine-free day",
+        "sk": "Deň bez kofeínu",
+        "de": "Koffeinfreier Tag"
+      },
+      "category": "body",
+      "icon": "spa",
+      "aliases": ["bez kofeinu", "bez kavy", "caffeine free"]
+    }
+  ]
+}

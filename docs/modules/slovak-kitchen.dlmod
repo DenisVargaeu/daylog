@@ -1,0 +1,334 @@
+{
+  "format": "daylog.module",
+  "schemaVersion": 1,
+  "id": "daylog.slovak-kitchen",
+  "name": {
+    "en": "Slovak & Central European Kitchen",
+    "sk": "Slovenská a stredoeurópska kuchyňa",
+    "de": "Slowakische & mitteleuropäische Küche"
+  },
+  "version": "1.0.0",
+  "author": "Daylog Official (Denis Varga)",
+  "description": {
+    "en": "Everyday Slovak and Czech meals, soups, and pastries with rough per-serving calorie estimates and SK / EN / DE Smart Log aliases.",
+    "sk": "Tradičné slovenské a české jedlá, polievky a pečivo s orientačnými kalóriami na porciu a SK / EN / DE aliasmi pre Smart Log.",
+    "de": "Alltägliche slowakische und tschechische Gerichte, Suppen und Gebäck mit groben Kalorienschätzungen pro Portion und SK / EN / DE Smart-Log-Aliasen."
+  },
+  "tags": ["official", "food", "slovak", "central-europe"],
+  "foods": [
+    {
+      "name": {
+        "en": "Bryndzové halušky (Potato Dumplings)",
+        "sk": "Bryndzové halušky",
+        "de": "Bryndzové halušky (Brimsennockerl)"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 plate (350 g)",
+        "sk": "1 tanier (350 g)",
+        "de": "1 Teller (350 g)"
+      },
+      "caloriesPerServing": 620,
+      "aliases": ["halusky", "bryndzove halusky", "bryndzaky"]
+    },
+    {
+      "name": {
+        "en": "Kapustnica (Sauerkraut Soup)",
+        "sk": "Kapustnica",
+        "de": "Kapustnica (Sauerkrautsuppe)"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 bowl (300 ml)",
+        "sk": "1 miska (300 ml)",
+        "de": "1 Schüssel (300 ml)"
+      },
+      "caloriesPerServing": 290,
+      "aliases": ["kapustnica", "kapustnicu", "sauerkraut soup"]
+    },
+    {
+      "name": {
+        "en": "Chicken Broth",
+        "sk": "Slepačí vývar",
+        "de": "Hühnersuppe"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 bowl (300 ml)",
+        "sk": "1 miska (300 ml)",
+        "de": "1 Schüssel (300 ml)"
+      },
+      "caloriesPerServing": 140,
+      "aliases": ["vyvar", "slepaci vyvar", "kuraci vyvar"]
+    },
+    {
+      "name": {
+        "en": "Fried Cheese with Fries",
+        "sk": "Vyprážaný syr s hranolkami",
+        "de": "Gebackener Käse mit Pommes"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 plate",
+        "sk": "1 tanier",
+        "de": "1 Teller"
+      },
+      "caloriesPerServing": 780,
+      "aliases": ["vyprazany syr", "smazak", "fried cheese"]
+    },
+    {
+      "name": {
+        "en": "Chicken Schnitzel with Potatoes",
+        "sk": "Kurací rezeň so zemiakmi",
+        "de": "Hähnchenschnitzel mit Kartoffeln"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 plate",
+        "sk": "1 tanier",
+        "de": "1 Teller"
+      },
+      "caloriesPerServing": 610,
+      "aliases": ["rezen", "kuraci rezen", "schnitzel"]
+    },
+    {
+      "name": {
+        "en": "Szeged Goulash with Dumplings",
+        "sk": "Segedínsky guláš s knedľou",
+        "de": "Szegediner Gulasch mit Knödeln"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 plate",
+        "sk": "1 tanier",
+        "de": "1 Teller"
+      },
+      "caloriesPerServing": 640,
+      "aliases": ["segedin", "segedinsky gulas", "gulas"]
+    },
+    {
+      "name": {
+        "en": "Svíčková (Cream Sauce Beef)",
+        "sk": "Sviečková na smotane",
+        "de": "Svíčková (Lendenbraten in Rahmsauce)"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 plate",
+        "sk": "1 tanier",
+        "de": "1 Teller"
+      },
+      "caloriesPerServing": 690,
+      "aliases": ["svickova", "svieckova"]
+    },
+    {
+      "name": {
+        "en": "Bryndza Pierogi",
+        "sk": "Pirohy s bryndzou",
+        "de": "Piroggen mit Brimsen"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 plate (300 g)",
+        "sk": "1 tanier (300 g)",
+        "de": "1 Teller (300 g)"
+      },
+      "caloriesPerServing": 540,
+      "aliases": ["pirohy", "bryndzove pirohy"]
+    },
+    {
+      "name": {
+        "en": "Potato Pancakes",
+        "sk": "Zemiakové placky",
+        "de": "Kartoffelpuffer"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "3 pieces",
+        "sk": "3 kusy",
+        "de": "3 Stück"
+      },
+      "caloriesPerServing": 480,
+      "aliases": ["zemiakove placky", "harula", "placky"]
+    },
+    {
+      "name": {
+        "en": "Lángos",
+        "sk": "Langoš",
+        "de": "Lángos"
+      },
+      "category": "snack",
+      "servingLabel": {
+        "en": "1 piece",
+        "sk": "1 kus",
+        "de": "1 Stück"
+      },
+      "caloriesPerServing": 560,
+      "aliases": ["langos"]
+    },
+    {
+      "name": {
+        "en": "Cod Salad with Roll",
+        "sk": "Treska v majonéze s rožkom",
+        "de": "Kabeljausalat mit Brötchen"
+      },
+      "category": "snack",
+      "servingLabel": {
+        "en": "150 g + 1 roll",
+        "sk": "150 g + 1 rožok",
+        "de": "150 g + 1 Brötchen"
+      },
+      "caloriesPerServing": 430,
+      "aliases": ["treska", "tresku"]
+    },
+    {
+      "name": {
+        "en": "Ham & Cheese Roll",
+        "sk": "Rožok so šunkou a syrom",
+        "de": "Schinken-Käse-Brötchen"
+      },
+      "category": "snack",
+      "servingLabel": {
+        "en": "1 roll",
+        "sk": "1 rožok",
+        "de": "1 Brötchen"
+      },
+      "caloriesPerServing": 265,
+      "aliases": ["rozok so sunkou", "oblozeny rozok"]
+    },
+    {
+      "name": {
+        "en": "Curd Cheese Dumplings",
+        "sk": "Tvarohové knedličky",
+        "de": "Topfenknödel"
+      },
+      "category": "sweet",
+      "servingLabel": {
+        "en": "1 plate",
+        "sk": "1 tanier",
+        "de": "1 Teller"
+      },
+      "caloriesPerServing": 490,
+      "aliases": ["knedlicky", "tvarohove knedlicky"]
+    },
+    {
+      "name": {
+        "en": "Crepes with Jam",
+        "sk": "Palacinky s džemom",
+        "de": "Palatschinken mit Marmelade"
+      },
+      "category": "sweet",
+      "servingLabel": {
+        "en": "2 pieces",
+        "sk": "2 kusy",
+        "de": "2 Stück"
+      },
+      "caloriesPerServing": 410,
+      "aliases": ["palacinky", "palacinka", "pfannkuchen"]
+    },
+    {
+      "name": {
+        "en": "Steamed Sweet Buns",
+        "sk": "Buchty na pare",
+        "de": "Germknödel"
+      },
+      "category": "sweet",
+      "servingLabel": {
+        "en": "2 pieces",
+        "sk": "2 kusy",
+        "de": "2 Stück"
+      },
+      "caloriesPerServing": 470,
+      "aliases": ["buchty na pare", "parene buchty"]
+    },
+    {
+      "name": {
+        "en": "Trdelník (Chimney Cake)",
+        "sk": "Trdelník",
+        "de": "Trdelník (Baumstriezel)"
+      },
+      "category": "sweet",
+      "servingLabel": {
+        "en": "1 piece",
+        "sk": "1 kus",
+        "de": "1 Stück"
+      },
+      "caloriesPerServing": 420,
+      "aliases": ["trdelnik", "skalicky trdelnik"]
+    },
+    {
+      "name": {
+        "en": "Korbáčiky (String Cheese)",
+        "sk": "Korbáčiky",
+        "de": "Korbáčiky (Zopfkäse)"
+      },
+      "category": "snack",
+      "servingLabel": {
+        "en": "1 small pack (50 g)",
+        "sk": "1 malé balenie (50 g)",
+        "de": "1 kleine Packung (50 g)"
+      },
+      "caloriesPerServing": 155,
+      "aliases": ["korbaciky", "parenica"]
+    },
+    {
+      "name": {
+        "en": "Semolina Porridge",
+        "sk": "Krupicová kaša",
+        "de": "Grießbrei"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 bowl (250 g)",
+        "sk": "1 miska (250 g)",
+        "de": "1 Schüssel (250 g)"
+      },
+      "caloriesPerServing": 310,
+      "aliases": ["krupicova kasa", "krupica"]
+    }
+  ],
+  "caffeineDrinks": [
+    {
+      "name": {
+        "en": "Turkish Coffee",
+        "sk": "Turecká káva",
+        "de": "Türkischer Kaffee"
+      },
+      "caffeineMg": 85,
+      "icon": "coffee",
+      "aliases": ["turecka kava", "turek"]
+    },
+    {
+      "name": {
+        "en": "Draft Kofola",
+        "sk": "Čapovaná Kofola",
+        "de": "Kofola vom Fass"
+      },
+      "caffeineMg": 45,
+      "icon": "drink",
+      "aliases": ["capovana kofola", "velka kofola"]
+    }
+  ],
+  "dayTags": [
+    {
+      "name": {
+        "en": "Home-cooked",
+        "sk": "Domáce jedlo",
+        "de": "Hausgemacht"
+      },
+      "category": "context",
+      "icon": "home",
+      "aliases": ["varil som", "home cooked"]
+    },
+    {
+      "name": {
+        "en": "Family lunch",
+        "sk": "Rodinný obed",
+        "de": "Familienessen"
+      },
+      "category": "context",
+      "icon": "social",
+      "aliases": ["u babky", "rodinny obed"]
+    }
+  ]
+}

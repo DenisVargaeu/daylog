@@ -1136,4 +1136,43 @@
       }
     });
   }
+
+  // Official .dlmod Modules Library filter & search (modules.html)
+  const modCards = Array.from(document.querySelectorAll('.mod-card[data-mod-cats]'));
+  if (modCards.length > 0) {
+    const modSearch = document.getElementById('module-search');
+    const modFilters = Array.from(document.querySelectorAll('[data-mod-filter]'));
+    const modEmpty = document.getElementById('module-empty');
+    let activeModFilter = 'all';
+
+    const applyModFilters = () => {
+      const q = (modSearch?.value || '').trim().toLowerCase();
+      let visibleCount = 0;
+      modCards.forEach((card) => {
+        const cats = (card.dataset.modCats || '').split(/\s+/);
+        const matchesCat = activeModFilter === 'all' || cats.includes(activeModFilter);
+        const matchesQuery = !q || card.textContent.toLowerCase().includes(q);
+        const show = matchesCat && matchesQuery;
+        card.hidden = !show;
+        if (show) visibleCount++;
+      });
+      if (modEmpty) modEmpty.hidden = visibleCount > 0;
+    };
+
+    modFilters.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeModFilter = btn.dataset.modFilter || 'all';
+        modFilters.forEach((b) => {
+          const isActive = b === btn;
+          b.classList.toggle('is-active', isActive);
+          b.setAttribute('aria-pressed', String(isActive));
+        });
+        applyModFilters();
+      });
+    });
+
+    if (modSearch) {
+      modSearch.addEventListener('input', applyModFilters);
+    }
+  }
 })();

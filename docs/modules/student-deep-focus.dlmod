@@ -1,0 +1,203 @@
+{
+  "format": "daylog.module",
+  "schemaVersion": 1,
+  "id": "daylog.student-deep-focus",
+  "name": {
+    "en": "Student & Deep Focus Pack",
+    "sk": "Študent a hlboké sústredenie",
+    "de": "Studium & Fokus-Paket"
+  },
+  "version": "1.0.0",
+  "author": "Daylog Official (Denis Varga)",
+  "description": {
+    "en": "Calm study & deep-work habits, academic context tags, quick desk snacks, and focus drinks tailored for students and makers.",
+    "sk": "Študijné a produktívne návyky, školské a pracovné tagy, rýchle snacky k stolu a nápoje na sústredenie.",
+    "de": "Lern- und Deep-Work-Gewohnheiten, Uni- & Fokus-Tags, schnelle Schreibtisch-Snacks und Fokus-Getränke."
+  },
+  "tags": ["official", "study", "habits", "tags"],
+  "habits": [
+    {
+      "name": {
+        "en": "2h deep work block",
+        "sk": "2h blok hlbokej práce",
+        "de": "2 Std. Deep-Work-Block"
+      },
+      "icon": "journal"
+    },
+    {
+      "name": {
+        "en": "Review notes",
+        "sk": "Zopakovať si poznámky",
+        "de": "Notizen wiederholen"
+      },
+      "icon": "book"
+    },
+    {
+      "name": {
+        "en": "Desk posture break",
+        "sk": "Prestávka na pretiahnutie",
+        "de": "Haltungspause am Schreibtisch"
+      },
+      "icon": "stretch"
+    },
+    {
+      "name": {
+        "en": "Phone in another room",
+        "sk": "Mobil v inej izbe",
+        "de": "Handy im anderen Zimmer"
+      },
+      "icon": "mindful"
+    },
+    {
+      "name": {
+        "en": "Evening plan for tomorrow",
+        "sk": "Večerný plán na zajtra",
+        "de": "Abendplan für morgen"
+      },
+      "icon": "journal"
+    }
+  ],
+  "dayTags": [
+    {
+      "name": {
+        "en": "Exam day",
+        "sk": "Skúška / Test",
+        "de": "Prüfungstag"
+      },
+      "category": "context",
+      "icon": "study",
+      "aliases": ["skuska", "pisomka", "exam", "prufung"]
+    },
+    {
+      "name": {
+        "en": "Deep work",
+        "sk": "Hlboká práca",
+        "de": "Deep Work"
+      },
+      "category": "mind",
+      "icon": "work",
+      "aliases": ["kodil som", "coding"]
+    },
+    {
+      "name": {
+        "en": "Library",
+        "sk": "Knižnica",
+        "de": "Bibliothek"
+      },
+      "category": "context",
+      "icon": "study",
+      "aliases": ["v kniznici"]
+    },
+    {
+      "name": {
+        "en": "Lecture / Class",
+        "sk": "Prednáška / Škola",
+        "de": "Vorlesung / Schule"
+      },
+      "category": "context",
+      "icon": "study",
+      "aliases": ["prednaska", "skola"]
+    },
+    {
+      "name": {
+        "en": "Screen break",
+        "sk": "Pauza od obrazovky",
+        "de": "Bildschirmpause"
+      },
+      "category": "mind",
+      "icon": "nature",
+      "aliases": ["bez obrazovky", "digital detox"]
+    },
+    {
+      "name": {
+        "en": "Creative flow",
+        "sk": "Kreatívny flow",
+        "de": "Kreativer Flow"
+      },
+      "category": "mind",
+      "icon": "music",
+      "aliases": ["flow"]
+    }
+  ],
+  "foods": [
+    {
+      "name": {
+        "en": "Trail Mix",
+        "sk": "Študentská zmes",
+        "de": "Studentenfutter"
+      },
+      "category": "snack",
+      "servingLabel": {
+        "en": "1 handful (40 g)",
+        "sk": "1 hrsť (40 g)",
+        "de": "1 Handvoll (40 g)"
+      },
+      "caloriesPerServing": 195
+    },
+    {
+      "name": {
+        "en": "Hummus & Carrots",
+        "sk": "Hummus s mrkvou",
+        "de": "Hummus mit Karotten"
+      },
+      "category": "snack",
+      "servingLabel": {
+        "en": "1 bowl",
+        "sk": "1 miska",
+        "de": "1 Schüssel"
+      },
+      "caloriesPerServing": 170,
+      "aliases": ["hummus", "humus"]
+    },
+    {
+      "name": {
+        "en": "Instant Ramen",
+        "sk": "Instantné rezance (Ramen)",
+        "de": "Instant-Ramen"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 bowl",
+        "sk": "1 miska",
+        "de": "1 Schüssel"
+      },
+      "caloriesPerServing": 380,
+      "aliases": ["ramen", "vifonka"]
+    },
+    {
+      "name": {
+        "en": "Berry Smoothie Bowl",
+        "sk": "Ovocná smoothie miska",
+        "de": "Beeren-Smoothie-Bowl"
+      },
+      "category": "meal",
+      "servingLabel": {
+        "en": "1 bowl",
+        "sk": "1 miska",
+        "de": "1 Schüssel"
+      },
+      "caloriesPerServing": 320,
+      "aliases": ["smoothie bowl"]
+    }
+  ],
+  "caffeineDrinks": [
+    {
+      "name": {
+        "en": "Green Tea Mug",
+        "sk": "Šálka zeleného čaju",
+        "de": "Tasse Grüntee"
+      },
+      "caffeineMg": 35,
+      "icon": "tea"
+    },
+    {
+      "name": {
+        "en": "Iced Matcha",
+        "sk": "Ľadová matcha",
+        "de": "Eis-Matcha"
+      },
+      "caffeineMg": 75,
+      "icon": "matcha"
+    }
+  ]
+}
