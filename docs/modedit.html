@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ModEdit — Visual .dlmod Studio for Daylog</title>
+  <meta
+    name="description"
+    content="Create, edit, validate, and export 100% offline trilingual (EN / SK / DE) .dlmod extension modules for Daylog directly in your browser."
+  />
+  <meta name="theme-color" content="#2B6A58" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0F1512" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="assets/daylog-icon.svg" />
+  <script>
+    (function () {
+      try {
+        var r = document.documentElement;
+        var saved = localStorage.getItem('daylog-theme');
+        if (saved === 'dark' || saved === 'light') {
+          r.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          r.setAttribute('data-theme', 'dark');
+        } else {
+          r.setAttribute('data-theme', 'light');
+        }
+        r.setAttribute('data-palette', localStorage.getItem('daylog-palette') || 'forest');
+        r.setAttribute('data-amoled', localStorage.getItem('daylog-amoled') === 'true' ? 'true' : 'false');
+        r.setAttribute('data-corners', localStorage.getItem('daylog-corners') || 'balanced');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Daylog home">
+        <img src="assets/daylog-icon.svg" alt="" width="38" height="38" class="brand-icon" />
+        <span class="brand-text">
+          <span class="brand-name">Daylog</span>
+          <span class="brand-version">v3.3.0</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="docs.html">Docs</a>
+        <a href="modules.html">Modules</a>
+        <a href="modedit.html" aria-current="page">ModEdit</a>
+        <a href="releases.html">Releases</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch color theme" title="Switch light / dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="btn btn-primary btn-sm" id="header-export-btn">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12"></path>
+            <path d="m7 10 5 5 5-5"></path>
+            <path d="M5 20h14"></path>
+          </svg>
+          <span>Export .dlmod</span>
+        </button>
+
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+      <a href="index.html">Home</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="docs.html">Documentation</a>
+      <a href="modules.html">Modules (.dlmod)</a>
+      <a href="modedit.html" aria-current="page">ModEdit Studio</a>
+      <a href="releases.html">Releases &amp; Downloads</a>
+    </nav>
+  </header>
+
+  <main id="main-content" class="modedit-page">
+    <!-- Top Studio Header & File Bar -->
+    <section class="me-hero">
+      <div class="container">
+        <div class="me-hero-row">
+          <div>
+            <div class="hero-badges">
+              <span class="pill pill-primary"><span class="status-dot" aria-hidden="true"></span>ModEdit · .dlmod Studio</span>
+              <span class="pill pill-surface">100% Client-Side · Zero Uploads</span>
+              <span class="pill pill-surface">Strict EN · SK · DE Validator</span>
+            </div>
+            <h1>Create, Edit &amp; Export <code>.dlmod</code> Packs</h1>
+            <p class="me-hero-lead">
+              Build custom offline modules for Daylog (Foods, Sports, Habits, Caffeine Drinks &amp; Day Tags), import any existing <code>.dlmod</code> file, or remix one of the 22 official packs — validated live against Daylog's exact schema rules.
+            </p>
+          </div>
+          <div class="me-status-card" id="me-status-banner">
+            <div class="me-status-top">
+              <strong id="me-status-title">Checking module…</strong>
+              <span class="pill pill-surface" id="me-size-pill">0.0 KB / 2 MB</span>
+            </div>
+            <p id="me-status-sub">Every field and item is validated for EN / SK / DE translations and safe numeric bounds.</p>
+          </div>
+        </div>
+
+        <!-- Action Toolbar: File Import, Official Pack Loader, New, Export -->
+        <div class="me-file-bar" id="me-dropzone">
+          <div class="me-file-actions">
+            <input type="file" id="me-file-input" accept=".dlmod,.json,application/json" hidden />
+            <button type="button" class="btn btn-tonal btn-sm" id="me-import-btn">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+              <span>Open .dlmod file</span>
+            </button>
+
+            <div class="me-preset-wrap">
+              <label for="me-official-select" class="sr-only">Load official module</label>
+              <select id="me-official-select" class="me-select" aria-label="Load an official .dlmod pack to edit">
+                <option value="">Load official pack to edit…</option>
+                <option value="slovak-kitchen.dlmod">Slovak &amp; Central European Kitchen</option>
+                <option value="winter-mountain-sports.dlmod">Winter &amp; Mountain Sports</option>
+                <option value="specialty-coffee-tea.dlmod">Specialty Coffee &amp; Tea Bar</option>
+                <option value="gym-combat-recovery.dlmod">Gym, Martial Arts &amp; Recovery</option>
+                <option value="student-deep-focus.dlmod">Student &amp; Deep Focus Pack</option>
+                <option value="italian-mediterranean.dlmod">Italian &amp; Mediterranean Cuisine</option>
+                <option value="asian-street-food.dlmod">Asian Kitchen &amp; Street Food</option>
+                <option value="plant-based-vegan.dlmod">Plant-Based &amp; Vegan Pantry</option>
+                <option value="breakfast-bakery.dlmod">Breakfast &amp; Bakery Classics</option>
+                <option value="fast-food-takeaway.dlmod">Takeaway &amp; Street Classics</option>
+                <option value="summer-water-sports.dlmod">Summer &amp; Water Sports</option>
+                <option value="ball-team-sports.dlmod">Ball &amp; Team Sports</option>
+                <option value="cycling-endurance.dlmod">Cycling &amp; Endurance Pack</option>
+                <option value="mindful-yoga-mobility.dlmod">Mindfulness, Yoga &amp; Mobility</option>
+                <option value="sleep-winddown.dlmod">Better Sleep &amp; Evening Routine</option>
+                <option value="remote-work-developer.dlmod">Remote Work &amp; Tech Maker</option>
+                <option value="travel-roadtrip.dlmod">Travel, Flights &amp; Road Trips</option>
+                <option value="german-austrian-kitchen.dlmod">German &amp; Austrian Classics</option>
+                <option value="snacks-fruits-nuts.dlmod">Fruits, Nuts &amp; Light Snacks</option>
+                <option value="dance-creative-movement.dlmod">Dance, Skating &amp; Creative Arts</option>
+                <option value="energy-drinks-sodas.dlmod">Energy Drinks, Mate &amp; Iced Drinks</option>
+                <option value="outdoor-home-lifestyle.dlmod">Home, Garden &amp; Everyday Movement</option>
+              </select>
+            </div>
+
+            <button type="button" class="btn btn-outlined btn-sm" id="me-new-btn">New Blank Pack</button>
+            <button type="button" class="btn btn-outlined btn-sm" id="me-sample-btn">Load Starter Template</button>
+          </div>
+
+          <div class="me-file-right">
+            <span class="me-drop-hint">Tip: Drag &amp; drop any <code>.dlmod</code> file here</span>
+            <button type="button" class="btn btn-outlined btn-sm" id="me-copy-btn">Copy JSON</button>
+            <button type="button" class="btn btn-primary btn-sm" id="me-download-btn">Download .dlmod</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Studio Workspace -->
+    <section class="section me-workspace-section">
+      <div class="container">
+        <div class="me-workspace">
+          <!-- Left Column: Visual Forms -->
+          <div class="me-editor-col">
+            <!-- Card 1: Module Metadata -->
+            <div class="me-panel" id="me-meta-panel">
+              <div class="me-panel-head">
+                <div>
+                  <h2>1. Module Metadata</h2>
+                  <p>Identity, author, and mandatory English / Slovak / German title &amp; description.</p>
+                </div>
+                <span class="pill pill-surface">schemaVersion: 1</span>
+              </div>
+
+              <div class="me-grid-3">
+                <div class="me-field">
+                  <label for="meta-id">Module ID <span class="me-req">*</span></label>
+                  <input type="text" id="meta-id" placeholder="community.my-pack" maxlength="64" autocomplete="off" />
+                  <small>Lowercase <code>a-z 0-9 . _ -</code> (2–64 chars)</small>
+                </div>
+                <div class="me-field">
+                  <label for="meta-version">Version <span class="me-req">*</span></label>
+                  <input type="text" id="meta-version" placeholder="1.0.0" maxlength="32" autocomplete="off" />
+                  <small>Semantic version, e.g. <code>1.0.0</code></small>
+                </div>
+                <div class="me-field">
+                  <label for="meta-author">Author <span class="me-req">*</span></label>
+                  <input type="text" id="meta-author" placeholder="Your Name" maxlength="80" autocomplete="off" />
+                  <small>Displayed inside Daylog Modules</small>
+                </div>
+              </div>
+
+              <div class="me-field" style="margin-top: 12px;">
+                <label for="meta-tags">Discovery Tags <span class="me-opt">(optional, comma-separated)</span></label>
+                <input type="text" id="meta-tags" placeholder="community, food, sports" autocomplete="off" />
+              </div>
+
+              <div class="me-i18n-group">
+                <div class="me-i18n-label">Module Name <span class="me-req">* EN · SK · DE required</span></div>
+                <div class="me-grid-3">
+                  <div class="me-field">
+                    <label for="meta-name-en"><span class="me-lang-tag">EN</span> English</label>
+                    <input type="text" id="meta-name-en" placeholder="My Custom Pack" maxlength="80" />
+                  </div>
+                  <div class="me-field">
+                    <label for="meta-name-sk"><span class="me-lang-tag">SK</span> Slovenčina</label>
+                    <input type="text" id="meta-name-sk" placeholder="Môj vlastný balíček" maxlength="80" />
+                  </div>
+                  <div class="me-field">
+                    <label for="meta-name-de"><span class="me-lang-tag">DE</span> Deutsch</label>
+                    <input type="text" id="meta-name-de" placeholder="Mein eigenes Paket" maxlength="80" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="me-i18n-group">
+                <div class="me-i18n-label">Short Description <span class="me-opt">(optional — if used, fill all 3 languages)</span></div>
+                <div class="me-grid-3">
+                  <div class="me-field">
+                    <label for="meta-desc-en"><span class="me-lang-tag">EN</span> English</label>
+                    <textarea id="meta-desc-en" rows="2" maxlength="400" placeholder="What does this pack add?"></textarea>
+                  </div>
+                  <div class="me-field">
+                    <label for="meta-desc-sk"><span class="me-lang-tag">SK</span> Slovenčina</label>
+                    <textarea id="meta-desc-sk" rows="2" maxlength="400" placeholder="Čo tento balíček pridáva?"></textarea>
+                  </div>
+                  <div class="me-field">
+                    <label for="meta-desc-de"><span class="me-lang-tag">DE</span> Deutsch</label>
+                    <textarea id="meta-desc-de" rows="2" maxlength="400" placeholder="Was fügt dieses Paket hinzu?"></textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: 5-Category Items Editor -->
+            <div class="me-panel">
+              <div class="me-panel-head">
+                <div>
+                  <h2>2. Module Items</h2>
+                  <p>Add entries across any of the 5 Daylog categories (up to 300 items per category).</p>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" id="me-add-item-btn">+ Add Item</button>
+              </div>
+
+              <div class="me-cat-tabs" role="tablist" aria-label="Module item categories">
+                <button type="button" class="me-cat-tab is-active" role="tab" aria-selected="true" data-cat="foods">
+                  Foods <span class="me-tab-count" id="count-foods">0</span>
+                </button>
+                <button type="button" class="me-cat-tab" role="tab" aria-selected="false" data-cat="sports">
+                  Sports <span class="me-tab-count" id="count-sports">0</span>
+                </button>
+                <button type="button" class="me-cat-tab" role="tab" aria-selected="false" data-cat="habits">
+                  Habits <span class="me-tab-count" id="count-habits">0</span>
+                </button>
+                <button type="button" class="me-cat-tab" role="tab" aria-selected="false" data-cat="caffeineDrinks">
+                  Caffeine <span class="me-tab-count" id="count-caffeineDrinks">0</span>
+                </button>
+                <button type="button" class="me-cat-tab" role="tab" aria-selected="false" data-cat="dayTags">
+                  Day Tags <span class="me-tab-count" id="count-dayTags">0</span>
+                </button>
+              </div>
+
+              <div class="me-items-list" id="me-items-list"></div>
+            </div>
+          </div>
+
+          <!-- Right Sticky Column: Live Validation, Mobile Preview & Raw JSON -->
+          <aside class="me-inspector-col" aria-label="Live module validator and JSON output">
+            <!-- Validation Card -->
+            <div class="me-panel me-sticky-card">
+              <div class="me-panel-head" style="margin-bottom: 10px;">
+                <h3>Live Validation</h3>
+                <span class="pill pill-primary" id="me-valid-badge">Valid</span>
+              </div>
+              <ul class="me-errors-list" id="me-errors-list"></ul>
+
+              <div class="me-divider"></div>
+
+              <!-- In-App Preview Switcher -->
+              <div class="me-panel-head" style="margin-bottom: 10px;">
+                <h3>Daylog App Preview</h3>
+                <div class="me-preview-langs" role="group" aria-label="Preview language">
+                  <button type="button" class="verify-tab is-active" data-preview-lang="en">EN</button>
+                  <button type="button" class="verify-tab" data-preview-lang="sk">SK</button>
+                  <button type="button" class="verify-tab" data-preview-lang="de">DE</button>
+                </div>
+              </div>
+              <div class="me-phone-preview" id="me-phone-preview"></div>
+
+              <div class="me-divider"></div>
+
+              <!-- Raw JSON Editor / Output -->
+              <div class="me-panel-head" style="margin-bottom: 8px;">
+                <h3>Live <code>.dlmod</code> JSON</h3>
+                <div style="display:flex; gap:6px;">
+                  <button type="button" class="copy-btn" id="me-apply-json-btn" title="Parse edited JSON back into visual form">Apply JSON</button>
+                  <button type="button" class="copy-btn" id="me-copy-json-inline">Copy</button>
+                </div>
+              </div>
+              <textarea
+                id="me-raw-json"
+                class="me-json-area"
+                rows="14"
+                spellcheck="false"
+                aria-label="Live .dlmod JSON source"
+              ></textarea>
+
+              <div class="me-inspector-foot">
+                <a class="btn btn-outlined btn-sm" href="modules.html">&larr; Official Library</a>
+                <a class="btn btn-tonal btn-sm" href="https://github.com/DenisVargaeu/daylog-modules" target="_blank" rel="noopener noreferrer">Submit PR on GitHub &nearr;</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="me-toast" id="me-toast" role="status" aria-live="polite" hidden></div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <img src="assets/daylog-icon.svg" alt="" width="34" height="34" class="brand-icon" />
+          <span class="brand-name">Daylog</span>
+        </a>
+        <p class="footer-tagline">Calm, privacy-first daily health &amp; lifestyle journal for Android.</p>
+        <p class="footer-credit">
+          Made by <a href="https://denisvarga.eu" target="_blank" rel="noopener noreferrer"><strong>Denis Varga</strong> (denisvarga.eu)</a>
+          · Open source under the <a href="https://github.com/DenisVargaeu/daylog/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <div>
+          <h4>Pages</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="gallery.html">Screenshot Gallery</a></li>
+            <li><a href="docs.html">Documentation</a></li>
+            <li><a href="modules.html">Modules (.dlmod)</a></li>
+            <li><a href="modedit.html">ModEdit Studio</a></li>
+            <li><a href="releases.html">Releases &amp; Downloads</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Project</h4>
+          <ul>
+            <li><a href="https://github.com/DenisVargaeu/daylog" target="_blank" rel="noopener noreferrer">Daylog App Repo</a></li>
+            <li><a href="https://github.com/DenisVargaeu/daylog-modules" target="_blank" rel="noopener noreferrer">Official .dlmod Repo</a></li>
+            <li><a href="https://github.com/DenisVargaeu/daylog/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>100% browser-local .dlmod Studio — your files never leave your device.</span>
+      <span>Zero trackers on the app · Zero trackers on this website.</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="modedit.js"></script>
+</body>
+</html>
