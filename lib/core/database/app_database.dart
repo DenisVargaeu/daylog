@@ -198,6 +198,22 @@ class CaffeineLogs extends Table {
   TextColumn get note => text().nullable()();
 }
 
+/// Offline community / official `.dlmod` extension packs extending Daylog's
+/// food, sport, habit, caffeine drink, and day tag catalogs locally.
+class InstalledModules extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get moduleId => text().withLength(min: 2, max: 64).unique()();
+  TextColumn get name => text().withLength(min: 1, max: 80)();
+  TextColumn get version => text().withLength(min: 1, max: 32)();
+  TextColumn get author => text().withLength(min: 1, max: 80)();
+  TextColumn get description => text().nullable()();
+  BoolColumn get isEnabled => boolean().withDefault(const Constant(true))();
+  TextColumn get payloadJson => text()();
+  DateTimeColumn get installedAt =>
+      dateTime().withDefault(currentDateAndTime)();
+  DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
+}
+
 @DriftDatabase(
   tables: [
     DailyEntries,
@@ -211,6 +227,7 @@ class CaffeineLogs extends Table {
     MedicationItems,
     MedicationLogs,
     CaffeineLogs,
+    InstalledModules,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -232,7 +249,7 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 8;
+  int get schemaVersion => 9;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -268,6 +285,9 @@ class AppDatabase extends _$AppDatabase {
           }
           if (from < 8) {
             await m.addColumn(dailyEntries, dailyEntries.pulseBpm);
+          }
+          if (from < 9) {
+            await m.createTable(installedModules);
           }
         },
         beforeOpen: (OpeningDetails details) async {

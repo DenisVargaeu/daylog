@@ -12,6 +12,7 @@ import '../../../shared/models/food_item.dart';
 import '../../../shared/models/medication_item.dart';
 import '../../../shared/models/mood_level.dart';
 import '../../../shared/models/sleep_quality.dart';
+import '../../modules/domain/daylog_module.dart';
 
 /// Structured daily journal items extracted offline from a free-form natural
 /// language sentence (supporting Slovak, English, and German, with or without
@@ -146,6 +147,8 @@ abstract final class SmartLogParser {
     List<HabitDefinition> activeHabits = const [],
     List<MedicationItem> activeMedications = const [],
     Set<String> alreadyTakenMedSlots = const {},
+    DaylogModuleActiveBundle moduleBundle = DaylogModuleActiveBundle.empty,
+    String languageCode = 'en',
     double? userWeightKg,
     DateTime? now,
   }) {
@@ -163,10 +166,29 @@ abstract final class SmartLogParser {
     final steps = _extractSteps(norm);
     final pulseBpm = _extractPulseBpm(norm);
     final screenTimeMinutes = _extractScreenTimeMinutes(norm);
-    final caffeineLogs = _extractCaffeine(norm, clock);
-    final activities = _extractActivities(norm, userWeightKg);
-    final foodLogs = _extractFoods(norm, foodCatalog);
-    final dayTags = _extractDayTags(norm);
+    final caffeineLogs = _extractCaffeine(
+      norm,
+      clock,
+      moduleDrinks: moduleBundle.caffeineDrinks,
+      languageCode: languageCode,
+    );
+    final activities = _extractActivities(
+      norm,
+      userWeightKg,
+      moduleSports: moduleBundle.sports,
+      languageCode: languageCode,
+    );
+    final foodLogs = _extractFoods(
+      norm,
+      foodCatalog,
+      moduleFoods: moduleBundle.foods,
+      languageCode: languageCode,
+    );
+    final dayTags = _extractDayTags(
+      norm,
+      moduleTags: moduleBundle.dayTags,
+      languageCode: languageCode,
+    );
     final readingLogs = _extractReading(norm, activeBooks);
     final completedHabits = _extractCompletedHabits(norm, activeHabits);
     final medicationLogs = _extractMedicationLogs(
@@ -449,13 +471,64 @@ abstract final class SmartLogParser {
     ),
   ];
 
-  static List<CaffeineLogItem> _extractCaffeine(String norm, DateTime now) {
+  static List<CaffeineLogItem> _extractCaffeine(
+    String norm,
+    DateTime now, {
+    List<DaylogModuleCaffeineDrink> moduleDrinks = const [],
+    String languageCode = 'en',
+  }) {
     final items = <CaffeineLogItem>[];
     final defaultTime = CaffeineLogItem.formatTimeOfDay(now);
 
     // Split into short clauses so times & counts bind to the right drink.
     final clauses = norm.split(RegExp(r'[,;\n]+'));
     for (final clause in clauses) {
+      // Match active `.dlmod` custom caffeine drinks first so specific module
+      // drinks override generic built-in aliases on the same text span.
+      final moduleSpans = <(int, int)>[];
+      for (final modDrink in moduleDrinks) {
+        final terms = <String>[
+          for (final v in modDrink.name.allVariants) normalize(v),
+          for (final a in modDrink.aliases) normalize(a),
+        ].where((t) => t.length >= 3).toSet();
+        for (final term in terms) {
+          final regex = RegExp(
+            '(?:(\\d+|jeden|jedna|jedno|dva|dve|tri|styri|one|two|three|four|ein|eine|zwei|drei)\\s*(?:x\\s*)?)?\\b${RegExp.escape(term)}\\w*',
+          );
+          final match = regex.firstMatch(clause);
+          if (match == null) continue;
+          moduleSpans.add((match.start, match.end));
+          final explicitCount = _parseSmallWordNumber(match.group(1));
+          final tail = clause.substring(match.end);
+          final mgMatch = RegExp(r'^\s*(\d{1,4})\s*mg\b').firstMatch(tail);
+          final mg = mgMatch != null
+              ? (int.tryParse(mgMatch.group(1)!) ?? modDrink.caffeineMg).clamp(
+                  DaylogValidators.minCaffeineMg,
+                  DaylogValidators.maxCaffeineMg,
+                )
+              : modDrink.caffeineMg;
+          final times = _extractTimesFromClause(tail);
+          final count = math.max(
+            1,
+            math.min(6, explicitCount ?? (times.isNotEmpty ? times.length : 1)),
+          );
+          for (var i = 0; i < count; i++) {
+            final time = i < times.length
+                ? times[i]
+                : (times.isNotEmpty ? times.last : defaultTime);
+            items.add(
+              CaffeineLogItem(
+                drinkType: CaffeineDrinkType.custom,
+                caffeineMg: mg,
+                timeOfDay: time,
+                note: modDrink.localizedName(languageCode),
+              ),
+            );
+          }
+          break;
+        }
+      }
+
       for (final (drinkType, keywords) in _caffeinePatterns) {
         final pattern = keywords.map(RegExp.escape).join('|');
         final regex = RegExp(
@@ -463,6 +536,10 @@ abstract final class SmartLogParser {
         );
         final match = regex.firstMatch(clause);
         if (match == null) continue;
+        final overlapsModule = moduleSpans.any(
+          (s) => match.start < s.$2 && match.end > s.$1,
+        );
+        if (overlapsModule) continue;
 
         // Avoid double-matching "kava" when "latte" or "espresso" already matched
         // in the same clause without an explicit coffee mention.
@@ -614,13 +691,56 @@ abstract final class SmartLogParser {
 
   static List<ActivityItem> _extractActivities(
     String norm,
-    double? userWeightKg,
-  ) {
+    double? userWeightKg, {
+    List<DaylogModuleSport> moduleSports = const [],
+    String languageCode = 'en',
+  }) {
     final items = <ActivityItem>[];
     final seenTypes = <ActivityType>{};
+    final seenModuleSports = <String>{};
     final clauses = norm.split(RegExp(r'[,;\n]+'));
 
     for (final clause in clauses) {
+      // Check active `.dlmod` sports first so specific module sports take priority
+      // over generic built-in keywords.
+      var matchedModuleInClause = false;
+      for (final modSport in moduleSports) {
+        final key = modSport.name.en.toLowerCase();
+        if (seenModuleSports.contains(key)) continue;
+        final terms = <String>[
+          for (final v in modSport.name.allVariants) normalize(v),
+          for (final a in modSport.aliases) normalize(a),
+        ].where((t) => t.length >= 3).toSet();
+        var hit = false;
+        for (final term in terms) {
+          if (RegExp('\\b${RegExp.escape(term)}\\w*').hasMatch(clause)) {
+            hit = true;
+            break;
+          }
+        }
+        if (!hit) continue;
+        final durationMins = _extractDurationMinutes(clause);
+        if (durationMins == null) continue;
+        seenModuleSports.add(key);
+        matchedModuleInClause = true;
+        final intensity = _detectIntensity(clause);
+        final kcal = modSport.estimateCalories(
+          durationMins,
+          intensity: intensity,
+          weightKg: userWeightKg,
+        );
+        items.add(
+          ActivityItem(
+            type: ActivityType.sport,
+            durationMinutes: durationMins,
+            intensity: intensity,
+            estimatedCalories: kcal,
+            note: modSport.localizedName(languageCode),
+          ),
+        );
+      }
+      if (matchedModuleInClause) continue;
+
       for (final (type, keywords) in _activityKeywords) {
         if (seenTypes.contains(type)) continue;
         final pattern = keywords.map(RegExp.escape).join('|');
@@ -775,10 +895,24 @@ abstract final class SmartLogParser {
 
   static List<FoodLogItem> _extractFoods(
     String norm,
-    List<FoodCatalogItem> catalog,
-  ) {
+    List<FoodCatalogItem> catalog, {
+    List<DaylogModuleFood> moduleFoods = const [],
+    String languageCode = 'en',
+  }) {
     final results = <FoodLogItem>[];
     final matchedCatalogIds = <int>{};
+    final matchedNamesLower = <String>{};
+
+    final modAliasesByLower = <String, List<String>>{};
+    for (final mf in moduleFoods) {
+      final allTerms = [
+        for (final v in mf.name.allVariants) normalize(v),
+        for (final a in mf.aliases) normalize(a),
+      ];
+      for (final v in mf.name.allVariants) {
+        modAliasesByLower[normalize(v)] = allTerms;
+      }
+    }
 
     for (final item in catalog) {
       if (item.isArchived) continue;
@@ -786,10 +920,11 @@ abstract final class SmartLogParser {
       // Skip "Coffee with milk" so caffeine parser handles coffee cleanly
       if (canonicalLower == 'coffee with milk') continue;
 
-      final terms = <String>[
+      final terms = <String>{
         canonicalLower,
         ...?_foodAliasesByCanonicalLower[canonicalLower],
-      ];
+        ...?modAliasesByLower[canonicalLower],
+      };
 
       for (final term in terms) {
         if (term.length < 3) continue;
@@ -799,10 +934,44 @@ abstract final class SmartLogParser {
         final m = regex.firstMatch(norm);
         if (m == null) continue;
         if (!matchedCatalogIds.add(item.id)) break;
+        matchedNamesLower.add(canonicalLower);
 
         final rawCount = m.group(1);
         final servings = _parseServingsToken(rawCount) ?? 1.0;
         results.add(FoodLogItem.fromCatalog(item, servings: servings));
+        break;
+      }
+    }
+
+    // Match module foods not already present in the DB catalog.
+    for (final mf in moduleFoods) {
+      final variantNorms = [
+        for (final v in mf.name.allVariants) normalize(v),
+      ];
+      if (variantNorms.any(matchedNamesLower.contains)) continue;
+      final terms = <String>{
+        ...variantNorms,
+        for (final a in mf.aliases) normalize(a),
+      };
+      for (final term in terms) {
+        if (term.length < 3) continue;
+        final regex = RegExp(
+          '(?:(\\d+(?:\\.\\d+)?|jeden|jedna|jedno|dva|dve|tri|styri|one|two|three|four|ein|eine|zwei|drei)\\s*(?:x\\s*)?)?\\b${RegExp.escape(term)}\\w*',
+        );
+        final m = regex.firstMatch(norm);
+        if (m == null) continue;
+        matchedNamesLower.addAll(variantNorms);
+        final servings = _parseServingsToken(m.group(1)) ?? 1.0;
+        final total = (mf.caloriesPerServing * servings).round();
+        results.add(
+          FoodLogItem(
+            foodName: mf.localizedName(languageCode),
+            servingLabel: mf.localizedServingLabel(languageCode),
+            servings: servings,
+            caloriesPerServing: mf.caloriesPerServing,
+            totalCalories: total,
+          ),
+        );
         break;
       }
     }
@@ -952,12 +1121,28 @@ abstract final class SmartLogParser {
     ),
   ];
 
-  static List<String> _extractDayTags(String norm) {
+  static List<String> _extractDayTags(
+    String norm, {
+    List<DaylogModuleDayTag> moduleTags = const [],
+    String languageCode = 'en',
+  }) {
     final tags = <String>[];
     for (final (tag, keywords) in _dayTagPatterns) {
       for (final kw in keywords) {
         if (RegExp('\\b${RegExp.escape(kw)}').hasMatch(norm)) {
           tags.add(tag.key);
+          break;
+        }
+      }
+    }
+    for (final modTag in moduleTags) {
+      final terms = <String>[
+        for (final v in modTag.name.allVariants) normalize(v),
+        for (final a in modTag.aliases) normalize(a),
+      ].where((t) => t.length >= 3).toSet();
+      for (final kw in terms) {
+        if (RegExp('\\b${RegExp.escape(kw)}').hasMatch(norm)) {
+          tags.add(modTag.localizedName(languageCode));
           break;
         }
       }

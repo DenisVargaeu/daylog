@@ -11,6 +11,8 @@ import '../../../../core/utils/validators.dart';
 import '../../../../shared/models/activity_type.dart';
 import '../../../../shared/models/daily_record.dart';
 import '../../../../shared/widgets/estimate_disclaimer_banner.dart';
+import '../../../modules/data/module_repository.dart';
+import '../../../modules/domain/daylog_module.dart';
 import '../../../settings/data/preferences_repository.dart';
 import '../../data/journal_repository.dart';
 
@@ -42,6 +44,7 @@ class ActivityEditorSheet extends ConsumerStatefulWidget {
 class _ActivityEditorSheetState extends ConsumerState<ActivityEditorSheet> {
   final _formKey = GlobalKey<FormState>();
   late ActivityType _type;
+  DaylogModuleSport? _selectedModuleSport;
   late TextEditingController _durationController;
   late TextEditingController _caloriesController;
   late TextEditingController _noteController;
@@ -77,6 +80,13 @@ class _ActivityEditorSheetState extends ConsumerState<ActivityEditorSheet> {
 
   int _computeAutoEstimatedCalories(double? weightKg) {
     final duration = int.tryParse(_durationController.text.trim()) ?? 0;
+    if (_selectedModuleSport != null) {
+      return _selectedModuleSport!.estimateCalories(
+        duration,
+        intensity: _intensity,
+        weightKg: weightKg,
+      );
+    }
     return _type.estimateCalories(
       duration,
       intensity: _intensity,
@@ -89,21 +99,31 @@ class _ActivityEditorSheetState extends ConsumerState<ActivityEditorSheet> {
     final duration = int.parse(_durationController.text.trim());
     final customCalRaw = _caloriesController.text.trim();
     final estimatedCalories = customCalRaw.isEmpty
-        ? _type.estimateCalories(
-            duration,
-            intensity: _intensity,
-            weightKg: _effectiveWeightKg,
-          )
+        ? _computeAutoEstimatedCalories(_effectiveWeightKg)
         : int.parse(customCalRaw);
-    final note = _noteController.text.trim();
+    final rawNote = _noteController.text.trim();
+    final modSport = _selectedModuleSport;
+    String? finalNote;
+    if (modSport != null) {
+      final sportName = modSport.localizedName(context.l10n.languageCode);
+      if (rawNote.isEmpty) {
+        finalNote = sportName;
+      } else if (rawNote.toLowerCase().contains(sportName.toLowerCase())) {
+        finalNote = rawNote;
+      } else {
+        finalNote = '$sportName · $rawNote';
+      }
+    } else {
+      finalNote = rawNote.isEmpty ? null : rawNote;
+    }
     Navigator.of(context).pop(
       ActivityItem(
         id: widget.initial?.id,
-        type: _type,
+        type: modSport != null ? ActivityType.sport : _type,
         durationMinutes: duration,
         intensity: _intensity,
         estimatedCalories: estimatedCalories,
-        note: note.isEmpty ? null : note,
+        note: finalNote,
       ),
     );
   }
@@ -115,6 +135,7 @@ class _ActivityEditorSheetState extends ConsumerState<ActivityEditorSheet> {
     final l10n = context.l10n;
     final prefs = ref.watch(userPreferencesProvider);
     final latestWeight = ref.watch(latestWeightProvider);
+    final moduleSports = ref.watch(activeModuleBundleProvider).sports;
     final effectiveWeightKg =
         prefs.useWeightForEstimates ? latestWeight?.weightKg : null;
     final activityTone = SectionColors.activity(theme.brightness);
@@ -146,20 +167,58 @@ class _ActivityEditorSheetState extends ConsumerState<ActivityEditorSheet> {
                 children: [
                   for (final type in ActivityType.values)
                     ChoiceChip(
-                      selected: _type == type,
+                      selected: _selectedModuleSport == null && _type == type,
                       showCheckmark: false,
                       avatar: Icon(
                         type.icon,
                         size: 18,
-                        color: _type == type
+                        color: (_selectedModuleSport == null && _type == type)
                             ? scheme.onSecondaryContainer
                             : scheme.onSurfaceVariant,
                       ),
                       label: Text(l10n.activityTypeLabel(type)),
-                      onSelected: (_) => setState(() => _type = type),
+                      onSelected: (_) => setState(() {
+                        _selectedModuleSport = null;
+                        _type = type;
+                      }),
                     ),
                 ],
               ),
+              if (moduleSports.isNotEmpty) ...[
+                const SizedBox(height: 14),
+                Text(
+                  l10n.t('modules_sports_section'),
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final sport in moduleSports)
+                      ChoiceChip(
+                        selected:
+                            _selectedModuleSport?.name.en == sport.name.en,
+                        showCheckmark: false,
+                        avatar: Icon(
+                          sport.icon,
+                          size: 18,
+                          color: _selectedModuleSport?.name.en == sport.name.en
+                              ? scheme.onSecondaryContainer
+                              : scheme.onSurfaceVariant,
+                        ),
+                        label: Text(sport.localizedName(l10n.languageCode)),
+                        onSelected: (_) => setState(() {
+                          _selectedModuleSport = sport;
+                          _type = ActivityType.sport;
+                        }),
+                      ),
+                  ],
+                ),
+              ],
               const SizedBox(height: 20),
               Text(l10n.t('activity_editor_duration'),
                   style: theme.textTheme.titleSmall),

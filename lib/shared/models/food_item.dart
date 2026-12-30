@@ -95,7 +95,7 @@ class FoodLogItem {
   }) {
     final total = (item.caloriesPerServing * servings).round();
     return FoodLogItem(
-      foodItemId: item.id,
+      foodItemId: item.id > 0 ? item.id : null,
       foodName: item.name,
       servingLabel: item.servingLabel,
       servings: servings,

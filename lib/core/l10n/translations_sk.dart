@@ -1190,6 +1190,62 @@ const Map<String, String> translationsSk = {
   'weight_goal_settings_title': 'Cieľ váhy / BMI',
   'weight_goal_settings_off': 'Vypnuté (voliteľné)',
 
+  // Offline .dlmod Modules
+  'modules_title': 'Moduly (.dlmod)',
+  'modules_more_sub': 'Rozšír jedlá, športy, návyky, kofeín a tagy offline',
+  'modules_more_active_sub': 'Aktívne offline balíčky: {count}',
+  'modules_settings_sub': 'Importuj, prepínaj alebo exportuj .dlmod balíčky',
+  'modules_sports_section': 'Športy z modulov',
+  'modules_hero_title': 'Offline rozširujúce balíčky',
+  'modules_hero_sub':
+      'Rozšír Daylog o dátové .dlmod balíčky s jedlami, športmi, návykmi, kofeínovými nápojmi a tagmi — bez internetu.',
+  'modules_import_action': 'Importovať .dlmod',
+  'modules_export_action': 'Exportovať .dlmod',
+  'modules_official_library_btn': 'Otvoriť oficiálnu .dlmod knižnicu (Web)',
+  'modules_offline_note':
+      'Stiahni .dlmod súbor v prehliadači a ťukni naň (alebo použi Import) pre bezpečný náhľad a inštaláciu offline.',
+  'modules_library_url_copied': 'Odkaz na oficiálnu knižnicu bol skopírovaný',
+  'modules_installed_section': 'Nainštalované moduly',
+  'modules_empty_title': 'Zatiaľ žiadne moduly',
+  'modules_empty_body':
+      'Importuj oficiálny alebo komunitný súbor .dlmod a rozšír svoju offline databázu jedál, športov, návykov, kofeínu a tagov.',
+  'modules_count_foods': '{n} jedál',
+  'modules_count_sports': '{n} športov',
+  'modules_count_habits': '{n} návykov',
+  'modules_count_caffeine': '{n} nápojov',
+  'modules_count_tags': '{n} tagov',
+  'modules_inspect_action': 'Obsah',
+  'modules_uninstall_action': 'Odinštalovať',
+  'modules_uninstall_title': 'Odinštalovať modul?',
+  'modules_uninstall_body':
+      'Odstrániť „{name}“ z nainštalovaných modulov? Tvoje staršie záznamy v denníku zostanú úplne nedotknuté.',
+  'modules_uninstalled_msg': 'Modul „{name}“ bol odstránený',
+  'modules_preview_install_title': 'Nainštalovať .dlmod modul',
+  'modules_preview_update_title': 'Aktualizovať .dlmod modul',
+  'modules_import_habits_toggle': 'Pridať návyky z modulu do môjho zoznamu',
+  'modules_import_habits_sub':
+      'Pridá nové návyky bez vytvárania duplikátov k existujúcim',
+  'modules_safety_note':
+      'Čistý dátový JSON balíček: neobsahuje žiadny spustiteľný kód a funguje 100 % offline. Kedykoľvek ho môžeš vypnúť alebo odstrániť.',
+  'modules_install_btn': 'Nainštalovať',
+  'modules_update_btn': 'Aktualizovať',
+  'modules_installed_msg': 'Modul „{name}“ bol nainštalovaný',
+  'modules_updated_msg': 'Modul „{name}“ bol aktualizovaný',
+  'modules_import_error': 'Nepodarilo sa importovať modul: {error}',
+  'modules_export_dialog_title': 'Exportovať vlastný .dlmod balíček',
+  'modules_export_name_label': 'Názov modulu',
+  'modules_export_name_required': 'Zadaj názov modulu.',
+  'modules_export_author_label': 'Autor',
+  'modules_export_desc_label': 'Krátky popis (voliteľné)',
+  'modules_export_opt_foods': 'Zahrnúť moje vlastné jedlá',
+  'modules_export_opt_habits': 'Zahrnúť moje aktívne návyky',
+  'modules_export_opt_extras':
+      'Zahrnúť športy, nápoje a tagy z aktívnych modulov',
+  'modules_export_empty':
+      'Nie je čo exportovať. Pridaj vlastné jedlá/návyky alebo zapni nejaký modul.',
+  'modules_export_saved': 'Exportované: {file}',
+  'modules_export_error': 'Export zlyhal: {error}',
+
   // Plural helpers
   'entry_one': '{n} záznam',
   'entry_many': '{n} záznamov',

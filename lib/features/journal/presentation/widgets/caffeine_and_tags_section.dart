@@ -8,6 +8,7 @@ import '../../../../core/theme/section_colors.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../shared/models/caffeine_and_tags.dart';
 import '../../../../shared/widgets/expressive_section.dart';
+import '../../../modules/domain/daylog_module.dart';
 
 /// Quick 1-tap & custom caffeine beverage tracker for a journal day.
 ///
@@ -18,10 +19,12 @@ class CaffeineSectionEditor extends StatelessWidget {
     super.key,
     required this.logs,
     required this.onChanged,
+    this.moduleDrinks = const [],
   });
 
   final List<CaffeineLogItem> logs;
   final ValueChanged<List<CaffeineLogItem>> onChanged;
+  final List<DaylogModuleCaffeineDrink> moduleDrinks;
 
   static const List<CaffeineDrinkType> _quickDrinks = [
     CaffeineDrinkType.espresso,
@@ -42,6 +45,24 @@ class CaffeineSectionEditor extends StatelessWidget {
         drinkType: type,
         caffeineMg: type.defaultMg,
         timeOfDay: nowTime,
+      ),
+    ]..sort((a, b) => a.timeMinutes.compareTo(b.timeMinutes));
+    onChanged(next);
+  }
+
+  void _quickAddModuleDrink(
+    DaylogModuleCaffeineDrink drink,
+    String langCode,
+  ) {
+    HapticFeedback.lightImpact();
+    final nowTime = CaffeineLogItem.formatTimeOfDay(DateTime.now());
+    final next = [
+      ...logs,
+      CaffeineLogItem(
+        drinkType: CaffeineDrinkType.custom,
+        caffeineMg: drink.caffeineMg,
+        timeOfDay: nowTime,
+        note: drink.localizedName(langCode),
       ),
     ]..sort((a, b) => a.timeMinutes.compareTo(b.timeMinutes));
     onChanged(next);
@@ -162,6 +183,26 @@ class CaffeineSectionEditor extends StatelessWidget {
                     color: scheme.outlineVariant.withValues(alpha: 0.4),
                   ),
                   onPressed: () => _quickAdd(drink),
+                ),
+              for (final modDrink in moduleDrinks)
+                ActionChip(
+                  avatar: Icon(
+                    modDrink.icon,
+                    size: 16,
+                    color: tone.accent,
+                  ),
+                  label: Text(
+                    '${modDrink.localizedName(l10n.languageCode)} · ${modDrink.caffeineMg} mg',
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  backgroundColor: scheme.surfaceContainerLow,
+                  side: BorderSide(
+                    color: tone.accent.withValues(alpha: 0.35),
+                  ),
+                  onPressed: () =>
+                      _quickAddModuleDrink(modDrink, l10n.languageCode),
                 ),
             ],
           ),
@@ -504,10 +545,12 @@ class DayTagsSectionEditor extends StatelessWidget {
     super.key,
     required this.selectedTags,
     required this.onChanged,
+    this.moduleTags = const [],
   });
 
   final List<String> selectedTags;
   final ValueChanged<List<String>> onChanged;
+  final List<DaylogModuleDayTag> moduleTags;
 
   bool _isSelected(String tagKey) {
     final lower = tagKey.toLowerCase();
@@ -544,8 +587,17 @@ class DayTagsSectionEditor extends StatelessWidget {
     final scheme = theme.colorScheme;
     final l10n = context.l10n;
     final moodTone = SectionColors.mood(theme.brightness);
-    final customTags =
-        selectedTags.where((t) => BuiltInDayTag.tryFromKey(t) == null).toList();
+    final moduleTagNamesLower = {
+      for (final mt in moduleTags)
+        for (final v in mt.name.allVariants) v.toLowerCase(),
+    };
+    final customTags = selectedTags
+        .where(
+          (t) =>
+              BuiltInDayTag.tryFromKey(t) == null &&
+              !moduleTagNamesLower.contains(t.toLowerCase()),
+        )
+        .toList();
 
     return ExpressiveSurface(
       padding: const EdgeInsets.symmetric(vertical: 4),
@@ -626,6 +678,41 @@ class DayTagsSectionEditor extends StatelessWidget {
                             : scheme.outlineVariant.withValues(alpha: 0.4),
                       ),
                       onSelected: (_) => _toggleTag(tag.key),
+                    );
+                  },
+                ),
+              for (final modTag in moduleTags)
+                Builder(
+                  builder: (context) {
+                    final displayName = modTag.localizedName(l10n.languageCode);
+                    final selected = _isSelected(displayName);
+                    final tone = _tagTone(modTag.category, theme.brightness);
+                    return FilterChip(
+                      selected: selected,
+                      showCheckmark: false,
+                      avatar: Icon(
+                        selected ? Icons.check_rounded : modTag.icon,
+                        size: 16,
+                        color: selected
+                            ? tone.onContainer
+                            : scheme.onSurfaceVariant,
+                      ),
+                      label: Text(
+                        displayName,
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          color: selected ? tone.onContainer : scheme.onSurface,
+                          fontWeight:
+                              selected ? FontWeight.w700 : FontWeight.w500,
+                        ),
+                      ),
+                      selectedColor: tone.container,
+                      backgroundColor: scheme.surfaceContainerLow,
+                      side: BorderSide(
+                        color: selected
+                            ? tone.accent.withValues(alpha: 0.5)
+                            : tone.accent.withValues(alpha: 0.25),
+                      ),
+                      onSelected: (_) => _toggleTag(displayName),
                     );
                   },
                 ),

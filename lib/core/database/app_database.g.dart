@@ -4603,6 +4603,521 @@ class CaffeineLogsCompanion extends UpdateCompanion<CaffeineLog> {
   }
 }
 
+class $InstalledModulesTable extends InstalledModules
+    with TableInfo<$InstalledModulesTable, InstalledModule> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $InstalledModulesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+      'id', aliasedName, false,
+      hasAutoIncrement: true,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'));
+  static const VerificationMeta _moduleIdMeta =
+      const VerificationMeta('moduleId');
+  @override
+  late final GeneratedColumn<String> moduleId = GeneratedColumn<String>(
+      'module_id', aliasedName, false,
+      additionalChecks:
+          GeneratedColumn.checkTextLength(minTextLength: 2, maxTextLength: 64),
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'));
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+      'name', aliasedName, false,
+      additionalChecks:
+          GeneratedColumn.checkTextLength(minTextLength: 1, maxTextLength: 80),
+      type: DriftSqlType.string,
+      requiredDuringInsert: true);
+  static const VerificationMeta _versionMeta =
+      const VerificationMeta('version');
+  @override
+  late final GeneratedColumn<String> version = GeneratedColumn<String>(
+      'version', aliasedName, false,
+      additionalChecks:
+          GeneratedColumn.checkTextLength(minTextLength: 1, maxTextLength: 32),
+      type: DriftSqlType.string,
+      requiredDuringInsert: true);
+  static const VerificationMeta _authorMeta = const VerificationMeta('author');
+  @override
+  late final GeneratedColumn<String> author = GeneratedColumn<String>(
+      'author', aliasedName, false,
+      additionalChecks:
+          GeneratedColumn.checkTextLength(minTextLength: 1, maxTextLength: 80),
+      type: DriftSqlType.string,
+      requiredDuringInsert: true);
+  static const VerificationMeta _descriptionMeta =
+      const VerificationMeta('description');
+  @override
+  late final GeneratedColumn<String> description = GeneratedColumn<String>(
+      'description', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _isEnabledMeta =
+      const VerificationMeta('isEnabled');
+  @override
+  late final GeneratedColumn<bool> isEnabled = GeneratedColumn<bool>(
+      'is_enabled', aliasedName, false,
+      type: DriftSqlType.bool,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('CHECK ("is_enabled" IN (0, 1))'),
+      defaultValue: const Constant(true));
+  static const VerificationMeta _payloadJsonMeta =
+      const VerificationMeta('payloadJson');
+  @override
+  late final GeneratedColumn<String> payloadJson = GeneratedColumn<String>(
+      'payload_json', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _installedAtMeta =
+      const VerificationMeta('installedAt');
+  @override
+  late final GeneratedColumn<DateTime> installedAt = GeneratedColumn<DateTime>(
+      'installed_at', aliasedName, false,
+      type: DriftSqlType.dateTime,
+      requiredDuringInsert: false,
+      defaultValue: currentDateAndTime);
+  static const VerificationMeta _updatedAtMeta =
+      const VerificationMeta('updatedAt');
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+      'updated_at', aliasedName, false,
+      type: DriftSqlType.dateTime,
+      requiredDuringInsert: false,
+      defaultValue: currentDateAndTime);
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        moduleId,
+        name,
+        version,
+        author,
+        description,
+        isEnabled,
+        payloadJson,
+        installedAt,
+        updatedAt
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'installed_modules';
+  @override
+  VerificationContext validateIntegrity(Insertable<InstalledModule> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('module_id')) {
+      context.handle(_moduleIdMeta,
+          moduleId.isAcceptableOrUnknown(data['module_id']!, _moduleIdMeta));
+    } else if (isInserting) {
+      context.missing(_moduleIdMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+          _nameMeta, name.isAcceptableOrUnknown(data['name']!, _nameMeta));
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('version')) {
+      context.handle(_versionMeta,
+          version.isAcceptableOrUnknown(data['version']!, _versionMeta));
+    } else if (isInserting) {
+      context.missing(_versionMeta);
+    }
+    if (data.containsKey('author')) {
+      context.handle(_authorMeta,
+          author.isAcceptableOrUnknown(data['author']!, _authorMeta));
+    } else if (isInserting) {
+      context.missing(_authorMeta);
+    }
+    if (data.containsKey('description')) {
+      context.handle(
+          _descriptionMeta,
+          description.isAcceptableOrUnknown(
+              data['description']!, _descriptionMeta));
+    }
+    if (data.containsKey('is_enabled')) {
+      context.handle(_isEnabledMeta,
+          isEnabled.isAcceptableOrUnknown(data['is_enabled']!, _isEnabledMeta));
+    }
+    if (data.containsKey('payload_json')) {
+      context.handle(
+          _payloadJsonMeta,
+          payloadJson.isAcceptableOrUnknown(
+              data['payload_json']!, _payloadJsonMeta));
+    } else if (isInserting) {
+      context.missing(_payloadJsonMeta);
+    }
+    if (data.containsKey('installed_at')) {
+      context.handle(
+          _installedAtMeta,
+          installedAt.isAcceptableOrUnknown(
+              data['installed_at']!, _installedAtMeta));
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(_updatedAtMeta,
+          updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  InstalledModule map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return InstalledModule(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      moduleId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}module_id'])!,
+      name: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}name'])!,
+      version: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}version'])!,
+      author: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}author'])!,
+      description: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}description']),
+      isEnabled: attachedDatabase.typeMapping
+          .read(DriftSqlType.bool, data['${effectivePrefix}is_enabled'])!,
+      payloadJson: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}payload_json'])!,
+      installedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}installed_at'])!,
+      updatedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}updated_at'])!,
+    );
+  }
+
+  @override
+  $InstalledModulesTable createAlias(String alias) {
+    return $InstalledModulesTable(attachedDatabase, alias);
+  }
+}
+
+class InstalledModule extends DataClass implements Insertable<InstalledModule> {
+  final int id;
+  final String moduleId;
+  final String name;
+  final String version;
+  final String author;
+  final String? description;
+  final bool isEnabled;
+  final String payloadJson;
+  final DateTime installedAt;
+  final DateTime updatedAt;
+  const InstalledModule(
+      {required this.id,
+      required this.moduleId,
+      required this.name,
+      required this.version,
+      required this.author,
+      this.description,
+      required this.isEnabled,
+      required this.payloadJson,
+      required this.installedAt,
+      required this.updatedAt});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['module_id'] = Variable<String>(moduleId);
+    map['name'] = Variable<String>(name);
+    map['version'] = Variable<String>(version);
+    map['author'] = Variable<String>(author);
+    if (!nullToAbsent || description != null) {
+      map['description'] = Variable<String>(description);
+    }
+    map['is_enabled'] = Variable<bool>(isEnabled);
+    map['payload_json'] = Variable<String>(payloadJson);
+    map['installed_at'] = Variable<DateTime>(installedAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  InstalledModulesCompanion toCompanion(bool nullToAbsent) {
+    return InstalledModulesCompanion(
+      id: Value(id),
+      moduleId: Value(moduleId),
+      name: Value(name),
+      version: Value(version),
+      author: Value(author),
+      description: description == null && nullToAbsent
+          ? const Value.absent()
+          : Value(description),
+      isEnabled: Value(isEnabled),
+      payloadJson: Value(payloadJson),
+      installedAt: Value(installedAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory InstalledModule.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return InstalledModule(
+      id: serializer.fromJson<int>(json['id']),
+      moduleId: serializer.fromJson<String>(json['moduleId']),
+      name: serializer.fromJson<String>(json['name']),
+      version: serializer.fromJson<String>(json['version']),
+      author: serializer.fromJson<String>(json['author']),
+      description: serializer.fromJson<String?>(json['description']),
+      isEnabled: serializer.fromJson<bool>(json['isEnabled']),
+      payloadJson: serializer.fromJson<String>(json['payloadJson']),
+      installedAt: serializer.fromJson<DateTime>(json['installedAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'moduleId': serializer.toJson<String>(moduleId),
+      'name': serializer.toJson<String>(name),
+      'version': serializer.toJson<String>(version),
+      'author': serializer.toJson<String>(author),
+      'description': serializer.toJson<String?>(description),
+      'isEnabled': serializer.toJson<bool>(isEnabled),
+      'payloadJson': serializer.toJson<String>(payloadJson),
+      'installedAt': serializer.toJson<DateTime>(installedAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  InstalledModule copyWith(
+          {int? id,
+          String? moduleId,
+          String? name,
+          String? version,
+          String? author,
+          Value<String?> description = const Value.absent(),
+          bool? isEnabled,
+          String? payloadJson,
+          DateTime? installedAt,
+          DateTime? updatedAt}) =>
+      InstalledModule(
+        id: id ?? this.id,
+        moduleId: moduleId ?? this.moduleId,
+        name: name ?? this.name,
+        version: version ?? this.version,
+        author: author ?? this.author,
+        description: description.present ? description.value : this.description,
+        isEnabled: isEnabled ?? this.isEnabled,
+        payloadJson: payloadJson ?? this.payloadJson,
+        installedAt: installedAt ?? this.installedAt,
+        updatedAt: updatedAt ?? this.updatedAt,
+      );
+  InstalledModule copyWithCompanion(InstalledModulesCompanion data) {
+    return InstalledModule(
+      id: data.id.present ? data.id.value : this.id,
+      moduleId: data.moduleId.present ? data.moduleId.value : this.moduleId,
+      name: data.name.present ? data.name.value : this.name,
+      version: data.version.present ? data.version.value : this.version,
+      author: data.author.present ? data.author.value : this.author,
+      description:
+          data.description.present ? data.description.value : this.description,
+      isEnabled: data.isEnabled.present ? data.isEnabled.value : this.isEnabled,
+      payloadJson:
+          data.payloadJson.present ? data.payloadJson.value : this.payloadJson,
+      installedAt:
+          data.installedAt.present ? data.installedAt.value : this.installedAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('InstalledModule(')
+          ..write('id: $id, ')
+          ..write('moduleId: $moduleId, ')
+          ..write('name: $name, ')
+          ..write('version: $version, ')
+          ..write('author: $author, ')
+          ..write('description: $description, ')
+          ..write('isEnabled: $isEnabled, ')
+          ..write('payloadJson: $payloadJson, ')
+          ..write('installedAt: $installedAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, moduleId, name, version, author,
+      description, isEnabled, payloadJson, installedAt, updatedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is InstalledModule &&
+          other.id == this.id &&
+          other.moduleId == this.moduleId &&
+          other.name == this.name &&
+          other.version == this.version &&
+          other.author == this.author &&
+          other.description == this.description &&
+          other.isEnabled == this.isEnabled &&
+          other.payloadJson == this.payloadJson &&
+          other.installedAt == this.installedAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class InstalledModulesCompanion extends UpdateCompanion<InstalledModule> {
+  final Value<int> id;
+  final Value<String> moduleId;
+  final Value<String> name;
+  final Value<String> version;
+  final Value<String> author;
+  final Value<String?> description;
+  final Value<bool> isEnabled;
+  final Value<String> payloadJson;
+  final Value<DateTime> installedAt;
+  final Value<DateTime> updatedAt;
+  const InstalledModulesCompanion({
+    this.id = const Value.absent(),
+    this.moduleId = const Value.absent(),
+    this.name = const Value.absent(),
+    this.version = const Value.absent(),
+    this.author = const Value.absent(),
+    this.description = const Value.absent(),
+    this.isEnabled = const Value.absent(),
+    this.payloadJson = const Value.absent(),
+    this.installedAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+  });
+  InstalledModulesCompanion.insert({
+    this.id = const Value.absent(),
+    required String moduleId,
+    required String name,
+    required String version,
+    required String author,
+    this.description = const Value.absent(),
+    this.isEnabled = const Value.absent(),
+    required String payloadJson,
+    this.installedAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+  })  : moduleId = Value(moduleId),
+        name = Value(name),
+        version = Value(version),
+        author = Value(author),
+        payloadJson = Value(payloadJson);
+  static Insertable<InstalledModule> custom({
+    Expression<int>? id,
+    Expression<String>? moduleId,
+    Expression<String>? name,
+    Expression<String>? version,
+    Expression<String>? author,
+    Expression<String>? description,
+    Expression<bool>? isEnabled,
+    Expression<String>? payloadJson,
+    Expression<DateTime>? installedAt,
+    Expression<DateTime>? updatedAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (moduleId != null) 'module_id': moduleId,
+      if (name != null) 'name': name,
+      if (version != null) 'version': version,
+      if (author != null) 'author': author,
+      if (description != null) 'description': description,
+      if (isEnabled != null) 'is_enabled': isEnabled,
+      if (payloadJson != null) 'payload_json': payloadJson,
+      if (installedAt != null) 'installed_at': installedAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+    });
+  }
+
+  InstalledModulesCompanion copyWith(
+      {Value<int>? id,
+      Value<String>? moduleId,
+      Value<String>? name,
+      Value<String>? version,
+      Value<String>? author,
+      Value<String?>? description,
+      Value<bool>? isEnabled,
+      Value<String>? payloadJson,
+      Value<DateTime>? installedAt,
+      Value<DateTime>? updatedAt}) {
+    return InstalledModulesCompanion(
+      id: id ?? this.id,
+      moduleId: moduleId ?? this.moduleId,
+      name: name ?? this.name,
+      version: version ?? this.version,
+      author: author ?? this.author,
+      description: description ?? this.description,
+      isEnabled: isEnabled ?? this.isEnabled,
+      payloadJson: payloadJson ?? this.payloadJson,
+      installedAt: installedAt ?? this.installedAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (moduleId.present) {
+      map['module_id'] = Variable<String>(moduleId.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (version.present) {
+      map['version'] = Variable<String>(version.value);
+    }
+    if (author.present) {
+      map['author'] = Variable<String>(author.value);
+    }
+    if (description.present) {
+      map['description'] = Variable<String>(description.value);
+    }
+    if (isEnabled.present) {
+      map['is_enabled'] = Variable<bool>(isEnabled.value);
+    }
+    if (payloadJson.present) {
+      map['payload_json'] = Variable<String>(payloadJson.value);
+    }
+    if (installedAt.present) {
+      map['installed_at'] = Variable<DateTime>(installedAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('InstalledModulesCompanion(')
+          ..write('id: $id, ')
+          ..write('moduleId: $moduleId, ')
+          ..write('name: $name, ')
+          ..write('version: $version, ')
+          ..write('author: $author, ')
+          ..write('description: $description, ')
+          ..write('isEnabled: $isEnabled, ')
+          ..write('payloadJson: $payloadJson, ')
+          ..write('installedAt: $installedAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -4619,6 +5134,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       $MedicationItemsTable(this);
   late final $MedicationLogsTable medicationLogs = $MedicationLogsTable(this);
   late final $CaffeineLogsTable caffeineLogs = $CaffeineLogsTable(this);
+  late final $InstalledModulesTable installedModules =
+      $InstalledModulesTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -4634,7 +5151,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         bookReadingLogs,
         medicationItems,
         medicationLogs,
-        caffeineLogs
+        caffeineLogs,
+        installedModules
       ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules(
@@ -8688,6 +9206,253 @@ typedef $$CaffeineLogsTableProcessedTableManager = ProcessedTableManager<
     (CaffeineLog, $$CaffeineLogsTableReferences),
     CaffeineLog,
     PrefetchHooks Function({bool entryId})>;
+typedef $$InstalledModulesTableCreateCompanionBuilder
+    = InstalledModulesCompanion Function({
+  Value<int> id,
+  required String moduleId,
+  required String name,
+  required String version,
+  required String author,
+  Value<String?> description,
+  Value<bool> isEnabled,
+  required String payloadJson,
+  Value<DateTime> installedAt,
+  Value<DateTime> updatedAt,
+});
+typedef $$InstalledModulesTableUpdateCompanionBuilder
+    = InstalledModulesCompanion Function({
+  Value<int> id,
+  Value<String> moduleId,
+  Value<String> name,
+  Value<String> version,
+  Value<String> author,
+  Value<String?> description,
+  Value<bool> isEnabled,
+  Value<String> payloadJson,
+  Value<DateTime> installedAt,
+  Value<DateTime> updatedAt,
+});
+
+class $$InstalledModulesTableFilterComposer
+    extends Composer<_$AppDatabase, $InstalledModulesTable> {
+  $$InstalledModulesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get moduleId => $composableBuilder(
+      column: $table.moduleId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get name => $composableBuilder(
+      column: $table.name, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get version => $composableBuilder(
+      column: $table.version, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get author => $composableBuilder(
+      column: $table.author, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get description => $composableBuilder(
+      column: $table.description, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get isEnabled => $composableBuilder(
+      column: $table.isEnabled, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get payloadJson => $composableBuilder(
+      column: $table.payloadJson, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get installedAt => $composableBuilder(
+      column: $table.installedAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+      column: $table.updatedAt, builder: (column) => ColumnFilters(column));
+}
+
+class $$InstalledModulesTableOrderingComposer
+    extends Composer<_$AppDatabase, $InstalledModulesTable> {
+  $$InstalledModulesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get moduleId => $composableBuilder(
+      column: $table.moduleId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get name => $composableBuilder(
+      column: $table.name, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get version => $composableBuilder(
+      column: $table.version, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get author => $composableBuilder(
+      column: $table.author, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get description => $composableBuilder(
+      column: $table.description, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get isEnabled => $composableBuilder(
+      column: $table.isEnabled, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get payloadJson => $composableBuilder(
+      column: $table.payloadJson, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get installedAt => $composableBuilder(
+      column: $table.installedAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+      column: $table.updatedAt, builder: (column) => ColumnOrderings(column));
+}
+
+class $$InstalledModulesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $InstalledModulesTable> {
+  $$InstalledModulesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get moduleId =>
+      $composableBuilder(column: $table.moduleId, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get version =>
+      $composableBuilder(column: $table.version, builder: (column) => column);
+
+  GeneratedColumn<String> get author =>
+      $composableBuilder(column: $table.author, builder: (column) => column);
+
+  GeneratedColumn<String> get description => $composableBuilder(
+      column: $table.description, builder: (column) => column);
+
+  GeneratedColumn<bool> get isEnabled =>
+      $composableBuilder(column: $table.isEnabled, builder: (column) => column);
+
+  GeneratedColumn<String> get payloadJson => $composableBuilder(
+      column: $table.payloadJson, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get installedAt => $composableBuilder(
+      column: $table.installedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$InstalledModulesTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $InstalledModulesTable,
+    InstalledModule,
+    $$InstalledModulesTableFilterComposer,
+    $$InstalledModulesTableOrderingComposer,
+    $$InstalledModulesTableAnnotationComposer,
+    $$InstalledModulesTableCreateCompanionBuilder,
+    $$InstalledModulesTableUpdateCompanionBuilder,
+    (
+      InstalledModule,
+      BaseReferences<_$AppDatabase, $InstalledModulesTable, InstalledModule>
+    ),
+    InstalledModule,
+    PrefetchHooks Function()> {
+  $$InstalledModulesTableTableManager(
+      _$AppDatabase db, $InstalledModulesTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$InstalledModulesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$InstalledModulesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$InstalledModulesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            Value<String> moduleId = const Value.absent(),
+            Value<String> name = const Value.absent(),
+            Value<String> version = const Value.absent(),
+            Value<String> author = const Value.absent(),
+            Value<String?> description = const Value.absent(),
+            Value<bool> isEnabled = const Value.absent(),
+            Value<String> payloadJson = const Value.absent(),
+            Value<DateTime> installedAt = const Value.absent(),
+            Value<DateTime> updatedAt = const Value.absent(),
+          }) =>
+              InstalledModulesCompanion(
+            id: id,
+            moduleId: moduleId,
+            name: name,
+            version: version,
+            author: author,
+            description: description,
+            isEnabled: isEnabled,
+            payloadJson: payloadJson,
+            installedAt: installedAt,
+            updatedAt: updatedAt,
+          ),
+          createCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            required String moduleId,
+            required String name,
+            required String version,
+            required String author,
+            Value<String?> description = const Value.absent(),
+            Value<bool> isEnabled = const Value.absent(),
+            required String payloadJson,
+            Value<DateTime> installedAt = const Value.absent(),
+            Value<DateTime> updatedAt = const Value.absent(),
+          }) =>
+              InstalledModulesCompanion.insert(
+            id: id,
+            moduleId: moduleId,
+            name: name,
+            version: version,
+            author: author,
+            description: description,
+            isEnabled: isEnabled,
+            payloadJson: payloadJson,
+            installedAt: installedAt,
+            updatedAt: updatedAt,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (
+                    e.readTable<$InstalledModulesTable, InstalledModule>(table),
+                    BaseReferences<_$AppDatabase, $InstalledModulesTable,
+                        InstalledModule>(db, table, e)
+                  ))
+              .toList(),
+          prefetchHooksCallback: null,
+        ));
+}
+
+typedef $$InstalledModulesTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $InstalledModulesTable,
+    InstalledModule,
+    $$InstalledModulesTableFilterComposer,
+    $$InstalledModulesTableOrderingComposer,
+    $$InstalledModulesTableAnnotationComposer,
+    $$InstalledModulesTableCreateCompanionBuilder,
+    $$InstalledModulesTableUpdateCompanionBuilder,
+    (
+      InstalledModule,
+      BaseReferences<_$AppDatabase, $InstalledModulesTable, InstalledModule>
+    ),
+    InstalledModule,
+    PrefetchHooks Function()>;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -8714,4 +9479,6 @@ class $AppDatabaseManager {
       $$MedicationLogsTableTableManager(_db, _db.medicationLogs);
   $$CaffeineLogsTableTableManager get caffeineLogs =>
       $$CaffeineLogsTableTableManager(_db, _db.caffeineLogs);
+  $$InstalledModulesTableTableManager get installedModules =>
+      $$InstalledModulesTableTableManager(_db, _db.installedModules);
 }

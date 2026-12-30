@@ -11,7 +11,7 @@
 <br /><br />
 
 <p>
-  <a href="https://github.com/DenisVargaeu/daylog/releases/download/v3.2.0/daylog-v3.2.0-arm64-v8a.apk"><img src="https://img.shields.io/badge/Download_APK-v3.2.0-2B6A58?style=for-the-badge&logo=android&logoColor=white" alt="Download Daylog v3.2.0 APK" /></a>
+  <a href="https://github.com/DenisVargaeu/daylog/releases/download/v3.3.0/daylog-v3.3.0-arm64-v8a.apk"><img src="https://img.shields.io/badge/Download_APK-v3.3.0-2B6A58?style=for-the-badge&logo=android&logoColor=white" alt="Download Daylog v3.3.0 APK" /></a>
   <a href="https://denisvargaeu.github.io/daylog/docs.html"><img src="https://img.shields.io/badge/Docs-5_Multi--Page_Guides-357F6A?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Daylog Multi-Page Documentation" /></a>
   <a href="https://github.com/DenisVargaeu/daylog-modules"><img src="https://img.shields.io/badge/Modules_.dlmod-Official_Repo-1D6F5B?style=for-the-badge&logo=github&logoColor=white" alt="Daylog Official .dlmod Modules Repository" /></a>
   <a href="https://github.com/DenisVargaeu/daylog/releases"><img src="https://img.shields.io/badge/Releases-GitHub_%2B_Obtainium-215546?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Releases" /></a>
@@ -36,7 +36,7 @@
 
 ## Why Daylog?
 
-Most health apps turn everyday life into a noisy leaderboard — demanding accounts, subscriptions, cloud uploads, and guilt-inducing calorie pressure while distorting charts by turning unlogged days into `0`. **Daylog 3.2 is built to be the calm, 100% offline opposite.**
+Most health apps turn everyday life into a noisy leaderboard — demanding accounts, subscriptions, cloud uploads, and guilt-inducing calorie pressure while distorting charts by turning unlogged days into `0`. **Daylog 3.3 is built to be the calm, 100% offline opposite.**
 
 <table>
   <tr>
@@ -70,17 +70,17 @@ Most health apps turn everyday life into a noisy leaderboard — demanding accou
 
 | Detail | Value |
 | --- | --- |
-| **Latest Release** | [**`v3.2.0`** (`versionCode 43` / split `2043`)](https://github.com/DenisVargaeu/daylog/releases/tag/v3.2.0) |
-| **Recommended APK (`arm64-v8a`)** | [`daylog-v3.2.0-arm64-v8a.apk`](https://github.com/DenisVargaeu/daylog/releases/download/v3.2.0/daylog-v3.2.0-arm64-v8a.apk) *(25.3 MB · modern 64-bit Android phones)* |
-| **Other Architectures** | [`armeabi-v7a` (`23.1 MB`)](https://github.com/DenisVargaeu/daylog/releases/download/v3.2.0/daylog-v3.2.0-armeabi-v7a.apk) · [`x86_64` (`26.8 MB`)](https://github.com/DenisVargaeu/daylog/releases/download/v3.2.0/daylog-v3.2.0-x86_64.apk) · [`universal` (`72.0 MB`)](https://github.com/DenisVargaeu/daylog/releases/download/v3.2.0/daylog-v3.2.0-universal.apk) |
-| **APK SHA-256 (`arm64-v8a`)** | `59cc23d15c162f8c2d35ffdb20611edc1caa1f91cf166194b5c9f8a64b1aaee3` |
-| **APK SHA-256 (`universal`)** | `f0f1d34e22caba23d312af992e32d2fd365cc4214994a8b3e04043bc7bf46e5b` |
+| **Latest Release** | [**`v3.3.0`** (`versionCode 44` / split `2044`)](https://github.com/DenisVargaeu/daylog/releases/tag/v3.3.0) |
+| **Recommended APK (`arm64-v8a`)** | [`daylog-v3.3.0-arm64-v8a.apk`](https://github.com/DenisVargaeu/daylog/releases/download/v3.3.0/daylog-v3.3.0-arm64-v8a.apk) *(25.5 MB · modern 64-bit Android phones)* |
+| **Other Architectures** | [`armeabi-v7a` (`23.4 MB`)](https://github.com/DenisVargaeu/daylog/releases/download/v3.3.0/daylog-v3.3.0-armeabi-v7a.apk) · [`x86_64` (`27.0 MB`)](https://github.com/DenisVargaeu/daylog/releases/download/v3.3.0/daylog-v3.3.0-x86_64.apk) · [`universal` (`72.7 MB`)](https://github.com/DenisVargaeu/daylog/releases/download/v3.3.0/daylog-v3.3.0-universal.apk) |
+| **APK SHA-256 (`arm64-v8a`)** | `2ac25186646e084364d8908b5d17d8fc206b1bf372fbf325d6ea17927d23aab3` |
+| **APK SHA-256 (`universal`)** | `5416dab8c84135f46a0dba6bb9b2487e000b3ec23da775b1c0eb4c6945a7c13e` |
 | **Signing Cert SHA-256** | `0a6257a0a0381b150e848353bdc3fd534c636304036d190bad98fe3737d9f1db` |
 | **Website & Multi-Page Docs** | [denisvargaeu.github.io/daylog](https://denisvargaeu.github.io/daylog/) · [5-Guide Documentation Portal](https://denisvargaeu.github.io/daylog/docs.html) |
 | **Official `.dlmod` Modules** | [**`DenisVargaeu/daylog-modules`**](https://github.com/DenisVargaeu/daylog-modules) · [Web `.dlmod` Library](https://denisvarga.eu/daylog/modules.html) *(mandatory EN/SK/DE packs)* |
 | **Distribution** | Signed **GitHub Releases**, **Obtainium**, and open-source self-builds *(Google Play planned by end of 2027 · not on F-Droid)* |
 
-All releases from `v1.0.1` onward share the exact same release signing certificate and monotonic `versionCode`, so newer APKs install cleanly over older versions while Drift automatically migrates your local SQLite database (`v1 → v8`) with zero data loss.
+All releases from `v1.0.1` onward share the exact same release signing certificate and monotonic `versionCode`, so newer APKs install cleanly over older versions while Drift automatically migrates your local SQLite database (`v1 → v9`) with zero data loss.
 
 ---
 

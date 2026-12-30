@@ -17,6 +17,7 @@ import '../../../shared/widgets/daylog_logo.dart';
 import '../../../shared/widgets/daylog_motion_widgets.dart';
 import '../../../shared/widgets/expressive_section.dart';
 import '../../journal/data/journal_repository.dart';
+import '../../modules/data/module_repository.dart';
 import '../../screen_time/data/screen_time_service.dart';
 import '../../security/data/app_lock_service.dart';
 import '../../settings/data/preferences_repository.dart';
@@ -44,6 +45,7 @@ class MoreScreen extends ConsumerWidget {
     final lockState = ref.watch(appLockProvider);
     final habitsAsync = ref.watch(activeHabitsProvider);
     final foodsAsync = ref.watch(activeFoodItemsProvider);
+    final moduleBundle = ref.watch(activeModuleBundleProvider);
     final medsAsync = ref.watch(activeMedicationsProvider);
     final todayAsync = ref.watch(todayRecordProvider);
     final stepStatus = ref.watch(stepCounterProvider);
@@ -406,15 +408,43 @@ class MoreScreen extends ConsumerWidget {
           const SizedBox(height: 12),
           DaylogStaggeredReveal(
             index: 3,
-            child: _MoreToolCard(
-              icon: Icons.favorite_rounded,
-              tone: pulseTone,
-              title: l10n.t('pulse_title'),
-              subtitle: pulseSubtitle,
-              badge: todayPulse != null ? '$todayPulse BPM' : null,
-              radius: visualStyle.containerRadius,
-              highContrast: visualStyle.highContrastBorders,
-              onTap: () => context.go('/more/pulse'),
+            child: IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    child: _MoreToolCard(
+                      icon: Icons.favorite_rounded,
+                      tone: pulseTone,
+                      title: l10n.t('pulse_title'),
+                      subtitle: pulseSubtitle,
+                      badge: todayPulse != null ? '$todayPulse BPM' : null,
+                      radius: visualStyle.containerRadius,
+                      highContrast: visualStyle.highContrastBorders,
+                      onTap: () => context.go('/more/pulse'),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: _MoreToolCard(
+                      icon: Icons.extension_rounded,
+                      tone: habitsTone,
+                      title: l10n.t('modules_title'),
+                      subtitle: moduleBundle.enabledModuleCount > 0
+                          ? l10n.tf('modules_more_active_sub', {
+                              'count': moduleBundle.enabledModuleCount,
+                            })
+                          : l10n.t('modules_more_sub'),
+                      badge: moduleBundle.enabledModuleCount > 0
+                          ? '${moduleBundle.enabledModuleCount}'
+                          : null,
+                      radius: visualStyle.containerRadius,
+                      highContrast: visualStyle.highContrastBorders,
+                      onTap: () => context.go('/more/modules'),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
 

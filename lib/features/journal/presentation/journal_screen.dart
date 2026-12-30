@@ -29,6 +29,7 @@ import '../data/journal_repository.dart';
 import '../../analytics/domain/weight_goal_calculator.dart';
 import '../../analytics/presentation/widgets/weight_goal_widgets.dart';
 import '../../medications/presentation/medication_editor_sheet.dart';
+import '../../modules/data/module_repository.dart';
 import '../../screen_time/data/screen_time_service.dart';
 import '../../settings/data/preferences_repository.dart';
 import '../../smart_log/presentation/smart_log_sheet.dart';
@@ -642,6 +643,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
     final habitsAsync = ref.watch(activeHabitsProvider);
     final booksAsync = ref.watch(activeBooksProvider);
     final medsAsync = ref.watch(activeMedicationsProvider);
+    final moduleBundle = ref.watch(activeModuleBundleProvider);
     final latestBookPages = ref.watch(latestBookPagesProvider);
     final previousBody = ref.watch(
       previousBodyMeasurementsProvider(currentDateKey),
@@ -1105,6 +1107,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                             // Day tags & physical/mental feelings
                             DayTagsSectionEditor(
                               selectedTags: _dayTags,
+                              moduleTags: moduleBundle.dayTags,
                               onChanged: (next) async {
                                 setState(() => _dayTags = next);
                                 await _persistDayTagsImmediately();
@@ -1234,6 +1237,7 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                             const FlatSectionDivider(height: 28),
                             CaffeineSectionEditor(
                               logs: _caffeineLogs,
+                              moduleDrinks: moduleBundle.caffeineDrinks,
                               onChanged: (next) async {
                                 setState(() => _caffeineLogs = next);
                                 await _persistCaffeineImmediately();

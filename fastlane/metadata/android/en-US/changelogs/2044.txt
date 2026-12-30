@@ -1,0 +1,5 @@
+Daylog v3.3.0 — Offline .dlmod Extension Modules & 22 Official Packs:
+• Added 100% offline, data-only .dlmod extension modules for Foods, Sports, Habits, Caffeine Drinks & Day Tags with mandatory EN / SK / DE translations.
+• Enabled module items work seamlessly across Food Picker, Activity Editor, Caffeine Quick Chips, Day Tags, and Offline Smart Log.
+• Open downloaded .dlmod files directly from Android Files/Downloads to preview & install, or export your own custom .dlmod pack.
+• SQLite & JSON Backup schema v9 + 22 official packs (342 items) at DenisVargaeu/daylog-modules.

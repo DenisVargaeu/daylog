@@ -19,6 +19,7 @@ import '../../../shared/models/medication_item.dart';
 import '../../../shared/models/mood_level.dart';
 import '../../../shared/models/sleep_quality.dart';
 import '../../journal/data/journal_repository.dart';
+import '../../modules/domain/daylog_module.dart';
 
 class BackupFormatException implements Exception {
   const BackupFormatException(this.message);
@@ -37,6 +38,7 @@ class ParsedDaylogImport {
     this.foodItems = const [],
     this.books = const [],
     this.medications = const [],
+    this.installedModules = const [],
     required this.records,
     required this.habitKeyByRecordDate,
     this.readingByRecordDate = const {},
@@ -70,6 +72,7 @@ class ParsedDaylogImport {
         String? notes,
         bool isArchived,
       })> medications;
+  final List<({DaylogModulePackage package, bool isEnabled})> installedModules;
   final List<DailyRecord> records;
 
   /// Maps `dateKey` -> completed habit names (matched case-insensitively on import).
@@ -118,7 +121,7 @@ class BackupService {
   final AppDatabase _db;
   final JournalRepository _repository;
 
-  static const int currentExportVersion = 8;
+  static const int currentExportVersion = 9;
   static const List<int> _sqliteMagicHeader = [
     0x53,
     0x51,
@@ -146,6 +149,17 @@ class BackupService {
     final books = await _repository.getAllBooks(includeArchived: true);
     final medications =
         await _repository.getAllMedications(includeArchived: true);
+    final rawModules = await _db.select(_db.installedModules).get();
+    final exportedModules = <Map<String, dynamic>>[];
+    for (final row in rawModules) {
+      try {
+        final pkg = DaylogModuleParser.parseJsonString(row.payloadJson);
+        exportedModules.add({
+          'isEnabled': row.isEnabled,
+          'package': pkg.toJson(),
+        });
+      } catch (_) {}
+    }
     final records = await _repository.getAllRecords();
     final habitNameById = {for (final h in habits) h.id: h.name};
 
@@ -196,6 +210,7 @@ class BackupService {
             'isArchived': m.isArchived,
           },
       ],
+      if (exportedModules.isNotEmpty) 'installedModules': exportedModules,
       'entries': [
         for (final r in records)
           {
@@ -682,6 +697,23 @@ class BackupService {
       );
     }
 
+    final parsedModules = <({DaylogModulePackage package, bool isEnabled})>[];
+    final modulesRaw = decoded['installedModules'];
+    if (modulesRaw is List) {
+      for (final item in modulesRaw) {
+        if (item is! Map<String, dynamic>) continue;
+        final pkgRaw = item['package'];
+        if (pkgRaw is! Map<String, dynamic>) continue;
+        try {
+          final pkg = DaylogModuleParser.parseJsonMap(pkgRaw);
+          parsedModules.add((
+            package: pkg,
+            isEnabled: item['isEnabled'] != false,
+          ));
+        } catch (_) {}
+      }
+    }
+
     return ParsedDaylogImport(
       schemaVersion: version,
       exportedAt: exportedAt,
@@ -689,6 +721,7 @@ class BackupService {
       foodItems: parsedFoodItems,
       books: parsedBooks,
       medications: parsedMedications,
+      installedModules: parsedModules,
       records: parsedRecords,
       habitKeyByRecordDate: habitNamesByDate,
       readingByRecordDate: readingByDate,
@@ -715,6 +748,31 @@ class BackupService {
         await _db.delete(_db.medicationItems).go();
         if (parsed.foodItems.isNotEmpty) {
           await _db.delete(_db.foodItems).go();
+        }
+        await _db.delete(_db.installedModules).go();
+      }
+
+      if (parsed.installedModules.isNotEmpty) {
+        final now = DateTime.now();
+        for (final mod in parsed.installedModules) {
+          final existing = await (_db.select(_db.installedModules)
+                ..where((t) => t.moduleId.equals(mod.package.id)))
+              .getSingleOrNull();
+          if (existing == null) {
+            await _db.into(_db.installedModules).insert(
+                  InstalledModulesCompanion.insert(
+                    moduleId: mod.package.id,
+                    name: mod.package.name.en,
+                    version: mod.package.version,
+                    author: mod.package.author,
+                    description: Value(mod.package.description?.en),
+                    isEnabled: Value(mod.isEnabled),
+                    payloadJson: mod.package.toPrettyJson(),
+                    installedAt: Value(now),
+                    updatedAt: Value(now),
+                  ),
+                );
+          }
         }
       }
 

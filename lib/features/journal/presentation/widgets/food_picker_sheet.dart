@@ -10,6 +10,7 @@ import '../../../../core/utils/validators.dart';
 import '../../../../shared/models/food_item.dart';
 import '../../../../shared/widgets/empty_state_view.dart';
 import '../../../../shared/widgets/estimate_disclaimer_banner.dart';
+import '../../../modules/data/module_repository.dart';
 import '../../data/journal_repository.dart';
 
 /// Shared dialog for creating or editing an entry in the offline Food & Snack DB.
@@ -591,7 +592,18 @@ class _FoodPickerSheetState extends ConsumerState<FoodPickerSheet> {
                 loading: () => const Center(child: CircularProgressIndicator()),
                 error: (e, _) =>
                     Center(child: Text('Unable to load food DB: $e')),
-                data: (items) {
+                data: (dbItems) {
+                  final bundle = ref.watch(activeModuleBundleProvider);
+                  final existingLower = {
+                    for (final f in dbItems) f.name.toLowerCase(),
+                  };
+                  final moduleItems = bundle.toSyntheticFoodCatalogItems(
+                    langCode: context.l10n.languageCode,
+                    existingLowerNames: existingLower,
+                  );
+                  final items = moduleItems.isEmpty
+                      ? dbItems
+                      : [...dbItems, ...moduleItems];
                   final filtered = items.where((item) {
                     if (_selectedCategory != null &&
                         item.category != _selectedCategory) {

@@ -22,6 +22,7 @@ import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterFragmentActivity(), SensorEventListener {
     private var widgetChannel: MethodChannel? = null
+    private var moduleChannel: MethodChannel? = null
     private var reminderChannel: MethodChannel? = null
     private var stepChannel: MethodChannel? = null
     private var screenTimeChannel: MethodChannel? = null
@@ -34,6 +35,7 @@ class MainActivity : FlutterFragmentActivity(), SensorEventListener {
     private var bleHeartRateManager: BleHeartRateManager? = null
     private var bleHrEventSink: EventChannel.EventSink? = null
     private var pendingLaunchRoute: String? = null
+    private var pendingModuleJson: String? = null
     private var pendingNotifPermissionResult: MethodChannel.Result? = null
     private var pendingStepPermissionResult: MethodChannel.Result? = null
     private var pendingCameraPermissionResult: MethodChannel.Result? = null
@@ -43,6 +45,7 @@ class MainActivity : FlutterFragmentActivity(), SensorEventListener {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         extractRouteFromIntent(intent)
+        extractModuleFromIntent(intent)
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -51,6 +54,11 @@ class MainActivity : FlutterFragmentActivity(), SensorEventListener {
         val route = extractRouteFromIntent(intent)
         if (route != null) {
             widgetChannel?.invokeMethod("onRouteRequested", route)
+        }
+        val modJson = extractModuleFromIntent(intent)
+        if (modJson != null) {
+            pendingModuleJson = null
+            moduleChannel?.invokeMethod("onModuleFileOpened", modJson)
         }
     }
 
@@ -130,6 +138,23 @@ class MainActivity : FlutterFragmentActivity(), SensorEventListener {
                     DaylogQuickSettingsHelper.requestAddTile(this, tileKey) { added ->
                         mainHandler.post { result.success(added) }
                     }
+                }
+
+                else -> result.notImplemented()
+            }
+        }
+
+        val modCh = MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            MODULE_CHANNEL_NAME,
+        )
+        moduleChannel = modCh
+        modCh.setMethodCallHandler { call, result ->
+            when (call.method) {
+                "consumePendingModuleJson" -> {
+                    val json = pendingModuleJson
+                    pendingModuleJson = null
+                    result.success(json)
                 }
 
                 else -> result.notImplemented()
@@ -575,6 +600,8 @@ class MainActivity : FlutterFragmentActivity(), SensorEventListener {
         }
         widgetChannel?.setMethodCallHandler(null)
         widgetChannel = null
+        moduleChannel?.setMethodCallHandler(null)
+        moduleChannel = null
         reminderChannel?.setMethodCallHandler(null)
         reminderChannel = null
         stepChannel?.setMethodCallHandler(null)
@@ -592,7 +619,8 @@ class MainActivity : FlutterFragmentActivity(), SensorEventListener {
             route == "/ideas" ||
             route == "/more/medications" ||
             route == "/more/steps" ||
-            route == "/more/screen-time"
+            route == "/more/screen-time" ||
+            route == "/more/modules"
         ) {
             pendingLaunchRoute = route
             return route
@@ -600,8 +628,38 @@ class MainActivity : FlutterFragmentActivity(), SensorEventListener {
         return null
     }
 
+    private fun extractModuleFromIntent(intent: Intent?): String? {
+        if (intent?.action != Intent.ACTION_VIEW) return null
+        val uri = intent.data ?: return null
+        return try {
+            val maxBytes = 2 * 1024 * 1024
+            contentResolver.openInputStream(uri)?.use { stream ->
+                val buffer = java.io.ByteArrayOutputStream()
+                val chunk = ByteArray(8192)
+                var total = 0
+                while (true) {
+                    val read = stream.read(chunk)
+                    if (read <= 0) break
+                    total += read
+                    if (total > maxBytes) return null
+                    buffer.write(chunk, 0, read)
+                }
+                val text = buffer.toString("UTF-8")
+                if (text.contains("\"daylog.module\"")) {
+                    pendingModuleJson = text
+                    text
+                } else {
+                    null
+                }
+            }
+        } catch (_: Exception) {
+            null
+        }
+    }
+
     companion object {
         private const val CHANNEL_NAME = "com.daylog.daylog/home_widget"
+        private const val MODULE_CHANNEL_NAME = "com.daylog.daylog/modules"
         private const val REMINDER_CHANNEL_NAME = "com.daylog.daylog/med_reminders"
         private const val STEP_CHANNEL_NAME = "com.daylog.daylog/steps"
         private const val SCREEN_TIME_CHANNEL_NAME = "com.daylog.daylog/screen_time"

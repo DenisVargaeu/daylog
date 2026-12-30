@@ -956,6 +956,19 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     ),
                     ListTile(
                       leading: ExpressiveIconBadge(
+                        icon: Icons.extension_rounded,
+                        backgroundColor:
+                            SectionColors.habits(theme.brightness).container,
+                        foregroundColor:
+                            SectionColors.habits(theme.brightness).onContainer,
+                      ),
+                      title: Text(l10n.t('modules_title')),
+                      subtitle: Text(l10n.t('modules_settings_sub')),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: () => context.push('/more/modules'),
+                    ),
+                    ListTile(
+                      leading: ExpressiveIconBadge(
                         icon: Icons.track_changes_rounded,
                         backgroundColor:
                             SectionColors.hydration(theme.brightness).container,

@@ -15,6 +15,7 @@ import '../../../shared/models/food_item.dart';
 import '../../../shared/models/medication_item.dart';
 import '../../../shared/widgets/expressive_section.dart';
 import '../../journal/data/journal_repository.dart';
+import '../../modules/data/module_repository.dart';
 import '../../settings/data/preferences_repository.dart';
 import '../domain/smart_log_parser.dart';
 
@@ -249,8 +250,8 @@ class _SmartLogSheetState extends ConsumerState<SmartLogSheet> {
     final scheme = theme.colorScheme;
     final brightness = theme.brightness;
     final prefs = ref.watch(userPreferencesProvider);
-    final foodCatalog = ref.watch(activeFoodItemsProvider).valueOrNull ??
-        const <FoodCatalogItem>[];
+    final foodCatalog = ref.watch(effectiveFoodCatalogProvider);
+    final moduleBundle = ref.watch(activeModuleBundleProvider);
     final activeBooks =
         ref.watch(activeBooksProvider).valueOrNull ?? const <BookItem>[];
     final activeHabits = ref.watch(activeHabitsProvider).valueOrNull ??
@@ -274,6 +275,8 @@ class _SmartLogSheetState extends ConsumerState<SmartLogSheet> {
       activeHabits: activeHabits,
       activeMedications: activeMeds,
       alreadyTakenMedSlots: takenMedSlots,
+      moduleBundle: moduleBundle,
+      languageCode: l10n.languageCode,
       userWeightKg: effectiveWeight,
     );
 
@@ -311,7 +314,7 @@ class _SmartLogSheetState extends ConsumerState<SmartLogSheet> {
           key: 'caff_$i',
           icon: parsed.caffeineLogs[i].drinkType.icon,
           label:
-              '${l10n.caffeineDrinkLabel(parsed.caffeineLogs[i].drinkType)} · ${parsed.caffeineLogs[i].caffeineMg} mg (${parsed.caffeineLogs[i].timeOfDay})',
+              '${parsed.caffeineLogs[i].drinkType == CaffeineDrinkType.custom && (parsed.caffeineLogs[i].note?.isNotEmpty ?? false) ? parsed.caffeineLogs[i].note! : l10n.caffeineDrinkLabel(parsed.caffeineLogs[i].drinkType)} · ${parsed.caffeineLogs[i].caffeineMg} mg (${parsed.caffeineLogs[i].timeOfDay})',
           tone: SectionColors.food(brightness),
         ),
       for (var i = 0; i < parsed.activities.length; i++)
@@ -319,7 +322,7 @@ class _SmartLogSheetState extends ConsumerState<SmartLogSheet> {
           key: 'act_$i',
           icon: parsed.activities[i].type.icon,
           label:
-              '${l10n.activityTypeLabel(parsed.activities[i].type)} · ${UnitConverter.formatActivityDuration(parsed.activities[i].durationMinutes)}',
+              '${parsed.activities[i].note != null && parsed.activities[i].note!.isNotEmpty ? parsed.activities[i].note! : l10n.activityTypeLabel(parsed.activities[i].type)} · ${UnitConverter.formatActivityDuration(parsed.activities[i].durationMinutes)}',
           tone: SectionColors.activity(brightness),
         ),
       for (var i = 0; i < parsed.foodLogs.length; i++)

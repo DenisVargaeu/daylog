@@ -1182,6 +1182,61 @@ const Map<String, String> translationsEn = {
   'weight_goal_settings_title': 'Weight / BMI trend goal',
   'weight_goal_settings_off': 'Off (optional)',
 
+  // Offline .dlmod Modules
+  'modules_title': 'Modules (.dlmod)',
+  'modules_more_sub': 'Extend foods, sports, habits, caffeine & tags offline',
+  'modules_more_active_sub': '{count} active offline pack(s)',
+  'modules_settings_sub': 'Import, toggle, or export offline .dlmod packs',
+  'modules_sports_section': 'Module sports',
+  'modules_hero_title': 'Offline Extension Packs',
+  'modules_hero_sub':
+      'Extend Daylog with data-only .dlmod packs for foods, sports, habits, caffeine drinks, and day tags — zero internet permission.',
+  'modules_import_action': 'Import .dlmod',
+  'modules_export_action': 'Export .dlmod',
+  'modules_official_library_btn': 'Browse Official .dlmod Library (Web)',
+  'modules_offline_note':
+      'Download .dlmod files in your browser and tap them (or use Import) to preview and install offline.',
+  'modules_library_url_copied': 'Official library link copied to clipboard',
+  'modules_installed_section': 'Installed modules',
+  'modules_empty_title': 'No modules installed yet',
+  'modules_empty_body':
+      'Import an official or community .dlmod file to expand your offline food, sport, habit, caffeine, and tag catalogs.',
+  'modules_count_foods': '{n} foods',
+  'modules_count_sports': '{n} sports',
+  'modules_count_habits': '{n} habits',
+  'modules_count_caffeine': '{n} drinks',
+  'modules_count_tags': '{n} tags',
+  'modules_inspect_action': 'Inspect',
+  'modules_uninstall_action': 'Uninstall',
+  'modules_uninstall_title': 'Uninstall module?',
+  'modules_uninstall_body':
+      'Remove "{name}" from your installed modules? Past journal entries will remain completely untouched.',
+  'modules_uninstalled_msg': 'Removed module "{name}"',
+  'modules_preview_install_title': 'Install .dlmod module',
+  'modules_preview_update_title': 'Update .dlmod module',
+  'modules_import_habits_toggle': 'Add module habits to my list',
+  'modules_import_habits_sub':
+      'Adds new habit definitions without duplicating existing ones',
+  'modules_safety_note':
+      'Data-only JSON package: contains no executable code and works 100% offline. You can disable or remove it anytime.',
+  'modules_install_btn': 'Install',
+  'modules_update_btn': 'Update',
+  'modules_installed_msg': 'Installed module "{name}"',
+  'modules_updated_msg': 'Updated module "{name}"',
+  'modules_import_error': 'Could not import module: {error}',
+  'modules_export_dialog_title': 'Export custom .dlmod pack',
+  'modules_export_name_label': 'Module name',
+  'modules_export_name_required': 'Please enter a module name.',
+  'modules_export_author_label': 'Author',
+  'modules_export_desc_label': 'Short description (optional)',
+  'modules_export_opt_foods': 'Include my custom foods',
+  'modules_export_opt_habits': 'Include my active habits',
+  'modules_export_opt_extras': 'Include active module sports, drinks & tags',
+  'modules_export_empty':
+      'Nothing selected to export. Add custom foods/habits or enable a module first.',
+  'modules_export_saved': 'Exported {file}',
+  'modules_export_error': 'Export failed: {error}',
+
   // Plural helpers
   'entry_one': '{n} entry',
   'entry_many': '{n} entries',

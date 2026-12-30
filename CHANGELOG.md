@@ -4,6 +4,18 @@ All notable changes to **Daylog** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.3.0] - 2026-12-30
+
+### Added
+- **Offline `.dlmod` Extension Modules (`More → Modules (.dlmod)` — 100% Data-Only, Zero Internet Permission):**
+  - **5 Supported Extension Categories (Mandatory EN / SK / DE Translations):** Expand Daylog's local catalogs with community or official `.dlmod` JSON packs for **Foods** (localized name & serving label, rough kcal & Smart Log aliases), **Sports / Activities** (localized name, icon, approximate kcal/min MET rate & aliases), **Habits**, **Caffeine Drinks**, and **Day Tags** — strictly validated so every module header and item provides English (`en`), Slovak (`sk`), and German (`de`) translations and automatically adapts to the app's live language
+  - **Safe Preview, Toggle, Update & Uninstall:** Inspect exact item counts and sample entries before installing; update modules in-place by `id` without duplicates; toggle any module on/off or uninstall anytime while keeping past journal records 100% intact
+  - **Seamless Integration Across the App:** Enabled module items appear automatically inside **Food Picker**, **Activity Editor**, **Caffeine Quick Chips**, **Day Tags**, and **Offline Smart Log** (matching SK/EN/DE aliases)
+  - **Direct Android `.dlmod` File Opening (`ACTION_VIEW`) + Custom Export:** Tap any downloaded `.dlmod` file in Android Downloads/Files to preview & install directly in Daylog, or export your own custom foods, habits, and active module extras into a shareable `.dlmod` pack
+  - **SQLite Schema v9 & JSON Backup v9:** Added `InstalledModules` table with clean `v1 → v9` migration and full JSON backup/restore round-trip support (100% backward-compatible with v1–v8 backups)
+  - **Official Web `.dlmod` Library (`docs/modules.html`):** Curated official `.dlmod` packs (*Slovak & Central European Kitchen*, *Winter & Mountain Sports*, *Specialty Coffee & Tea Bar*, *Gym, Martial Arts & Recovery*, *Student & Deep Focus Pack*) available for direct download on the Daylog website
+  - **Full Localization & Tests:** Complete English, Slovak, and German translations and dedicated unit/widget test suite
+
 ## [3.2.0] - 2026-12-30
 
 ### Added

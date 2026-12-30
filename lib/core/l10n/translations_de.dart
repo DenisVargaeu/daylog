@@ -1199,6 +1199,64 @@ const Map<String, String> translationsDe = {
   'weight_goal_settings_title': 'Gewichts- / BMI-Trendziel',
   'weight_goal_settings_off': 'Aus (optional)',
 
+  // Offline .dlmod Modules
+  'modules_title': 'Module (.dlmod)',
+  'modules_more_sub':
+      'Speisen, Sport, Gewohnheiten, Koffein & Tags offline erweitern',
+  'modules_more_active_sub': '{count} aktive Offline-Pakete',
+  'modules_settings_sub':
+      'Offline-.dlmod-Pakete importieren, umschalten oder exportieren',
+  'modules_sports_section': 'Modul-Sportarten',
+  'modules_hero_title': 'Offline-Erweiterungspakete',
+  'modules_hero_sub':
+      'Erweitere Daylog mit reinen Daten-.dlmod-Paketen für Speisen, Sportarten, Gewohnheiten, Koffeingetränke und Tags — ohne Internetberechtigung.',
+  'modules_import_action': '.dlmod importieren',
+  'modules_export_action': '.dlmod exportieren',
+  'modules_official_library_btn': 'Offizielle .dlmod-Bibliothek öffnen (Web)',
+  'modules_offline_note':
+      'Lade .dlmod-Dateien im Browser herunter und tippe darauf (oder nutze Import), um sie offline zu prüfen und zu installieren.',
+  'modules_library_url_copied': 'Link zur offiziellen Bibliothek kopiert',
+  'modules_installed_section': 'Installierte Module',
+  'modules_empty_title': 'Noch keine Module installiert',
+  'modules_empty_body':
+      'Importiere eine offizielle oder Community-.dlmod-Datei, um deine Offline-Kataloge für Speisen, Sport, Gewohnheiten, Koffein und Tags zu erweitern.',
+  'modules_count_foods': '{n} Speisen',
+  'modules_count_sports': '{n} Sportarten',
+  'modules_count_habits': '{n} Gewohnheiten',
+  'modules_count_caffeine': '{n} Getränke',
+  'modules_count_tags': '{n} Tags',
+  'modules_inspect_action': 'Inhalt',
+  'modules_uninstall_action': 'Deinstallieren',
+  'modules_uninstall_title': 'Modul deinstallieren?',
+  'modules_uninstall_body':
+      '„{name}“ aus den installierten Modulen entfernen? Frühere Journaleinträge bleiben vollständig erhalten.',
+  'modules_uninstalled_msg': 'Modul „{name}“ entfernt',
+  'modules_preview_install_title': '.dlmod-Modul installieren',
+  'modules_preview_update_title': '.dlmod-Modul aktualisieren',
+  'modules_import_habits_toggle':
+      'Modul-Gewohnheiten zu meiner Liste hinzufügen',
+  'modules_import_habits_sub': 'Fügt neue Gewohnheiten ohne Duplikate hinzu',
+  'modules_safety_note':
+      'Reines JSON-Datenpaket: enthält keinen ausführbaren Code und funktioniert 100 % offline. Jederzeit deaktivier- oder entfernbar.',
+  'modules_install_btn': 'Installieren',
+  'modules_update_btn': 'Aktualisieren',
+  'modules_installed_msg': 'Modul „{name}“ installiert',
+  'modules_updated_msg': 'Modul „{name}“ aktualisiert',
+  'modules_import_error': 'Modul konnte nicht importiert werden: {error}',
+  'modules_export_dialog_title': 'Eigenes .dlmod-Paket exportieren',
+  'modules_export_name_label': 'Modulname',
+  'modules_export_name_required': 'Bitte gib einen Modulnamen ein.',
+  'modules_export_author_label': 'Autor',
+  'modules_export_desc_label': 'Kurzbeschreibung (optional)',
+  'modules_export_opt_foods': 'Meine eigenen Speisen einschließen',
+  'modules_export_opt_habits': 'Meine aktiven Gewohnheiten einschließen',
+  'modules_export_opt_extras':
+      'Sportarten, Getränke & Tags aktiver Module einschließen',
+  'modules_export_empty':
+      'Nichts zum Exportieren ausgewählt. Füge eigene Speisen/Gewohnheiten hinzu oder aktiviere ein Modul.',
+  'modules_export_saved': 'Exportiert: {file}',
+  'modules_export_error': 'Export fehlgeschlagen: {error}',
+
   // Plural helpers
   'entry_one': '{n} Eintrag',
   'entry_many': '{n} Einträge',
