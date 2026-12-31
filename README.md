@@ -263,7 +263,7 @@ Pin in 1 tap from **Settings → Quick Settings Tiles** (Android 13+) or via the
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/branding/readme_themes_dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="assets/branding/readme_themes_light.svg" />
-    <img src="assets/branding/readme_themes_light.svg" alt="Daylog Material 3 Theme Studio with 6 handcrafted color palettes and AMOLED Pure Black" width="100%" />
+    <img src="assets/branding/readme_themes_light.svg" alt="Daylog Material 3 Theme Studio with 8 handcrafted color palettes and AMOLED Pure Black" width="100%" />
   </picture>
 </div>
 

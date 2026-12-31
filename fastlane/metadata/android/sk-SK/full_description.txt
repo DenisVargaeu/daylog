@@ -1,0 +1,20 @@
+Daylog je pokojný, 100 % offline osobný denník zdravia a životného štýlu pre Android v štýle Material 3 Expressive s plynulými animáciami DaylogMotion.
+
+Všetky údaje zostávajú výhradne vo vašom telefóne v otvorenej SQLite v9 databáze — s nulovým povolením na internet, bez účtov, bez cloudu, bez reklám a bez akejkoľvek telemetrie.
+
+Funkcie:
+- Offline Smart Log (15/15 oblastí): Napíšte alebo nadiktujte jednu prirodzenú vetu po slovensky, anglicky alebo nemecky a Daylog lokálne za menej než 2 ms rozpozná vodu, spánok, náladu, kofeín, jedlo, pohyb, kroky, srdcový tep, čas obrazovky, návyky, lieky, knihy aj tagy dňa.
+- Meranie tepu (kamera PPG a BLE hodinky): Zmerajte si pokojový tep offline cez zadnú kameru s bleskom (neukladajú sa žiadne fotky) alebo čítajte živý tep z Bluetooth LE hodiniek a hrudných pásov (štandard 0x180D).
+- Denný zápis a prispôsobiteľná domovská obrazovka: Zapisujte náladu, spánok, pitný režim, jedlá a snacky (orientačné kcal), pohybové aktivity (MET odhad), kofeín a 12 tagov dňa, kroky, čas obrazovky, knihy, lieky, návyky, telesné miery s orientačným BMI pre dospelých a poznámky. Vyberte si, ktoré štatistiky a sekcie chcete vidieť na Domove.
+- Voliteľný cieľ trendu hmotnosti / BMI: Nastavte si osobný cieľ s realistickým lineárnym odhadom tempa bez vymýšľania chýbajúcich dní, prerušovanou čiarou v grafe a voliteľnou offline pripomienkou cez AlarmManager.
+- Offline .dlmod rozširujúce moduly: Rozšírte si lokálny katalóg jedál, športov, návykov, kofeínových nápojov a tagov o 100 % dátové JSON balíčky (povinné preklady EN/SK/DE, žiadny spustiteľný kód, max. 2 MB).
+- Lieky, knihy a poctivé grafy: Pravidelné aj dočasné liečby s offline pripomienkami cez AlarmManager, sledovanie čítania kníh, mesačný kalendár a grafy (Týždeň / Mesiac / 90 dní / Rok), ktoré nikdy nepremieňajú nezapísané dni na nulu.
+- 4 natívne Android widgety a 5 dlaždíc v Ovládacom centre: Súhrn dňa (4x2), Rýchla hydratácia (2x2), Rýchla nálada (4x1) a Energia & návyky (4x2), plus dlaždice +Voda, -Voda, Pridať spánok, Denný zápis a Kroky — všetky s voliteľným skrytím detailov pri zamknutí aplikácie.
+- Personalizácia a bezpečnosť: 8 ručne ladených Material 3 farebných tém (Forest, Ocean, Terracotta, Indigo, Sage, Amber, Rose, Slate), Monet Dynamic Color, AMOLED Pure Black, lokálny 4- alebo 6-miestny PIN chránený PBKDF2-HMAC-SHA256 (100 000 iterácií, cooldown prežívajúci reštart) + odomknutie biometriou a živé prepínanie slovenčiny, angličtiny a nemčiny.
+- Úplná prenositeľnosť dát: Offline export/import cez JSON v9 (spätne kompatibilný s v1–v9) a atomická záloha/obnova SQLite (.sqlite) cez VACUUM INTO.
+
+Súkromie a neutrálna filozofia:
+- Nulové povolenie android.permission.INTERNET a vypnutý cloudový backup (allowBackup="false").
+- SQLite 3.52.0 kompilovaný na 100 % zo zdrojového C kódu cez Android NDK (12 tabuliek + 9 FK indexov).
+- App Lock je lokálna UI bariéra; šifrovanie úložiska na disku zabezpečuje systémové Android File-Based Encryption (FBE).
+- Pokojný, nehodnotiaci prístup — žiadne lekárske rady, žiadny kalorický nátlak, žiadny body-shaming.

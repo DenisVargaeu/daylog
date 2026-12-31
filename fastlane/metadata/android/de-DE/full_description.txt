@@ -1,10 +1,20 @@
-Daylog ist ein ruhiges, 100 % offline arbeitendes Gesundheits- und Alltagstagebuch für Android im Material-3-Expressive-Design.
+Daylog ist ein ruhiges, 100 % offline funktionierendes Gesundheits- und Alltagstagebuch für Android im Material-3-Expressive-Design mit flüssigen DaylogMotion-Animationen.
 
-Alle Einträge bleiben lokal in einer SQLite-Datenbank auf deinem Gerät — ohne Internetberechtigung, ohne Konto, ohne Cloud, ohne Werbung und ohne Tracking.
+Alle Daten bleiben lokal auf deinem Gerät in einer offenen SQLite-v9-Datenbank — ganz ohne Internet-Berechtigung, ohne Konto, ohne Cloud-Sync, ohne Werbung und ohne Telemetrie.
 
 Funktionen:
-- Tagesziel-Ringe: Optionale konzentrische Ringe (Wasser, Schlaf, Bewegung) auf dem Startbildschirm und in den Analysen mit anpassbaren Zielen und gestrichelten Richtlinien in Diagrammen.
-- Tagebuch: Stimmung, Schlafdauer & -qualität, Wasser, Mahlzeiten & Snacks, Bewegung, Lesefortschritt für Bücher, Medikamente & Nahrungsergänzungsmittel, tägliche Gewohnheiten, Gewicht & Größe mit informativem BMI-Hinweis für Erwachsene sowie Notizen.
-- Medikamente & temporäre Kuren: Flexible Zeitpläne, zeitlich begrenzte Kuren (z. B. Antibiotika) und 100 % lokale Offline-Erinnerungen vor der Einnahme.
-- Verlauf & ehrliche Analysen: Monatskalender, durchsuchbare Liste sowie Wochen-, Monats-, 90-Tage- und Jahresdiagramme ohne erfundene Nullwerte.
-- 4 native Android-Widgets, 6 Farbthemen + AMOLED-Schwarz + Monet, lokale PIN- & Biometrie-Sperre sowie Offline-Backups (JSON & SQLite).
+- Offline Smart Log (15/15 Bereiche): Schreibe oder diktiere einen natürlichen Satz auf Deutsch, Englisch oder Slowakisch — Daylog erkennt Wasser, Schlaf, Stimmung, Koffein, Essen, Sport, Schritte, Puls, Bildschirmzeit, Gewohnheiten, Medikamente, Bücher und Tages-Tags lokal in unter 2 ms.
+- Pulsmessung (Kamera-PPG & BLE-Uhr): Miss deinen Ruhepuls offline über die Rückkamera mit Blitz (keine Fotos gespeichert) oder empfange Live-BPM von Bluetooth-LE-Uhren und Brustgurten (Standard 0x180D).
+- Tagestagebuch & anpassbares Dashboard: Erfasse Stimmung, Schlaf, Wasser, Essen (grobe kcal-Schätzungen), Aktivitäten (MET-Schätzung), Koffein & 12 Tages-Tags, Schritte, Bildschirmzeit, Bücher, Medikamente, Gewohnheiten, Körpermaße mit informativem Erwachsenen-BMI und Notizen.
+- Optionales Gewichts-/BMI-Trendziel: Persönliches Ziel mit ehrlicher linearer Trendprojektion (ohne fehlende Tage zu erfinden), gestrichelter Ziellinie im Diagramm und optionaler Offline-Erinnerung via AlarmManager.
+- Offline .dlmod-Erweiterungsmodule: Erweitere lokale Kataloge für Lebensmittel, Sportarten, Gewohnheiten, Koffeingetränke und Tags mit reinen JSON-Datenpaketen (EN/SK/DE Pflichtübersetzungen, kein ausführbarer Code, max. 2 MB).
+- Medikamente, Bücher & ehrliche Diagramme: Flexible Einnahmepläne & zeitbegrenzte Kuren mit Offline-AlarmManager-Erinnerungen, Buch-Tracker, Monatskalender und Diagramme ohne erfundene Nullwerte.
+- 4 native Android-Widgets & 5 Schnelleinstellungs-Kacheln: Tagesübersicht (4x2), Wasser (2x2), Stimmung (4x1), Energie & Gewohnheiten (4x2) sowie +Wasser, -Wasser, Schlaf, Eintrag und Schritte im Kontrollzentrum — alle mit optionaler App-Sperre-Maskierung.
+- Personalisierung & Sicherheit: 8 handgefertigte Material-3-Farbthemen (Forest, Ocean, Terracotta, Indigo, Sage, Amber, Rose, Slate), Monet Dynamic Color, AMOLED Pure Black, lokale 4- oder 6-stellige PIN mit PBKDF2-HMAC-SHA256 (100.000 Iterationen, neustartfester Cooldown) + Biometrie sowie Deutsch, Englisch und Slowakisch.
+- Volle Datenportabilität: Offline JSON-v9-Export/-Import (v1–v9 kompatibel) sowie atomare SQLite-Sicherung/-Wiederherstellung per VACUUM INTO.
+
+Datenschutz & neutrale Philosophie:
+- Strikte 0 android.permission.INTERNET und allowBackup="false".
+- SQLite 3.52.0 zu 100 % aus Public-Domain-C-Quelltext über Android NDK kompiliert (12 Tabellen + 9 FK-Indizes).
+- Die App-Sperre schützt die Benutzeroberfläche; die Speicherverschlüsselung erfolgt durch Android File-Based Encryption (FBE).
+- Ruhig, sachlich und neutral — keine medizinische Beratung, kein Kaloriendruck, kein Body-Shaming.
