@@ -217,7 +217,7 @@ void main() {
     });
   });
 
-  test('SQLite v8 and JSON Backup v8 round-trip pulseBpm accurately', () async {
+  test('SQLite v9 and JSON Backup v9 round-trip pulseBpm accurately', () async {
     final db = AppDatabase(NativeDatabase.memory());
     final repo = JournalRepository(db);
     final backup = BackupService(db, repo);
