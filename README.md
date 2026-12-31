@@ -138,7 +138,7 @@ Daylog's deterministic local parser extracts structured entries in **`< 2 ms`** 
     </td>
     <td width="50%" valign="top">
       <strong>Security, Languages &amp; Full Portability</strong><br />
-      <strong>PBKDF2-HMAC-SHA256</strong> 4-digit PIN + Biometric App Lock, live <strong>English / Slovenčina / Deutsch</strong> switching, independent metric/imperial units (<code>kg/lb</code>, <code>cm/ft-in</code>, <code>ml/fl oz</code>), backward-compatible <strong>JSON v8</strong> (v1–v8), and atomic <code>VACUUM INTO</code> <strong><code>.sqlite</code></strong> backups.
+      <strong>PBKDF2-HMAC-SHA256</strong> 4- or 6-digit PIN + Biometric App Lock, live <strong>English / Slovenčina / Deutsch</strong> switching, independent metric/imperial units (<code>kg/lb</code>, <code>cm/ft-in</code>, <code>ml/fl oz</code>), backward-compatible <strong>JSON v9</strong> (v1–v9), and atomic <code>VACUUM INTO</code> <strong><code>.sqlite</code></strong> backups.
     </td>
   </tr>
 </table>
@@ -285,16 +285,16 @@ Pin in 1 tap from **Settings → Quick Settings Tiles** (Android 13+) or via the
 | Principle | What Daylog Does | What Daylog Never Does |
 | --- | --- | --- |
 | **Strict Zero-Network** | Declares zero `INTERNET` permission and disables OS cloud backup (`allowBackup="false"`). | Never connects to servers, clouds, ad networks, LLMs, or analytics SDKs. |
-| **Local App Lock** | Derives optional 4-digit PINs with **PBKDF2-HMAC-SHA256** (`100,000` iterations + 16-byte CSPRNG salt, constant-time check + failed-attempt cooldown) and delegates biometrics to `BiometricPrompt`. | Never stores plaintext PINs or accesses raw biometric data. *(Note: App Lock is a UI barrier and does not separately encrypt `daylog.sqlite`; storage encryption relies on Android FBE.)* |
+| **Local App Lock** | Derives optional 4- or 6-digit PINs with **PBKDF2-HMAC-SHA256** (`100,000` iterations + 16-byte CSPRNG salt, constant-time check + bounded iteration range `[1,000 .. 1,000,000]` + restart-persistent cooldown) and delegates biometrics to `BiometricPrompt`. | Never stores plaintext PINs or accesses raw biometric data. *(Note: App Lock is a UI barrier and does not separately encrypt `daylog.sqlite`; storage encryption relies on Android FBE.)* |
 | **Neutral Tone** | Keeps every metric optional with calm, factual copy and explicit non-medical notices. | Never shows body-shaming labels, guilt streaks, or diet restriction advice. |
 | **Honest Data** | Leaves unrecorded days blank (`FlSpot.nullSpot`) and computes averages strictly over logged days. | Never fabricates missing entries or treats unlogged days as `0`. |
 
 Verify any downloaded APK yourself locally:
 
 ```bash
-sha256sum daylog-v3.1.3-arm64-v8a.apk
-apksigner verify --print-certs daylog-v3.1.3-arm64-v8a.apk
-aapt2 dump permissions daylog-v3.1.3-arm64-v8a.apk
+sha256sum daylog-v3.4.1-arm64-v8a.apk
+apksigner verify --print-certs daylog-v3.4.1-arm64-v8a.apk
+aapt2 dump permissions daylog-v3.4.1-arm64-v8a.apk
 ```
 
 Read the full plain-English [PRIVACY_POLICY.txt](PRIVACY_POLICY.txt).
@@ -310,8 +310,8 @@ flowchart LR
     Android["Native Android Bridges<br/>(4 Widgets · 5 Quick Tiles · Camera PPG · BLE HR · AlarmManager · Steps · UsageStats)"]
     UI["Material 3 Expressive UI + DaylogMotion<br/>(Home · History · + Journal · Analytics · More · Smart Log · Pulse)"]
     State["Riverpod + GoRouter<br/>(AppLockGate · HomeWidgetSyncGate · EN/SK/DE)"]
-    Data["Repositories & Engines<br/>(Journal · SmartLogParser · PpgDSP · Backup v8 · ActivityIdeas · AppLock)"]
-    Storage["Local Storage<br/>(Drift SQLite Schema v8 · SQLite 3.52.0 from C source)"]
+    Data["Repositories & Engines<br/>(Journal · SmartLogParser · .dlmod Parser · PpgDSP · Backup v9 · WeightGoal · AppLock)"]
+    Storage["Local Storage<br/>(Drift SQLite Schema v9 · 12 Tables + 9 FK Indexes · SQLite 3.52.0 from C source)"]
 
     Android <-->|MethodChannel| State
     State <--> UI
@@ -320,41 +320,44 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Project Structure &amp; SQLite Schema v8 (11 Tables)</strong></summary>
+<summary><strong>Project Structure &amp; SQLite Schema v9 (12 Tables + 9 FK Indexes)</strong></summary>
 
 ```text
 lib/
 ├── main.dart                     # Edge-to-edge init & ProviderScope bootstrap
 ├── app/daylog_app.dart           # DynamicColor, Custom Themes, AMOLED, AppLockGate, WidgetSyncGate
 ├── core/
-│   ├── database/                 # Drift AppDatabase (schemaVersion 8), VACUUM INTO, epoch reload
+│   ├── database/                 # Drift AppDatabase (schemaVersion 9, 9 FK indexes, quick_check), VACUUM INTO
 │   ├── l10n/                     # Offline EN / SK / DE dictionaries (100% key parity)
-│   ├── router/                   # GoRouter + 5-slot center-plus AppShell & NavigationRail
-│   ├── theme/                    # AppTheme, AppShapes, SectionColors & DaylogMotion
+│   ├── motion/                   # DaylogMotion spring physics & Reduced Motion helpers
+│   ├── router/                   # GoRouter + 5-slot center-plus tonal floating dock AppShell
+│   ├── theme/                    # AppTheme, AppShapes & SectionColors
 │   ├── utils/                    # DaylogDateUtils, UnitConverter, DaylogValidators, BMI calculator
-│   └── version/                  # Runtime PackageInfo + compile-time fallback (3.1.3+42)
+│   └── version/                  # Runtime PackageInfo + compile-time fallback (3.4.1+46)
 ├── features/
 │   ├── dashboard/                # Customizable Home (10 stats, 12 sections, 4 presets, Rings)
-│   ├── smart_log/                # Offline SK/EN/DE NLP parser (15/15 domains, < 2 ms) & sheet
+│   ├── smart_log/                # Offline SK/EN/DE NLP parser (15/15 domains + .dlmod aliases, < 2 ms)
 │   ├── pulse/                    # Optical Camera PPG DSP + Bluetooth LE Heart Rate (0x180D)
 │   ├── journal/                  # Daily Journal editor, wavy sliders, Steps/Pulse/ScreenTime/Caffeine
 │   ├── history/                  # Monthly calendar, day detail report, search & 1-tap tag filters
-│   ├── analytics/                # Missing-data-safe calculators, fl_chart graphs & caffeine vs sleep
+│   ├── analytics/                # Missing-data-safe calculators, fl_chart graphs, Weight/BMI Trend Goal
+│   ├── modules/                  # Offline .dlmod Extension Modules (mandatory EN/SK/DE, ACTION_VIEW import)
 │   ├── more/                     # Organized More hub routing to secondary modules
 │   ├── suggestions/              # Activity Ideas engine & weight-adjusted MET scaling
 │   ├── medications/              # Regular & temporary courses + offline AlarmManager bridge
 │   ├── steps/                    # Hardware TYPE_STEP_COUNTER daily sync screen & repository
 │   ├── screen_time/              # Offline UsageStatsManager screen time screen & repository
 │   ├── onboarding/               # 7-step First-Time Setup Guide (incl. Step 7 Permissions Hub)
-│   ├── security/                 # PBKDF2-HMAC-SHA256 PIN & Biometric App Lock (UI barrier)
+│   ├── security/                 # PBKDF2-HMAC-SHA256 4/6-digit PIN & Biometric App Lock (UI barrier)
 │   ├── widget/                   # Native 4-widget & 5-Quick-Tile MethodChannel sync bridge
-│   └── settings/                 # Theme Studio, JSON v8 & SQLite Backup/Restore, Privacy & About
+│   └── settings/                 # Theme Studio, JSON v9 & SQLite Backup/Restore, Privacy & About
 └── shared/
     ├── models/                   # Immutable domain models & UserPreferences
     └── widgets/                  # ExpressiveWavyProgress, DailyTargetRings, DaylogLogo, etc.
 
 android/app/src/main/kotlin/com/daylog/daylog/
-├── MainActivity.kt               # FlutterFragmentActivity + MethodChannel bridges
+├── MainActivity.kt               # FlutterFragmentActivity lifecycle, sensor & permission dispatch
+├── DaylogChannelBridge.kt        # Modular MethodChannel & EventChannel handlers + safe error bridge
 ├── PulseCameraManager.kt         # Camera2 YUV_420_888 optical PPG ROI & LED torch bridge
 ├── BleHeartRateManager.kt        # Standard BLE Heart Rate Profile (0x180D / 0x2A37) receiver
 ├── DaylogHomeWidgetStore.kt      # Unified offline store & pending water/mood queues
@@ -364,13 +367,15 @@ android/app/src/main/kotlin/com/daylog/daylog/
 ├── DaylogEnergyWidgetProvider.kt # 4×2 Energy & Habits widget
 ├── DaylogQuickSettingsTiles.kt   # 5 native Control Center TileService tiles
 ├── MedicationReminderScheduler.kt# Offline AlarmManager pre-dose reminders + boot receiver
+├── WeightGoalReminderScheduler.kt# Offline AlarmManager daily Weight/BMI trend check-in reminder
 ├── StepCounterManager.kt         # Hardware TYPE_STEP_COUNTER sensor reader
 └── ScreenTimeManager.kt          # Local UsageStatsManager daily usage reader
 
+modules/                          # Git submodule -> DenisVargaeu/daylog-modules (22 official .dlmod packs)
 third_party/sqlite3/              # Unmodified Public Domain SQLite 3.52.0 C amalgamation
 ```
 
-**Canonical SQLite Schema v8 (`PRAGMA foreign_keys = ON`):**
+**Canonical SQLite Schema v9 (`PRAGMA foreign_keys = ON`, 12 Tables + 9 FK Indexes):**
 
 | Table | Purpose |
 | --- | --- |
@@ -381,11 +386,12 @@ third_party/sqlite3/              # Unmodified Public Domain SQLite 3.52.0 C ama
 | `books` / `book_reading_logs` | Tracked books (title, total pages) and unique daily page progress logs. |
 | `medication_items` / `medication_logs` | Regular & temporary medication schedules, pre-dose reminder config, and unique slot check-offs. |
 | `caffeine_logs` | 0..N caffeinated drinks per day with drink type, approximate mg, local time (`HH:mm`), and note. |
+| `installed_modules` | Installed offline `.dlmod` extension packs (`module_id`, metadata, enabled flag & validated UTF-8 JSON payload). |
 
 </details>
 
 <details>
-<summary><strong>Build From Source &amp; Automated Testing (25 Suites · 124 Passing Tests + Real-Device Matrix)</strong></summary>
+<summary><strong>Build From Source &amp; Automated Testing (28 Suites · 160+ Passing Tests + Real-Device Matrix)</strong></summary>
 
 ### Pinned Toolchain
 - **Flutter `3.47.7`** / **Dart `3.13.5`** (pinned in CI)
@@ -402,30 +408,36 @@ flutter pub get
 dart format --output=none --set-exit-if-changed .
 flutter analyze
 
-# Run all 124 unit, parser, PPG/BLE, PBKDF2 lock, database, backup, localization, theme & E2E tests
+# Run all 28 unit, migration, parser, .dlmod, PPG/BLE, PBKDF2 lock, backup, localization & E2E suites
 flutter test
 
 # Build release APKs (compiles SQLite 3.52.0 from third_party/sqlite3/sqlite3.c)
 flutter build apk --release
 flutter build apk --release --split-per-abi
+
+# Strictly verify all 4 built APKs (versionCode, 0 INTERNET permission, signing cert & SHA-256)
+./scripts/verify_release_apks.sh
 ```
 
 *(When modifying Drift tables, run `dart run build_runner build --force-jit --build-filter="lib/core/database/**" --delete-conflicting-outputs`. For local release signing, create a gitignored `android/key.properties` with `storePassword`, `keyPassword`, `keyAlias`, and `storeFile`.)*
 
-### Test Suite Coverage (`25` files · `124` passing tests under `test/`)
-- `pulse_test.dart` — Pure-Dart PPG DSP (60/74/112 BPM, anti-clipping green fallback, finger-lift reset), BLE `0x2A37` packet decoder, SQLite/JSON v8 round-trip, PulseScreen Camera & Huawei BLE E2E, and Journal Steps/Pulse/ScreenTime E2E
+### Test Suite Coverage (`28` files under `test/`)
+- `database_migration_test.dart` — Real SQLite upgrade paths (`v1 → v9`, `v4 → v9`, `v7 → v9`, `v8 → v9`), all 9 FK indexes, `PRAGMA quick_check` integrity & `ON DELETE CASCADE`
+- `modules_test.dart` — `.dlmod` trilingual EN/SK/DE validator, negative bounds/duplicates/size-limit tests, SQLite persistence, JSON v9 round-trip & Smart Log alias integration
+- `weight_goal_test.dart` — Optional Weight & adult BMI trend projection (OLS, missing-data-safe), dashed chart target line & offline `AlarmManager` payload
+- `pulse_test.dart` — Pure-Dart PPG DSP (60/74/112 BPM, anti-clipping green fallback, finger-lift reset), BLE `0x2A37` packet decoder, SQLite/JSON v9 round-trip, PulseScreen Camera & Huawei BLE E2E, and Journal Steps/Pulse/ScreenTime E2E
 - `smart_log_test.dart` — Offline SK/EN/DE Smart Log parser (15/15 domains incl. pulse, screen time, habits & meds) + full Home → Sheet → exclude chip → SQLite E2E & optional toggle
-- `caffeine_and_tags_test.dart` — Caffeine logging, 12 day tags, History tag filters, Analytics late-caffeine vs. sleep & JSON v7 round-trip
+- `caffeine_and_tags_test.dart` — Caffeine logging, 12 day tags, History tag filters, Analytics late-caffeine vs. sleep & JSON round-trip
 - `customizable_dashboard_test.dart` — Home stat picker (10 metrics), 12 section toggles/reordering & 4 presets
 - `quick_tiles_and_setup_test.dart` — 5 Android Quick Settings Tiles & Step 7 Permissions Hub
 - `activity_ideas_live_update_test.dart` & `activity_suggestion_engine_test.dart` — Live Activity Ideas updates, midnight rollover & weight-adjusted MET scaling
 - `medications_test.dart` & `book_reading_tracker_test.dart` — Medications, temporary courses, dose check-offs, book page tracking & collapsible >3-book drawer
 - `step_counter_test.dart` & `screen_time_test.dart` — Hardware step sync & offline Screen Time summaries
 - `daily_targets_test.dart` & `bmi_test.dart` — 4 Daily Target Rings & 6-tier adult-only BMI reference + non-medical disclaimer
-- `daylog_motion_test.dart`, `custom_themes_test.dart` & `journal_sliders_test.dart` — DaylogMotion reduced motion, 6 palettes + AMOLED `#000000`, wavy sliders & previous-day defaults
-- `database_and_backup_test.dart` & `backup_and_bugfixes_test.dart` — SQLite CRUD, JSON v1–v7 round-trips, atomic SQLite restore & `setMood`
+- `daylog_motion_test.dart`, `custom_themes_test.dart` & `journal_sliders_test.dart` — DaylogMotion reduced motion, palettes + AMOLED `#000000`, wavy sliders & previous-day defaults
+- `database_and_backup_test.dart` & `backup_and_bugfixes_test.dart` — SQLite CRUD, JSON v1–v9 round-trips, corrupted/incomplete JSON rejection, non-destructive restore & `setMood`
 - `analytics_calculator_test.dart` & `unit_converter_and_validators_test.dart` — Missing-data-safe charts, metric/imperial conversions & input validation
-- `app_lock_test.dart`, `home_widget_test.dart`, `localization_test.dart`, `profile_setup_test.dart` & `widget_test.dart` — PBKDF2-HMAC-SHA256 PIN lock + cooldown + legacy migration, 4-widget sync/masking, 100% EN/SK/DE parity, onboarding & E2E navigation
+- `app_lock_test.dart`, `home_widget_test.dart`, `localization_test.dart`, `profile_setup_test.dart` & `widget_test.dart` — PBKDF2-HMAC-SHA256 4/6-digit PIN lock + iteration bounds `[1,000 .. 1,000,000]` + restart-persistent cooldown + legacy migration, 4-widget sync/masking, 100% EN/SK/DE parity, onboarding & E2E navigation
 
 ### Verified Real-Device Hardware Testing (PPG, BLE, Sensors, Widgets & Tiles)
 In addition to automated unit/widget tests, Daylog's hardware integrations (Optical Camera PPG, Bluetooth LE Heart Rate `0x180D`, `TYPE_STEP_COUNTER`, `UsageStatsManager` Screen Time, 4 Home Widgets, and 5 Quick Settings Tiles) are verified on real physical Android devices:
@@ -447,10 +459,10 @@ Explore the full searchable **5-guide web documentation portal**:
   - [02 · Offline Smart Log, Daily Journal & All Modules](https://denisvargaeu.github.io/daylog/docs-features.html)
   - [03 · Android Widgets, Quick Settings Tiles, Sensors & UI](https://denisvargaeu.github.io/daylog/docs-android.html)
   - [04 · Privacy Audit, App Lock, Backups & Portability](https://denisvargaeu.github.io/daylog/docs-privacy-backup.html)
-  - [05 · Architecture, SQLite v8 Schema & Build From Source](https://denisvargaeu.github.io/daylog/docs-developer.html)
+  - [05 · Architecture, SQLite v9 Schema & Build From Source](https://denisvargaeu.github.io/daylog/docs-developer.html)
 
 Repository documents:
-- **[CHANGELOG.md](CHANGELOG.md)** — Full version history from `v1.0.0` to `v3.1.3`
+- **[CHANGELOG.md](CHANGELOG.md)** — Full version history from `v1.0.0` to `v3.4.1`
 - **[PRIVACY_POLICY.txt](PRIVACY_POLICY.txt)** — Plain-English zero-collection privacy policy
 - **[CONTRIBUTING.md](CONTRIBUTING.md)** — Architecture guidelines and PR workflow
 - **[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)** — Contributor Covenant v2.1

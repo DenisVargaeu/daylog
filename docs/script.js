@@ -924,15 +924,15 @@
         guide: '04 · Privacy & Backups',
         title: 'Local PIN & Biometric App Lock (PBKDF2-HMAC-SHA256)',
         href: 'docs-privacy-backup.html#app-lock',
-        desc: 'PBKDF2-HMAC-SHA256 (100k iterations) 4-digit PIN, failed-attempt cooldown, BiometricPrompt, widget masking, and App Lock vs. SQLite storage scope.',
-        keywords: 'app lock pin biometric fingerprint face pbkdf2 sha256 salt masking security encryption sqlite fbe'
+        desc: 'PBKDF2-HMAC-SHA256 (100k iterations, bounded 1k–1M) 4- or 6-digit PIN, restart-persistent cooldown, BiometricPrompt, widget masking, and App Lock vs. SQLite storage scope.',
+        keywords: 'app lock pin 4 digit 6 digit biometric fingerprint face pbkdf2 sha256 salt masking security encryption sqlite fbe'
       },
       {
         guide: '04 · Privacy & Backups',
-        title: 'JSON Backup v8 (Merge / Replace, v1–v8 Compatible)',
+        title: 'JSON Backup v9 (Merge / Replace, v1–v9 Compatible)',
         href: 'docs-privacy-backup.html#json-backup',
-        desc: 'Export/import all 11 tables (including pulse BPM) in portable JSON v8 with full backward compatibility back to v1.0.0.',
-        keywords: 'json backup export import merge replace portability migration v8'
+        desc: 'Export/import all 12 tables (including pulse BPM & installed .dlmod modules) in portable JSON v9 with full backward compatibility back to v1.0.0.',
+        keywords: 'json backup export import merge replace portability migration v9 dlmod modules'
       },
       {
         guide: '04 · Privacy & Backups',
@@ -950,17 +950,17 @@
       },
       {
         guide: '05 · Architecture & Build',
-        title: 'Feature-First Architecture & 12 Kotlin Bridges',
+        title: 'Feature-First Architecture & 14 Kotlin Bridges',
         href: 'docs-developer.html#architecture',
-        desc: 'Complete lib/ (15 features) and Android Kotlin directory tree (incl. PulseCameraManager & BleHeartRateManager).',
-        keywords: 'architecture riverpod gorouter kotlin methodchannel repository structure pulse ble camera'
+        desc: 'Complete lib/ (16 features incl. .dlmod modules) and Android Kotlin directory tree (incl. DaylogChannelBridge, PulseCameraManager, BleHeartRateManager & WeightGoalReminderScheduler).',
+        keywords: 'architecture riverpod gorouter kotlin methodchannel bridge repository structure pulse ble camera dlmod modules'
       },
       {
         guide: '05 · Architecture & Build',
-        title: 'Drift SQLite Schema v8 (All 11 Tables)',
+        title: 'Drift SQLite Schema v9 (All 12 Tables + 9 FK Indexes)',
         href: 'docs-developer.html#sqlite-schema',
-        desc: 'Full table reference for daily_entries (incl. pulse_bpm), activity_logs, food_items/logs, habits/logs, books/logs, medications/logs, and caffeine_logs.',
-        keywords: 'sqlite schema v8 drift tables daily_entries pulse_bpm caffeine_logs medication_items books migrations'
+        desc: 'Full table reference for daily_entries (incl. pulse_bpm), activity_logs, food_items/logs, habits/logs, books/logs, medications/logs, caffeine_logs, and installed_modules + PRAGMA quick_check.',
+        keywords: 'sqlite schema v9 drift tables indexes quick_check daily_entries pulse_bpm caffeine_logs medication_items books installed_modules migrations'
       },
       {
         guide: '05 · Architecture & Build',
@@ -971,10 +971,10 @@
       },
       {
         guide: '05 · Architecture & Build',
-        title: 'Pinned Toolchain (Flutter 3.47.7), Build Commands & 124 Tests',
+        title: 'Pinned Toolchain (Flutter 3.47.7), Build Commands & 28 Test Suites',
         href: 'docs-developer.html#build-from-source',
-        desc: 'Gradle 9.1.0, Java 21, build_runner, per-ABI & universal APK builds, 25 automated test suites, and real-device matrix (CMF Phone 2 Pro & Samsung Galaxy A56, Android 16).',
-        keywords: 'build from source flutter 3.47.7 gradle java 21 build_runner tests ci contribute cmf phone 2 pro samsung galaxy a56 android 16 hardware'
+        desc: 'Gradle 9.1.0, Java 21, build_runner, per-ABI & universal APK builds, 28 automated test suites, strict verify_release_apks.sh, and real-device matrix (CMF Phone 2 Pro & Samsung Galaxy A56, Android 16).',
+        keywords: 'build from source flutter 3.47.7 gradle java 21 build_runner tests ci contribute verify_release_apks cmf phone 2 pro samsung galaxy a56 android 16 hardware'
       }
   ];
 
@@ -1081,7 +1081,7 @@
             <circle cx="11" cy="11" r="7"></circle>
             <path d="m21 21-4.3-4.3"></path>
           </svg>
-          <input type="search" id="wiki-cmd-input" placeholder="Jump to any Daylog Wiki topic (Pulse Check, Smart Log, SQLite v8, Quick Tiles)…" autocomplete="off" />
+          <input type="search" id="wiki-cmd-input" placeholder="Jump to any Daylog Wiki topic (Pulse Check, Smart Log, SQLite v9, Quick Tiles)…" autocomplete="off" />
           <button type="button" class="wiki-cmd-esc" id="wiki-cmd-close">Esc</button>
         </div>
         <div class="wiki-cmd-body" id="wiki-cmd-results"></div>

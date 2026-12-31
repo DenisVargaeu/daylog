@@ -198,6 +198,112 @@ void main() {
         expect(pkg.name.de, isNotEmpty, reason: file.path);
       }
     });
+
+    test(
+        'rejects oversized (>2 MB), bad format/version, invalid IDs, bad bounds & empty packs',
+        () {
+      // > 2 MB DoS guard
+      final oversized =
+          '{"format":"daylog.module","pad":"${'x' * (DaylogModulePackage.maxFileBytes + 64)}"}';
+      expect(
+        () => DaylogModuleParser.parseJsonString(oversized),
+        throwsA(isA<DaylogModuleFormatException>()),
+      );
+
+      const invalidModules = <String>[
+        'not json',
+        '[]',
+        '{"format":"other","schemaVersion":1,"id":"a.b","name":{"en":"A","sk":"A","de":"A"},"habits":[{"name":{"en":"H","sk":"H","de":"H"}}]}',
+        '{"format":"daylog.module","schemaVersion":0,"id":"a.b","name":{"en":"A","sk":"A","de":"A"},"habits":[{"name":{"en":"H","sk":"H","de":"H"}}]}',
+        '{"format":"daylog.module","schemaVersion":99,"id":"a.b","name":{"en":"A","sk":"A","de":"A"},"habits":[{"name":{"en":"H","sk":"H","de":"H"}}]}',
+        // Invalid IDs (single char, path traversal, spaces)
+        '{"format":"daylog.module","schemaVersion":1,"id":"x","name":{"en":"A","sk":"A","de":"A"},"habits":[{"name":{"en":"H","sk":"H","de":"H"}}]}',
+        '{"format":"daylog.module","schemaVersion":1,"id":"../evil","name":{"en":"A","sk":"A","de":"A"},"habits":[{"name":{"en":"H","sk":"H","de":"H"}}]}',
+        '{"format":"daylog.module","schemaVersion":1,"id":"bad id","name":{"en":"A","sk":"A","de":"A"},"habits":[{"name":{"en":"H","sk":"H","de":"H"}}]}',
+        // Empty module (zero items)
+        '{"format":"daylog.module","schemaVersion":1,"id":"empty.pack","name":{"en":"Empty","sk":"Prazdny","de":"Leer"}}',
+        // Invalid category type & out-of-range calories/kcalPerMin
+        '{"format":"daylog.module","schemaVersion":1,"id":"bad.foods","name":{"en":"A","sk":"A","de":"A"},"foods":"nope"}',
+        '{"format":"daylog.module","schemaVersion":1,"id":"bad.kcal","name":{"en":"A","sk":"A","de":"A"},"foods":[{"name":{"en":"X","sk":"X","de":"X"},"servingLabel":{"en":"1","sk":"1","de":"1"},"caloriesPerServing":99999}]}',
+        '{"format":"daylog.module","schemaVersion":1,"id":"bad.sport","name":{"en":"A","sk":"A","de":"A"},"sports":[{"name":{"en":"S","sk":"S","de":"S"},"approxKcalPerMinute":100}]}',
+      ];
+
+      for (final raw in invalidModules) {
+        expect(
+          () => DaylogModuleParser.parseJsonString(raw),
+          throwsA(isA<DaylogModuleFormatException>()),
+          reason: 'Invalid module should be rejected: $raw',
+        );
+      }
+    });
+
+    test('caps items at maxItemsPerCategory (300) and deduplicates duplicates',
+        () {
+      final foodsJson = List.generate(
+        DaylogModulePackage.maxItemsPerCategory + 25,
+        (i) => {
+          'name': {'en': 'Food $i', 'sk': 'Jedlo $i', 'de': 'Essen $i'},
+          'category': 'snack',
+          'servingLabel': {'en': '1x', 'sk': '1x', 'de': '1x'},
+          'caloriesPerServing': 100,
+        },
+      );
+      final pkg = DaylogModuleParser.parseJsonMap({
+        'format': DaylogModulePackage.formatMagic,
+        'schemaVersion': 1,
+        'id': 'cap.test',
+        'name': {'en': 'Cap', 'sk': 'Limit', 'de': 'Limit'},
+        'foods': foodsJson,
+      });
+      expect(pkg.foods.length, DaylogModulePackage.maxItemsPerCategory);
+
+      // Duplicate items within one module and across two modules are deduplicated
+      final dupPkg = DaylogModuleParser.parseJsonMap({
+        'format': DaylogModulePackage.formatMagic,
+        'schemaVersion': 1,
+        'id': 'dup.one',
+        'name': {'en': 'One', 'sk': 'Jeden', 'de': 'Eins'},
+        'foods': [
+          {
+            'name': {'en': 'Soup', 'sk': 'Polievka', 'de': 'Suppe'},
+            'servingLabel': {
+              'en': '1 bowl',
+              'sk': '1 miska',
+              'de': '1 Schüssel'
+            },
+            'caloriesPerServing': 200,
+          },
+          {
+            'name': {'en': 'soup', 'sk': 'Polievka', 'de': 'Suppe'},
+            'servingLabel': {
+              'en': '1 bowl',
+              'sk': '1 miska',
+              'de': '1 Schüssel'
+            },
+            'caloriesPerServing': 250,
+          },
+        ],
+      });
+      expect(dupPkg.foods, hasLength(1));
+
+      final bundle = DaylogModuleActiveBundle.fromInstalled([
+        InstalledDaylogModule(
+          dbId: 1,
+          package: dupPkg,
+          isEnabled: true,
+          installedAt: DateTime(2026, 12, 30),
+          updatedAt: DateTime(2026, 12, 30),
+        ),
+        InstalledDaylogModule(
+          dbId: 2,
+          package: dupPkg,
+          isEnabled: true,
+          installedAt: DateTime(2026, 12, 30),
+          updatedAt: DateTime(2026, 12, 30),
+        ),
+      ]);
+      expect(bundle.foods, hasLength(1));
+    });
   });
 
   group('ModuleRepository & Backup v9 integration', () {

@@ -6,7 +6,7 @@
   <title>Daylog Wiki &amp; Documentation — v3.4.1</title>
   <meta
     name="description"
-    content="Daylog v3.4.1 multi-page wiki &amp; documentation: Getting Started, 15/15 Offline Smart Log, Optical Camera &amp; BLE Heart Rate, Daily Journal, Widgets &amp; Quick Tiles, Privacy &amp; Backups, and SQLite v8 Architecture."
+    content="Daylog v3.4.1 multi-page wiki &amp; documentation: Getting Started, 15/15 Offline Smart Log, .dlmod Modules, Optical Camera &amp; BLE Heart Rate, Daily Journal, Widgets &amp; Quick Tiles, Privacy &amp; Backups, and SQLite v9 Architecture."
   />
   <meta name="theme-color" content="#2B6A58" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0F1512" media="(prefers-color-scheme: dark)" />
@@ -130,8 +130,8 @@
 
         <div class="wiki-rail-meta">
           <strong>Daylog v3.4.1</strong>
-          <span>SQLite 3.52.0 · Schema v8</span>
-          <span>124 tests · 0 net perms</span>
+          <span>SQLite 3.52.0 · Schema v9</span>
+          <span>28 suites · 0 net perms</span>
         </div>
       </aside>
 
@@ -176,11 +176,11 @@
             </div>
             <div class="notion-prop">
               <span class="notion-prop-key">Database</span>
-              <span class="notion-prop-val">SQLite v8 · 11 tables</span>
+              <span class="notion-prop-val">SQLite v9 · 12 tables</span>
             </div>
             <div class="notion-prop">
               <span class="notion-prop-key">Test Suite</span>
-              <span class="notion-prop-val">124 passing (25 suites)</span>
+              <span class="notion-prop-val">28 suites (160+ tests)</span>
             </div>
             <div class="notion-prop">
               <span class="notion-prop-key">Network</span>
@@ -200,7 +200,7 @@
               type="search"
               id="docs-hub-search"
               class="docs-search-input"
-              placeholder="Search all 5 articles (Pulse Check, BLE Watch, Smart Log, Quick Tiles, SQLite v8, Obtainium)…"
+              placeholder="Search all 5 articles (Pulse Check, BLE Watch, Smart Log, Quick Tiles, SQLite v9, Obtainium)…"
               aria-label="Search Daylog documentation"
               autocomplete="off"
             />
@@ -211,7 +211,7 @@
             <button type="button" class="docs-quick-chip" data-docs-query="Smart Log">Smart Log</button>
             <button type="button" class="docs-quick-chip" data-docs-query="Quick Tiles">Quick Tiles</button>
             <button type="button" class="docs-quick-chip" data-docs-query="Caffeine">Caffeine &amp; Tags</button>
-            <button type="button" class="docs-quick-chip" data-docs-query="SQLite">SQLite v8</button>
+            <button type="button" class="docs-quick-chip" data-docs-query="SQLite">SQLite v9</button>
             <button type="button" class="docs-quick-chip" data-docs-query="Obtainium">Obtainium</button>
           </div>
           <div id="docs-hub-results" class="docs-search-results" hidden aria-live="polite"></div>
@@ -258,7 +258,7 @@
                   <div class="feature-icon cat-body" aria-hidden="true" style="width:42px;height:42px;border-radius:13px;">04</div>
                   <div>
                     <h3>Privacy Audit, App Lock, Backups &amp; Portability</h3>
-                    <p>Local APK verification commands, PBKDF2-HMAC-SHA256 PIN + Biometric App Lock (UI barrier vs. Android FBE storage), JSON v8 (Merge/Replace, v1–v8 compatible), raw SQLite <code>VACUUM INTO</code> backup, units &amp; EN/SK/DE.</p>
+                    <p>Local APK verification commands, PBKDF2-HMAC-SHA256 4- or 6-digit PIN + Biometric App Lock (UI barrier vs. Android FBE storage), JSON v9 (Merge/Replace, v1–v9 compatible), raw SQLite <code>VACUUM INTO</code> backup, units &amp; EN/SK/DE.</p>
                   </div>
                   <span class="wiki-dir-arrow" aria-hidden="true">&rarr;</span>
                 </a>
@@ -266,8 +266,8 @@
                 <a class="wiki-dir-row" href="docs-developer.html">
                   <div class="feature-icon cat-sleep" aria-hidden="true" style="width:42px;height:42px;border-radius:13px;">05</div>
                   <div>
-                    <h3>Architecture, SQLite v8 Schema &amp; Build From Source</h3>
-                    <p>15 Flutter features + 12 Kotlin bridges, all 11 Drift tables &amp; migrations, from-source SQLite 3.52.0 C compilation via NDK, pinned Flutter 3.47.7 build commands &amp; 124 tests.</p>
+                    <h3>Architecture, SQLite v9 Schema &amp; Build From Source</h3>
+                    <p>16 Flutter features + 14 Kotlin bridges, all 12 Drift tables + 9 FK indexes, from-source SQLite 3.52.0 C compilation via NDK, pinned Flutter 3.47.7 build commands &amp; 28 test suites.</p>
                   </div>
                   <span class="wiki-dir-arrow" aria-hidden="true">&rarr;</span>
                 </a>
@@ -281,7 +281,7 @@
                 <li><a href="docs-getting-started.html#obtainium">Obtainium Automatic Updates Setup</a></li>
                 <li><a href="docs-android.html#quick-tiles">5 Android Control Center Quick Tiles</a></li>
                 <li><a href="docs-privacy-backup.html#privacy-audit">Verify Zero Internet Permission via aapt2</a></li>
-                <li><a href="docs-developer.html#sqlite-schema">All 11 Drift SQLite v8 Tables</a></li>
+                <li><a href="docs-developer.html#sqlite-schema">All 12 Drift SQLite v9 Tables &amp; 9 FK Indexes</a></li>
                 <li><a href="releases.html#verify">Official v3.4.1 APK SHA-256 Checksums</a></li>
               </ul>
             </section>
@@ -301,8 +301,8 @@
                 <tr><th>License</th><td>MIT (Open Source)</td></tr>
                 <tr><th>Platform</th><td>Android 7.0 – 16 (API 24–35)</td></tr>
                 <tr><th>Framework</th><td>Flutter 3.47.7 · Dart 3.13.5</td></tr>
-                <tr><th>Database</th><td>SQLite 3.52.0 (C source · Schema v8)</td></tr>
-                <tr><th>Backup</th><td>JSON v8 &amp; raw <code>.sqlite</code></td></tr>
+                <tr><th>Database</th><td>SQLite 3.52.0 (C source · Schema v9)</td></tr>
+                <tr><th>Backup</th><td>JSON v9 &amp; raw <code>.sqlite</code></td></tr>
                 <tr><th>Languages</th><td>English · Slovenčina · Deutsch</td></tr>
                 <tr><th>Internet</th><td><strong>None</strong> (0 network permissions)</td></tr>
                 <tr><th>Distribution</th><td>GitHub Releases &amp; Obtainium</td></tr>

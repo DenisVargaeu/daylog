@@ -290,10 +290,74 @@ void main() {
     expect(parsed.records.first.activities.first.effectiveCaloriesBurned, 120);
   });
 
-  test('rejects malformed JSON backup cleanly', () {
+  test('rejects malformed, corrupted, wrong-version, and invalid JSON backups',
+      () {
+    const invalidPayloads = <String>[
+      '',
+      '{truncated json',
+      '[]',
+      '{"app":"other","schemaVersion":9,"entries":[]}',
+      '{"app":"daylog","schemaVersion":0,"entries":[]}',
+      '{"app":"daylog","schemaVersion":999,"entries":[]}',
+      '{"app":"daylog","schemaVersion":"9","entries":[]}',
+      '{"app":"daylog","schemaVersion":9,"entries":"not-a-list"}',
+    ];
+
+    for (final raw in invalidPayloads) {
+      expect(
+        () => backupService.parseJsonExport(raw),
+        throwsA(isA<BackupFormatException>()),
+        reason: 'Payload should be rejected: $raw',
+      );
+    }
+  });
+
+  test('failed JSON backup parse never modifies existing database records',
+      () async {
+    final now = DateTime.now();
+    await repo.saveRecord(
+      DailyRecord(
+        dateKey: '2026-12-20',
+        hydrationMl: 2200,
+        notes: 'Must stay intact',
+        createdAt: now,
+        updatedAt: now,
+      ),
+    );
+
     expect(
-      () => backupService.parseJsonExport('{"app":"other","entries":[]}'),
+      () => backupService.parseJsonExport('{"app":"daylog","schemaVersion":99'),
       throwsA(isA<BackupFormatException>()),
     );
+
+    final existing = await repo.getRecordByDateKey('2026-12-20');
+    expect(existing, isNotNull);
+    expect(existing!.hydrationMl, 2200);
+    expect(existing.notes, 'Must stay intact');
+  });
+
+  test('handles minimal valid JSON v9 backup with omitted optional lists',
+      () async {
+    const minimalJson = '''
+{
+  "app": "daylog",
+  "schemaVersion": 9,
+  "exportedAt": "2026-12-30T10:00:00Z",
+  "entries": [
+    {
+      "dateKey": "2026-12-21",
+      "hydrationMl": 1500
+    }
+  ]
+}
+''';
+    final parsed = backupService.parseJsonExport(minimalJson);
+    expect(parsed.schemaVersion, 9);
+    expect(parsed.records, hasLength(1));
+    expect(parsed.installedModules, isEmpty);
+
+    await backupService.applyJsonImport(parsed, replaceExisting: false);
+    final loaded = await repo.getRecordByDateKey('2026-12-21');
+    expect(loaded?.hydrationMl, 1500);
   });
 }
