@@ -1,16 +1,30 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Strictly verifies all 4 built Daylog release APKs before publishing a GitHub Release:
-#   1. Requires BOTH aapt2 and apksigner to be present and executable (fails fast if missing)
+# Strictly verifies all 4 built Daylog release APKs before publishing a GitHub Release
+# (or inside CI with --allow-unsigned where private release signing keys are absent):
+#   1. Requires aapt2 (and apksigner unless --allow-unsigned is passed) to be present & executable
 #   2. Requires ALL 4 APKs (arm64-v8a, armeabi-v7a, x86_64, universal) to exist
 #   3. Verifies versionName & ABI-specific versionCode match pubspec.yaml
-#   4. Enforces STRICT zero android.permission.INTERNET declaration
-#   5. Verifies APK signature & official release certificate SHA-256 fingerprint
+#   4. Enforces STRICT zero android.permission.INTERNET declaration (fail-closed on aapt2 failure)
+#   5. Verifies APK signature & official release certificate SHA-256 fingerprint (default mode)
 #   6. Prints a ready-to-paste Markdown SHA-256 checksum table
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-APK_DIR="${1:-$ROOT_DIR/build/app/outputs/flutter-apk}"
+ALLOW_UNSIGNED=0
+APK_DIR="$ROOT_DIR/build/app/outputs/flutter-apk"
+
+for arg in "$@"; do
+  case "$arg" in
+    --allow-unsigned)
+      ALLOW_UNSIGNED=1
+      ;;
+    *)
+      APK_DIR="$arg"
+      ;;
+  esac
+done
+
 EXPECTED_CERT_SHA256="0a6257a0a0381b150e848353bdc3fd534c636304036d190bad98fe3737d9f1db"
 
 ANDROID_SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Android/Sdk}}"
@@ -24,7 +38,7 @@ if [[ -z "$AAPT2" || ! -x "$AAPT2" ]]; then
   exit 1
 fi
 
-if [[ -z "$APKSIGNER" || ! -x "$APKSIGNER" ]]; then
+if [[ "$ALLOW_UNSIGNED" -eq 0 && ( -z "$APKSIGNER" || ! -x "$APKSIGNER" ) ]]; then
   echo "❌ REQUIRED TOOL MISSING: apksigner not found or not executable (${APKSIGNER:-unset})."
   echo "   Install Android SDK build-tools or export APKSIGNER=/path/to/apksigner."
   exit 1
@@ -43,8 +57,11 @@ APKS=(
 
 echo "=== Daylog Strict Release APK Verification (expected v${EXPECTED_VER_NAME}+${EXPECTED_VER_CODE}) ==="
 echo "APK directory : $APK_DIR"
+echo "Mode          : $([[ "$ALLOW_UNSIGNED" -eq 1 ]] && echo "CI unsigned verification (--allow-unsigned)" || echo "Full signed release verification")"
 echo "aapt2         : $AAPT2"
-echo "apksigner     : $APKSIGNER"
+if [[ "$ALLOW_UNSIGNED" -eq 0 ]]; then
+  echo "apksigner     : $APKSIGNER"
+fi
 echo
 
 FOUND=0
@@ -66,8 +83,14 @@ for entry in "${APKS[@]}"; do
   FOUND=$((FOUND + 1))
 
   BADGING="$("$AAPT2" dump badging "$APK_PATH")"
-  ACTUAL_VER_NAME="$(echo "$BADGING" | sed -n "s/.*versionName='\([^']*\)'.*/\1/p" | head -n 1)"
-  ACTUAL_VER_CODE="$(echo "$BADGING" | sed -n "s/.*versionCode='\([^']*\)'.*/\1/p" | head -n 1)"
+  if [[ -z "$BADGING" ]]; then
+    echo "  ❌ aapt2 dump badging returned empty output!"
+    FAILED=1
+    echo
+    continue
+  fi
+  ACTUAL_VER_NAME="$(printf '%s\n' "$BADGING" | sed -n "s/.*versionName='\([^']*\)'.*/\1/p" | head -n 1)"
+  ACTUAL_VER_CODE="$(printf '%s\n' "$BADGING" | sed -n "s/.*versionCode='\([^']*\)'.*/\1/p" | head -n 1)"
   if [[ "$ACTUAL_VER_NAME" != "$EXPECTED_VER_NAME" || "$ACTUAL_VER_CODE" != "$EXPECTED_APK_CODE" ]]; then
     echo "  ❌ Version mismatch: APK has ${ACTUAL_VER_NAME}+${ACTUAL_VER_CODE}, expected ${EXPECTED_VER_NAME}+${EXPECTED_APK_CODE}"
     FAILED=1
@@ -76,26 +99,33 @@ for entry in "${APKS[@]}"; do
   fi
 
   PERMS="$("$AAPT2" dump permissions "$APK_PATH")"
-  if echo "$PERMS" | grep -q "android.permission.INTERNET"; then
+  if [[ -z "$PERMS" ]] || ! printf '%s\n' "$PERMS" | grep -q "^package: com\.daylog\.daylog"; then
+    echo "  ❌ aapt2 dump permissions returned unexpected or empty output (fail-closed)!"
+    FAILED=1
+  elif printf '%s\n' "$PERMS" | grep -q "android.permission.INTERNET"; then
     echo "  ❌ PRIVACY VIOLATION: APK declares android.permission.INTERNET!"
     FAILED=1
   else
     echo "  ✅ Zero INTERNET permission confirmed"
   fi
 
-  CERT_OUT="$("$APKSIGNER" verify --print-certs "$APK_PATH" 2>&1)" || {
-    echo "  ❌ APK signature verification failed!"
-    echo "$CERT_OUT"
-    FAILED=1
-    echo
-    continue
-  }
-  ACTUAL_CERT="$(echo "$CERT_OUT" | grep -i "certificate SHA-256 digest:" | head -n 1 | awk '{print tolower($NF)}')"
-  if [[ "$ACTUAL_CERT" != "$EXPECTED_CERT_SHA256" ]]; then
-    echo "  ❌ Signing certificate mismatch! Got: ${ACTUAL_CERT:-none}"
-    FAILED=1
+  if [[ "$ALLOW_UNSIGNED" -eq 0 ]]; then
+    CERT_OUT="$("$APKSIGNER" verify --print-certs "$APK_PATH" 2>&1)" || {
+      echo "  ❌ APK signature verification failed!"
+      echo "$CERT_OUT"
+      FAILED=1
+      echo
+      continue
+    }
+    ACTUAL_CERT="$(printf '%s\n' "$CERT_OUT" | grep -i "certificate SHA-256 digest:" | head -n 1 | awk '{print tolower($NF)}')"
+    if [[ "$ACTUAL_CERT" != "$EXPECTED_CERT_SHA256" ]]; then
+      echo "  ❌ Signing certificate mismatch! Got: ${ACTUAL_CERT:-none}"
+      FAILED=1
+    else
+      echo "  ✅ Official release certificate verified ($ACTUAL_CERT)"
+    fi
   else
-    echo "  ✅ Official release certificate verified ($ACTUAL_CERT)"
+    echo "  ℹ️  Skipping signature check (--allow-unsigned CI mode)"
   fi
 
   SHA256="$(sha256sum "$APK_PATH" | awk '{print $1}')"

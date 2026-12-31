@@ -269,7 +269,7 @@ Pin in 1 tap from **Settings → Quick Settings Tiles** (Android 13+) or via the
 
 <br />
 
-- **6 Handcrafted Color Palettes**: Switch live between **Forest**, **Ocean**, **Clay (Terracotta)**, **Indigo**, **Sage**, and **Amber** from Settings, the 7-Step Setup Guide, or the 1-tap **Quick Theme Sheet** on Home.
+- **8 Handcrafted Color Palettes**: Switch live between **Forest**, **Ocean**, **Terracotta**, **Indigo**, **Sage**, **Amber**, **Rose**, and **Slate** from Settings, the 7-Step Setup Guide, or the 1-tap **Quick Theme Sheet** on Home.
 - **Android 12+ Monet Dynamic Color & AMOLED Pure Black**: Wallpaper color harmonization + optional true `#000000` OLED dark surfaces + configurable corner radius style.
 - **DaylogMotion Animation System**: Centralized motion library blending Xiaomi HyperOS-inspired spring physics, subtle Apple Liquid Glass translucent accents, and Material 3 Expressive choreography (animated counters, progressive chart reveals, wavy progress bars, tactile press feedback, and full Android **Reduced Motion** compliance).
 - **Distinct Semantic Category Colors (`SectionColors`)**:

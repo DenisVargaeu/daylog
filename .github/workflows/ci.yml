@@ -63,25 +63,25 @@ jobs:
                   s.write(summary)
           PY
 
-      - name: Build Android release APK
-        run: flutter build apk --release
-
-      - name: Verify zero INTERNET permission in built APK
+      - name: Build Android release APKs (universal + per-ABI splits)
         run: |
-          AAPT2="$(find "$ANDROID_HOME/build-tools" -name aapt2 2>/dev/null | sort -V | tail -n 1 || true)"
-          if [ -z "$AAPT2" ] || [ ! -x "$AAPT2" ]; then
-            echo "::error::Required Android build-tool aapt2 was not found — refusing to skip INTERNET permission gate."
-            exit 1
-          fi
-          if "$AAPT2" dump permissions build/app/outputs/flutter-apk/app-release.apk | grep -q "android.permission.INTERNET"; then
-            echo "::error::APK must never declare android.permission.INTERNET"
-            exit 1
-          fi
-          echo "Verified via $AAPT2: zero INTERNET permission in release APK."
+          flutter build apk --release
+          flutter build apk --release --split-per-abi
 
-      - name: Upload release APK artifact
+      - name: Strictly verify all 4 APKs (versions & zero INTERNET permission)
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x scripts/verify_release_apks.sh
+          ./scripts/verify_release_apks.sh --allow-unsigned
+
+      - name: Upload release APK artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: daylog-android-release-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          name: daylog-android-release-apks
+          path: |
+            build/app/outputs/flutter-apk/app-release.apk
+            build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+            build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk
+            build/app/outputs/flutter-apk/app-x86_64-release.apk
           if-no-files-found: error

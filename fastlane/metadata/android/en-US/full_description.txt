@@ -1,19 +1,20 @@
-Daylog is a calm, 100% offline personal daily health and lifestyle journal for Android built with Material 3 Expressive design.
+Daylog is a calm, 100% offline personal daily health and lifestyle journal for Android built with Material 3 Expressive design and DaylogMotion spring animations.
 
-Everything stays locally on your device in an open SQLite database — with strictly zero internet permission, zero accounts, zero cloud sync, zero ads, and zero telemetry.
+Everything stays locally on your device in an open SQLite v9 database — with strictly zero internet permission, zero accounts, zero cloud sync, zero ads, and zero telemetry.
 
 Features:
-- Daily Target Rings: Optional concentric progress rings (Hydration, Sleep, Activity) on Home and Analytics with customizable personal targets and dashed chart reference lines.
-- Daily Journal: Log mood, sleep duration and quality, hydration (expressive wavy sliders + quick-add), food & snacks with rough calorie estimates, physical activity sessions (MET estimates), book reading progress, medications & supplements, customizable daily habits, body measurements with informational adult-only BMI, and free-form notes. Every field is optional.
-- Medications & Supplements: Flexible daily or weekday schedules, Temporary Course Mode for short-term illness/antibiotic courses (auto-completes), and 100% offline pre-dose Android reminders via AlarmManager.
-- Book Reading Tracker: Track multiple books with total pages, daily page logs, reading progress bars, and daily pages charts.
-- Activity Ideas: Optional rough movement suggestions comparing today's logged food and activity (can be disabled with one toggle).
-- History & Honest Analytics: Monthly calendar view, searchable chronological list, and Week / Month / 90D / Year interactive charts that never invent missing data or turn unlogged days into zero.
-- 4 Native Android Widgets: Today Summary (4x2), Quick Hydration (2x2), Quick Mood (4x1), and Energy & Habits (4x2) with optional App Lock privacy masking.
-- Personalization & Security: 6 handcrafted Material 3 color themes, Monet Dynamic Color, AMOLED Pure Black dark mode, local 4-digit PIN (salted SHA-256) + Fingerprint/Face biometric lock, and English, Slovak, and German languages.
-- Full Data Portability: Offline versioned JSON export/import and raw SQLite (.sqlite) backup/restore.
+- Offline Smart Log (15/15 Domains): Type or dictate a natural sentence in English, Slovak, or German to extract water, sleep, mood, caffeine, food, sports, steps, heart rate, screen time, habits, medications, books, and day tags locally in under 2 ms.
+- Pulse Check (Camera PPG & BLE Watch): Measure resting BPM offline using your rear camera + flash (zero photos saved) or stream live BPM from Bluetooth LE watches and chest straps (standard 0x180D Heart Rate Profile).
+- Daily Journal & Customizable Dashboard: Log mood, sleep, hydration (wavy sliders + quick-add), food & snacks (rough kcal estimates), activities (weight-scaled MET estimates), caffeine & 12 day tags, steps, screen time, books, medications, habits, body measurements with informational adult-only BMI, and notes. Choose which stats and sections appear on Home.
+- Optional Weight / BMI Trend Goal: Set a personal weight or adult BMI target with honest missing-data-safe linear pace projection, a dashed target line on the Weight chart, and optional offline AlarmManager daily check-in reminders.
+- Offline .dlmod Extension Modules: Expand your local Foods, Sports, Habits, Caffeine Drinks, and Day Tags with 100% data-only JSON packs (mandatory EN/SK/DE translations, zero code, max 2 MB).
+- Medications, Books & Honest Analytics: Flexible medication schedules + Temporary Course Mode with offline AlarmManager reminders, multi-book reading tracker, monthly calendar, and Week / Month / 90D / Year charts that never invent missing data or turn unlogged days into zero.
+- 4 Native Android Widgets & 5 Control Center Quick Settings Tiles: Today Overview (4x2), Quick Hydration (2x2), Quick Mood (4x1), and Energy & Habits (4x2), plus +Water, -Water, Add Sleep, Daylog Entry, and Daylog Steps Quick Tiles — all honoring App Lock privacy masking.
+- Personalization & Security: 8 handcrafted Material 3 color themes (Forest, Ocean, Terracotta, Indigo, Sage, Amber, Rose, Slate), Monet Dynamic Color, AMOLED Pure Black dark mode, local 4- or 6-digit PIN hardened with PBKDF2-HMAC-SHA256 (100,000 iterations, restart-persistent cooldown) + Fingerprint/Face biometric UI lock, and live English, Slovak, and German languages.
+- Full Data Portability: Offline JSON v9 export/import (backward-compatible with v1–v9) and atomic VACUUM INTO raw SQLite (.sqlite) backup/restore.
 
 Privacy & neutral philosophy:
 - Strictly zero android.permission.INTERNET and allowBackup="false".
-- SQLite 3.52.0 compiled 100% from public-domain C source via Android NDK.
+- SQLite 3.52.0 compiled 100% from public-domain C source via Android NDK (12 tables + 9 FK indexes).
+- App Lock is a local UI access barrier; storage encryption at rest relies on Android File-Based Encryption (FBE).
 - Calm, non-judgmental personal tracking — never medical advice, never calorie pressure, never body shaming.
