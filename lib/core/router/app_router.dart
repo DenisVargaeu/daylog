@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/analytics/presentation/analytics_screen.dart';
+import '../../features/breathing/presentation/breathing_screen.dart';
 import '../../features/dashboard/presentation/dashboard_screen.dart';
 import '../../features/history/presentation/history_screen.dart';
 import '../../features/journal/presentation/journal_screen.dart';
@@ -132,6 +133,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                     ),
                   ),
                   GoRoute(
+                    path: 'breathing',
+                    pageBuilder: (context, state) => buildExpressiveSlidePage(
+                      key: state.pageKey,
+                      child: const BreathingScreen(),
+                    ),
+                  ),
+                  GoRoute(
                     path: 'modules',
                     pageBuilder: (context, state) => buildExpressiveSlidePage(
                       key: state.pageKey,
@@ -175,6 +183,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/pulse',
         redirect: (context, state) => '/more/pulse',
+      ),
+      GoRoute(
+        path: '/breathing',
+        redirect: (context, state) => '/more/breathing',
       ),
       GoRoute(
         path: '/modules',

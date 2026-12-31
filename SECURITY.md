@@ -6,8 +6,8 @@ Security, privacy, and data-integrity updates are provided for the latest offici
 
 | Version | Supported |
 | --- | --- |
-| `3.4.x` (Latest) | ✅ Yes |
-| `< 3.4.0` | ❌ No — please update to the latest release |
+| `3.5.x` (Latest) | ✅ Yes |
+| `< 3.5.0` | ❌ No — please update to the latest release |
 
 Official releases are published directly on [GitHub Releases](https://github.com/DenisVargaeu/daylog/releases) (with automatic Android updates via [Obtainium](https://github.com/ImranR98/Obtainium); Google Play distribution is planned by the end of 2027).
 
@@ -59,14 +59,14 @@ Every official GitHub Release publishes per-ABI and universal APKs:
 
 All official APKs are signed locally by Denis Varga with the same persistent release certificate (since `v1.0.1`) and verified before upload via `./scripts/verify_release_apks.sh`, shipping with published SHA-256 checksums on GitHub Releases and the website.
 
-Before installing, you can verify both the APK checksum and signing certificate locally (example using `v3.4.0`):
+Before installing, you can verify both the APK checksum and signing certificate locally (example using `v3.5.0`):
 
 ```bash
 # 1. Verify file SHA-256 matches the checksum published on GitHub Releases / docs
-sha256sum daylog-v3.4.0-arm64-v8a.apk
+sha256sum daylog-v3.5.0-arm64-v8a.apk
 
 # 2. Verify APK signing certificate
-apksigner verify --print-certs daylog-v3.4.0-arm64-v8a.apk
+apksigner verify --print-certs daylog-v3.5.0-arm64-v8a.apk
 ```
 
 Expected **Signing Certificate SHA-256**:
@@ -78,7 +78,7 @@ Expected **Signing Certificate SHA-256**:
 You can also confirm that the APK requests zero internet permission:
 
 ```bash
-aapt2 dump permissions daylog-v3.4.0-arm64-v8a.apk
+aapt2 dump permissions daylog-v3.5.0-arm64-v8a.apk
 ```
 
 ---

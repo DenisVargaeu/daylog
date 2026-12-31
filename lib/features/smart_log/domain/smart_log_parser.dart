@@ -687,6 +687,20 @@ abstract final class SmartLogParser {
         'tennis'
       ]
     ),
+    (
+      ActivityType.breathing,
+      [
+        'dychanie',
+        'dychove',
+        'dychal',
+        'dychala',
+        'box breathing',
+        'breathwork',
+        'breathing',
+        'atemubung',
+        'atmen',
+      ]
+    ),
   ];
 
   static List<ActivityItem> _extractActivities(

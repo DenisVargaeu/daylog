@@ -4,6 +4,17 @@ All notable changes to **Daylog** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.5.0] - 2026-12-31
+
+### Added
+- **Full-Screen Blue Landscape Breathing Studio (`More → Breathing Studio`, 100% Offline):**
+  - **Immersive Ocean-Blue Full-Screen Landscape Mode:** Automatically rotates into landscape (`immersiveSticky`, screen kept gently awake via native `FLAG_KEEP_SCREEN_ON`) with a serene breathing deep-blue canvas, concentric liquid-glass breathing orb, large countdown & phase guidance, pause/resume, and optional gentle tactile haptics for eyes-closed relaxation
+  - **4 Curated Breathing Cadences:** **Box Breathing (`4 · 4 · 4 · 4`)**, **4-7-8 Relax (`4 · 7 · 8`)**, **Coherent Rhythm (`5 · 5`)**, and **Physiological Sigh (`3 + 1 · 6`)** across `1 / 2 / 3 / 5 min` presets
+  - **Live Mini Heart Rate Graph at Bottom (Bluetooth LE `0x180D`):** Optionally pairs directly with Bluetooth LE watches and chest straps (Huawei Watch HR Broadcast, Garmin, Polar, Wahoo) to render a smooth 60 FPS live cyan-blue BPM sparkline, real-time BPM, and calming BPM delta (`−X BPM`) along the bottom of the full-screen canvas
+  - **Manual Breathing Logging Everywhere & 1-Tap Save:** Log breathing exercises (`ActivityType.breathing`) completely manually without starting the timer or pairing a watch — directly from **Breathing Studio**, from **Daily Journal → Activity**, or via **Offline Smart Log** (*"breathing 10 min"* / *"dýchal som 5 min"*), with technique, minutes (`1–180`), optional resting BPM, and note
+  - **Complete 5-Permission Setup Guide (Step 7):** Added **Camera (`CAMERA` for Optical PPG Pulse)** and **Bluetooth (`BLUETOOTH_SCAN` / `BLUETOOTH_CONNECT` for BLE HR watches)** alongside Notifications, Steps, and Screen Time in First-Time Setup Step 7 (including **Allow All**), covering 100% of optional Android permissions
+  - **Full EN / SK / DE Localization & Automated Tests:** Complete trilingual support and unit/E2E test suite (`test/breathing_test.dart`)
+
 ## [3.4.1] - 2026-12-30
 
 ### Security, Testing & Release Tooling

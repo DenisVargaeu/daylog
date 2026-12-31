@@ -85,8 +85,8 @@ Official `.dlmod` packs live in the companion repository **[DenisVargaeu/daylog-
 - Follow the feature-based layout under `lib/`:
   - `lib/app/` — root `DaylogApp` setup (themes, Monet, `AppLockGate`, `HomeWidgetSyncGate`)
   - `lib/core/` — `database/` (Drift Schema v9 + 9 FK indexes + `PRAGMA quick_check`), `l10n/`, `motion/` (`DaylogMotion`), `router/` (`AppShell` tonal floating dock), `theme/`, `utils/`, `version/`
-  - `lib/features/` (**16 feature modules**):
-    - `analytics/`, `dashboard/`, `history/`, `journal/`, `medications/`, `modules/`, `more/`, `onboarding/`, `pulse/`, `screen_time/`, `security/`, `settings/`, `smart_log/`, `steps/`, `suggestions/`, `widget/`
+  - `lib/features/` (**17 feature modules**):
+    - `analytics/`, `breathing/`, `dashboard/`, `history/`, `journal/`, `medications/`, `modules/`, `more/`, `onboarding/`, `pulse/`, `screen_time/`, `security/`, `settings/`, `smart_log/`, `steps/`, `suggestions/`, `widget/`
   - `lib/shared/` — immutable domain models (`DailyRecord`, `UserPreferences`) and reusable Material 3 Expressive widgets
 - Native Android bridges live under `android/app/src/main/kotlin/com/daylog/daylog/` (**14 Kotlin files**):
   - `MainActivity.kt`, `DaylogChannelBridge.kt`, `PulseCameraManager.kt`, `BleHeartRateManager.kt`, `StepCounterManager.kt`, `ScreenTimeManager.kt`, `MedicationReminderScheduler.kt`, `WeightGoalReminderScheduler.kt`, `DaylogQuickSettingsTiles.kt`, `DaylogHomeWidgetStore.kt`, and the 4 Home Widget providers.
@@ -102,7 +102,7 @@ Official `.dlmod` packs live in the companion repository **[DenisVargaeu/daylog-
 1. Create a focused branch from `main` (e.g., `fix/widget-midnight-sync` or `feat/csv-export`).
 2. Keep pull requests focused on a single concern.
 3. Describe the problem, your approach, and how you tested it. Include screenshots in **Light**, **Dark**, and **AMOLED** modes for UI changes when applicable.
-4. Confirm `dart format --output=none --set-exit-if-changed .`, `flutter analyze`, and `flutter test` (`28` test suites) all pass with zero issues.
+4. Confirm `dart format --output=none --set-exit-if-changed .`, `flutter analyze`, and `flutter test` (`29` test suites) all pass with zero issues.
 
 ---
 

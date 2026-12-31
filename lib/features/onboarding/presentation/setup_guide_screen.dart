@@ -17,6 +17,8 @@ import '../../../shared/widgets/expressive_loading_screen.dart';
 import '../../../shared/widgets/expressive_section.dart';
 import '../../journal/data/journal_repository.dart';
 import '../../medications/data/medication_reminder_service.dart';
+import '../../pulse/data/ble_heart_rate_service.dart';
+import '../../pulse/data/pulse_camera_service.dart';
 import '../../screen_time/data/screen_time_service.dart';
 import '../../settings/data/preferences_repository.dart';
 import '../../settings/presentation/theme_picker_widgets.dart';
@@ -1765,8 +1767,9 @@ class _QuickAddHabitDialogState extends State<_QuickAddHabitDialog> {
   }
 }
 
-/// Step 7: Optional Android permissions hub so notifications (medication
-/// reminders), hardware step counter, and offline Screen Time work right away.
+/// Step 7: Optional Android permissions hub so notifications (medication &
+/// weight-goal reminders), hardware step counter, camera optical PPG pulse,
+/// Bluetooth LE heart-rate watches, and offline Screen Time work right away.
 class _PermissionsStep extends ConsumerStatefulWidget {
   const _PermissionsStep();
 
@@ -1776,7 +1779,14 @@ class _PermissionsStep extends ConsumerStatefulWidget {
 
 class _PermissionsStepState extends ConsumerState<_PermissionsStep>
     with WidgetsBindingObserver {
+  final PulseCameraService _cameraService = PulseCameraService();
+  final BleHeartRateService _bleService = BleHeartRateService();
+
   bool _hasNotifications = false;
+  bool _cameraSupported = true;
+  bool _hasCamera = false;
+  bool _bleSupported = true;
+  bool _hasBle = false;
   bool _checking = false;
 
   @override
@@ -1806,10 +1816,18 @@ class _PermissionsStepState extends ConsumerState<_PermissionsStep>
       final notif = await ref
           .read(medicationReminderServiceProvider)
           .hasNotificationPermission();
+      final camStatus = await _cameraService.getStatus();
+      final bleStatus = await _bleService.getStatus();
       await ref.read(stepCounterProvider.notifier).refreshAndSync();
       await ref.read(screenTimeProvider.notifier).refreshAndSync();
       if (mounted) {
-        setState(() => _hasNotifications = notif);
+        setState(() {
+          _hasNotifications = notif;
+          _cameraSupported = camStatus.supported;
+          _hasCamera = camStatus.hasPermission;
+          _bleSupported = bleStatus.supported;
+          _hasBle = bleStatus.hasPermission;
+        });
       }
     } finally {
       _checking = false;
@@ -1827,6 +1845,20 @@ class _PermissionsStepState extends ConsumerState<_PermissionsStep>
 
   Future<void> _requestSteps() async {
     await ref.read(stepCounterProvider.notifier).setTrackingEnabled(true);
+  }
+
+  Future<void> _requestCamera() async {
+    final granted = await _cameraService.requestPermission();
+    if (mounted) {
+      setState(() => _hasCamera = granted);
+    }
+  }
+
+  Future<void> _requestBle() async {
+    final granted = await _bleService.requestPermission();
+    if (mounted) {
+      setState(() => _hasBle = granted);
+    }
   }
 
   Future<void> _requestScreenTime() async {
@@ -1847,6 +1879,14 @@ class _PermissionsStepState extends ConsumerState<_PermissionsStep>
       await _requestSteps();
     }
     if (!mounted) return;
+    if (_cameraSupported && !_hasCamera) {
+      await _requestCamera();
+    }
+    if (!mounted) return;
+    if (_bleSupported && !_hasBle) {
+      await _requestBle();
+    }
+    if (!mounted) return;
     final st = ref.read(screenTimeProvider);
     if (!st.isActivelyTracking) {
       await _requestScreenTime();
@@ -1864,6 +1904,7 @@ class _PermissionsStepState extends ConsumerState<_PermissionsStep>
     final activityTone = SectionColors.activity(brightness);
     final sleepTone = SectionColors.sleep(brightness);
     final hydroTone = SectionColors.hydration(brightness);
+    final pulseTone = SectionColors.notes(brightness);
 
     final stepStatus = ref.watch(stepCounterProvider);
     final stStatus = ref.watch(screenTimeProvider);
@@ -1872,6 +1913,8 @@ class _PermissionsStepState extends ConsumerState<_PermissionsStep>
     final screenTimeGranted = stStatus.isActivelyTracking;
     final allGranted = _hasNotifications &&
         (!stepStatus.sensorAvailable || stepsGranted) &&
+        (!_cameraSupported || _hasCamera) &&
+        (!_bleSupported || _hasBle) &&
         screenTimeGranted;
 
     return ListView(
@@ -1975,6 +2018,30 @@ class _PermissionsStepState extends ConsumerState<_PermissionsStep>
               actionLabel: l10n.t('setup_perm_allow'),
               grantedLabel: l10n.t('setup_perm_granted'),
               onAction: _requestSteps,
+            ),
+            _PermissionRowTile(
+              icon: Icons.camera_alt_outlined,
+              iconBackground: pulseTone.container,
+              iconForeground: pulseTone.onContainer,
+              title: l10n.t('setup_perm_camera_title'),
+              subtitle: l10n.t('setup_perm_camera_sub'),
+              granted: _hasCamera,
+              disabled: !_cameraSupported,
+              actionLabel: l10n.t('setup_perm_allow'),
+              grantedLabel: l10n.t('setup_perm_granted'),
+              onAction: _requestCamera,
+            ),
+            _PermissionRowTile(
+              icon: Icons.bluetooth_rounded,
+              iconBackground: hydroTone.container,
+              iconForeground: hydroTone.onContainer,
+              title: l10n.t('setup_perm_ble_title'),
+              subtitle: l10n.t('setup_perm_ble_sub'),
+              granted: _hasBle,
+              disabled: !_bleSupported,
+              actionLabel: l10n.t('setup_perm_allow'),
+              grantedLabel: l10n.t('setup_perm_granted'),
+              onAction: _requestBle,
             ),
             _PermissionRowTile(
               icon: Icons.phone_android_rounded,

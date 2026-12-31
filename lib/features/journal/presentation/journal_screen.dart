@@ -28,6 +28,7 @@ import '../../../shared/widgets/metric_pill.dart';
 import '../data/journal_repository.dart';
 import '../../analytics/domain/weight_goal_calculator.dart';
 import '../../analytics/presentation/widgets/weight_goal_widgets.dart';
+import '../../breathing/presentation/manual_breathing_sheet.dart';
 import '../../medications/presentation/medication_editor_sheet.dart';
 import '../../modules/data/module_repository.dart';
 import '../../screen_time/data/screen_time_service.dart';
@@ -265,6 +266,42 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
         isError: true,
       );
     }
+  }
+
+  Future<void> _logManualBreathing() async {
+    final entry = await ManualBreathingSheet.show(
+      context,
+      initialPulseBpm: _pulseBpm,
+    );
+    if (entry == null || !mounted) return;
+
+    final l10n = context.l10n;
+    final dateKey = DaylogDateUtils.toDateKey(_selectedDate);
+    final item = entry.toActivityItem(l10n);
+
+    setState(() {
+      _activities.add(item);
+      if (!_dayTags.any((t) => t.toLowerCase() == 'breathing')) {
+        _dayTags.add('breathing');
+      }
+      if (entry.pulseBpm != null) {
+        _pulseBpm = entry.pulseBpm;
+        _pulseManuallyEdited = true;
+      }
+    });
+
+    await _persistActivitiesImmediately();
+    await _persistDayTagsImmediately();
+    if (entry.pulseBpm != null) {
+      await ref
+          .read(journalRepositoryProvider)
+          .setPulseBpmForDate(dateKey, entry.pulseBpm);
+    }
+
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(l10n.t('breath_saved_msg'))),
+    );
   }
 
   Future<void> _persistActivitiesImmediately() async {
@@ -1289,6 +1326,25 @@ class _JournalScreenState extends ConsumerState<JournalScreen> {
                                           ],
                                         ),
                                       ),
+                                      IconButton.filledTonal(
+                                        tooltip: l10n.t('breath_manual_title'),
+                                        style: IconButton.styleFrom(
+                                          backgroundColor:
+                                              SectionColors.hydration(
+                                            theme.brightness,
+                                          ).container,
+                                          foregroundColor:
+                                              SectionColors.hydration(
+                                            theme.brightness,
+                                          ).onContainer,
+                                        ),
+                                        onPressed: _logManualBreathing,
+                                        icon: const Icon(
+                                          Icons.air_rounded,
+                                          size: 20,
+                                        ),
+                                      ),
+                                      const SizedBox(width: 6),
                                       FilledButton.tonalIcon(
                                         style: FilledButton.styleFrom(
                                           backgroundColor:

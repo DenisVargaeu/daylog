@@ -478,24 +478,24 @@
   if (verifyTabs.length > 0) {
     const ABI_DATA = {
       arm64: {
-        pill: 'v3.4.1 · versionCode 2046',
-        file: 'daylog-v3.4.1-arm64-v8a.apk',
-        sha256: '22c9561cd3f592cb3dfdfe890cca715af029925708bd553e9e52ac7fe720cd99'
+        pill: 'v3.5.0 · versionCode 2047',
+        file: 'daylog-v3.5.0-arm64-v8a.apk',
+        sha256: '99d78f9efdb319f1305dc17ad407ce85feca8820fc0ca7f3dd4dc6e28d6ea075'
       },
       armv7: {
-        pill: 'v3.4.1 · versionCode 1046',
-        file: 'daylog-v3.4.1-armeabi-v7a.apk',
-        sha256: '8aaf20b4224b227a7603c8a09ab99c4d5a8d4df57639a11d091a8d885ababc3c'
+        pill: 'v3.5.0 · versionCode 1047',
+        file: 'daylog-v3.5.0-armeabi-v7a.apk',
+        sha256: '0d21433de884f18263acd3ecf9250116b6a73c06d19256d47350bc427e6e010d'
       },
       x86_64: {
-        pill: 'v3.4.1 · versionCode 4046',
-        file: 'daylog-v3.4.1-x86_64.apk',
-        sha256: '1a1dfc2264dd66010101099250f5d7b0e55fd7d6fb55eb616871be7830b49319'
+        pill: 'v3.5.0 · versionCode 4047',
+        file: 'daylog-v3.5.0-x86_64.apk',
+        sha256: '4d2734be4f74c6daaf5475b4a76ff11a3383ef8041f074b519e8b4f2fd4d11e5'
       },
       universal: {
-        pill: 'v3.4.1 · versionCode 46',
-        file: 'daylog-v3.4.1-universal.apk',
-        sha256: '4cc9a4ba1da896b09e3099e2d46e49c396e3119296a30b12132101e0f002e076'
+        pill: 'v3.5.0 · versionCode 47',
+        file: 'daylog-v3.5.0-universal.apk',
+        sha256: '5606b07dc3041dc96edcff5a8a73ac1ccef381a5e2a2fbfed6adbf031dfe7f6e'
       }
     };
 
@@ -952,7 +952,7 @@
         guide: '05 · Architecture & Build',
         title: 'Feature-First Architecture & 14 Kotlin Bridges',
         href: 'docs-developer.html#architecture',
-        desc: 'Complete lib/ (16 features incl. .dlmod modules) and Android Kotlin directory tree (incl. DaylogChannelBridge, PulseCameraManager, BleHeartRateManager & WeightGoalReminderScheduler).',
+        desc: 'Complete lib/ (17 features incl. Breathing Studio & .dlmod modules) and Android Kotlin directory tree (incl. DaylogChannelBridge, PulseCameraManager, BleHeartRateManager & WeightGoalReminderScheduler).',
         keywords: 'architecture riverpod gorouter kotlin methodchannel bridge repository structure pulse ble camera dlmod modules'
       },
       {
@@ -971,9 +971,9 @@
       },
       {
         guide: '05 · Architecture & Build',
-        title: 'Pinned Toolchain (Flutter 3.47.7), Build Commands & 28 Test Suites',
+        title: 'Pinned Toolchain (Flutter 3.47.7), Build Commands & 29 Test Suites',
         href: 'docs-developer.html#build-from-source',
-        desc: 'Gradle 9.1.0, Java 21, build_runner, per-ABI & universal APK builds, 28 automated test suites, strict verify_release_apks.sh, and real-device matrix (CMF Phone 2 Pro & Samsung Galaxy A56, Android 16).',
+        desc: 'Gradle 9.1.0, Java 21, build_runner, per-ABI & universal APK builds, 29 automated test suites, strict verify_release_apks.sh, and real-device matrix (CMF Phone 2 Pro & Samsung Galaxy A56, Android 16).',
         keywords: 'build from source flutter 3.47.7 gradle java 21 build_runner tests ci contribute verify_release_apks cmf phone 2 pro samsung galaxy a56 android 16 hardware'
       }
   ];

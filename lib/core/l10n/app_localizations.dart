@@ -157,6 +157,7 @@ class AppLocalizations {
         ActivityType.stretch => t('activity_stretch'),
         ActivityType.hike => t('activity_hike'),
         ActivityType.sport => t('activity_sport'),
+        ActivityType.breathing => t('activity_breathing'),
         ActivityType.other => t('activity_other'),
       };
 

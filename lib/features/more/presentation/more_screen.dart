@@ -448,6 +448,21 @@ class MoreScreen extends ConsumerWidget {
             ),
           ),
 
+          const SizedBox(height: 12),
+          DaylogStaggeredReveal(
+            index: 4,
+            child: _MoreToolCard(
+              icon: Icons.air_rounded,
+              tone: hydroTone,
+              title: l10n.t('breath_title'),
+              subtitle: l10n.t('breath_more_sub'),
+              badge: 'BLE',
+              radius: visualStyle.containerRadius,
+              highContrast: visualStyle.highContrastBorders,
+              onTap: () => context.go('/more/breathing'),
+            ),
+          ),
+
           // 3. Catalogs & Setup Group
           SectionHeader(
             title: l10n.t('more_catalogs_section'),

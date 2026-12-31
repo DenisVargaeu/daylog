@@ -6,7 +6,7 @@
   <title>05 · Architecture, SQLite v9 Schema &amp; Build From Source — Daylog Wiki</title>
   <meta
     name="description"
-    content="Daylog Wiki developer reference: 16 Flutter features, 14 native Kotlin bridges, all 12 Drift SQLite v9 tables + 9 FK indexes, from-source SQLite 3.52.0 NDK build, pinned Flutter 3.47.7 toolchain, and 28 automated test suites."
+    content="Daylog Wiki developer reference: 17 Flutter features, 14 native Kotlin bridges, all 12 Drift SQLite v9 tables + 9 FK indexes, from-source SQLite 3.52.0 NDK build, pinned Flutter 3.47.7 toolchain, and 29 automated test suites."
   />
   <meta name="theme-color" content="#2B6A58" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0F1512" media="(prefers-color-scheme: dark)" />
@@ -42,7 +42,7 @@
         <img src="assets/daylog-icon.svg" alt="" width="38" height="38" class="brand-icon" />
         <span class="brand-text">
           <span class="brand-name">Daylog</span>
-          <span class="brand-version">v3.4.1</span>
+          <span class="brand-version">v3.5.0</span>
         </span>
       </a>
 
@@ -64,7 +64,7 @@
           </svg>
         </button>
 
-        <a class="btn btn-primary btn-sm header-download" href="https://github.com/DenisVargaeu/daylog/releases/download/v3.4.1/daylog-v3.4.1-arm64-v8a.apk">
+        <a class="btn btn-primary btn-sm header-download" href="https://github.com/DenisVargaeu/daylog/releases/download/v3.5.0/daylog-v3.5.0-arm64-v8a.apk">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 3v12"></path>
             <path d="m7 10 5 5 5-5"></path>
@@ -86,8 +86,8 @@
       <a href="gallery.html">Gallery (12 Screenshots)</a>
       <a href="docs.html" aria-current="page">Documentation</a>
       <a href="releases.html">Releases &amp; Download</a>
-      <a class="btn btn-primary mobile-download" href="https://github.com/DenisVargaeu/daylog/releases/download/v3.4.1/daylog-v3.4.1-arm64-v8a.apk">
-        Download APK (v3.4.1)
+      <a class="btn btn-primary mobile-download" href="https://github.com/DenisVargaeu/daylog/releases/download/v3.5.0/daylog-v3.5.0-arm64-v8a.apk">
+        Download APK (v3.5.0)
       </a>
     </nav>
   </header>
@@ -127,7 +127,7 @@
         <div class="wiki-rail-meta">
           <strong>Guide 05 of 05</strong>
           <span>Flutter 3.47.7 · SQLite v9</span>
-          <span>28 test suites</span>
+          <span>29 test suites</span>
         </div>
       </aside>
 
@@ -160,7 +160,7 @@
           </div>
 
           <p class="wiki-lead">
-            Technical architecture reference for contributors and builders: 16 Flutter feature modules (incl. offline <code>.dlmod</code> extensions), 14 native Kotlin bridges, all 12 Drift SQLite v9 tables + 9 FK indexes, from-source SQLite 3.52.0 NDK compilation, and 28 automated test suites.
+            Technical architecture reference for contributors and builders: 17 Flutter feature modules (incl. offline <code>.dlmod</code> extensions), 14 native Kotlin bridges, all 12 Drift SQLite v9 tables + 9 FK indexes, from-source SQLite 3.52.0 NDK compilation, and 29 automated test suites.
           </p>
 
           <div class="notion-props">
@@ -187,20 +187,20 @@
                   <tr><th>Kotlin / JDK</th><td><code>2.3.20</code> / Java <code>21</code></td></tr>
                   <tr><th>Android NDK</th><td><code>28.2.13676358</code></td></tr>
                   <tr><th>SQLite C Src</th><td><code>3.52.0</code> (Public Domain)</td></tr>
-                  <tr><th>Test Suites</th><td><code>28</code> suites (160+ tests)</td></tr>
+                  <tr><th>Test Suites</th><td><code>29</code> suites (165+ tests)</td></tr>
                 </tbody>
               </table>
             </aside>
 
             <p>
-              Daylog strictly separates Material 3 Expressive widgets, Riverpod providers, pure domain calculators/parsers, Drift repositories, and Kotlin OS bridges across <strong>16 Flutter features</strong> and <strong>14 Kotlin files</strong>.
+              Daylog strictly separates Material 3 Expressive widgets, Riverpod providers, pure domain calculators/parsers, Drift repositories, and Kotlin OS bridges across <strong>17 Flutter features</strong> and <strong>14 Kotlin files</strong>.
             </p>
             <p>
               <code>JournalRepository.watchAllRecords()</code> uses microtask coalescing plus a monotonic generation counter to eliminate multi-table stream races, while <code>todayRecordProvider</code> derives reactively from <code>allRecordsProvider</code> + <code>currentDateKeyProvider</code> for seamless midnight rollovers.
             </p>
 
             <details class="notion-toggle" open>
-              <summary>Complete repository directory tree (v3.4.1)</summary>
+              <summary>Complete repository directory tree (v3.5.0)</summary>
               <div class="notion-toggle-body" style="padding-top: 12px;">
                 <div class="code-block" style="margin: 0;">
                   <div class="code-block-head"><span>lib/ + android/kotlin/ + modules/ + third_party/</span></div>
@@ -214,8 +214,9 @@
 │   ├── router/                   # GoRouter + 5-slot center-plus tonal floating dock AppShell
 │   ├── theme/                    # AppTheme, AppShapes &amp; SectionColors
 │   ├── utils/                    # DaylogDateUtils, UnitConverter, DaylogValidators, BMI calculator
-│   └── version/                  # Runtime PackageInfo + compile-time fallback (3.4.1+46)
+│   └── version/                  # Runtime PackageInfo + compile-time fallback (3.5.0+47)
 ├── features/
+│   ├── breathing/                # Full-screen blue landscape Breathing Studio + live BLE HR graph &amp; manual log
 │   ├── dashboard/                # Customizable Home (10 stats, 12 sections, 4 presets, Rings)
 │   ├── smart_log/                # Offline SK/EN/DE NLP parser (15/15 domains + .dlmod aliases, &lt; 2 ms)
 │   ├── pulse/                    # Optical Camera PPG DSP + Bluetooth LE Heart Rate (0x180D)
@@ -349,13 +350,13 @@ flutter build apk --release --split-per-abi</code></pre>
 
           <!-- 5. Test Suite -->
           <section class="wiki-section" id="test-suite">
-            <h2><span class="wiki-section-num">5</span>Test Suite Map (28 Suites · 160+ Tests) &amp; Real-Device Testing</h2>
+            <h2><span class="wiki-section-num">5</span>Test Suite Map (29 Suites · 165+ Tests) &amp; Real-Device Testing</h2>
             <p>
-              Every release passes <code>dart format</code>, <code>flutter analyze</code> (0 warnings), all <strong>28 test suites</strong> under <code>test/</code> (with CI line coverage reporting), and strict 4-APK release verification via <code>./scripts/verify_release_apks.sh</code>:
+              Every release passes <code>dart format</code>, <code>flutter analyze</code> (0 warnings), all <strong>29 test suites</strong> under <code>test/</code> (with CI line coverage reporting), and strict 4-APK release verification via <code>./scripts/verify_release_apks.sh</code>:
             </p>
 
             <details class="notion-toggle" open>
-              <summary>Inspect all 28 automated test suites</summary>
+              <summary>Inspect all 29 automated test suites</summary>
               <div class="notion-toggle-body" style="padding-top: 12px;">
                 <div class="table-wrap" style="margin: 0;">
                   <table class="doc-table">
@@ -366,6 +367,7 @@ flutter build apk --release --split-per-abi</code></pre>
                       </tr>
                     </thead>
                     <tbody>
+                      <tr><td><code>breathing_test.dart</code></td><td>4 breathing cadences, BLE HR drop summary, landscape blue full-screen E2E, manual breathing journal log &amp; 5-permission Setup Step 7.</td></tr>
                       <tr><td><code>database_migration_test.dart</code></td><td>Real SQLite upgrade paths (<code>v1 &rarr; v9</code>, <code>v4 &rarr; v9</code>, <code>v7 &rarr; v9</code>, <code>v8 &rarr; v9</code>), all 9 FK indexes, <code>PRAGMA quick_check</code> integrity &amp; cascade deletes.</td></tr>
                       <tr><td><code>modules_test.dart</code></td><td><code>.dlmod</code> trilingual EN/SK/DE parser, size/item/duplicate bounds, SQLite persistence, JSON v9 round-trip &amp; Smart Log alias integration.</td></tr>
                       <tr><td><code>weight_goal_test.dart</code></td><td>Optional Weight &amp; adult BMI trend projection (OLS, missing-data-safe), dashed chart line &amp; offline reminder payload.</td></tr>
@@ -447,7 +449,7 @@ flutter build apk --release --split-per-abi</code></pre>
           <li><a href="#sqlite-schema">2. SQLite Schema v9</a></li>
           <li><a href="#from-source-sqlite">3. From-Source SQLite</a></li>
           <li><a href="#build-from-source">4. Toolchain &amp; Build</a></li>
-          <li><a href="#test-suite">5. Tests (28 Suites) &amp; Devices</a></li>
+          <li><a href="#test-suite">5. Tests (29 Suites) &amp; Devices</a></li>
         </ul>
       </aside>
     </div>

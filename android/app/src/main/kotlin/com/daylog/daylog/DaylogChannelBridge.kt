@@ -6,6 +6,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Handler
 import android.provider.Settings
+import android.view.WindowManager
 import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodChannel
@@ -119,6 +120,22 @@ object DaylogChannelBridge {
                         val tileKey = (call.arguments as? String) ?: ""
                         DaylogQuickSettingsHelper.requestAddTile(activity, tileKey) { added ->
                             mainHandler.post { result.success(added) }
+                        }
+                    }
+
+                    "setKeepScreenOn" -> {
+                        val keepOn = (call.arguments as? Boolean) ?: false
+                        mainHandler.post {
+                            if (keepOn) {
+                                activity.window.addFlags(
+                                    WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON,
+                                )
+                            } else {
+                                activity.window.clearFlags(
+                                    WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON,
+                                )
+                            }
+                            result.success(true)
                         }
                     }
 

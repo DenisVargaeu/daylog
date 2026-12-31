@@ -14,6 +14,7 @@ enum ActivityType {
   stretch('stretch', 'Mobility', Icons.accessibility_new_rounded, 2.5),
   hike('hike', 'Hike', Icons.terrain_rounded, 6.5),
   sport('sport', 'Sport', Icons.sports_tennis_rounded, 7.0),
+  breathing('breathing', 'Breathing', Icons.air_rounded, 1.2),
   other('other', 'Other', Icons.bolt_rounded, 5.0);
 
   const ActivityType(
