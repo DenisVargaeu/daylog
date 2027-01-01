@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -27,8 +27,10 @@ import '../../security/data/app_lock_service.dart';
 import '../../security/presentation/pin_setup_sheet.dart';
 import '../../widget/data/home_widget_service.dart';
 import '../data/backup_service.dart';
+import '../data/encrypted_backup_service.dart';
 import '../data/preferences_repository.dart';
 import 'daily_targets_sheet.dart';
+import 'encrypted_backup_dialog.dart';
 import 'food_catalog_sheet.dart';
 import 'habits_management_sheet.dart';
 import 'theme_picker_widgets.dart';
@@ -44,6 +46,20 @@ final databaseStatsProvider = FutureProvider<DatabaseStats>((ref) {
   ref.watch(allHabitsProvider);
   return ref.watch(backupServiceProvider).getDatabaseStats();
 });
+
+String _encryptBackupIsolate(({String rawJson, String password}) args) {
+  return EncryptedBackupService.encryptJson(
+    rawJson: args.rawJson,
+    password: args.password,
+  );
+}
+
+String _decryptBackupIsolate(({String envelope, String password}) args) {
+  return EncryptedBackupService.decryptJson(
+    encryptedEnvelope: args.envelope,
+    password: args.password,
+  );
+}
 
 class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({super.key});
@@ -77,6 +93,159 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  Future<void> _exportEncryptedBackup() async {
+    final dialogTitle = context.l10n.t('settings_export_encrypted');
+    final password = await EncryptedBackupPasswordDialog.showForExport(context);
+    if (password == null || !mounted) return;
+
+    setState(() => _busy = true);
+    try {
+      final service = ref.read(backupServiceProvider);
+      final jsonText = await service.buildJsonExport();
+      final encryptedText = await compute(
+        _encryptBackupIsolate,
+        (rawJson: jsonText, password: password),
+      );
+      final bytes = Uint8List.fromList(utf8.encode(encryptedText));
+      final fileName =
+          'daylog-backup-${DaylogDateUtils.toDateKey(DateTime.now())}.dlbak';
+
+      if (Platform.isAndroid || Platform.isIOS) {
+        final savedPath = await FilePicker.platform.saveFile(
+          dialogTitle: dialogTitle,
+          fileName: fileName,
+          type: FileType.any,
+          bytes: bytes,
+        );
+        if (!mounted) return;
+        if (savedPath != null) {
+          _showMessage(context.l10n.t('enc_backup_export_ok'));
+        } else {
+          _showMessage(context.l10n.t('backup_export_cancelled'));
+        }
+      } else {
+        final tempDir = await getTemporaryDirectory();
+        final file = File(p.join(tempDir.path, fileName));
+        await file.writeAsBytes(bytes);
+        await Share.shareXFiles(
+          [XFile(file.path)],
+          subject: 'Daylog encrypted backup (.dlbak)',
+        );
+        if (mounted) _showMessage(context.l10n.t('enc_backup_export_ok'));
+      }
+    } catch (error) {
+      if (mounted) {
+        _showMessage(context.l10n.tf('backup_export_failed', {'error': error}));
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _importEncryptedBackup() async {
+    setState(() => _busy = true);
+    try {
+      final picked = await FilePicker.platform.pickFiles(
+        dialogTitle: context.l10n.t('settings_import_encrypted'),
+        type: FileType.any,
+        withData: true,
+      );
+      if (picked == null || picked.files.isEmpty) return;
+
+      final file = picked.files.single;
+      final String rawEnvelope;
+      if (file.bytes != null) {
+        rawEnvelope = utf8.decode(file.bytes!);
+      } else if (file.path != null) {
+        rawEnvelope = await File(file.path!).readAsString();
+      } else {
+        throw const EncryptedBackupException('Could not read selected file.');
+      }
+
+      if (!EncryptedBackupService.looksLikeEncryptedBackup(rawEnvelope)) {
+        throw const EncryptedBackupException(
+          'Selected file is not a Daylog encrypted backup (.dlbak).',
+        );
+      }
+
+      if (!mounted) return;
+      setState(() => _busy = false);
+
+      final password =
+          await EncryptedBackupPasswordDialog.showForImport(context);
+      if (password == null || !mounted) return;
+
+      setState(() => _busy = true);
+      final decryptedJson = await compute(
+        _decryptBackupIsolate,
+        (envelope: rawEnvelope, password: password),
+      );
+
+      final service = ref.read(backupServiceProvider);
+      final parsed = service.parseJsonExport(decryptedJson);
+
+      if (!mounted) return;
+      setState(() => _busy = false);
+
+      final l10n = context.l10n;
+      final mode = await showDialog<String>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: Text(l10n.t('backup_import_title')),
+          content: Text(
+            l10n.tf('backup_import_body', {
+              'entries': l10n.entriesCount(parsed.records.length),
+              'habits': l10n.habitsCount(parsed.habits.length),
+            }),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: Text(l10n.t('common_cancel')),
+            ),
+            OutlinedButton(
+              onPressed: () => Navigator.of(context).pop('replace'),
+              child: Text(l10n.t('backup_replace_all')),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.of(context).pop('merge'),
+              child: Text(l10n.t('backup_merge')),
+            ),
+          ],
+        ),
+      );
+
+      if (mode == null) return;
+      setState(() => _busy = true);
+      await service.applyJsonImport(
+        parsed,
+        replaceExisting: mode == 'replace',
+      );
+      ref.invalidate(databaseStatsProvider);
+      if (mounted) {
+        _showMessage(
+          context.l10n.tf('backup_imported_msg', {
+            'entries': context.l10n.entriesCount(parsed.records.length),
+          }),
+        );
+      }
+    } on EncryptedBackupException catch (error) {
+      if (mounted) {
+        _showMessage(
+          error.isAuthenticationError
+              ? context.l10n.t('enc_backup_wrong_password')
+              : context.l10n.tf('backup_import_failed', {'error': error}),
+        );
+      }
+    } catch (error) {
+      if (mounted) {
+        _showMessage(context.l10n.tf('backup_import_failed', {'error': error}));
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
   }
 
   Future<void> _exportJson() async {
@@ -1389,6 +1558,24 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 ),
                 ExpressiveGroup(
                   children: [
+                    ListTile(
+                      leading: const ExpressiveIconBadge(
+                        icon: Icons.enhanced_encryption_rounded,
+                      ),
+                      title: Text(l10n.t('settings_export_encrypted')),
+                      subtitle: Text(l10n.t('settings_export_encrypted_sub')),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: _busy ? null : _exportEncryptedBackup,
+                    ),
+                    ListTile(
+                      leading: const ExpressiveIconBadge(
+                        icon: Icons.lock_open_rounded,
+                      ),
+                      title: Text(l10n.t('settings_import_encrypted')),
+                      subtitle: Text(l10n.t('settings_import_encrypted_sub')),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: _busy ? null : _importEncryptedBackup,
+                    ),
                     ListTile(
                       leading: const ExpressiveIconBadge(
                         icon: Icons.file_upload_outlined,

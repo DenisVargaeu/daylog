@@ -1339,6 +1339,49 @@ const Map<String, String> translationsDe = {
   'setup_perm_ble_sub':
       'Empfängt Live-BPM von Huawei Watch, Garmin, Polar & Gurten (ohne Standort)',
 
+  // Encrypted .dlbak Backups & Offline Insights (v3.6.0)
+  'settings_export_encrypted': 'Verschlüsseltes Backup exportieren (.dlbak)',
+  'settings_export_encrypted_sub':
+      'Passwortgeschütztes AES-256 + HMAC-SHA256-Backup sicher für Cloud oder USB',
+  'settings_import_encrypted':
+      'Verschlüsseltes Backup wiederherstellen (.dlbak)',
+  'settings_import_encrypted_sub':
+      'Eine .dlbak-Datei entschlüsseln und zusammenführen oder ersetzen',
+  'enc_backup_export_dialog_title': 'Backup verschlüsseln (.dlbak)',
+  'enc_backup_export_dialog_sub':
+      'Wähle ein starkes Passwort (mind. 8 Zeichen). Offline verschlüsselt mit PBKDF2-HMAC-SHA256 (200k) + AES-256-CTR + HMAC-SHA256. Bewahre dein Passwort sicher auf — es kann nicht wiederhergestellt werden.',
+  'enc_backup_import_dialog_title': 'Backup entschlüsseln (.dlbak)',
+  'enc_backup_import_dialog_sub':
+      'Gib das Passwort ein, mit dem dieses Backup erstellt wurde.',
+  'enc_backup_password_label': 'Backup-Passwort',
+  'enc_backup_confirm_label': 'Passwort bestätigen',
+  'enc_backup_toggle_visibility': 'Passwort anzeigen / ausblenden',
+  'enc_backup_pass_too_short': 'Passwort muss mindestens 8 Zeichen lang sein.',
+  'enc_backup_pass_mismatch': 'Passwörter stimmen nicht überein.',
+  'enc_backup_pass_required': 'Bitte gib dein Backup-Passwort ein.',
+  'enc_backup_encrypt_btn': 'Verschlüsseln & speichern',
+  'enc_backup_decrypt_btn': 'Entschlüsseln',
+  'enc_backup_export_ok': 'Verschlüsseltes .dlbak-Backup gespeichert',
+  'enc_backup_wrong_password':
+      'Falsches Passwort oder beschädigte .dlbak-Datei.',
+  'insights_title': 'Muster & Korrelationen',
+  'insights_sub':
+      '100 % lokale persönliche Statistik aus deinen erfassten Tagen',
+  'insights_empty':
+      'Bisher {days} Tage erfasst. Sobald mindestens 3 Tage in jeder Vergleichsgruppe vorliegen, erscheinen hier automatisch deine persönlichen Muster (Schritte, Schlaf, Koffein, Tags, Atmung).',
+  'insights_disclaimer':
+      'Persönliche statistische Auswertung nur über erfasste Tage (fehlende Tage werden nie erfunden). Nur informativ — keine medizinische Beratung.',
+  'insight_compare_pair': '{a} ({na} T.) vs. {b} ({nb} T.)',
+  'insight_steps_mood_title': 'Stimmung an Tagen mit ≥ {steps} Schritten',
+  'insight_sleep_mood_title': 'Stimmung an Tagen mit ≥ {dur} Schlaf',
+  'insight_caff_sleep_title': 'Schlaf an Tagen mit Koffein nach {hour}',
+  'insight_st_sleep_title': 'Schlaf an Tagen mit Bildschirmzeit ≤ {dur}',
+  'insight_activity_mood_title': 'Stimmung an Tagen mit Bewegung',
+  'insight_hydro_mood_title': 'Stimmung an Tagen mit ≥ {amount} Wasser',
+  'insight_breathing_pulse_title': 'Ruhepuls an Tagen mit Atemübungen',
+  'insight_tag_mood_title': 'Stimmung an {tag}-Tagen',
+  'insight_tag_sleep_title': 'Schlaf an {tag}-Tagen',
+
   // Plural helpers
   'entry_one': '{n} Eintrag',
   'entry_many': '{n} Einträge',

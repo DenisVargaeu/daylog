@@ -8,10 +8,12 @@ Features:
 - Daily Journal & Customizable Dashboard: Log mood, sleep, hydration (wavy sliders + quick-add), food & snacks (rough kcal estimates), activities (weight-scaled MET estimates), caffeine & 12 day tags, steps, screen time, books, medications, habits, body measurements with informational adult-only BMI, and notes. Choose which stats and sections appear on Home.
 - Optional Weight / BMI Trend Goal: Set a personal weight or adult BMI target with honest missing-data-safe linear pace projection, a dashed target line on the Weight chart, and optional offline AlarmManager daily check-in reminders.
 - Offline .dlmod Extension Modules: Expand your local Foods, Sports, Habits, Caffeine Drinks, and Day Tags with 100% data-only JSON packs (mandatory EN/SK/DE translations, zero code, max 2 MB).
+- Offline Patterns & Correlations: Discover personal statistical patterns strictly on-device across your real recorded days (Steps, Sleep, Late Caffeine, Screen Time, Hydration, Activity, Breathing vs. Pulse BPM, and Day Tags) — never inventing missing days.
+- Full-Screen Breathing Studio: Calming blue landscape breathing canvas (Box 4-4-4-4, 4-7-8, Coherent 5-5, Physiological Sigh) with a live BLE Heart Rate chart and manual breathing logging.
 - Medications, Books & Honest Analytics: Flexible medication schedules + Temporary Course Mode with offline AlarmManager reminders, multi-book reading tracker, monthly calendar, and Week / Month / 90D / Year charts that never invent missing data or turn unlogged days into zero.
 - 4 Native Android Widgets & 5 Control Center Quick Settings Tiles: Today Overview (4x2), Quick Hydration (2x2), Quick Mood (4x1), and Energy & Habits (4x2), plus +Water, -Water, Add Sleep, Daylog Entry, and Daylog Steps Quick Tiles — all honoring App Lock privacy masking.
 - Personalization & Security: 8 handcrafted Material 3 color themes (Forest, Ocean, Terracotta, Indigo, Sage, Amber, Rose, Slate), Monet Dynamic Color, AMOLED Pure Black dark mode, local 4- or 6-digit PIN hardened with PBKDF2-HMAC-SHA256 (100,000 iterations, restart-persistent cooldown) + Fingerprint/Face biometric UI lock, and live English, Slovak, and German languages.
-- Full Data Portability: Offline JSON v9 export/import (backward-compatible with v1–v9) and atomic VACUUM INTO raw SQLite (.sqlite) backup/restore.
+- Full Data Portability & Encrypted .dlbak Backups: Password-protected encrypted .dlbak backups (AES-256-CTR + PBKDF2-HMAC-SHA256 200k iterations + HMAC-SHA256), plus open JSON v9 export/import (v1–v9 compatible) and atomic VACUUM INTO raw SQLite (.sqlite) backup/restore.
 
 Privacy & neutral philosophy:
 - Strictly zero android.permission.INTERNET and allowBackup="false".

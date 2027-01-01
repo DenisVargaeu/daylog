@@ -90,7 +90,7 @@ Official `.dlmod` packs live in the companion repository **[DenisVargaeu/daylog-
   - `lib/shared/` — immutable domain models (`DailyRecord`, `UserPreferences`) and reusable Material 3 Expressive widgets
 - Native Android bridges live under `android/app/src/main/kotlin/com/daylog/daylog/` (**14 Kotlin files**):
   - `MainActivity.kt`, `DaylogChannelBridge.kt`, `PulseCameraManager.kt`, `BleHeartRateManager.kt`, `StepCounterManager.kt`, `ScreenTimeManager.kt`, `MedicationReminderScheduler.kt`, `WeightGoalReminderScheduler.kt`, `DaylogQuickSettingsTiles.kt`, `DaylogHomeWidgetStore.kt`, and the 4 Home Widget providers.
-- Keep domain logic (e.g., `SmartLogParser`, `DaylogModuleParser`, `WeightGoalCalculator`, `PpgSignalProcessor`, `BleHeartRatePacketDecoder`, `AnalyticsCalculator`, `ReadingAnalyticsCalculator`, `ActivitySuggestionEngine`, `DashboardSummary`, `UnitConverter`, `DaylogValidators`) decoupled from Flutter UI widgets so it stays fast and easy to unit test.
+- Keep domain logic (e.g., `SmartLogParser`, `DaylogModuleParser`, `OfflineInsightsCalculator`, `EncryptedBackupService`, `WeightGoalCalculator`, `PpgSignalProcessor`, `BleHeartRatePacketDecoder`, `AnalyticsCalculator`, `ReadingAnalyticsCalculator`, `ActivitySuggestionEngine`, `DashboardSummary`, `UnitConverter`, `DaylogValidators`) decoupled from Flutter UI widgets so it stays fast and easy to unit test.
 - Never dispose a `TextEditingController` synchronously after `await showDialog(...)`; own dialog controllers inside a dedicated `StatefulWidget` dialog class so disposal runs safely after the closing animation unmounts.
 - Store canonical metric values in SQLite (`kg`, `cm`, `ml`, `minutes`) and convert to the user's preferred units in the UI via `UnitConverter`.
 - Never commit signing files (`android/key.properties`, `*.jks`, `*.keystore`) or local credential files.
@@ -102,7 +102,7 @@ Official `.dlmod` packs live in the companion repository **[DenisVargaeu/daylog-
 1. Create a focused branch from `main` (e.g., `fix/widget-midnight-sync` or `feat/csv-export`).
 2. Keep pull requests focused on a single concern.
 3. Describe the problem, your approach, and how you tested it. Include screenshots in **Light**, **Dark**, and **AMOLED** modes for UI changes when applicable.
-4. Confirm `dart format --output=none --set-exit-if-changed .`, `flutter analyze`, and `flutter test` (`29` test suites) all pass with zero issues.
+4. Confirm `dart format --output=none --set-exit-if-changed .`, `flutter analyze`, and `flutter test` (`31` test suites) all pass with zero issues.
 
 ---
 

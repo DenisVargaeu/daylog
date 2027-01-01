@@ -478,24 +478,24 @@
   if (verifyTabs.length > 0) {
     const ABI_DATA = {
       arm64: {
-        pill: 'v3.5.0 · versionCode 2047',
-        file: 'daylog-v3.5.0-arm64-v8a.apk',
-        sha256: '99d78f9efdb319f1305dc17ad407ce85feca8820fc0ca7f3dd4dc6e28d6ea075'
+        pill: 'v3.6.0 · versionCode 2048',
+        file: 'daylog-v3.6.0-arm64-v8a.apk',
+        sha256: '2795338ddda3e29f06a4648661312fe06646400c86b9b613b481a7fe0c00a609'
       },
       armv7: {
-        pill: 'v3.5.0 · versionCode 1047',
-        file: 'daylog-v3.5.0-armeabi-v7a.apk',
-        sha256: '0d21433de884f18263acd3ecf9250116b6a73c06d19256d47350bc427e6e010d'
+        pill: 'v3.6.0 · versionCode 1048',
+        file: 'daylog-v3.6.0-armeabi-v7a.apk',
+        sha256: '4826e09bcfe7e16640aae536efa1781b37a32aa374b255f1a8df5f4b8c323a56'
       },
       x86_64: {
-        pill: 'v3.5.0 · versionCode 4047',
-        file: 'daylog-v3.5.0-x86_64.apk',
-        sha256: '4d2734be4f74c6daaf5475b4a76ff11a3383ef8041f074b519e8b4f2fd4d11e5'
+        pill: 'v3.6.0 · versionCode 4048',
+        file: 'daylog-v3.6.0-x86_64.apk',
+        sha256: 'c4ca31144b3ad10d3c5b6edc082ec494a7ea05a49b9661494c33edb0ee3b9bab'
       },
       universal: {
-        pill: 'v3.5.0 · versionCode 47',
-        file: 'daylog-v3.5.0-universal.apk',
-        sha256: '5606b07dc3041dc96edcff5a8a73ac1ccef381a5e2a2fbfed6adbf031dfe7f6e'
+        pill: 'v3.6.0 · versionCode 48',
+        file: 'daylog-v3.6.0-universal.apk',
+        sha256: 'aada44854168ef70b999c4e56151a2916f59ff926eb99ea726fba013f328d73f'
       }
     };
 
@@ -970,10 +970,24 @@
         keywords: 'sqlite3 from source ndk c amalgamation third_party hooks user_defines'
       },
       {
+        guide: '04 · Privacy & Backups',
+        title: 'Encrypted .dlbak Backups (AES-256-CTR + PBKDF2 200k + HMAC)',
+        href: 'docs-privacy-backup.html#json-backup',
+        desc: 'Password-protected encrypted .dlbak export and Merge/Replace restore using gzipped JSON v9, FIPS-197 AES-256-CTR, PBKDF2-HMAC-SHA256 (200k iterations), and Encrypt-then-MAC HMAC-SHA256.',
+        keywords: 'dlbak encrypted backup password aes 256 ctr pbkdf2 hmac sha256 export restore security'
+      },
+      {
+        guide: '02 · Smart Log & Modules',
+        title: 'Offline Patterns & Correlations (Analytics)',
+        href: 'docs-features.html#history-analytics',
+        desc: 'Missing-data-safe statistical pattern detector across recorded days: Steps, Sleep, Late Caffeine, Screen Time, Hydration, Activity, Breathing vs. Pulse BPM, and Day Tags.',
+        keywords: 'patterns correlations insights analytics offline statistics steps mood caffeine sleep breathing pulse tags'
+      },
+      {
         guide: '05 · Architecture & Build',
-        title: 'Pinned Toolchain (Flutter 3.47.7), Build Commands & 29 Test Suites',
+        title: 'Pinned Toolchain (Flutter 3.47.7), Build Commands & 31 Test Suites',
         href: 'docs-developer.html#build-from-source',
-        desc: 'Gradle 9.1.0, Java 21, build_runner, per-ABI & universal APK builds, 29 automated test suites, strict verify_release_apks.sh, and real-device matrix (CMF Phone 2 Pro & Samsung Galaxy A56, Android 16).',
+        desc: 'Gradle 9.1.0, Java 21, build_runner, per-ABI & universal APK builds, 31 automated test suites, strict verify_release_apks.sh, and real-device matrix (CMF Phone 2 Pro & Samsung Galaxy A56, Android 16).',
         keywords: 'build from source flutter 3.47.7 gradle java 21 build_runner tests ci contribute verify_release_apks cmf phone 2 pro samsung galaxy a56 android 16 hardware'
       }
   ];

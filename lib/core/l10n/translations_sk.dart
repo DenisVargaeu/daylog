@@ -1326,6 +1326,46 @@ const Map<String, String> translationsSk = {
   'setup_perm_ble_sub':
       'Prijíma živý tep z Huawei Watch, Garmin, Polar a pásov (bez polohy)',
 
+  // Encrypted .dlbak Backups & Offline Insights (v3.6.0)
+  'settings_export_encrypted': 'Exportovať šifrovanú zálohu (.dlbak)',
+  'settings_export_encrypted_sub':
+      'Heslom chránená AES-256 + HMAC-SHA256 záloha bezpečná na cloud alebo USB',
+  'settings_import_encrypted': 'Obnoviť šifrovanú zálohu (.dlbak)',
+  'settings_import_encrypted_sub':
+      'Dešifrovať a zlúčiť alebo nahradiť denník zo súboru .dlbak',
+  'enc_backup_export_dialog_title': 'Zašifrovať zálohu (.dlbak)',
+  'enc_backup_export_dialog_sub':
+      'Zvoľ silné heslo (min. 8 znakov). Šifruje sa offline cez PBKDF2-HMAC-SHA256 (200k) + AES-256-CTR + HMAC-SHA256. Heslo si dobre odlož — nedá sa obnoviť.',
+  'enc_backup_import_dialog_title': 'Dešifrovať zálohu (.dlbak)',
+  'enc_backup_import_dialog_sub':
+      'Zadaj heslo, ktorým bola táto šifrovaná záloha vytvorená.',
+  'enc_backup_password_label': 'Heslo k zálohe',
+  'enc_backup_confirm_label': 'Potvrdiť heslo',
+  'enc_backup_toggle_visibility': 'Zobraziť / skryť heslo',
+  'enc_backup_pass_too_short': 'Heslo musí mať aspoň 8 znakov.',
+  'enc_backup_pass_mismatch': 'Heslá sa nezhodujú.',
+  'enc_backup_pass_required': 'Zadaj heslo k zálohe.',
+  'enc_backup_encrypt_btn': 'Zašifrovať a uložiť',
+  'enc_backup_decrypt_btn': 'Dešifrovať',
+  'enc_backup_export_ok': 'Šifrovaná záloha .dlbak bola uložená',
+  'enc_backup_wrong_password': 'Nesprávne heslo alebo poškodený súbor .dlbak.',
+  'insights_title': 'Vzory a korelácie',
+  'insights_sub': '100 % offline osobné štatistiky z tvojich zapísaných dní',
+  'insights_empty':
+      'Zatiaľ máš zapísaných {days} dní. Keď nazbieraš aspoň 3 dni v každej porovnávanej skupine, automaticky sa tu zobrazia tvoje osobné vzory (kroky, spánok, kofeín, tagy, dýchanie).',
+  'insights_disclaimer':
+      'Osobný štatistický prehľad výhradne zo zapísaných dní (chýbajúce dni sa nikdy nevymýšľajú). Len informatívne — nejde o lekársku radu.',
+  'insight_compare_pair': '{a} ({na} d) vs. {b} ({nb} d)',
+  'insight_steps_mood_title': 'Nálada v dňoch s ≥ {steps} krokmi',
+  'insight_sleep_mood_title': 'Nálada v dňoch so spánkom ≥ {dur}',
+  'insight_caff_sleep_title': 'Spánok v dňoch s kofeínom po {hour}',
+  'insight_st_sleep_title': 'Spánok pri Screen Time ≤ {dur}',
+  'insight_activity_mood_title': 'Nálada v dňoch s pohybovou aktivitou',
+  'insight_hydro_mood_title': 'Nálada v dňoch s ≥ {amount} vody',
+  'insight_breathing_pulse_title': 'Pokojový tep v dňoch s dýchaním',
+  'insight_tag_mood_title': 'Nálada v dňoch s tagom {tag}',
+  'insight_tag_sleep_title': 'Spánok v dňoch s tagom {tag}',
+
   // Plural helpers
   'entry_one': '{n} záznam',
   'entry_many': '{n} záznamov',

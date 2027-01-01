@@ -1316,6 +1316,47 @@ const Map<String, String> translationsEn = {
   'setup_perm_ble_sub':
       'Streams live BPM from Huawei Watch, Garmin, Polar & straps (no location)',
 
+  // Encrypted .dlbak Backups & Offline Insights (v3.6.0)
+  'settings_export_encrypted': 'Export encrypted backup (.dlbak)',
+  'settings_export_encrypted_sub':
+      'Password-protected AES-256 + HMAC-SHA256 backup safe for cloud or USB storage',
+  'settings_import_encrypted': 'Restore encrypted backup (.dlbak)',
+  'settings_import_encrypted_sub':
+      'Decrypt and merge or replace your journal from a .dlbak file',
+  'enc_backup_export_dialog_title': 'Encrypt backup (.dlbak)',
+  'enc_backup_export_dialog_sub':
+      'Choose a strong password (min. 8 characters). Encrypted offline with PBKDF2-HMAC-SHA256 (200k) + AES-256-CTR + HMAC-SHA256. Keep your password safe — it cannot be recovered.',
+  'enc_backup_import_dialog_title': 'Decrypt backup (.dlbak)',
+  'enc_backup_import_dialog_sub':
+      'Enter the password used when this encrypted backup was created.',
+  'enc_backup_password_label': 'Backup password',
+  'enc_backup_confirm_label': 'Confirm password',
+  'enc_backup_toggle_visibility': 'Toggle password visibility',
+  'enc_backup_pass_too_short': 'Password must be at least 8 characters.',
+  'enc_backup_pass_mismatch': 'Passwords do not match.',
+  'enc_backup_pass_required': 'Please enter your backup password.',
+  'enc_backup_encrypt_btn': 'Encrypt & save',
+  'enc_backup_decrypt_btn': 'Decrypt',
+  'enc_backup_export_ok': 'Encrypted .dlbak backup saved',
+  'enc_backup_wrong_password':
+      'Wrong password or corrupted .dlbak backup file.',
+  'insights_title': 'Patterns & Correlations',
+  'insights_sub': '100% offline personal statistics from your recorded days',
+  'insights_empty':
+      'Logged {days} days so far. Once you have at least 3 days in each comparison group, personal patterns (steps, sleep, caffeine, tags, breathing) will appear here automatically.',
+  'insights_disclaimer':
+      'Personal statistical summary over recorded days only (missing days are never invented). Informational only — not medical advice.',
+  'insight_compare_pair': '{a} ({na}d) vs. {b} ({nb}d)',
+  'insight_steps_mood_title': 'Mood on days with ≥ {steps} steps',
+  'insight_sleep_mood_title': 'Mood on days with ≥ {dur} sleep',
+  'insight_caff_sleep_title': 'Sleep on days with caffeine after {hour}',
+  'insight_st_sleep_title': 'Sleep on days with Screen Time ≤ {dur}',
+  'insight_activity_mood_title': 'Mood on days with physical activity',
+  'insight_hydro_mood_title': 'Mood on days with ≥ {amount} water',
+  'insight_breathing_pulse_title': 'Resting pulse on days with breathing',
+  'insight_tag_mood_title': 'Mood on {tag} days',
+  'insight_tag_sleep_title': 'Sleep on {tag} days',
+
   // Plural helpers
   'entry_one': '{n} entry',
   'entry_many': '{n} entries',

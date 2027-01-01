@@ -6,8 +6,8 @@ Security, privacy, and data-integrity updates are provided for the latest offici
 
 | Version | Supported |
 | --- | --- |
-| `3.5.x` (Latest) | ✅ Yes |
-| `< 3.5.0` | ❌ No — please update to the latest release |
+| `3.6.x` (Latest) | ✅ Yes |
+| `< 3.6.0` | ❌ No — please update to the latest release |
 
 Official releases are published directly on [GitHub Releases](https://github.com/DenisVargaeu/daylog/releases) (with automatic Android updates via [Obtainium](https://github.com/ImranR98/Obtainium); Google Play distribution is planned by the end of 2027).
 
@@ -41,10 +41,11 @@ Daylog is built from the ground up as a **100% offline-first, privacy-first** An
   - Camera PPG pulse checks compute RGB region-of-interest averages strictly in RAM — zero images or video frames are saved.
   - Bluetooth LE Heart Rate (`0x180D` / `0x2A37`) declares `BLUETOOTH_SCAN` with `neverForLocation` on Android 12+ (zero location permission required) and communicates locally with paired/broadcasting watches and chest straps only.
   - Hardware step counting (`TYPE_STEP_COUNTER`) and Screen Time (`UsageStatsManager`) are 100% optional and never leave the device.
-- **Crash-Safe Backups & Restores:**
-  - Exported JSON (`schemaVersion 9`, backward-compatible with `v1–v9`) and raw SQLite (`.sqlite` via `VACUUM INTO`) backups are created only on explicit user action and saved wherever the user chooses.
+- **Crash-Safe Backups, Encrypted `.dlbak` & Restores:**
+  - **Password-Protected Encrypted `.dlbak` Backups (v3.6.0+):** Optional local encrypted export/restore (`daylog-backup-YYYY-MM-DD.dlbak`) using gzip-compressed JSON v9 encrypted with **FIPS-197 AES-256-CTR**, **PBKDF2-HMAC-SHA256** (`200,000` iterations, bounded `[10,000 .. 1,000,000]`, random 16-byte CSPRNG salt, 64-byte split key), and **Encrypt-then-MAC (`HMAC-SHA256`)** with constant-time verification — running in a background isolate with zero extra native dependencies. Ideal for safely archiving backups off-device or moving to a new phone.
+  - Plaintext JSON (`schemaVersion 9`, backward-compatible with `v1–v9`) and raw SQLite (`.sqlite` via `VACUUM INTO`) backups remain available for direct inspection and portability, created only on explicit user action.
   - SQLite restore validation runs against an isolated temporary copy (never mutating the original backup file) and swaps `daylog.sqlite` atomically.
-  - **Important:** Exported JSON and `.sqlite` backup files are **unencrypted**. Store or encrypt exported backup files securely if you move them outside your device.
+  - **Important:** Plaintext JSON and `.sqlite` exports are **unencrypted** — use **Encrypted Backup (`.dlbak`)** whenever storing a backup in cloud storage or transferring it off-device.
 
 ---
 
@@ -59,14 +60,14 @@ Every official GitHub Release publishes per-ABI and universal APKs:
 
 All official APKs are signed locally by Denis Varga with the same persistent release certificate (since `v1.0.1`) and verified before upload via `./scripts/verify_release_apks.sh`, shipping with published SHA-256 checksums on GitHub Releases and the website.
 
-Before installing, you can verify both the APK checksum and signing certificate locally (example using `v3.5.0`):
+Before installing, you can verify both the APK checksum and signing certificate locally (example using `v3.6.0`):
 
 ```bash
 # 1. Verify file SHA-256 matches the checksum published on GitHub Releases / docs
-sha256sum daylog-v3.5.0-arm64-v8a.apk
+sha256sum daylog-v3.6.0-arm64-v8a.apk
 
 # 2. Verify APK signing certificate
-apksigner verify --print-certs daylog-v3.5.0-arm64-v8a.apk
+apksigner verify --print-certs daylog-v3.6.0-arm64-v8a.apk
 ```
 
 Expected **Signing Certificate SHA-256**:
@@ -78,7 +79,7 @@ Expected **Signing Certificate SHA-256**:
 You can also confirm that the APK requests zero internet permission:
 
 ```bash
-aapt2 dump permissions daylog-v3.5.0-arm64-v8a.apk
+aapt2 dump permissions daylog-v3.6.0-arm64-v8a.apk
 ```
 
 ---

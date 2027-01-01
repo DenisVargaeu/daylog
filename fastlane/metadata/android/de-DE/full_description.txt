@@ -8,10 +8,12 @@ Funktionen:
 - Tagestagebuch & anpassbares Dashboard: Erfasse Stimmung, Schlaf, Wasser, Essen (grobe kcal-Schätzungen), Aktivitäten (MET-Schätzung), Koffein & 12 Tages-Tags, Schritte, Bildschirmzeit, Bücher, Medikamente, Gewohnheiten, Körpermaße mit informativem Erwachsenen-BMI und Notizen.
 - Optionales Gewichts-/BMI-Trendziel: Persönliches Ziel mit ehrlicher linearer Trendprojektion (ohne fehlende Tage zu erfinden), gestrichelter Ziellinie im Diagramm und optionaler Offline-Erinnerung via AlarmManager.
 - Offline .dlmod-Erweiterungsmodule: Erweitere lokale Kataloge für Lebensmittel, Sportarten, Gewohnheiten, Koffeingetränke und Tags mit reinen JSON-Datenpaketen (EN/SK/DE Pflichtübersetzungen, kein ausführbarer Code, max. 2 MB).
+- Offline-Muster & Korrelationen: Entdecke persönliche statistische Zusammenhänge streng lokal über real erfasste Tage (Schritte, Schlaf, später Koffein, Bildschirmzeit, Wasser, Bewegung, Atemübungen vs. Puls & Tages-Tags) — ohne fehlende Tage zu erfinden.
+- Vollbild-Atemstudio: Ruhiges blaues Atemstudio im Querformat (Box 4-4-4-4, 4-7-8, Kohärent 5-5, Physiologischer Seufzer) mit Live-BLE-Pulsdiagramm und manuellem Eintrag.
 - Medikamente, Bücher & ehrliche Diagramme: Flexible Einnahmepläne & zeitbegrenzte Kuren mit Offline-AlarmManager-Erinnerungen, Buch-Tracker, Monatskalender und Diagramme ohne erfundene Nullwerte.
 - 4 native Android-Widgets & 5 Schnelleinstellungs-Kacheln: Tagesübersicht (4x2), Wasser (2x2), Stimmung (4x1), Energie & Gewohnheiten (4x2) sowie +Wasser, -Wasser, Schlaf, Eintrag und Schritte im Kontrollzentrum — alle mit optionaler App-Sperre-Maskierung.
 - Personalisierung & Sicherheit: 8 handgefertigte Material-3-Farbthemen (Forest, Ocean, Terracotta, Indigo, Sage, Amber, Rose, Slate), Monet Dynamic Color, AMOLED Pure Black, lokale 4- oder 6-stellige PIN mit PBKDF2-HMAC-SHA256 (100.000 Iterationen, neustartfester Cooldown) + Biometrie sowie Deutsch, Englisch und Slowakisch.
-- Volle Datenportabilität: Offline JSON-v9-Export/-Import (v1–v9 kompatibel) sowie atomare SQLite-Sicherung/-Wiederherstellung per VACUUM INTO.
+- Volle Datenportabilität & verschlüsselte .dlbak-Backups: Passwortgeschützte verschlüsselte .dlbak-Backups (AES-256-CTR + PBKDF2-HMAC-SHA256 200.000 Iterationen + HMAC-SHA256), offener JSON-v9-Export/-Import (v1–v9 kompatibel) sowie atomare SQLite-Sicherung/-Wiederherstellung per VACUUM INTO.
 
 Datenschutz & neutrale Philosophie:
 - Strikte 0 android.permission.INTERNET und allowBackup="false".

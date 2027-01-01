@@ -4,6 +4,19 @@ All notable changes to **Daylog** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.6.0] - 2027-01-01
+
+### Added
+- **Password-Protected Encrypted Backups (`.dlbak` — 100% Offline):**
+  - Added **Export / Restore encrypted backup (`.dlbak`)** under **Settings → Data & Backup** so users can safely store backups on cloud drives, USB sticks, or NAS without exposing journal text
+  - Uses RFC 2898 **PBKDF2-HMAC-SHA256** (`200,000` iterations, random 16-byte CSPRNG salt, 64-byte split key) + **FIPS-197 AES-256-CTR** (random 16-byte IV) + **Encrypt-then-MAC (`HMAC-SHA256`)** + gzip compression, verified in a background isolate (`compute`) with constant-time MAC verification and safe iteration bounds (`[10,000 .. 1,000,000]`)
+  - Verified bit-exact against official **NIST FIPS-197 Appendix C.3 AES-256** test vectors; wrong passwords or 1-bit tampering fail closed before decryption without touching existing database records
+- **Offline Patterns & Correlations (`Analytics → Patterns & Correlations`):**
+  - Added a 100% local, deterministic, missing-data-safe statistical engine (`OfflineInsightsCalculator`) surfacing personal associations across **Steps → Mood**, **Sleep → Mood**, **Late Caffeine (≥15:00) → Sleep**, **Screen Time → Sleep**, **Activity → Mood**, **Hydration → Mood**, **Breathing → Resting Pulse BPM**, and strongest **Day Tags**
+  - Requires at least 3 real logged days in each compared group (never inventing missing days or turning unlogged days into zero), displays clear sample sizes (`n = X vs. Y`), and maintains Daylog's calm, neutral, non-medical philosophy
+- **Full EN / SK / DE Localization & Automated Tests:**
+  - Added complete English, Slovak, and German translations and two new test suites (`test/encrypted_backup_test.dart`, `test/offline_insights_test.dart`)
+
 ## [3.5.0] - 2026-12-31
 
 ### Added

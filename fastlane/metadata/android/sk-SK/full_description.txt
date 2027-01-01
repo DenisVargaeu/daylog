@@ -8,10 +8,12 @@ Funkcie:
 - Denný zápis a prispôsobiteľná domovská obrazovka: Zapisujte náladu, spánok, pitný režim, jedlá a snacky (orientačné kcal), pohybové aktivity (MET odhad), kofeín a 12 tagov dňa, kroky, čas obrazovky, knihy, lieky, návyky, telesné miery s orientačným BMI pre dospelých a poznámky. Vyberte si, ktoré štatistiky a sekcie chcete vidieť na Domove.
 - Voliteľný cieľ trendu hmotnosti / BMI: Nastavte si osobný cieľ s realistickým lineárnym odhadom tempa bez vymýšľania chýbajúcich dní, prerušovanou čiarou v grafe a voliteľnou offline pripomienkou cez AlarmManager.
 - Offline .dlmod rozširujúce moduly: Rozšírte si lokálny katalóg jedál, športov, návykov, kofeínových nápojov a tagov o 100 % dátové JSON balíčky (povinné preklady EN/SK/DE, žiadny spustiteľný kód, max. 2 MB).
+- Offline vzorce a korelácie: Objavujte osobné štatistické vzorce lokálne na telefóne z vašich reálne zapísaných dní (kroky, spánok, neskorý kofeín, čas obrazovky, voda, pohyb, dýchanie vs. tep a tagy dňa) — bez vymýšľania chýbajúcich dní.
+- Celoobrazovkové dychové štúdio: Pokojné modré dychové cvičenia na šírku (Box 4-4-4-4, 4-7-8, Koherentné 5-5, Fyziologický vzdyh) so živým grafom tepu z BLE hodiniek a manuálnym zápisom.
 - Lieky, knihy a poctivé grafy: Pravidelné aj dočasné liečby s offline pripomienkami cez AlarmManager, sledovanie čítania kníh, mesačný kalendár a grafy (Týždeň / Mesiac / 90 dní / Rok), ktoré nikdy nepremieňajú nezapísané dni na nulu.
 - 4 natívne Android widgety a 5 dlaždíc v Ovládacom centre: Súhrn dňa (4x2), Rýchla hydratácia (2x2), Rýchla nálada (4x1) a Energia & návyky (4x2), plus dlaždice +Voda, -Voda, Pridať spánok, Denný zápis a Kroky — všetky s voliteľným skrytím detailov pri zamknutí aplikácie.
 - Personalizácia a bezpečnosť: 8 ručne ladených Material 3 farebných tém (Forest, Ocean, Terracotta, Indigo, Sage, Amber, Rose, Slate), Monet Dynamic Color, AMOLED Pure Black, lokálny 4- alebo 6-miestny PIN chránený PBKDF2-HMAC-SHA256 (100 000 iterácií, cooldown prežívajúci reštart) + odomknutie biometriou a živé prepínanie slovenčiny, angličtiny a nemčiny.
-- Úplná prenositeľnosť dát: Offline export/import cez JSON v9 (spätne kompatibilný s v1–v9) a atomická záloha/obnova SQLite (.sqlite) cez VACUUM INTO.
+- Úplná prenositeľnosť dát a šifrované zálohy .dlbak: Zálohy chránené heslom (.dlbak — AES-256-CTR + PBKDF2-HMAC-SHA256 200 000 iterácií + HMAC-SHA256), plus otvorený JSON v9 (v1–v9) a atomická záloha/obnova SQLite (.sqlite) cez VACUUM INTO.
 
 Súkromie a neutrálna filozofia:
 - Nulové povolenie android.permission.INTERNET a vypnutý cloudový backup (allowBackup="false").

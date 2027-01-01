@@ -11,7 +11,7 @@
 <br /><br />
 
 <p>
-  <a href="https://github.com/DenisVargaeu/daylog/releases/download/v3.5.0/daylog-v3.5.0-arm64-v8a.apk"><img src="https://img.shields.io/badge/Download_APK-v3.5.0-2B6A58?style=for-the-badge&logo=android&logoColor=white" alt="Download Daylog v3.5.0 APK" /></a>
+  <a href="https://github.com/DenisVargaeu/daylog/releases/download/v3.6.0/daylog-v3.6.0-arm64-v8a.apk"><img src="https://img.shields.io/badge/Download_APK-v3.6.0-2B6A58?style=for-the-badge&logo=android&logoColor=white" alt="Download Daylog v3.6.0 APK" /></a>
   <a href="https://denisvargaeu.github.io/daylog/docs.html"><img src="https://img.shields.io/badge/Docs-5_Multi--Page_Guides-357F6A?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Daylog Multi-Page Documentation" /></a>
   <a href="https://github.com/DenisVargaeu/daylog-modules"><img src="https://img.shields.io/badge/Modules_.dlmod-Official_Repo-1D6F5B?style=for-the-badge&logo=github&logoColor=white" alt="Daylog Official .dlmod Modules Repository" /></a>
   <a href="https://github.com/DenisVargaeu/daylog/releases"><img src="https://img.shields.io/badge/Releases-GitHub_%2B_Obtainium-215546?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Releases" /></a>
@@ -36,7 +36,7 @@
 
 ## Why Daylog?
 
-Most health apps turn everyday life into a noisy leaderboard — demanding accounts, subscriptions, cloud uploads, and guilt-inducing calorie pressure while distorting charts by turning unlogged days into `0`. **Daylog 3.5 is built to be the calm, 100% offline opposite.**
+Most health apps turn everyday life into a noisy leaderboard — demanding accounts, subscriptions, cloud uploads, and guilt-inducing calorie pressure while distorting charts by turning unlogged days into `0`. **Daylog 3.6 is built to be the calm, 100% offline opposite.**
 
 <table>
   <tr>
@@ -55,8 +55,8 @@ Most health apps turn everyday life into a noisy leaderboard — demanding accou
       Built with <strong>Material 3 Expressive</strong> geometry, <strong>DaylogMotion</strong> spring animations, <strong>8 custom themes + AMOLED Pure Black</strong>, Monet wallpaper colors, <strong>4 Home Widgets</strong>, and <strong>5 Control Center Quick Tiles</strong>.
     </td>
     <td width="50%" valign="top">
-      <h3>Private, Local &amp; Portable</h3>
-      Lock Daylog with a <strong>PBKDF2-HMAC-SHA256</strong> (100k iterations) <strong>4- or 6-digit PIN + Biometric</strong> UI lock, switch live between <strong>English, Slovenčina, and Deutsch</strong>, and export anytime as <strong>JSON v9</strong> or raw <strong><code>.sqlite</code></strong>.
+      <h3>Private, Encrypted &amp; Portable</h3>
+      Lock Daylog with a <strong>PBKDF2-HMAC-SHA256</strong> (100k iterations) <strong>4- or 6-digit PIN + Biometric</strong> UI lock, export password-protected <strong>Encrypted <code>.dlbak</code> Backups</strong> (AES-256-CTR + PBKDF2 200k + HMAC-SHA256), switch live between <strong>English, Slovenčina, and Deutsch</strong>, or export open <strong>JSON v9</strong> / raw <strong><code>.sqlite</code></strong>.
     </td>
   </tr>
 </table>
@@ -70,11 +70,11 @@ Most health apps turn everyday life into a noisy leaderboard — demanding accou
 
 | Detail | Value |
 | --- | --- |
-| **Latest Release** | [**`v3.5.0`** (`versionCode 47` / split `2047`)](https://github.com/DenisVargaeu/daylog/releases/tag/v3.5.0) |
-| **Recommended APK (`arm64-v8a`)** | [`daylog-v3.5.0-arm64-v8a.apk`](https://github.com/DenisVargaeu/daylog/releases/download/v3.5.0/daylog-v3.5.0-arm64-v8a.apk) *(24.4 MB · modern 64-bit Android phones)* |
-| **Other Architectures** | [`armeabi-v7a` (`22.4 MB`)](https://github.com/DenisVargaeu/daylog/releases/download/v3.5.0/daylog-v3.5.0-armeabi-v7a.apk) · [`x86_64` (`25.8 MB`)](https://github.com/DenisVargaeu/daylog/releases/download/v3.5.0/daylog-v3.5.0-x86_64.apk) · [`universal` (`69.6 MB`)](https://github.com/DenisVargaeu/daylog/releases/download/v3.5.0/daylog-v3.5.0-universal.apk) |
-| **APK SHA-256 (`arm64-v8a`)** | `99d78f9efdb319f1305dc17ad407ce85feca8820fc0ca7f3dd4dc6e28d6ea075` |
-| **APK SHA-256 (`universal`)** | `5606b07dc3041dc96edcff5a8a73ac1ccef381a5e2a2fbfed6adbf031dfe7f6e` |
+| **Latest Release** | [**`v3.6.0`** (`versionCode 48` / split `2048`)](https://github.com/DenisVargaeu/daylog/releases/tag/v3.6.0) |
+| **Recommended APK (`arm64-v8a`)** | [`daylog-v3.6.0-arm64-v8a.apk`](https://github.com/DenisVargaeu/daylog/releases/download/v3.6.0/daylog-v3.6.0-arm64-v8a.apk) *(24.5 MB · modern 64-bit Android phones)* |
+| **Other Architectures** | [`armeabi-v7a` (`22.5 MB`)](https://github.com/DenisVargaeu/daylog/releases/download/v3.6.0/daylog-v3.6.0-armeabi-v7a.apk) · [`x86_64` (`25.9 MB`)](https://github.com/DenisVargaeu/daylog/releases/download/v3.6.0/daylog-v3.6.0-x86_64.apk) · [`universal` (`69.9 MB`)](https://github.com/DenisVargaeu/daylog/releases/download/v3.6.0/daylog-v3.6.0-universal.apk) |
+| **APK SHA-256 (`arm64-v8a`)** | `2795338ddda3e29f06a4648661312fe06646400c86b9b613b481a7fe0c00a609` |
+| **APK SHA-256 (`universal`)** | `aada44854168ef70b999c4e56151a2916f59ff926eb99ea726fba013f328d73f` |
 | **Signing Cert SHA-256** | `0a6257a0a0381b150e848353bdc3fd534c636304036d190bad98fe3737d9f1db` |
 | **Website & Multi-Page Docs** | [denisvargaeu.github.io/daylog](https://denisvargaeu.github.io/daylog/) · [5-Guide Documentation Portal](https://denisvargaeu.github.io/daylog/docs.html) |
 | **Official `.dlmod` Modules** | [**`DenisVargaeu/daylog-modules`**](https://github.com/DenisVargaeu/daylog-modules) · [Web `.dlmod` Library](https://denisvarga.eu/daylog/modules.html) *(mandatory EN/SK/DE packs)* |
@@ -292,9 +292,9 @@ Pin in 1 tap from **Settings → Quick Settings Tiles** (Android 13+) or via the
 Verify any downloaded APK yourself locally:
 
 ```bash
-sha256sum daylog-v3.5.0-arm64-v8a.apk
-apksigner verify --print-certs daylog-v3.5.0-arm64-v8a.apk
-aapt2 dump permissions daylog-v3.5.0-arm64-v8a.apk
+sha256sum daylog-v3.6.0-arm64-v8a.apk
+apksigner verify --print-certs daylog-v3.6.0-arm64-v8a.apk
+aapt2 dump permissions daylog-v3.6.0-arm64-v8a.apk
 ```
 
 Read the full plain-English [PRIVACY_POLICY.txt](PRIVACY_POLICY.txt).
@@ -333,7 +333,7 @@ lib/
 │   ├── router/                   # GoRouter + 5-slot center-plus tonal floating dock AppShell
 │   ├── theme/                    # AppTheme, AppShapes & SectionColors
 │   ├── utils/                    # DaylogDateUtils, UnitConverter, DaylogValidators, BMI calculator
-│   └── version/                  # Runtime PackageInfo + compile-time fallback (3.5.0+47)
+│   └── version/                  # Runtime PackageInfo + compile-time fallback (3.6.0+48)
 ├── features/
 │   ├── breathing/                # Full-screen blue landscape Breathing Studio + live BLE HR graph & manual log
 │   ├── dashboard/                # Customizable Home (10 stats, 12 sections, 4 presets, Rings)
@@ -341,7 +341,7 @@ lib/
 │   ├── pulse/                    # Optical Camera PPG DSP + Bluetooth LE Heart Rate (0x180D)
 │   ├── journal/                  # Daily Journal editor, wavy sliders, Steps/Pulse/ScreenTime/Caffeine
 │   ├── history/                  # Monthly calendar, day detail report, search & 1-tap tag filters
-│   ├── analytics/                # Missing-data-safe calculators, fl_chart graphs, Weight/BMI Trend Goal
+│   ├── analytics/                # Missing-data-safe calculators, Offline Patterns & Correlations, fl_chart, Weight/BMI Goal
 │   ├── modules/                  # Offline .dlmod Extension Modules (mandatory EN/SK/DE, ACTION_VIEW import)
 │   ├── more/                     # Organized More hub routing to secondary modules
 │   ├── suggestions/              # Activity Ideas engine & weight-adjusted MET scaling
@@ -351,7 +351,7 @@ lib/
 │   ├── onboarding/               # 7-step First-Time Setup Guide (incl. Step 7 Permissions Hub)
 │   ├── security/                 # PBKDF2-HMAC-SHA256 4/6-digit PIN & Biometric App Lock (UI barrier)
 │   ├── widget/                   # Native 4-widget & 5-Quick-Tile MethodChannel sync bridge
-│   └── settings/                 # Theme Studio, JSON v9 & SQLite Backup/Restore, Privacy & About
+│   └── settings/                 # Theme Studio, Encrypted .dlbak (AES-256-CTR), JSON v9 & SQLite Backup/Restore, Privacy & About
 └── shared/
     ├── models/                   # Immutable domain models & UserPreferences
     └── widgets/                  # ExpressiveWavyProgress, DailyTargetRings, DaylogLogo, etc.
@@ -392,7 +392,7 @@ third_party/sqlite3/              # Unmodified Public Domain SQLite 3.52.0 C ama
 </details>
 
 <details>
-<summary><strong>Build From Source &amp; Automated Testing (29 Suites · 165+ Passing Tests + Real-Device Matrix)</strong></summary>
+<summary><strong>Build From Source &amp; Automated Testing (31 Suites · 170+ Passing Tests + Real-Device Matrix)</strong></summary>
 
 ### Pinned Toolchain
 - **Flutter `3.47.7`** / **Dart `3.13.5`** (pinned in CI)
@@ -409,7 +409,7 @@ flutter pub get
 dart format --output=none --set-exit-if-changed .
 flutter analyze
 
-# Run all 29 unit, migration, breathing, parser, .dlmod, PPG/BLE, PBKDF2 lock, backup, localization & E2E suites
+# Run all 31 unit, migration, encrypted backup, insights, breathing, parser, .dlmod, PPG/BLE, PBKDF2 lock, backup, localization & E2E suites
 flutter test
 
 # Build release APKs (compiles SQLite 3.52.0 from third_party/sqlite3/sqlite3.c)
@@ -422,7 +422,9 @@ flutter build apk --release --split-per-abi
 
 *(When modifying Drift tables, run `dart run build_runner build --force-jit --build-filter="lib/core/database/**" --delete-conflicting-outputs`. For local release signing, create a gitignored `android/key.properties` with `storePassword`, `keyPassword`, `keyAlias`, and `storeFile`.)*
 
-### Test Suite Coverage (`29` files under `test/`)
+### Test Suite Coverage (`31` files under `test/`)
+- `encrypted_backup_test.dart` — Official NIST FIPS-197 Appendix C.3 AES-256 test vector, full SQLite JSON v9 `.dlbak` encrypt/decrypt round-trip, wrong password, 1-bit tamper & DoS iteration bounds
+- `offline_insights_test.dart` — Missing-data-safe Offline Patterns & Correlations (steps, sleep, late caffeine, screen time, breathing/pulse, tags) & Slovak widget rendering
 - `breathing_test.dart` — Box / 4-7-8 / Coherent / Physiological Sigh cadence engine, BLE HR drop summary, landscape blue full-screen E2E, manual breathing journal logging & 5-permission Setup Step 7
 - `database_migration_test.dart` — Real SQLite upgrade paths (`v1 → v9`, `v4 → v9`, `v7 → v9`, `v8 → v9`), all 9 FK indexes, `PRAGMA quick_check` integrity & `ON DELETE CASCADE`
 - `modules_test.dart` — `.dlmod` trilingual EN/SK/DE validator, negative bounds/duplicates/size-limit tests, SQLite persistence, JSON v9 round-trip & Smart Log alias integration
@@ -464,7 +466,7 @@ Explore the full searchable **5-guide web documentation portal**:
   - [05 · Architecture, SQLite v9 Schema & Build From Source](https://denisvargaeu.github.io/daylog/docs-developer.html)
 
 Repository documents:
-- **[CHANGELOG.md](CHANGELOG.md)** — Full version history from `v1.0.0` to `v3.5.0`
+- **[CHANGELOG.md](CHANGELOG.md)** — Full version history from `v1.0.0` to `v3.6.0`
 - **[PRIVACY_POLICY.txt](PRIVACY_POLICY.txt)** — Plain-English zero-collection privacy policy
 - **[CONTRIBUTING.md](CONTRIBUTING.md)** — Architecture guidelines and PR workflow
 - **[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)** — Contributor Covenant v2.1

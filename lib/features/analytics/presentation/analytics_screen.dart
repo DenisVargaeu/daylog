@@ -21,9 +21,11 @@ import '../../journal/data/journal_repository.dart';
 import '../../settings/data/preferences_repository.dart';
 import '../../settings/presentation/daily_targets_sheet.dart';
 import '../domain/analytics_calculator.dart';
+import '../domain/insights_calculator.dart';
 import '../domain/reading_analytics.dart';
 import '../domain/weight_goal_calculator.dart';
 import 'widgets/analytics_charts.dart';
+import 'widgets/insights_section.dart';
 import 'widgets/reading_analytics_section.dart';
 import 'widgets/weight_goal_widgets.dart';
 
@@ -357,6 +359,21 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
                           DaylogChartReveal(
                             delayIndex: 4,
                             child: MoodAnalyticsCard(snapshot: snapshot),
+                          ),
+                          const SizedBox(height: 14),
+                        ],
+
+                        // Offline Patterns & Correlations (100% local, missing-data-safe)
+                        if (_category == _AnalyticsCategory.all) ...[
+                          DaylogChartReveal(
+                            delayIndex: 3,
+                            child: OfflineInsightsCard(
+                              snapshot: OfflineInsightsCalculator.calculate(
+                                records: records,
+                                prefs: prefs,
+                              ),
+                              prefs: prefs,
+                            ),
                           ),
                           const SizedBox(height: 14),
                         ],
